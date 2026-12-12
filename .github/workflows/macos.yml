@@ -1,0 +1,155 @@
+name: Test universal JAR on macOS
+run-name: Fakt-utils ${{ inputs.version }} on macOS 26 (Apple Silicon)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published version without the v prefix
+        required: true
+        type: string
+      sha256:
+        description: Expected SHA-256 of the protected JAR
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check the runner and verify the release download
+        env:
+          VERSION: ${{ inputs.version }}
+          DIGEST: ${{ inputs.sha256 }}
+        run: |
+          sw_vers
+          uname -m
+          [[ $(uname -m) == arm64 && $(sw_vers -productVersion) == 26.* ]]
+          [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $DIGEST =~ ^[a-f0-9]{64}$ ]]
+          jar="fakt-utils-$VERSION.jar"
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 -o "$jar" \
+            "https://github.com/Duclevn/Fakt-utils-release/releases/download/v$VERSION/$jar"
+          echo "$DIGEST  $jar" | shasum -a 256 -c -
+          shasum -a 256 "$jar"
+          echo "JAR=$PWD/$jar" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          architecture: aarch64
+          check-latest: true
+
+      - name: Exercise the packaged invoice API with fictional parties
+        run: |
+          java -version
+          cat > Check.java <<'JAVA'
+          import com.facturxutils.core.*;
+          import java.nio.file.*;
+          import java.time.LocalDate;
+          import java.util.*;
+          import static java.nio.charset.StandardCharsets.UTF_8;
+
+          class Check {
+              static void check(boolean ok, String label) {
+                  if (!ok) throw new AssertionError(label);
+                  System.out.println("PASS " + label);
+              }
+
+              static void clean(ValidationReport report, String label) {
+                  check(!report.hasBlockingErrors() && report.warningCount() == 0,
+                      label + " " + report.summary());
+              }
+
+              public static void main(String[] args) throws Exception {
+                  var version = Runtime.version();
+                  check(version.feature() == 25 && version.compareTo(Runtime.Version.parse("25.0.5.1")) >= 0
+                      && "aarch64".equals(System.getProperty("os.arch")), "Java 25 ARM64");
+                  var service = new FacturxService();
+                  var country = TestInvoice.Country.AUSTRIA;
+                  var format = TestInvoice.Format.PEPPOL_BIS;
+                  var invoice = new TestInvoice(country, format, TestInvoice.processes(country, format, false).getFirst(),
+                      false, "DEMO-001", LocalDate.now(), "", null, country.sampleLines(), List.of());
+                  var dir = Path.of("").toAbsolutePath();
+                  var file = dir.resolve("Hóa đơn.xml");
+                  byte[] xml = service.createTestInvoice(invoice);
+                  check(service.isUblSyntax(xml), "Create UBL");
+                  clean(service.validateXml(xml, file.toUri().toString()), "Validate UBL");
+                  service.saveXml(file, xml, SaveOptions.STRICT, ValidationProfile.DEFAULT);
+                  service.openXmlWithAnalysis(file);
+                  check(Arrays.equals(Files.readAllBytes(file), xml), "Save and reopen a Unicode path");
+                  byte[] cii = service.convertUblToCiiContent(file, xml).xml();
+                  check(service.isCiiSyntax(cii), "Convert UBL to CII");
+                  var ciiFile = Files.write(dir.resolve("CII.xml"), cii);
+                  byte[] back = service.convertCiiToUblContent(ciiFile, cii).xml();
+                  check(service.isUblSyntax(back) && new String(back, UTF_8).contains("DEMO-001"), "Convert CII to UBL");
+                  byte[] preview = service.visualizeXmlIntoPdf(xml);
+                  check(new String(preview, 0, 5, UTF_8).equals("%PDF-"), "Render XML as PDF");
+                  var pdf = Files.write(dir.resolve("Factur-X.pdf"), service.convertToFacturx(cii, dir));
+                  byte[] attached = service.extractPrimaryXml(pdf);
+                  check(service.isCiiSyntax(attached) && new String(attached, UTF_8).contains("DEMO-001"),
+                      "Extract embedded CII from Factur-X");
+                  clean(service.validatePdf(pdf), "Validate Factur-X");
+                  try {
+                      service.overwriteXml(file, "<Invoice>".getBytes(UTF_8));
+                      throw new AssertionError("Malformed XML accepted");
+                  } catch (FacturxException expected) {
+                      check(Arrays.equals(Files.readAllBytes(file), xml), "Preserve original on failed save");
+                  }
+                  // Only the screenshot fixture has masked IDs. Validation above uses the original.
+                  String sample = new String(xml, UTF_8).replaceAll("ATU[0-9]{8}", "XXXXXXXXXXX");
+                  check(!sample.contains("ATU") && sample.contains("XXXXXXXXXXX"), "Mask IDs for screenshot");
+                  Files.writeString(dir.resolve("Example.xml"), sample);
+              }
+          }
+          JAVA
+          java -cp "$JAR" Check.java
+
+      - name: Launch the desktop and check Launch Services and Dock configuration
+        run: |
+          mkdir evidence
+          pid=''
+          trap 'if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi' EXIT
+          for invoice in Example.xml Factur-X.pdf; do
+            log="evidence/$invoice.log"
+            java -jar "$JAR" "$PWD/$invoice" >"$log" 2>&1
+            pid=$(sed -n 's/^PEPPOL_UTILS_CHILD_PID=//p' "$log" | head -1)
+            [[ $pid =~ ^[1-9][0-9]*$ ]] || { cat "$log"; exit 1; }
+            for i in {1..60}; do
+              if grep -q '^PEPPOL_UTILS_UI_READY' "$log" || ! kill -0 "$pid" 2>/dev/null; then break; fi
+              sleep 1
+            done
+            sleep 10
+            cat "$log"
+            grep -q '^PEPPOL_UTILS_UI_READY' "$log"
+            kill -0 "$pid"
+            echo "PASS desktop stayed open with $invoice"
+            if [[ $invoice == Example.xml ]]; then
+              screencapture -x evidence/example.png || echo "::warning::Screen capture unavailable"
+            fi
+            asn=$(lsappinfo find "pid=$pid")
+            lsappinfo info -only name "$asn" | tee "evidence/$invoice.name"
+            grep -q '="Fakt-utils"' "evidence/$invoice.name"
+            icon=$(ps -ww -o args= -p "$pid" | sed -n 's/.*-Xdock:icon=\(.*peppol-utils-dock\.png\).*/\1/p')
+            test -s "$icon"
+            unzip -p "$JAR" META-INF/peppol-utils-natives/macos-arm64/peppol-utils-dock.png | cmp - "$icon"
+            echo "PASS Dock icon matches the bundled image"
+            kill "$pid"
+            pid=''
+            sleep 2
+          done
+
+      - name: Save desktop evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: macos-26-arm64-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: ignore
