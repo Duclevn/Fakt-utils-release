@@ -219,6 +219,8 @@ jobs:
               static ButtonBase button(String name) {
                   for (Window w : List.copyOf(Window.getWindows())) {
                       if (!w.isShowing() || w.getScene() == null) continue;
+                      // The XML toolbar behind the modal has the same accessible name.
+                      if ("Save changes".equals(name) && (w == stage || !w.isFocused())) continue;
                       for (var n : w.getScene().getRoot().lookupAll("*")) {
                           if (n instanceof ButtonBase b && visible(b) && !b.isDisabled()
                               && (name.equals(b.getAccessibleText()) || name.equals(b.getText()))) return b;
@@ -394,10 +396,14 @@ jobs:
                       try {
                           String xml = Files.readString(file);
                           return xml.contains(">MAC-002<") && !xml.contains("DEMO-001")
-                              && button("XML, unsaved changes") == null;
+                              && editor() != null && editor().getText().contains(">MAC-002<")
+                              && button("XML, unsaved changes") == null && text(".status-message").contains("Saved Edit.xml");
                       } catch (Exception e) { return false; }
                   });
                   shot("37-saved");
+                  click("Copy");
+                  expect("Copy whole XML", () -> editor().getText().equals(Clipboard.getSystemClipboard().getString()));
+                  shot("38-copy");
               }
 
               static void scroll(int direction) throws Exception {
@@ -406,7 +412,7 @@ jobs:
                       var b = view.localToScreen(view.getLayoutBounds());
                       if (nativeInput) {
                           robot.mouseMove(b.getCenterX(), b.getCenterY());
-                          robot.mouseWheel(direction * 8);
+                          robot.mouseWheel(-direction * 8);
                       } else {
                           Event.fireEvent(view.getContent(), new ScrollEvent(ScrollEvent.SCROLL, 60, 60,
                               b.getCenterX(), b.getCenterY(), false, false, false, false, false, false,
@@ -452,9 +458,31 @@ jobs:
                   cmd(ENTER);
                   expect("Cmd+Enter finds BR-CO-16", () -> "BR-CO-16".equals(text(".issue-rule")));
                   shot("50-amount-error");
+                  click("Maximize");
+                  expect("Maximize validation", () -> button("Restore") != null);
+                  shot("50b-maximized");
+                  click("Restore");
+                  expect("Restore validation", () -> button("Maximize") != null);
                   click(() -> node(".issue-rule"));
                   expect("Finding opens XML detail", () -> editor() != null && node(".finding-card") != null);
                   shot("51-error-in-xml");
+              }
+
+              static void convert() throws Exception {
+                  click("Convert");
+                  expect("Conversion choices", () -> node(".convert-menu") instanceof MenuButton m && m.isShowing());
+                  shot("60-convert-menu");
+                  escape();
+                  expect("Dismiss menu", () -> node(".convert-menu") instanceof MenuButton m && !m.isShowing());
+                  palette("Convert UBL to CII", false);
+                  expect("CII output tab", () -> node(".generated-banner") != null && editor() != null
+                      && editor().getText().contains("CrossIndustryInvoice") && editor().getText().contains("DEMO-001"));
+                  shot("61-converted-cii");
+                  palette("Convert CII to UBL", false);
+                  expect("UBL output tab", () -> node(".generated-banner") != null && editor() != null
+                      && editor().getText().contains("urn:oasis:names:specification:ubl:schema:xsd:Invoice-2")
+                      && editor().getText().contains("DEMO-001"));
+                  shot("62-converted-ubl");
               }
 
               static void run(String scenario, Path file) {
@@ -479,6 +507,7 @@ jobs:
                           case "edit" -> edit(file);
                           case "pages" -> pages();
                           case "invalid" -> invalid();
+                          case "convert" -> convert();
                           default -> throw new IllegalArgumentException(scenario);
                       }
                       System.out.println("PASS scenario " + scenario);
@@ -503,7 +532,7 @@ jobs:
           unzip -j -q "$JAR" 'META-INF/peppol-utils-natives/macos-arm64/*' -d "$libs"
           native=$(swift -e 'import CoreGraphics; print(CGPreflightPostEventAccess())' || echo false)
           failed=0
-          for scenario in views edit pages invalid; do
+          for scenario in edit pages convert invalid views; do
             file=Example.xml
             case "$scenario" in
               edit) cp Example.xml Edit.xml; file=Edit.xml ;;
