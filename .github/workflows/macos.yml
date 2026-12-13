@@ -323,7 +323,7 @@ jobs:
 
               static void views() throws Exception {
                   int number = 11;
-                  for (var theme : List.of("Dark", "Dimmed", "Xmas", "Light")) {
+                  for (var theme : List.of("Dark", "Dimmed", "Christmas", "Light")) {
                       palette("Theme: " + theme, number == 11);
                       expect("Theme " + theme, () -> button(theme + " theme") != null);
                       shot(number++ + "-" + theme);
