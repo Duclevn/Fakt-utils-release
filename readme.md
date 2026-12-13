@@ -1,4 +1,4 @@
-# Fakt-utils 2.4.3
+# Fakt-utils 2.4.4
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
@@ -11,7 +11,11 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 ## Install
 
 - **Windows x64** — [Get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). No separate Java installation needed.
-- **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.3/fakt-utils-2.4.3.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.3.jar` in the download folder.
+- **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.4/fakt-utils-2.4.4.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.4.jar` in the download folder.
+
+## Appearance
+
+Choose `Tools` > `Appearance` or use the theme button in the title bar. The choices are Light, Dark, Dimmed and Christmas. In Christmas, turn off `Falling snow` to stop the snow and twinkling lights. When you zoom in on a PDF, pause after scrolling to let the preview sharpen.
 
 ## Check an invoice
 
