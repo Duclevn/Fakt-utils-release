@@ -87,6 +87,8 @@ jobs:
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: ${{ runner.temp }}/signed-desktop
+          parameters: |
+            version: ${{ toJSON(steps.release.outputs.version) }}
       - name: Require a valid signature on the returned desktop
         if: vars.SIGNPATH_ENABLED == 'true'
         run: |
@@ -129,6 +131,8 @@ jobs:
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: ${{ runner.temp }}/signed-installer
+          parameters: |
+            version: ${{ toJSON(steps.release.outputs.version) }}
       - name: Require a valid signature on the returned installer
         if: vars.SIGNPATH_ENABLED == 'true'
         run: |
