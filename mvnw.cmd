@@ -22,7 +22,8 @@ if not exist "%MAVEN_HOME%\bin\mvn.cmd" (
   )
   powershell -NoProfile -ExecutionPolicy Bypass -Command "$stream=[System.IO.File]::OpenRead('%MAVEN_ZIP%'); try { $sha=[System.Security.Cryptography.SHA512]::Create(); try { $actual=([System.BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','').ToLowerInvariant() } finally { $sha.Dispose() } } finally { $stream.Dispose() }; if ($actual -ne '%MAVEN_SHA512%') { Write-Error ('Cached Maven archive SHA-512 mismatch at %MAVEN_ZIP%: ' + $actual); exit 1 }"
   if errorlevel 1 exit /b 1
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath '%MAVEN_ZIP%' -DestinationPath '%BASE_DIR%.mvn' -Force"
+  rem Windows tar reads ZIP files; Expand-Archive fails when PowerShell 7 started this script.
+  "%SystemRoot%\System32\tar.exe" -xf "%MAVEN_ZIP%" -C "%BASE_DIR%.mvn"
   if errorlevel 1 exit /b 1
 )
 
