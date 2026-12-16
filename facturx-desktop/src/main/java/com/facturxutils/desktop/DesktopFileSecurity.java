@@ -11,6 +11,7 @@ import java.nio.file.attribute.AclEntryPermission;
 import java.nio.file.attribute.AclEntryType;
 import java.nio.file.attribute.AclFileAttributeView;
 import java.nio.file.attribute.FileAttributeView;
+import java.nio.file.attribute.GroupPrincipal;
 import java.nio.file.attribute.PosixFilePermission;
 import java.nio.file.attribute.UserPrincipal;
 import java.util.EnumSet;
@@ -50,6 +51,7 @@ public final class DesktopFileSecurity {
         AclFileAttributeView acl = Files.getFileAttributeView(
             target, AclFileAttributeView.class, LinkOption.NOFOLLOW_LINKS);
         if (acl != null) {
+            claimFromGroupOwner(target, acl);
             ensureOwner(target, acl.getOwner());
             acl.setAcl(List.of(ownerAcl(acl.getOwner(), directory)));
             if (!isOwnerOnlyAcl(target)) {
@@ -160,6 +162,22 @@ public final class DesktopFileSecurity {
         return entry.type() == AclEntryType.ALLOW
             && samePrincipal(owner, entry.principal())
             && entry.flags().isEmpty();
+    }
+
+    /**
+     * An elevated administrator's new files belong to the Administrators group rather than to
+     * the user (Run as administrator, or UAC turned off). Only an administrator or the system can
+     * make a group the owner, so such state is taken over for the current user before its ACL is
+     * narrowed; otherwise a later run without elevation could not open it.
+     */
+    private static void claimFromGroupOwner(Path target, AclFileAttributeView acl) throws IOException {
+        UserPrincipal owner = acl.getOwner();
+        if (owner instanceof GroupPrincipal) {
+            UserPrincipal expected = expectedOwner(target);
+            if (!samePrincipal(expected, owner)) {
+                acl.setOwner(expected);
+            }
+        }
     }
 
     private static void ensureOwner(Path target, UserPrincipal actual) throws IOException {
