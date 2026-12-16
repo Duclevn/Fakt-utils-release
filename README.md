@@ -23,6 +23,8 @@ Fakt-utils is now open source under the [Apache License 2.0](LICENSE). GitHub Ac
 
 Invoice processing and commands are unchanged. About and the Windows installer show the new license. ProGuard still removes unused code and keeps the original class names and source filenames in stack traces.
 
+The first public builds found two Windows faults, fixed in 2.4.5. Under Run as administrator, or with UAC turned off, Windows makes the Administrators group the owner of new files, and every worker task failed with "Desktop state is not owned by the current user"; `DesktopFileSecurity` now claims group-owned desktop state for the current user before narrowing its ACL. `CommandLinePaths` now also finds a path that passes through a short (8.3) name such as `C:\Users\RUNNER~1`, which no directory listing shows.
+
 <details>
 <summary>Version highlights and feature history</summary>
 

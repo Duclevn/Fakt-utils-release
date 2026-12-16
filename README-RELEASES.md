@@ -3,6 +3,8 @@
 - **Open source.** Fakt-utils is now available under the [Apache License 2.0](LICENSE). About and the Windows installer show the new license. Third-party components keep their [own terms](legal/THIRD-PARTY-NOTICES.txt).
 - **Verifiable downloads.** GitHub Actions builds the JARs and Windows installer from the release tag in [Duclevn/Fakt-utils-release](https://github.com/Duclevn/Fakt-utils-release). Compare each file with its `.sha256` and check its build provenance with `gh attestation verify FILE --repo Duclevn/Fakt-utils-release`. [Follow the verification steps](END_USER_GUIDE.md#verify-a-download).
 - **Readable stack traces.** ProGuard removes unused code while preserving original class names, source filenames and line numbers. The app’s commands and invoice processing are unchanged.
+- **Run as administrator.** Under Run as administrator, or with UAC turned off, validation, conversion and every other worker task failed with "Desktop state is not owned by the current user". They now work.
+- **Short Windows paths.** A file passed through a short (8.3) path such as `C:\Users\LONGNA~1\...` is found again.
 
 Earlier releases retain their original terms and may lack attestations.
 
