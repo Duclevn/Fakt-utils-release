@@ -1,0 +1,124 @@
+{
+  "reflection": [
+    {
+      "type": "sun.net.dns.ResolverConfigurationImpl",
+      "jniAccessible": true,
+      "fields": [
+        {"name": "os_searchlist"},
+        {"name": "os_nameservers"}
+      ]
+    },
+    {
+      "type": "jakarta.xml.ws.WebServiceFeature"
+    },
+    {
+      "type": "java.lang.Long",
+      "serializable": true
+    },
+    {
+      "type": "java.lang.Number",
+      "serializable": true
+    },
+    {
+      "type": "java.lang.String",
+      "methods": [
+        {"name": "indexOf", "parameterTypes": ["java.lang.String"]},
+        {"name": "length", "parameterTypes": []},
+        {"name": "split", "parameterTypes": ["java.lang.String"]}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterDuration",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterLocalDate",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterLocalDateTime",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterLocalTime",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterOffsetDate",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterOffsetDateTime",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterOffsetTime",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterXMLOffsetDate",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterXMLOffsetDateTime",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterXMLOffsetTime",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.helger.jaxb.adapter.AdapterZonedDateTime",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    }
+  ],
+  "resources": [
+    {"glob": "external/**"},
+    {"glob": "xslt/**"},
+    {"glob": "content/*"},
+    {"glob": "schemas/**"},
+    {"glob": "net/sf/saxon/data/**"},
+    {"glob": "font/**"},
+    {"glob": "org/apache/fontbox/cmap/*"},
+    {"glob": "org/apache/fontbox/unicode/*"},
+    {"glob": "org/apache/pdfbox/resources/**"},
+    {"glob": "org/verapdf/pdfa/validation/**"},
+    {"glob": "fonts/SourceSansPro-*.ttf"},
+    {"glob": "com/facturxutils/core/internal/visualization-theme.json"},
+    {"glob": "com/facturxutils/core/internal/visualization-template.ptpl"},
+    {"glob": "com/facturxutils/core/internal/anonymize-*.xslt"},
+    {"glob": "smp-client-base-version.properties"},
+    {"glob": "templates/default.ptpl"},
+    {"glob": "phlox-labels_*.properties"},
+    {"glob": "phlox-version.properties"},
+    {"glob": "codelists/unece-units.tsv"},
+    {"glob": "ph-codelists-unit_*.properties"},
+    {"glob": "org/commonmark/internal/util/entities.txt"},
+    {"module": "java.xml", "glob": "com/sun/org/apache/xerces/internal/impl/msg/SAXMessages.properties"},
+    {"module": "java.xml", "glob": "com/sun/org/apache/xerces/internal/impl/msg/SAXMessages_en.properties"},
+    {"module": "java.xml", "glob": "com/sun/org/apache/xerces/internal/impl/msg/SAXMessages_en_US.properties"},
+    {"bundle": "com.sun.org.apache.xerces.internal.impl.msg.SAXMessages"}
+  ]
+}

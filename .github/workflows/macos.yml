@@ -13,7 +13,7 @@ on:
         required: true
         type: string
       sha256:
-        description: Expected SHA-256 of the protected JAR
+        description: Expected SHA-256 of the ProGuard JAR
         required: true
         type: string
 

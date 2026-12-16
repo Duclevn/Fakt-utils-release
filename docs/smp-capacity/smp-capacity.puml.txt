@@ -1,0 +1,235 @@
+@startuml
+title Verified Factur-X / Peppol SMP Compatibility Flow
+
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #F8F9FA
+  BorderColor #495057
+  DiamondBackgroundColor #FFF3BF
+  DiamondBorderColor #E67700
+  StartColor #2B8A3E
+  EndColor #C92A2A
+}
+
+start
+
+partition "1. Determine the transport identity" {
+  :Open the invoice;
+
+  if (Is the original document a PDF?) then (Yes)
+    :Inspect the PDF container,\nXMP metadata and XML attachment;
+
+    if (Recognized Factur-X PDF\nand Buyer schemeID = 0225?) then (Yes)
+      :Use France Factur-X PDF+xml DTI:\nbusdox-docid-qns::\nurn:peppol:doctype:pdf+xml##\nurn:cen.eu:en16931:2017#conformant#\nurn:peppol:france:billing:Factur-X:1.0::D22B;
+
+      note right
+        Application routing policy:
+
+        schemeID 0225 identifies explicit
+        France CTC buyer routing context.
+
+        Preserve the outer PDF identity.
+        Never replace it with the embedded
+        CII Document Type ID.
+      end note
+
+      :Transport Process ID = unresolved;
+
+      :Use embedded CII for:\n- Buyer and Seller addresses\n- invoice data\n- profile detection\n- validation;
+    else (No)
+      :PDF transport identity = UNKNOWN;
+
+      note right
+        A Factur-X container alone does not
+        prove the France transport DTI.
+
+        Other hybrid DTIs may exist, such as
+        the eB2B Hybrid Invoice DTI.
+      end note
+
+      stop
+    endif
+
+  else (Standalone XML)
+    :DDD derives the concrete Document Type ID;
+    :DDD derives the BT-23 / ProfileID process;
+
+    note right
+      For standalone XML, the nonblank DDD
+      process is checked exactly.
+
+      A process outside the DTI's allowed
+      process set is NOT SUPPORTED.
+    end note
+  endif
+}
+
+partition "2. Discover the receiver" {
+  :Read the canonical Buyer EndpointID;\nexample: 0225:123456789;
+  :Perform independent Production\nand Test lookups;
+
+  if (Did SML/SMP lookup succeed?) then (No)
+    :Publication status = UNKNOWN;
+    stop
+  endif
+
+  if (Is the participant registered?) then (No)
+    :Participant = NOT REGISTERED;
+    stop
+  endif
+
+  :Read the Document Type registrations\nfrom the SMP ServiceGroup;
+}
+
+partition "3. Match the Document Type ID" {
+  :Compare scheme and value exactly;\ncomparison is case-sensitive;
+
+  if (Exact same-scheme/value match?) then (Yes)
+    :Match kind = EXACT;
+  else (No)
+    if (Invoice scheme is\npeppol-doctype-wildcard?) then (Yes)
+      :Keep only registrations using the\nsame peppol-doctype-wildcard scheme;
+      :Run the normative Peppol\nWildcard Scheme selector;
+
+      note right
+        Selection rules:
+
+        1. Exact match has precedence.
+        2. Schemes are never cross-matched.
+        3. Otherwise select the wildcard with
+           the greatest number of matching
+           CustomizationID parts.
+        4. Wildcards are SMP registrations,
+           not concrete sender document IDs.
+      end note
+
+      if (Wildcard match found?) then (Yes)
+        :Match kind = WILDCARD;
+      else (No)
+        :Document Type = NOT SUPPORTED;
+        stop
+      endif
+    else (BUSDOX or another scheme)
+      note right
+        busdox-docid-qns uses exact matching.
+
+        BUSDOX must never be converted to or
+        matched against another identifier scheme.
+      end note
+
+      :Document Type = NOT SUPPORTED;
+      stop
+    endif
+  endif
+
+  :Document Type = SUPPORTED\nbecause it is published by the SMP;
+}
+
+partition "4. Validate DTI lifecycle and allowed processes" {
+  :Resolve the concrete invoice DTI against\nthe bundled current eDEC definitions;
+
+  if (Concrete DTI definition available?) then (No)
+    :Allowed process set = UNKNOWN;
+    :Do not authorize arbitrary SMP processes;
+  else (Yes)
+    if (DTI is REMOVED?) then (Yes)
+      :Current compatibility = NOT SUPPORTED;
+      stop
+    endif
+
+    if (DTI is ABSTRACT?) then (Yes)
+      :Concrete invoice type = NOT SUPPORTED;
+      stop
+    endif
+
+    if (DTI is DEPRECATED?) then (Yes)
+      :Keep usable for existing documents;\nshow lifecycle warning;
+    endif
+
+    :Read the DTI's associated process IDs;
+    :Remove process definitions whose\ncurrent state is REMOVED;
+  endif
+}
+
+partition "5. Fetch and validate ServiceMetadata" {
+  :Fetch SignedServiceMetadata for the\nexact matched SMP registration;
+
+  if (Was metadata fetched successfully?) then (No)
+    :Document Type remains SUPPORTED;
+    :Process / endpoint metadata = UNKNOWN;
+    stop
+  endif
+
+  note right
+    The discovery client verifies:
+
+    - SignedServiceMetadata XML signature
+    - environment-specific SMP trust chain
+    - certificate validity/revocation
+    - one semantic SMP redirect
+    - redirect CertificateUID
+    - requested participant and DTI identity
+  end note
+
+  :Keep only endpoint rows whose process is\nan exact, case-sensitive member of the\nconcrete DTI's allowed process set;
+
+  :Keep only endpoints that are:\n- inside their SMP service window\n- transport profile peppol-transport-as4-v2_0;
+}
+
+partition "6. Resolve process and endpoint status" {
+  if (Is a nonblank process supplied?) then (Yes)
+    if (Exact member of allowed process set?) then (No)
+      :Document Type = SUPPORTED;
+      :Process / endpoint = NOT SUPPORTED;
+      stop
+    endif
+
+    if (Matching active AS4 v2 metadata exists?) then (Yes)
+      :Process / endpoint = SUPPORTED;
+    else (No)
+      :Process / endpoint = NOT SUPPORTED;
+    endif
+
+  else (Factur-X process unresolved)
+    :List allowed processes having active\nAS4 v2 endpoint metadata;
+
+    note right
+      France Factur-X allowed processes:
+
+      - urn:peppol:france:billing:regulated
+      - urn:peppol:france:billing:non-regulated
+
+      Do not infer either process from the
+      embedded CII BusinessProcess value.
+    end note
+
+    if (Any allowed active endpoint metadata?) then (Yes)
+      :Process / endpoint =\nAVAILABLE_REQUIRES_SELECTION;
+    else (No)
+      if (Metadata result conclusive?) then (Yes)
+        :Process / endpoint = NOT SUPPORTED;
+      else (No)
+        :Process / endpoint = UNKNOWN;
+      endif
+    endif
+  endif
+}
+
+partition "7. Present separate conclusions" {
+  :Report Document Type publication;
+  :Report process selection and\nendpoint metadata status;
+
+  note right
+    “Active endpoint metadata” means that
+    the authenticated SMP publishes a matching,
+    service-window-active AS4 v2 row.
+
+    It does not prove:
+    - Access Point network reachability
+    - endpoint certificate delivery readiness
+    - successful end-to-end AS4 transmission
+  end note
+}
+
+stop
+@enduml

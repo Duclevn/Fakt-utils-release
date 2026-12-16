@@ -1,0 +1,38 @@
+name: Static analysis and coverage
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: SpotBugs and JaCoCo reports
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+          cache: maven
+      - name: Run tests and quality reports
+        run: ./mvnw -B clean verify -Pquality
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quality-reports-${{ github.run_id }}
+          if-no-files-found: warn
+          path: |
+            **/target/site/jacoco
+            **/target/site/spotbugs.html
+            **/target/spotbugsXml.xml

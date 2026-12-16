@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.facturxutils</groupId>
+    <artifactId>facturx-utils-parent</artifactId>
+    <version>2.4.5</version>
+  </parent>
+
+  <artifactId>facturx-core</artifactId>
+  <name>Fakt-utils Core</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.pdfbox</groupId>
+      <artifactId>pdfbox</artifactId>
+    </dependency>
+    <dependency>
+      <!-- PDFBox certificate-encrypted PDF handling; formerly transitive via peppol-commons 12. -->
+      <groupId>org.bouncycastle</groupId>
+      <artifactId>bcpkix-jdk18on</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.bouncycastle</groupId>
+      <artifactId>bcprov-jdk18on</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.mustangproject</groupId>
+      <artifactId>library</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.kaltblut</groupId>
+      <artifactId>kaltblut-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.kaltblut</groupId>
+      <artifactId>kaltblut-verapdf</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.mozilla</groupId>
+      <artifactId>rhino</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger</groupId>
+      <artifactId>en16931-cii2ubl</artifactId>
+      <exclusions>
+        <!--
+          en16931-cii2ubl 3.1.x still declares ph-jaxb-adapter 12.1.0.
+          Core embeds the 12.3.5 adapter classes below (without the stale
+          service descriptors), so do not let the older transitive jar leak
+          into the CLI or desktop runtime.
+        -->
+        <exclusion>
+          <groupId>com.helger.commons</groupId>
+          <artifactId>ph-jaxb-adapter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>com.helger</groupId>
+      <artifactId>en16931-ubl2cii</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phlox</groupId>
+      <artifactId>phlox-ubl</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phlox</groupId>
+      <artifactId>phlox-cii</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phlox</groupId>
+      <artifactId>phlox-pdf</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phlox</groupId>
+      <artifactId>phlox-theme</artifactId>
+    </dependency>
+    <!--
+      ph-jaxb-adapter is intentionally declared for dependency/provenance
+      visibility but remains provided: its classes are unpacked below without
+      the stale service descriptors that break javafx:run with the shaded
+      runtime. Do not remove this workaround without testing DDD/phive and the
+      ProGuard desktop package.
+    -->
+    <dependency>
+      <groupId>com.helger.commons</groupId>
+      <artifactId>ph-jaxb-adapter</artifactId>
+      <version>${helger.commons.version}</version>
+      <scope>provided</scope>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>com.helger</groupId>
+      <artifactId>ddd</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>com.helger.commons</groupId>
+          <artifactId>ph-jaxb-adapter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.commons</groupId>
+      <artifactId>ph-datetime</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger</groupId>
+      <artifactId>ph-redact</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.schematron</groupId>
+      <artifactId>ph-schematron-api</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>com.helger.commons</groupId>
+          <artifactId>ph-jaxb-adapter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.schematron</groupId>
+      <artifactId>ph-schematron-xslt</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.saxon</groupId>
+      <artifactId>Saxon-HE</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phive.rules</groupId>
+      <artifactId>phive-rules-zugferd</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>com.helger.commons</groupId>
+          <artifactId>ph-jaxb-adapter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phive.rules</groupId>
+      <artifactId>phive-rules-en16931</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phive.rules</groupId>
+      <artifactId>phive-rules-xrechnung</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phive.rules</groupId>
+      <artifactId>phive-rules-france</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.phive.rules</groupId>
+      <artifactId>phive-rules-peppol</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.peppol</groupId>
+      <artifactId>peppol-smp-client</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.helger.peppol.directory</groupId>
+      <artifactId>peppol-directory-searchclient</artifactId>
+      <exclusions>
+        <!-- The adapter classes are embedded below; see the ph-jaxb-adapter note. -->
+        <exclusion>
+          <groupId>com.helger.commons</groupId>
+          <artifactId>ph-jaxb-adapter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-nop</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>unpack-helger-jaxb-adapter</id>
+            <phase>process-classes</phase>
+            <goals>
+              <goal>unpack</goal>
+            </goals>
+            <configuration>
+              <!-- ph-jaxb-adapter 12.x contains a stale service descriptor that
+                   makes javafx:run drop the whole jar. DDD only needs the
+                   adapter classes, so keep those on the runtime classpath. -->
+              <artifactItems>
+                <artifactItem>
+                  <groupId>com.helger.commons</groupId>
+                  <artifactId>ph-jaxb-adapter</artifactId>
+                  <version>${helger.commons.version}</version>
+                  <type>jar</type>
+                  <outputDirectory>${project.build.outputDirectory}</outputDirectory>
+                  <excludes>META-INF/services/**,META-INF/MANIFEST.MF,META-INF/maven/**</excludes>
+                </artifactItem>
+              </artifactItems>
+              <overWriteReleases>true</overWriteReleases>
+              <overWriteSnapshots>true</overWriteSnapshots>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>generate-ves-catalog</id>
+            <phase>process-classes</phase>
+            <goals>
+              <goal>java</goal>
+            </goals>
+            <configuration>
+              <!-- Records the latest phive VESID per rule set so processes that
+                   only label documents need not build the validation registry.
+                   VesRegistriesTest checks the catalog against the registry. -->
+              <skip>false</skip>
+              <mainClass>com.facturxutils.core.internal.VesRegistries</mainClass>
+              <classpathScope>compile</classpathScope>
+              <arguments>
+                <argument>${project.build.outputDirectory}/com/facturxutils/core/ves-catalog.tsv</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

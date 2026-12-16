@@ -1,0 +1,335 @@
+/* Monokai Dimmed. cmux supplies the base ink and editor ground, VS Code the workbench and syntax. */
+.lookup-page {
+    -lookup-panel-fill: #191b1d;
+}
+
+.root {
+    /* VS Code statusBar.inactiveBackground, tab strip, menu, activity bar and inactive tab surfaces. */
+    -app-canvas-deep: #3e3e3f;
+    -app-canvas: #282828;
+    -app-sheet-ground: #282828;
+    -app-surface: #1f1f1f;
+    -app-surface-subtle: #272727;
+    -app-surface-header: #353535;
+    -app-tool-surface: -app-surface;
+    -app-tool-surface-deep: #404040;
+    -app-finding-surface: -app-surface-header;
+    -finding-card-fill: #353535;
+    -app-pdf-backdrop: -app-surface;
+
+    -app-border: #303030;
+    /* The Close button and selected filter use these edges. Lighten the tab border for controls. */
+    -app-border-strong: -app-control-edge;
+    -app-faint-edge: transparent;
+    -app-sheet-edge: #505050;
+    -app-tool-border: -app-border;
+    -app-tool-border-strong: -app-border-strong;
+    -app-border-hover: -app-control-edge-hover;
+    -app-finding-rule: -app-sheet-edge;
+    -app-finding-edge: -app-sheet-edge;
+    /* The active line number grey lightens the ANSI bright black for draggable thumbs. */
+    -app-scroll-thumb: #949494;
+    -app-scroll-thumb-hover: #b9bcba;
+    -app-accent-border: -app-control-edge;
+    -app-accent-underline: #d0b344;
+    -app-row-selected-edge: -app-accent-underline;
+
+    -app-control-edge: -fx-text-box-border;
+    -app-control-edge-hover: #b9bcba;
+    -app-dropdown-arrow: #b9bcba;
+    -app-quiet-edge: transparent;
+    -app-focus: #e9b970;
+    -app-hover-bg: #444444;
+    -app-button-hover: -app-hover-bg;
+    -app-button-armed: #404040;
+    -app-row-hover: -app-hover-bg;
+    /* VS Code editor.selectionBackground (#676b7180) composited over the owner's #1f1f1f. */
+    -app-selection: #434548;
+    -app-accent-soft: -app-selection;
+    -app-row-selected: -app-accent-soft;
+    -app-disabled-bg: -app-surface-header;
+
+    -app-text: #b9bcba;
+    -app-text-strong: #d8d8d8;
+    -app-text-value: #cccccc;
+    /* Lighten VS Code comment grey for labels on hover and selection. */
+    -app-text-secondary: #b5b6b4;
+    -app-text-placeholder: -app-text-secondary;
+    -app-text-muted: -app-text-secondary;
+    /* A grey well below the labels' ink, so that a resting Save does not look ready. */
+    -app-disabled-text: #7d7e7c;
+    -app-on-accent: -app-surface;
+    /* Lightened VS Code cursor orange for focus and action text. Links lighten ANSI cyan. */
+    -app-accent: #e9b970;
+    -app-accent-ink: -app-accent;
+    -app-accent-hover: #f3cf93;
+    -app-link: #92c4d4;
+    -app-link-hover: #b5d8e3;
+    -app-text-value-accent: -app-link;
+    -app-tooltip-bg: -finding-card-fill;
+    -app-tooltip-ink: -app-text;
+
+    -peppol-accent: #b9bcba;
+    -peppol-ink: -app-text;
+    -peppol-wash: -app-canvas;
+    -peppol-soft: -app-surface-header;
+    -peppol-hover: -app-hover-bg;
+    -peppol-border: -app-tool-surface-deep;
+    -peppol-count-bg: -app-hover-bg;
+
+    -app-badge-fill: -app-accent-soft;
+    -app-badge-edge: -app-accent-border;
+    -overview-active-fill: #303030;
+    -overview-active-edge: transparent;
+    -overview-active-link-fill: -app-selection;
+    /* Badges look like the profile badge: a grey edge, a quiet grey fill and the state in the ink, 4.9:1 or better. */
+    -state-badge-fill: -app-surface;
+    -state-badge-error: -app-error-ink;
+    -state-badge-warning: -app-warning;
+    -state-badge-success: -app-success;
+    -app-finding-row-selected: -app-tool-surface-deep;
+    -finding-card-edge: -app-sheet-edge;
+    -peppol-tonal: -app-surface-header;
+    -peppol-tonal-hover: -app-hover-bg;
+    -peppol-tile-selected: -app-accent-soft;
+    -peppol-tile-edge: transparent;
+    -lookup-tile-selected-edge: -peppol-accent;
+    -document-open-fill: -app-row-hover;
+    -lookup-chip-edge: -app-control-edge;
+    -lookup-row-hover: -app-row-hover;
+    -directory-row-divider: transparent;
+    -segment-selected-edge: transparent;
+    -segment-shadow: transparent;
+    -copied-note-check: -app-success;
+    -copied-note-value: -app-text-secondary;
+
+    /* Strong, warm state colours: text keeps 4.5:1 on the panels and cards, marks 3:1 on selected rows too.
+       Washes mix each hue into charcoal. */
+    -app-error: #ff7361;
+    -app-error-ink: -app-error;
+    -app-error-bg: #382627;
+    -app-error-border: #c4574a;
+    -app-warning: #e0b83a;
+    -app-warning-icon: -app-warning;
+    -app-warning-bg: #383222;
+    -app-warning-border: #ad9656;
+    -app-info: -app-link;
+    -app-success: #7fb347;
+
+    /* VS Code Tag Name, Tag Attribute, Tag Value, Comment and String (CDATA). */
+    -xml-caret: #f83e19;
+    -xml-tag: #6089b4;
+    -xml-prefix: -xml-tag;
+    -xml-attribute: #d0b344;
+    -xml-string: #6089b4;
+    -xml-comment: #9a9b99;
+    -xml-processing: -xml-tag;
+    -xml-punctuation: #d0b344;
+    -xml-cdata: #9aa83a;
+
+    -app-amber: #c5a635;
+    -app-amber-hover: #dfc268;
+    -app-amber-ink: #241f12;
+    -app-amber-edge: #c5a635;
+    -amber-action: -app-amber;
+    -amber-action-hover: -app-amber-hover;
+    -amber-action-armed: #b99a32;
+    -amber-action-ink: -app-amber-ink;
+    -validate-fill: #d0b344;
+    -validate-hover: -amber-action-hover;
+    -validate-armed: -app-amber-edge;
+    -validate-edge: -validate-fill;
+    -validate-glyph: -amber-action-ink;
+
+    /* VS Code titleBar.activeBackground. The lightened neutral field border is visible on both greys. */
+    -bar-surface: #505050;
+    -bar-menu-text: #e3e3dd;
+    -bar-text: #e3e3dd;
+    -bar-muted: #cccccc;
+    -bar-disabled-text: #c5c8c6;
+    -bar-field: #353535;
+    -bar-border: #a8a9a7;
+    -bar-hover: #444444;
+    -bar-menu-hover: #404040;
+    -bar-armed: #303030;
+    -bar-focus-ring: #fdffb9;
+    -bar-field-active: -bar-focus-ring;
+    -bar-field-focus: -bar-focus-ring;
+    -bar-field-hover-edge: #d8d8d8;
+
+    -gutter-error: -app-error;
+    -gutter-warning: -app-warning-icon;
+    -gutter-stale: -app-text-muted;
+    /* Bands tint both ink and ground. Preserve 4.5:1 for secondary ink even on selected text. */
+    -app-error-line: rgba(190, 63, 72, 0.025);
+    -app-warning-line: rgba(197, 166, 53, 0.025);
+    -app-shadow-xs: rgba(0, 0, 0, 0.30);
+    -app-shadow-md: rgba(0, 0, 0, 0.55);
+    -app-shadow-card: -app-shadow-md;
+    -app-shadow-page: rgba(0, 0, 0, 0.07);
+    -app-shadow-overlay: rgba(0, 0, 0, 0.68);
+    -app-shadow-busy: -app-shadow-xs;
+    -app-shadow-menu: rgba(0, 0, 0, 0.42);
+    -app-scrim: rgba(31, 31, 31, 0.78);
+    -app-card-scrim: rgba(40, 40, 40, 0.72);
+
+    -fx-background: -app-canvas;
+    -fx-color: -app-surface-subtle;
+    -fx-hover-base: -app-hover-bg;
+    -fx-pressed-base: -app-button-armed;
+    -fx-control-inner-background: -app-surface;
+    -fx-control-inner-background-alt: -app-surface-subtle;
+    -fx-text-base-color: -app-text;
+    -fx-text-background-color: -app-text;
+    -fx-text-inner-color: -app-text;
+    -fx-mark-color: -app-text-secondary;
+    -fx-focused-mark-color: -app-accent-ink;
+    -fx-accent: -app-accent;
+    -fx-focus-color: -app-focus;
+    -fx-box-border: -app-border;
+    /* Lighten the ANSI bright black to keep field edges visible on selection. */
+    -fx-text-box-border: #989997;
+    -fx-selection-bar: -app-selection;
+    -fx-selection-bar-non-focused: -app-row-selected;
+    -fx-selection-bar-text: -app-text;
+    -fx-focused-text-base-color: -app-text;
+    -fx-cell-hover-color: -app-row-hover;
+}
+
+.text-field,
+.peppol-environment-option > .radio {
+    -app-control-edge: -fx-text-box-border;
+}
+
+.check-box > .box,
+.radio-button > .radio {
+    -fx-outer-border: -fx-text-box-border;
+}
+
+.text-input {
+    -fx-highlight-fill: -app-selection;
+    -fx-highlight-text-fill: -app-text;
+}
+
+.top-bar-lookup-field {
+    -fx-highlight-fill: -bar-field-active;
+    -fx-highlight-text-fill: -app-amber-ink;
+}
+
+.scroll-pane > .corner,
+.list-view > .virtual-flow > .corner,
+.table-view > .virtual-flow > .corner,
+.table-view .empty-table {
+    -fx-background-color: -app-surface;
+}
+
+.validation-dialog-details {
+    -fx-background-color: -app-control-edge, -app-surface;
+}
+
+.validation-dialog-details:focused {
+    -fx-background-color: -app-focus, -app-surface;
+}
+
+.label:disabled,
+.text-input:disabled,
+.combo-box-base:disabled,
+.menu-button:disabled,
+.hyperlink:disabled,
+.quiet-icon-button:disabled,
+.document-mode:disabled,
+.context-menu .menu-item:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.quiet-icon-button:disabled,
+.quiet-text-button:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.quiet-icon-button:disabled .quiet-icon {
+    -fx-fill: -app-disabled-text;
+}
+
+.peppol-environment-card:selected {
+    -fx-background-color: -app-accent-soft;
+}
+
+/* Red comes from this theme's error hue, darkened for white command text. */
+.convert-menu {
+    -split-line: rgba(255, 255, 255, 0.55);
+    -fx-background-color: derive(-app-error, -44%);
+    -fx-border-color: transparent;
+}
+
+.convert-menu:hover {
+    -fx-background-color: derive(-app-error, -38%);
+}
+
+.convert-menu:pressed,
+.convert-menu:armed,
+.convert-menu:showing {
+    -fx-background-color: derive(-app-error, -54%);
+}
+
+.convert-menu > .label {
+    -fx-text-fill: white;
+}
+
+.convert-menu .convert-glyph {
+    -fx-fill: white;
+}
+
+.convert-menu > .arrow-button > .arrow {
+    -fx-background-color: white;
+}
+
+.convert-menu:disabled .convert-glyph {
+    -fx-fill: -app-disabled-text;
+}
+
+.validate-split:hover {
+    -fx-border-color: -validate-hover;
+}
+
+.validate-split:armed,
+.validate-split:pressed,
+.validate-split:showing {
+    -fx-border-color: -validate-armed;
+}
+
+.validate-split > .arrow-button > .arrow {
+    -fx-background-color: -validate-glyph;
+}
+
+
+/* White status text, as in VS Code's Monokai Dimmed: 10.7:1 on the bar. Its lighter grey needs lighter state inks. */
+.status-bar {
+    -app-error-ink: #ff8a78;
+    -app-success: #8aba52;
+    -app-text-value: #ffffff;
+    -app-text-secondary: #ffffff;
+}
+
+/* Validation is a single surface at the foot of Document. */
+.validation-drawer-panel {
+    -app-tool-surface: #2c3030;
+}
+
+.validation-drawer-bar {
+    -fx-background-color: #393e3e;
+}
+
+.drawer-errors {
+    -fx-fill: #ff9684;
+}
+
+.drawer-warnings {
+    -fx-fill: #f5ce63;
+}
+
+.drawer-passed {
+    -fx-fill: #afd87a;
+}

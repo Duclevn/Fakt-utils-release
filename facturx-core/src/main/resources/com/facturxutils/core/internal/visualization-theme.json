@@ -1,0 +1,163 @@
+{
+  "$comment": "The look of Visualize from XML: the app's colours, Source Sans Pro (shipped with Mustang, SIL OFL; Latin, Greek and Cyrillic) and the Fakt-utils layout in visualization-template.ptpl. The block styles below name the blocks of that template.",
+  "variables": {
+    "--phlox-ink": "var(--phlox-accent)",
+    "--phlox-muted": "#5d6878",
+    "--phlox-faint": "#98a2b3",
+    "--phlox-rule": "#e4e7ec",
+    "--phlox-wash": "#f3f5f8",
+    "--phlox-accent": "#2f5d8a",
+    "--phlox-accent-wash": "#eaf1f8",
+    "--navy": "#1d3557"
+  },
+  "common": {
+    "locale": "en-GB",
+    "dateStyle": "medium",
+    "template": "classpath:com/facturxutils/core/internal/visualization-template.ptpl"
+  },
+  "pdf": {
+    "margins": {
+      "top": "10mm",
+      "right": "15mm",
+      "bottom": "10mm",
+      "left": "15mm"
+    },
+    "fonts": {
+      "regular": "classpath:fonts/SourceSansPro-Regular.ttf",
+      "bold": "classpath:fonts/SourceSansPro-Bold.ttf",
+      "italic": "classpath:fonts/SourceSansPro-It.ttf",
+      "boldItalic": "classpath:fonts/SourceSansPro-BoldIt.ttf"
+    },
+    "bodyFont": {
+      "size": 8.5,
+      "color": "#101828"
+    },
+    "headerFont": {
+      "size": 7,
+      "color": "var(--phlox-muted)"
+    },
+    "tableHeaderFont": {
+      "size": 6.5,
+      "color": "var(--phlox-accent)"
+    },
+    "blockStyles": {
+      "head-seller": {
+        "widthPercent": 56
+      },
+      "seller-name": {
+        "fontSize": 14,
+        "bold": true,
+        "text": "var(--navy)"
+      },
+      "kind": {
+        "fontSize": 7.5,
+        "bold": true
+      },
+      "doc-number": {
+        "fontSize": 13,
+        "bold": true,
+        "text": "var(--navy)"
+      },
+      "ids": {
+        "fontSize": 7.5,
+        "text": "var(--phlox-muted)"
+      },
+      "muted": {
+        "fontSize": 8
+      },
+      "label": {
+        "fontSize": 6.5,
+        "bold": true,
+        "text": "var(--phlox-accent)"
+      },
+      "party-name": {
+        "fontSize": 9.5,
+        "bold": true,
+        "text": "var(--navy)"
+      },
+      "lines": {
+        "fontSize": 8.5
+      },
+      "ac": {
+        "fontSize": 8
+      },
+      "vat": {
+        "fontSize": 8
+      },
+      "bottom-left": {
+        "widthPercent": 58
+      },
+      "totals-col": {
+        "widthPercent": 42
+      },
+      "totals": {
+        "padding": 6,
+        "fill": "var(--phlox-accent-wash)"
+      },
+      "grand": {
+        "bold": true,
+        "borderTop": {
+          "color": "var(--phlox-accent)",
+          "width": 1
+        }
+      },
+      "due": {
+        "padding": 6,
+        "fontSize": 10.5,
+        "fill": "var(--navy)"
+      },
+      "pay": {
+        "padding": 8,
+        "fontSize": 8,
+        "fill": "var(--phlox-wash)",
+        "borderTop": {
+          "color": "var(--phlox-accent)",
+          "width": 2
+        }
+      },
+      "terms": {
+        "fontSize": 7.5,
+        "text": "var(--phlox-muted)"
+      },
+      "notes": {
+        "fontSize": 7.5,
+        "text": "var(--phlox-muted)"
+      },
+      "foot": {
+        "fontSize": 6.5,
+        "text": "var(--phlox-faint)"
+      },
+      "spacer": {
+        "fontSize": 5
+      },
+      "due-row": {
+        "borderBottom": {
+          "color": "var(--navy)",
+          "width": 1
+        }
+      },
+      "pay-qr": {
+        "widthPercent": 30
+      },
+      "refs": {
+        "fontSize": 8
+      },
+      "tight": {
+        "padding": 2
+      },
+      "line-row": {
+        "padding": 3
+      },
+      "rule": {
+        "borderTop": {
+          "color": "var(--phlox-accent)",
+          "width": 2
+        }
+      },
+      "head": {
+        "fill": "var(--phlox-accent-wash)",
+        "padding": 7
+      }
+    }
+  }
+}

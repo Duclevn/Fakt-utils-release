@@ -1,8 +1,8 @@
-# Fakt-utils 2.4.4
+# Fakt-utils 2.4.5
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
-[Install](#install) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy)
+[Install](#install) · [Verify a download](#verify-a-download) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy)
 
 ![The command palette lists invoice actions above the preview. Overview highlights the buyer, and Peppol lookup lists the buyer’s supported document types in Test.](docs/images/invoice-tab.png)
 
@@ -10,8 +10,25 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 
 ## Install
 
-- **Windows x64** — [Get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). No separate Java installation needed.
-- **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.4/fakt-utils-2.4.4.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.4.jar` in the download folder.
+- **Windows x64** — [Download the installer](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.5/Fakt-utils-2.4.5-windows-x64-setup.exe) or [get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). No separate Java installation needed.
+- **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.5/fakt-utils-2.4.5.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.5.jar` in the download folder.
+
+For command-line use, [download the CLI JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.5/fakt-utils-cli-2.4.5.jar) and run `java -jar fakt-utils-cli-2.4.5.jar --help`.
+
+## Verify a download
+
+On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the file and its matching `.sha256`. In the download folder, substitute the actual filename for `FILE` below.
+
+1. Calculate the SHA-256 with `Get-FileHash -Algorithm SHA256 .\FILE` in PowerShell, `shasum -a 256 FILE` on macOS or `sha256sum FILE` on Linux. Compare all 64 digits with the sidecar. Letter case does not matter.
+2. For releases built from a public source tag, use the [GitHub CLI](https://cli.github.com/) to verify the build provenance. Sign in with `gh auth login` if needed.
+
+   ```shell
+   gh attestation verify FILE --repo Duclevn/Fakt-utils-release
+   ```
+
+   Look for a successful verification from `.github/workflows/release.yml` for the version you chose. The checksum detects a changed download. The attestation ties the file to a build in this repository.
+
+Stop before opening the file if the digest differs or verification fails. Older releases may have no attestation. These instructions apply to GitHub downloads only.
 
 ## Appearance
 
@@ -72,4 +89,4 @@ Only these actions use the network, and only when you start them.
 
 ---
 
-[Latest release](https://github.com/Duclevn/Fakt-utils-release/releases/latest) · [Report a problem](https://github.com/Duclevn/Fakt-utils-release/issues) · Free for personal and commercial use under the included EULA.
+[Latest release](https://github.com/Duclevn/Fakt-utils-release/releases/latest) · [Report a problem](https://github.com/Duclevn/Fakt-utils-release/issues) · [Apache License 2.0](LICENSE) · [Third-party notices](legal/THIRD-PARTY-NOTICES.txt)

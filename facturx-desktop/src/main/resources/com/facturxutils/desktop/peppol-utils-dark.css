@@ -1,0 +1,332 @@
+/* One Dark Pro workbench. Modena owns -fx-base for the Windows High Contrast probe. */
+.lookup-page {
+    -lookup-panel-fill: #191f2b;
+}
+
+.root {
+    -app-canvas-deep: #1e2227;
+    -app-canvas: #21252b;
+    -app-sheet-ground: #21252b;
+    -app-surface: #282c34;
+    -app-surface-subtle: #2a2e36;
+    -app-surface-header: #2c313a;
+    -app-tool-surface: -app-surface;
+    -app-tool-surface-deep: #353b46;
+    -app-finding-surface: -app-surface-header;
+    -finding-card-fill: #323842;
+    -app-pdf-backdrop: -app-canvas-deep;
+
+    /* Decorative edges follow the surfaces. The selected tab and row have a short state mark. */
+    -app-border: #181a1f;
+    -app-border-strong: #343a45;
+    -app-faint-edge: transparent;
+    -app-sheet-edge: -app-border-hover;
+    -app-tool-border: -app-border;
+    -app-tool-border-strong: -app-border-strong;
+    -app-border-hover: #3c434f;
+    -app-finding-rule: -app-border-hover;
+    -app-finding-edge: -app-border-hover;
+    /* 3.3:1 on the surface and 3.6:1 on the canvas (non-text contrast). */
+    -app-scroll-thumb: #737b88;
+    -app-scroll-thumb-hover: #9aa2ae;
+    -app-accent-border: #495162;
+    -app-accent-underline: #528bff;
+    -app-row-selected-edge: -app-accent-underline;
+
+    /* Control edges hold 3:1 even on the selection. The shared dropdown arrow also sits on amber. */
+    -app-control-edge: -fx-text-box-border;
+    -app-control-edge-hover: #a2a9b6;
+    -app-dropdown-arrow: #757985;
+    -app-quiet-edge: transparent;
+    -app-focus: #528bff;
+    -app-hover-bg: #2c313a;
+    -app-button-hover: -app-hover-bg;
+    -app-button-armed: #353b46;
+    -app-row-hover: -app-hover-bg;
+    -app-selection: #3e4452;
+    -app-accent-soft: #3e4451;
+    -app-row-selected: -app-accent-soft;
+    -app-disabled-bg: -app-surface-header;
+
+    -app-text: #d7dae0;
+    -app-text-strong: -app-text;
+    -app-text-value: -app-text;
+    -app-text-secondary: #b4bbc6;
+    -app-text-placeholder: -app-text-secondary;
+    -app-text-muted: -app-text-secondary;
+    -app-disabled-text: -app-text-muted;
+    -app-on-accent: -app-canvas-deep;
+    -app-accent: #76baf1;
+    -app-accent-ink: -app-accent;
+    -app-accent-hover: #9dcdf5;
+    -app-link: #70c1cb;
+    -app-link-hover: #94d4dc;
+    -app-text-value-accent: -app-link;
+    -app-tooltip-bg: -finding-card-fill;
+    -app-tooltip-ink: -app-text;
+
+    /* The lookup uses the workbench surfaces and One Dark Pro's own blue (#61afef, the hue of the tab
+       underline and focus) for its action and selection ring, so Look up and the selected environment read
+       firmly. */
+    -peppol-accent: #61afef;
+    -peppol-ink: -app-text;
+    -peppol-wash: -app-canvas;
+    -peppol-soft: -app-surface-header;
+    -peppol-hover: -app-hover-bg;
+    -peppol-border: -app-border-strong;
+    -peppol-count-bg: -app-hover-bg;
+
+    /* Round 15 zone identity. Dark keeps its edges; the drawer header and the selected
+       finding row stay on the dark surfaces, and the environment tiles take the header surface. */
+    -app-badge-fill: -app-accent-soft;
+    -app-badge-edge: -app-accent-border;
+    /* A faint tone on the canvas and no cyan ring: the marked party should not outshine the lookup. */
+    -overview-active-fill: #2a2f37;
+    -overview-active-edge: transparent;
+    -overview-active-link-fill: -app-selection;
+    /* One Dark's red, gold and green at full strength, 4.6:1 or better on the badge. */
+    -state-badge-fill: -app-surface;
+    -state-badge-error: #ec7680;
+    -state-badge-warning: #e2b650;
+    -state-badge-success: #8cc265;
+    -app-finding-row-selected: -app-tool-surface-deep;
+    -finding-card-edge: -app-border-hover;
+    -peppol-tonal: -app-surface-header;
+    -peppol-tonal-hover: -app-hover-bg;
+    -peppol-tile-selected: -app-accent-soft;
+    -peppol-tile-edge: transparent;
+    -lookup-tile-selected-edge: -peppol-accent;
+    -document-open-fill: -app-row-hover;
+    /* Round 16: Dark keeps its edges, so the lookup's tonal field, filters and segmented control keep a
+       quiet one; the selected segment takes the selection fill without a shadow. */
+    -lookup-chip-edge: -app-border-hover;
+    -lookup-row-hover: -app-row-hover;
+    -directory-row-divider: transparent;
+    -segment-selected-edge: transparent;
+    -segment-shadow: transparent;
+    -copied-note-check: -app-success;
+    -copied-note-value: -app-text-secondary;
+
+    /* Semantic washes tint the editor background with the corresponding One Dark hue. */
+    -app-error: #e06c75;
+    -app-error-ink: #eda8ae;
+    -app-error-bg: #382b30;
+    -app-error-border: #b66e76;
+    -app-warning: #e5c07b;
+    -app-warning-icon: #dcb189;
+    -app-warning-bg: #373127;
+    -app-warning-border: #a58d60;
+    -app-info: -app-link;
+    -app-success: #98c379;
+
+    /* Peach markup separates element names from red validation markers. */
+    -xml-caret: -app-accent;
+    -xml-tag: #ffaf73;
+    -xml-prefix: #ffaf73;
+    -xml-attribute: #d19a66;
+    -xml-string: #98c379;
+    -xml-comment: #949ba7;
+    -xml-processing: #ffaf73;
+    -xml-punctuation: #abb2bf;
+    -xml-cdata: #98c379;
+
+    -app-amber: #fec84b;
+    -app-amber-hover: #ffe298;
+    -app-amber-ink: #30291c;
+    -app-amber-edge: #f9d36b;
+    -amber-action: -app-amber;
+    -amber-action-hover: -app-amber-hover;
+    -amber-action-armed: #edb842;
+    -amber-action-ink: -app-amber-ink;
+    -validate-fill: #fed875;
+    -validate-hover: -amber-action-hover;
+    -validate-armed: -app-amber-edge;
+    -validate-edge: -validate-fill;
+    -validate-glyph: -amber-action-ink;
+
+    /* The same bar as Light's: the logo's blue, with the menus and the line logo in its gold. */
+    -bar-surface: #2f5d8a;
+    -bar-menu-text: #f6c44d;
+    -bar-text: #f8fbff;
+    -bar-muted: #dbe8f5;
+    -bar-disabled-text: #a9c3dc;
+    -bar-field: rgba(0, 35, 73, 0.32);
+    -bar-border: rgba(255, 255, 255, 0.28);
+    -bar-hover: rgba(255, 255, 255, 0.14);
+    -bar-menu-hover: rgba(0, 35, 73, 0.28);
+    -bar-armed: rgba(0, 35, 73, 0.45);
+    -bar-focus-ring: #9bd0ff;
+    -bar-field-active: -bar-focus-ring;
+    -bar-field-focus: #f6c44d;
+    -bar-field-hover-edge: rgba(246, 196, 77, 0.55);
+
+    -gutter-error: -app-error;
+    -gutter-warning: -app-warning-icon;
+    -gutter-stale: -app-text-muted;
+    -app-error-line: rgba(224, 108, 117, 0.05);
+    -app-warning-line: rgba(229, 192, 123, 0.05);
+    -app-shadow-xs: rgba(24, 26, 31, 0.30);
+    -app-shadow-md: rgba(24, 26, 31, 0.55);
+    -app-shadow-card: -app-shadow-md;
+    -app-shadow-page: rgba(24, 26, 31, 0.07);
+    -app-shadow-overlay: rgba(24, 26, 31, 0.68);
+    -app-shadow-busy: -app-shadow-xs;
+    -app-shadow-menu: rgba(24, 26, 31, 0.42);
+    -app-scrim: rgba(30, 34, 39, 0.78);
+    -app-card-scrim: rgba(33, 37, 43, 0.72);
+
+    /* Stock Modena controls, including popup marks, text inputs and scroll viewports. */
+    -fx-background: -app-canvas;
+    -fx-color: -app-surface-subtle;
+    -fx-hover-base: -app-hover-bg;
+    -fx-pressed-base: -app-button-armed;
+    -fx-control-inner-background: -app-surface;
+    -fx-control-inner-background-alt: -app-surface-subtle;
+    -fx-text-base-color: -app-text;
+    -fx-text-background-color: -app-text;
+    -fx-text-inner-color: -app-text;
+    -fx-mark-color: -app-text-secondary;
+    -fx-focused-mark-color: -app-accent-ink;
+    -fx-accent: -app-accent;
+    -fx-focus-color: -app-focus;
+    -fx-box-border: -app-border;
+    -fx-text-box-border: #8a909e;
+    -fx-selection-bar: -app-selection;
+    -fx-selection-bar-non-focused: -app-row-selected;
+    -fx-selection-bar-text: -app-text;
+    -fx-focused-text-base-color: -app-text;
+    -fx-cell-hover-color: -app-row-hover;
+}
+
+.text-field,
+.peppol-environment-option > .radio {
+    -app-control-edge: -fx-text-box-border;
+}
+
+.check-box > .box,
+.radio-button > .radio {
+    -fx-outer-border: -fx-text-box-border;
+}
+
+/* A selected input keeps readable ink even when its owning field loses focus. */
+.text-input {
+    -fx-highlight-fill: -app-selection;
+    -fx-highlight-text-fill: -app-text;
+}
+
+.top-bar-lookup-field {
+    -fx-highlight-fill: -bar-field-active;
+    -fx-highlight-text-fill: -app-amber-ink;
+}
+
+/* Modena paints these directly from its platform base, even with a dark viewport. */
+.scroll-pane > .corner,
+.list-view > .virtual-flow > .corner,
+.table-view > .virtual-flow > .corner,
+.table-view .empty-table {
+    -fx-background-color: -app-surface;
+}
+
+.validation-dialog-details {
+    -fx-background-color: -app-control-edge, -app-surface;
+}
+
+.validation-dialog-details:focused {
+    -fx-background-color: -app-focus, -app-surface;
+}
+
+.label:disabled,
+.text-input:disabled,
+.combo-box-base:disabled,
+.menu-button:disabled,
+.hyperlink:disabled,
+.quiet-icon-button:disabled,
+.document-mode:disabled,
+.context-menu .menu-item:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: -app-disabled-text;
+}
+
+/* Disabled text keeps the readable secondary ink, but a disabled quiet button (Save with nothing to
+   save, Copy, Find next, zoom at its limit) then looked exactly like an enabled one. It fades as in
+   Light instead, so it reads as unavailable. */
+.quiet-icon-button:disabled,
+.quiet-text-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.quiet-icon-button:disabled .quiet-icon {
+    -fx-fill: -app-disabled-text;
+}
+
+.peppol-environment-card:selected {
+    -fx-background-color: -app-accent-soft;
+}
+
+/* Red comes from this theme's error hue, darkened for white command text. */
+.convert-menu {
+    -split-line: rgba(255, 255, 255, 0.55);
+    -fx-background-color: derive(-app-error, -44%);
+    -fx-border-color: transparent;
+}
+
+.convert-menu:hover {
+    -fx-background-color: derive(-app-error, -38%);
+}
+
+.convert-menu:pressed,
+.convert-menu:armed,
+.convert-menu:showing {
+    -fx-background-color: derive(-app-error, -54%);
+}
+
+.convert-menu > .label {
+    -fx-text-fill: white;
+}
+
+.convert-menu .convert-glyph {
+    -fx-fill: white;
+}
+
+.convert-menu > .arrow-button > .arrow {
+    -fx-background-color: white;
+}
+
+.convert-menu:disabled .convert-glyph {
+    -fx-fill: -app-disabled-text;
+}
+
+.validate-split:hover {
+    -fx-border-color: -validate-hover;
+}
+
+.validate-split:armed,
+.validate-split:pressed,
+.validate-split:showing {
+    -fx-border-color: -validate-armed;
+}
+
+.validate-split > .arrow-button > .arrow {
+    -fx-background-color: -app-dropdown-arrow;
+}
+
+/* Validation is a single surface at the foot of Document. */
+.validation-drawer-panel {
+    -app-tool-surface: #303640;
+}
+
+.validation-drawer-bar {
+    -fx-background-color: #373f4b;
+}
+
+.drawer-errors {
+    -fx-fill: #ff9b9e;
+}
+
+.drawer-warnings {
+    -fx-fill: #f3cb78;
+}
+
+.drawer-passed {
+    -fx-fill: #98d199;
+}

@@ -1,0 +1,548 @@
+{{!
+  The Fakt-utils layout of Visualize from XML, a phlox template (Mustache + CommonMark, see the phlox
+  wiki page "Template Language"). It replaces phlox's default layout to fit an invoice on as few pages
+  as possible: the seller and the invoice number side by side, buyer, delivery and references in one
+  row, the lines, then VAT breakdown and payment beside the totals.
+
+  It must show every BT of EN 16931:2017 and EN 16931:2026. XmlVisualizationTemplateTest loads it
+  with the coverage mode REJECT, so a term that is dropped, or one that a phlox upgrade adds, fails
+  the build. The labels are short English literals; the rare terms keep their phlox label.
+
+  The block names ({{class:...}}, {{group:...}}, {{row:...}}) are styled in visualization-theme.json.
+  Rows marked tight or line-row get a smaller cell padding than phlox's default.
+}}
+{{row:head}}
+
+{{group:head-seller}}
+{{?logo}}
+
+![{{label:image.alt.logo}}](attachment:logo "height-px:48")
+
+{{/logo}}
+
+{{class:seller-name}}
+
+{{BG-4.BT-27}}
+
+{{?BG-4.BT-28}}
+{{class:muted}}
+
+{{BG-4.BT-28}}
+
+{{/BG-4.BT-28}}
+{{BG-4.BG-5.address}}
+{{BG-4.BG-5.BT-40 | code:country}}
+
+{{class:ids}}
+
+{{?BG-4.BT-31}}VAT ID {{BG-4.BT-31}}
+{{/BG-4.BT-31}}{{?BG-4.BT-30}}Legal ID {{BG-4.BT-30}}
+{{/BG-4.BT-30}}{{?BG-4.BT-29}}Seller ID {{BG-4.BT-29}}
+{{/BG-4.BT-29}}{{?BG-4.BT-32}}Tax registration {{BG-4.BT-32}}{{?BG-4.BT-32-1}} ({{BG-4.BT-32-1}}){{/BG-4.BT-32-1}}
+{{/BG-4.BT-32}}{{?BG-4.BT-34}}Electronic address {{BG-4.BT-34}}
+{{/BG-4.BT-34}}{{#BG-4.additional_terms}}{{term | label}} {{value}}
+{{/BG-4.additional_terms}}{{#BG-4.BG-6}}{{?BT-41}}{{BT-41}}{{?BT-42}} · {{/BT-42}}{{^BT-42}}{{?BT-43}} · {{/BT-43}}{{/BT-42}}{{/BT-41}}{{?BT-42}}{{BT-42}}{{?BT-43}} · {{/BT-43}}{{/BT-42}}{{?BT-43}}{{BT-43}}{{/BT-43}}
+{{/BG-4.BG-6}}
+{{?BG-4.BT-33}}
+
+{{class:ids}}
+
+{{BG-4.BT-33}}
+{{/BG-4.BT-33}}
+
+{{end}}
+
+{{group:head-meta}}
+
+{{class:kind}}
+
+{{BT-3 | code:doctype | upper}}
+
+{{class:doc-number}}
+
+{{BT-1}}
+
+{{class:meta}}
+
+| | |
+|---|---:|
+{{class:tight}}
+| Issue date | {{BT-2 | date}} |
+{{?BT-9}}{{class:tight}}
+| Due date | {{BT-9 | date}} |
+{{/BT-9}}{{?BT-7}}{{class:tight}}
+| Tax point date | {{BT-7 | date}} |
+{{/BT-7}}{{?BT-8}}{{class:tight}}
+| Tax point | {{BT-8 | code:vatpointdate}} |
+{{/BT-8}}{{class:tight}}
+| Currency | {{BT-5}}{{?BT-6}} · VAT in {{BT-6}}{{/BT-6}} |
+{{?BT-166}}{{class:tight}}
+| {{label:BT-166}} | {{BT-166}} |
+{{/BT-166}}{{?BT-167}}{{class:tight}}
+| {{label:BT-167}} | {{BT-167}}{{?BT-167-2}} ({{BT-167-2}} -> {{BT-167-1}}){{/BT-167-2}}{{^BT-167-2}}{{?BT-167-1}} (-> {{BT-167-1}}){{/BT-167-1}}{{/BT-167-2}} |
+{{/BT-167}}
+
+{{end}}
+
+{{end}}
+
+{{class:rule}}
+
+---
+
+{{row:parties}}
+
+{{group:party}}
+
+{{class:label}}
+
+BILL TO
+
+{{class:party-name}}
+
+{{BG-7.BT-44}}
+
+{{?BG-7.BT-45}}
+{{class:muted}}
+
+{{BG-7.BT-45}}
+
+{{/BG-7.BT-45}}
+{{BG-7.BG-8.address}}
+{{BG-7.BG-8.BT-55 | code:country}}
+
+{{class:ids}}
+
+{{?BG-7.BT-48}}VAT ID {{BG-7.BT-48}}
+{{/BG-7.BT-48}}{{?BG-7.BT-47}}Legal ID {{BG-7.BT-47}}
+{{/BG-7.BT-47}}{{?BG-7.BT-46}}Buyer ID {{BG-7.BT-46}}
+{{/BG-7.BT-46}}{{?BG-7.BT-49}}Electronic address {{BG-7.BT-49}}
+{{/BG-7.BT-49}}{{#BG-7.additional_terms}}{{term | label}} {{value}}
+{{/BG-7.additional_terms}}{{#BG-7.BG-9}}{{?BT-56}}{{BT-56}}{{?BT-57}} · {{/BT-57}}{{^BT-57}}{{?BT-58}} · {{/BT-58}}{{/BT-57}}{{/BT-56}}{{?BT-57}}{{BT-57}}{{?BT-58}} · {{/BT-58}}{{/BT-57}}{{?BT-58}}{{BT-58}}{{/BT-58}}
+{{/BG-7.BG-9}}
+
+{{end}}
+{{?BG-13}}
+
+{{group:party}}
+
+{{class:label}}
+
+DELIVER TO
+
+{{?BG-13.BT-70}}{{class:party-name}}
+
+{{BG-13.BT-70}}
+
+{{/BG-13.BT-70}}
+{{?BG-13.BG-15}}{{BG-13.BG-15.address}}
+{{BG-13.BG-15.BT-80 | code:country}}
+
+{{/BG-13.BG-15}}
+{{class:ids}}
+
+{{?BG-13.BT-72}}Delivered {{BG-13.BT-72 | date}}
+{{/BG-13.BT-72}}{{?BG-13.BT-71}}Location ID {{BG-13.BT-71}}
+{{/BG-13.BT-71}}
+
+{{end}}
+{{/BG-13}}
+{{?references_present}}
+
+{{group:party details}}
+
+{{class:label}}
+
+REFERENCES
+
+{{class:refs}}
+
+{{?BT-10}}{{color:#5d6878}}Buyer reference{{endcolor}} {{BT-10}}
+{{/BT-10}}{{?BT-13}}{{color:#5d6878}}Purchase order{{endcolor}} {{BT-13}}
+{{/BT-13}}{{?BT-14}}{{color:#5d6878}}Sales order{{endcolor}} {{BT-14}}
+{{/BT-14}}{{?BT-12}}{{color:#5d6878}}Contract{{endcolor}} {{BT-12}}
+{{/BT-12}}{{?BT-11}}{{color:#5d6878}}Project{{endcolor}} {{BT-11}}{{?BT-11-1}} · {{BT-11-1}}{{/BT-11-1}}
+{{/BT-11}}{{^BT-11}}{{?BT-11-1}}{{color:#5d6878}}Project{{endcolor}} {{BT-11-1}}
+{{/BT-11-1}}{{/BT-11}}{{?BT-15}}{{color:#5d6878}}Receiving advice{{endcolor}} {{BT-15}}
+{{/BT-15}}{{?BT-16}}{{color:#5d6878}}Despatch advice{{endcolor}} {{BT-16}}
+{{/BT-16}}{{?BT-197}}{{color:#5d6878}}Delivery note{{endcolor}} {{BT-197}}
+{{/BT-197}}{{?BT-17}}{{color:#5d6878}}Tender or lot{{endcolor}} {{BT-17}}
+{{/BT-17}}{{?BT-18}}{{color:#5d6878}}Invoiced object{{endcolor}} {{BT-18}}
+{{/BT-18}}{{?BT-19}}{{color:#5d6878}}Accounting reference{{endcolor}} {{BT-19}}
+{{/BT-19}}{{#BG-3}}{{color:#5d6878}}Preceding invoice{{endcolor}} {{BT-25}}{{?BT-26}} · {{BT-26 | date}}{{/BT-26}}{{?BT-202}} [{{BT-202}}]{{/BT-202}}
+{{/BG-3}}{{?BG-14}}{{color:#5d6878}}Period{{endcolor}} {{BG-14.BT-73 | date}} – {{BG-14.BT-74 | date}}
+{{/BG-14}}{{#additional_terms}}{{color:#5d6878}}{{term | label}}{{endcolor}} {{value}}
+{{/additional_terms}}
+
+{{end}}
+{{/references_present}}
+{{^references_present}}
+{{?BG-14}}
+
+{{group:party details}}
+
+{{class:label}}
+
+PERIOD
+
+{{BG-14.BT-73 | date}} – {{BG-14.BT-74 | date}}
+
+{{end}}
+{{/BG-14}}
+{{/references_present}}
+
+{{end}}
+{{?BG-10}}
+
+{{row:parties}}
+
+{{group:party}}
+
+{{class:label}}
+
+PAYEE
+
+{{class:party-name}}
+
+{{BG-10.BT-59}}
+
+{{class:ids}}
+
+{{?BG-10.BT-60}}Payee ID {{BG-10.BT-60}}
+{{/BG-10.BT-60}}{{?BG-10.BT-61}}Legal ID {{BG-10.BT-61}}
+{{/BG-10.BT-61}}
+
+{{end}}
+{{?BG-11}}
+
+{{group:party}}
+
+{{class:label}}
+
+TAX REPRESENTATIVE
+
+{{class:party-name}}
+
+{{BG-11.BT-62}}
+
+{{?BG-11.BG-12}}{{BG-11.BG-12.address}}
+{{BG-11.BG-12.BT-69 | code:country}}
+
+{{/BG-11.BG-12}}
+{{class:ids}}
+
+VAT ID {{BG-11.BT-63}}
+
+{{end}}
+{{/BG-11}}
+
+{{end}}
+{{/BG-10}}
+{{^BG-10}}
+{{?BG-11}}
+
+{{row:parties}}
+
+{{group:party}}
+
+{{class:label}}
+
+TAX REPRESENTATIVE
+
+{{class:party-name}}
+
+{{BG-11.BT-62}}
+
+{{?BG-11.BG-12}}{{BG-11.BG-12.address}}
+{{BG-11.BG-12.BT-69 | code:country}}
+
+{{/BG-11.BG-12}}
+{{class:ids}}
+
+VAT ID {{BG-11.BT-63}}
+
+{{end}}
+
+{{end}}
+{{/BG-11}}
+{{/BG-10}}
+
+{{class:spacer}}
+
+&nbsp;
+
+{{class:lines}}
+
+| # | Description | Quantity | Unit price | VAT | Amount |
+|---:|---|---:|---:|---:|---:|
+{{#BG-25}}{{class:line-row}}
+| {{BT-126}} | **{{BG-31.BT-153}}**{{?BG-31.BT-154}}<br>{{BG-31.BT-154}}{{/BG-31.BT-154}}{{?BG-31.BT-155}}<br>*Seller item ID {{BG-31.BT-155}}*{{/BG-31.BT-155}}{{?BG-31.BT-156}}<br>*Buyer item ID {{BG-31.BT-156}}*{{/BG-31.BT-156}}{{?BG-31.BT-157}}<br>*Item ID {{BG-31.BT-157}}*{{/BG-31.BT-157}}{{?BG-31.BT-158}}<br>*Classification {{BG-31.BT-158}}{{?BG-31.BT-158-2}} ({{BG-31.BT-158-2}}){{/BG-31.BT-158-2}}*{{/BG-31.BT-158}}{{?BG-31.BT-159}}<br>*Origin {{BG-31.BT-159 | code:country}}*{{/BG-31.BT-159}}{{#BG-31.BG-32}}<br>*{{BT-160}}{{?BT-211}} ({{BT-211}}){{/BT-211}}: {{BT-161}}{{?BT-212}} {{BT-212}}{{/BT-212}}*{{/BG-31.BG-32}}{{?BG-26}}<br>*Period {{BG-26.BT-134 | date}} – {{BG-26.BT-135 | date}}*{{/BG-26}}{{?BT-128}}<br>*Object ID {{BT-128}}*{{/BT-128}}{{?BT-132}}<br>*Order line {{BT-132}}*{{/BT-132}}{{?BT-133}}<br>*Accounting ref. {{BT-133}}*{{/BT-133}}{{?BT-127}}<br>*Note: {{BT-127}}*{{/BT-127}}{{#BG-27}}<br>*Allowance{{?BT-139}} {{BT-139}}{{/BT-139}}{{?BT-140}} ({{BT-140 | code:allowancereason}}){{/BT-140}}{{?BT-138}} {{BT-138 | percent}}{{/BT-138}}{{?BT-137}} of {{BT-137 | amount}}{{/BT-137}}: −{{BT-136 | amount}}*{{/BG-27}}{{#BG-28}}<br>*Charge{{?BT-144}} {{BT-144}}{{/BT-144}}{{?BT-145}} ({{BT-145 | code:chargereason}}){{/BT-145}}{{?BT-193}} ({{label:BT-193}}: {{BT-193}}{{?BT-193-1}}, {{BT-193-1}}{{/BT-193-1}}){{/BT-193}}{{?BT-143}} {{BT-143 | percent}}{{/BT-143}}{{?BT-142}} of {{BT-142 | amount}}{{/BT-142}}: +{{BT-141 | amount}}*{{/BG-28}} | {{BT-129}} {{BT-130 | code:unit}} | {{BG-29.BT-146 | amount}}{{?BG-29.BT-149-if-not-one}}<br>*per {{BG-29.BT-149-if-not-one}} {{BG-29.BT-150 | code:unit}}*{{/BG-29.BT-149-if-not-one}}{{?BG-29.BT-148}}<br>*Gross {{BG-29.BT-148 | amount}}*{{/BG-29.BT-148}}{{?BG-29.BT-147}}<br>*Discount {{BG-29.BT-147 | amount}}*{{/BG-29.BT-147}} | {{BG-30.BT-151}} {{BG-30.BT-152 | percent}} | {{BT-131 | amount}} |
+{{/BG-25}}
+
+{{?line_extras_present}}
+{{#BG-25}}
+{{?BT-188}}
+> **Line {{BT-126}} · {{label:BT-188}}:** {{BT-188}}
+{{/BT-188}}
+{{?BT-200}}
+> **Line {{BT-126}} · {{label:BT-200}}:** {{BT-200}}
+{{/BT-200}}
+{{?BT-201}}
+> **Line {{BT-126}} · {{label:BT-201}}:** {{BT-201}}
+{{/BT-201}}
+{{?BT-189}}
+> **Line {{BT-126}} · {{label:BT-189}}:** {{BT-189}}
+{{/BT-189}}
+{{?BT-190}}
+> **Line {{BT-126}} · {{label:BT-190}}:** {{BT-190}}
+{{/BT-190}}
+{{?BT-191}}
+> **Line {{BT-126}} · {{label:BT-191}}:** {{BT-191}}
+{{/BT-191}}
+{{?BT-192}}
+> **Line {{BT-126}} · {{label:BT-192}}:** {{BT-192}}
+{{/BT-192}}
+{{?BT-198}}
+> **Line {{BT-126}} · {{label:BT-198}}:** {{BT-198}}
+{{/BT-198}}
+{{?BT-199}}
+> **Line {{BT-126}} · {{label:BT-199}}:** {{BT-199}}
+{{/BT-199}}
+{{?BG-31.BT-196}}
+> **Line {{BT-126}} · {{label:BT-196}}:** {{BG-31.BT-196}}
+{{/BG-31.BT-196}}
+{{?BG-30.BT-194}}
+> **Line {{BT-126}} · {{label:BT-194}}:** {{BG-30.BT-194}}
+{{/BG-30.BT-194}}
+{{?BG-30.BT-195}}
+> **Line {{BT-126}} · {{label:BT-195}}:** {{BG-30.BT-195}}
+{{/BG-30.BT-195}}
+{{?BG-37}}
+> **Line {{BT-126}} · {{label:BG-37}}:** {{?BG-37.BT-185}}{{BG-37.BT-185}} {{/BG-37.BT-185}}{{?BG-37.BT-186}}({{BG-37.BT-186}}) {{/BG-37.BT-186}}{{?BG-37.BT-187}}{{BG-37.BT-187 | date}}{{/BG-37.BT-187}}
+{{?BG-37.BG-38}}
+> {{label:BG-38}}: {{BG-37.BG-38.address}}, {{BG-37.BG-38.BT-209 | code:country}}
+{{/BG-37.BG-38}}
+{{/BG-37}}
+{{#BG-39}}
+> **Line {{..BT-126}} · {{label:BG-39}}:** {{BT-217}}{{?BT-218}} ({{BT-218 | date}}){{/BT-218}}{{?BT-219}} [{{BT-219}}]{{/BT-219}}{{?BT-220}}, {{label:BT-220}} {{BT-220}}{{/BT-220}}
+{{/BG-39}}
+{{#additional_terms}}
+> **Line {{..BT-126}} · {{term | label}}:** {{value}}
+{{/additional_terms}}
+{{/BG-25}}
+{{/line_extras_present}}
+
+{{?BG-20}}
+{{class:spacer}}
+
+&nbsp;
+
+{{class:label}}
+
+ALLOWANCES AND CHARGES
+
+{{class:ac}}
+
+| Reason | Base | Rate | VAT | Amount |
+|---|---:|---:|---:|---:|
+{{#BG-20}}{{class:tight}}
+| Allowance{{?BT-97}} · {{BT-97}}{{/BT-97}}{{?BT-98}} *({{BT-98 | code:allowancereason}})*{{/BT-98}}{{?BT-173}} — {{BT-173}}{{/BT-173}}{{?BT-174}} ({{BT-174}}){{/BT-174}}{{?BT-213}} [{{BT-213}}]{{/BT-213}} | {{BT-93 | amount}} | {{BT-94 | percent}} | {{BT-95}} {{BT-96 | percent}} | −{{BT-92 | amount}} |
+{{/BG-20}}{{#BG-21}}{{class:tight}}
+| Charge{{?BT-104}} · {{BT-104}}{{/BT-104}}{{?BT-105}} *({{BT-105 | code:chargereason}})*{{/BT-105}}{{?BT-175}} — {{BT-175}}{{/BT-175}}{{?BT-176}} ({{BT-176}}){{/BT-176}}{{?BT-177}} ({{label:BT-177}}: {{BT-177}}{{?BT-177-1}}, {{BT-177-1}}{{/BT-177-1}}){{/BT-177}}{{?BT-214}} [{{BT-214}}]{{/BT-214}} | {{BT-100 | amount}} | {{BT-101 | percent}} | {{BT-102}} {{BT-103 | percent}} | +{{BT-99 | amount}} |
+{{/BG-21}}
+{{/BG-20}}
+{{^BG-20}}
+{{?BG-21}}
+{{class:spacer}}
+
+&nbsp;
+
+{{class:label}}
+
+ALLOWANCES AND CHARGES
+
+{{class:ac}}
+
+| Reason | Base | Rate | VAT | Amount |
+|---|---:|---:|---:|---:|
+{{#BG-21}}{{class:tight}}
+| Charge{{?BT-104}} · {{BT-104}}{{/BT-104}}{{?BT-105}} *({{BT-105 | code:chargereason}})*{{/BT-105}}{{?BT-175}} — {{BT-175}}{{/BT-175}}{{?BT-176}} ({{BT-176}}){{/BT-176}}{{?BT-177}} ({{label:BT-177}}: {{BT-177}}{{?BT-177-1}}, {{BT-177-1}}{{/BT-177-1}}){{/BT-177}}{{?BT-214}} [{{BT-214}}]{{/BT-214}} | {{BT-100 | amount}} | {{BT-101 | percent}} | {{BT-102}} {{BT-103 | percent}} | +{{BT-99 | amount}} |
+{{/BG-21}}
+{{/BG-21}}
+{{/BG-20}}
+
+{{class:spacer}}
+
+&nbsp;
+
+{{row:bottom}}
+
+{{group:bottom-left}}
+{{?BG-23}}
+
+{{class:label}}
+
+VAT BREAKDOWN
+
+{{class:vat}}
+
+| Category | Taxable | Rate | VAT |
+|---|---:|---:|---:|
+{{#BG-23}}{{class:tight}}
+| {{BT-118 | code:vatcategory}}{{?BT-121}} *({{BT-121 | code:vatexemption}})*{{/BT-121}}{{?BT-120}}<br>*{{BT-120}}*{{/BT-120}}{{?BT-184}} ({{BT-184}}){{/BT-184}}{{?BT-210}} [{{BT-210}}]{{/BT-210}} | {{?BT-116-1}}{{BT-116}} {{BT-116-1}}{{/BT-116-1}}{{^BT-116-1}}{{?BT-184}}{{BT-116}} {{BT-184}}{{/BT-184}}{{^BT-184}}{{BT-116 | amount}}{{/BT-184}}{{/BT-116-1}} | {{BT-119 | percent}} | {{?BT-184}}{{BT-117}} {{BT-184}}{{/BT-184}}{{^BT-184}}{{BT-117 | amount}}{{/BT-184}} |
+{{/BG-23}}
+{{/BG-23}}
+{{?BG-16}}
+
+{{class:spacer}}
+
+&nbsp;
+
+{{group:pay}}
+
+{{row:pay-row}}
+
+{{group:pay-text}}
+
+{{class:label}}
+
+PAYMENT
+
+{{?BG-16.BT-81}}**{{BG-16.BT-81 | code:paymentmeans}}**{{?BG-16.BT-82}} · {{BG-16.BT-82}}{{/BG-16.BT-82}}
+{{/BG-16.BT-81}}{{^BG-16.BT-81}}{{?BG-16.BT-82}}{{BG-16.BT-82}}
+{{/BG-16.BT-82}}{{/BG-16.BT-81}}{{?BG-16.BT-83}}Reference {{BG-16.BT-83 | codespan}}
+{{/BG-16.BT-83}}{{#BG-16.BG-17}}IBAN / account {{BT-84 | codespan}}{{?BT-86}} · BIC {{BT-86}}{{/BT-86}}{{?BT-85}} · {{BT-85}}{{/BT-85}}
+{{/BG-16.BG-17}}{{?BG-16.BG-18}}Card **** {{BG-16.BG-18.BT-87}}{{?BG-16.BG-18.BT-88}} · {{BG-16.BG-18.BT-88}}{{/BG-16.BG-18.BT-88}}
+{{/BG-16.BG-18}}{{?BG-16.BG-19}}Direct debit{{?BG-16.BG-19.BT-89}} · mandate {{BG-16.BG-19.BT-89}}{{/BG-16.BG-19.BT-89}}{{?BG-16.BG-19.BT-90}} · creditor {{BG-16.BG-19.BT-90}}{{/BG-16.BG-19.BT-90}}{{?BG-16.BG-19.BT-91}} · account {{BG-16.BG-19.BT-91}}{{/BG-16.BG-19.BT-91}}{{?BG-16.BG-19.BT-215}} · {{label:BT-215}} {{BG-16.BG-19.BT-215}}{{/BG-16.BG-19.BT-215}}{{?BG-16.BG-19.BT-216}} · {{label:BT-216}} {{BG-16.BG-19.BT-216}}{{/BG-16.BG-19.BT-216}}
+{{/BG-16.BG-19}}{{#BG-16.additional_terms}}{{term | label}} {{value}}
+{{/BG-16.additional_terms}}
+{{?BG-33}}
+
+{{class:terms}}
+
+{{#BG-33}}{{?BT-20}}{{BT-20}}
+{{/BT-20}}{{#BG-35}}{{label:BG-35}} {{BT-170 | date}}{{?BT-171}} · {{BT-171 | percent}}{{/BT-171}}{{?BT-172}} · {{BT-172 | amount}}{{/BT-172}}
+{{/BG-35}}{{#BG-36}}{{label:BG-36}} {{BT-181 | date}}{{?BT-182}} · {{BT-182 | percent}}{{/BT-182}}{{?BT-183}} · {{BT-183 | amount}}{{/BT-183}}
+{{/BG-36}}{{/BG-33}}
+{{/BG-33}}
+
+{{end}}
+{{?epc_payload}}
+
+{{group:pay-qr}}
+
+![{{label:section.payment.epcqrcode}}](qrcode:{{epc_payload | url}} "height-px:84")
+
+{{end}}
+{{/epc_payload}}
+
+{{end}}
+
+{{end}}
+{{/BG-16}}
+{{^BG-16}}
+{{?BG-33}}
+
+{{class:label}}
+
+PAYMENT TERMS
+
+{{class:terms}}
+
+{{#BG-33}}{{?BT-20}}{{BT-20}}
+{{/BT-20}}{{#BG-35}}{{label:BG-35}} {{BT-170 | date}}{{?BT-171}} · {{BT-171 | percent}}{{/BT-171}}{{?BT-172}} · {{BT-172 | amount}}{{/BT-172}}
+{{/BG-35}}{{#BG-36}}{{label:BG-36}} {{BT-181 | date}}{{?BT-182}} · {{BT-182 | percent}}{{/BT-182}}{{?BT-183}} · {{BT-183 | amount}}{{/BT-183}}
+{{/BG-36}}{{/BG-33}}
+{{/BG-33}}
+{{/BG-16}}
+
+{{end}}
+
+{{group:totals-col}}
+
+{{group:totals}}
+
+| | |
+|---|---:|
+{{?BG-22.BT-106}}{{class:tight}}
+| Lines total | {{BG-22.BT-106 | amount}} |
+{{/BG-22.BT-106}}{{?BG-22.BT-107}}{{class:tight}}
+| Allowances | −{{BG-22.BT-107 | amount}} |
+{{/BG-22.BT-107}}{{?BG-22.BT-108}}{{class:tight}}
+| Charges | +{{BG-22.BT-108 | amount}} |
+{{/BG-22.BT-108}}{{#BG-22.BG-34}}{{class:tight}}
+| {{label:BG-34}}{{?BT-179-1}} {{BT-179-1}}{{/BT-179-1}}{{?BT-180}}: {{BT-180}}{{/BT-180}} | +{{BT-179 | amount}} |
+{{/BG-22.BG-34}}{{class:tight}}
+| Total excl. VAT | {{BG-22.BT-109 | amount}} |
+{{class:tight}}
+| VAT | {{BG-22.BT-110 | amount}} |
+{{?BG-22.BT-111}}{{class:tight}}
+| VAT in accounting currency | {{BG-22.BT-111 | amount:BT-6}} |
+{{/BG-22.BT-111}}{{class:grand tight}}
+| Total incl. VAT | {{BG-22.BT-112 | amount}} |
+{{?BG-22.BT-113}}{{class:tight}}
+| Paid | −{{BG-22.BT-113 | amount}} |
+{{/BG-22.BT-113}}{{?BG-22.BT-114}}{{class:tight}}
+| Rounding | {{BG-22.BT-114 | amount}} |
+{{/BG-22.BT-114}}
+
+{{end}}
+
+{{group:due}}
+
+| | |
+|---|---:|
+{{class:due-row}}
+| Amount due | {{BG-22.BT-115 | amount}} |
+
+{{end}}
+
+{{end}}
+
+{{end}}
+
+{{?BG-1}}
+{{class:spacer}}
+
+&nbsp;
+
+{{class:label}}
+
+NOTES
+
+{{class:notes}}
+
+{{#BG-1}}{{?BT-21}}**{{BT-21 | code:notesubject}}** · {{/BT-21}}{{BT-22}}
+{{/BG-1}}
+{{/BG-1}}
+
+{{?BG-24}}
+{{class:spacer}}
+
+&nbsp;
+
+{{class:label}}
+
+SUPPORTING DOCUMENTS
+
+{{class:notes}}
+
+{{#BG-24}}{{?BT-122}}**{{BT-122}}**{{/BT-122}}{{?BT-122-1}} [{{BT-122-1}}]{{/BT-122-1}}{{?BT-123}} · {{BT-123}}{{/BT-123}}{{?BT-124}} · [{{BT-124}}]({{BT-124}}){{/BT-124}}{{?BT-125}} *({{?BT-125.filename}}{{BT-125.filename}}{{?BT-125.mimeCode}}, {{/BT-125.mimeCode}}{{/BT-125.filename}}{{BT-125.mimeCode}})*{{/BT-125}}
+{{/BG-24}}
+{{/BG-24}}
+
+{{class:foot}}
+
+{{?BG-2.BT-24}}Specification {{BG-2.BT-24}}{{/BG-2.BT-24}}{{?BG-2.BT-23}} · Process {{BG-2.BT-23}}{{/BG-2.BT-23}}
+
+{{header}}
+
+{{BG-4.BT-27}} · {{BT-1}}
+
+{{end}}
+
+{{footer}}
+
+{{BT-1}} · Page {{page}} of {{pages}}
+
+{{end}}

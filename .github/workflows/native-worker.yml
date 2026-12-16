@@ -1,0 +1,90 @@
+name: Native worker
+
+# Builds the GraalVM native-image invoice worker and requires it to return the
+# same results as the JVM worker on every NativeWorkerScenarios case. Windows is
+# the shipped platform; Linux is a readiness check for a future installer, and
+# macOS runs only on demand because its runner minutes are expensive.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: Also build and test on macOS
+        type: boolean
+        default: false
+      network:
+        description: Include the two Peppol TEST-network lookups
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  native-worker:
+    name: Native worker (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.macos && '["windows-latest","ubuntu-latest","macos-latest"]' || '["windows-latest","ubuntu-latest"]') }}
+    env:
+      NO_PAUSE: '1'
+      NATIVE_NETWORK: ${{ github.event_name == 'workflow_dispatch' && inputs.network && 'true' || 'false' }}
+    steps:
+      - name: Enable long paths on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+          cache: maven
+      - name: Install GraalVM Community JDK 25.0.5.0.3 for native-image
+        shell: pwsh
+        run: ./.github/scripts/install-graalvm.ps1
+      - name: Build the native worker (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          set "JAVA25_HOME=%JAVA_HOME%"
+          call build-native-worker.cmd
+      - name: Build the native worker (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          chmod +x build-native-worker.sh mvnw
+          JAVA25_HOME="$JAVA_HOME" ./build-native-worker.sh
+      - name: Native worker equivalence and selection tests (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $worker = Join-Path $PWD 'facturx-desktop\target\native-worker\peppol-utils-worker.exe'
+          if (-not (Test-Path -LiteralPath $worker)) { throw "Native worker was not built: $worker" }
+          .\mvnw.cmd -B -pl facturx-desktop -am test '-Dtest=NativeWorker*Test,InvoiceWorkerClientTest' `
+            '-Dsurefire.failIfNoSpecifiedTests=false' "-Dpeppolutils.worker.nativeExecutable=$worker" `
+            "-Dpeppolutils.native.network=$env:NATIVE_NETWORK"
+          if ($LASTEXITCODE -ne 0) { throw 'Native worker tests failed.' }
+      - name: Native worker equivalence and selection tests (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          worker="$PWD/facturx-desktop/target/native-worker/peppol-utils-worker"
+          test -x "$worker"
+          ./mvnw -B -pl facturx-desktop -am test '-Dtest=NativeWorker*Test,InvoiceWorkerClientTest' \
+            -Dsurefire.failIfNoSpecifiedTests=false \
+            "-Dpeppolutils.worker.nativeExecutable=$worker" \
+            "-Dpeppolutils.native.network=$NATIVE_NETWORK"
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: native-worker-reports-${{ matrix.os }}-${{ github.run_id }}
+          if-no-files-found: warn
+          path: facturx-desktop/target/surefire-reports

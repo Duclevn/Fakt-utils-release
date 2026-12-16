@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.facturxutils</groupId>
+    <artifactId>facturx-utils-parent</artifactId>
+    <version>2.4.5</version>
+  </parent>
+
+  <artifactId>facturx-cli</artifactId>
+  <name>Fakt-utils CLI</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.facturxutils</groupId>
+      <artifactId>facturx-core</artifactId>
+      <version>${project.version}</version>
+      <exclusions>
+        <!-- Core already embeds the verified adapter classes without the stale service descriptor. -->
+        <exclusion>
+          <groupId>com.helger.commons</groupId>
+          <artifactId>ph-jaxb-adapter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>fakt-utils-cli-${project.version}</finalName>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/..</directory>
+        <targetPath>META-INF/legal</targetPath>
+        <includes>
+          <include>LICENSE</include>
+          <include>NOTICE</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/../legal</directory>
+        <targetPath>META-INF/legal</targetPath>
+        <includes>
+          <include>THIRD-PARTY-NOTICES.txt</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>com.facturxutils.cli.FacturxCli</mainClass>
+                  <manifestEntries>
+                    <Implementation-Title>Fakt-utils CLI</Implementation-Title>
+                    <Implementation-Version>${project.version}</Implementation-Version>
+                  </manifestEntries>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>proguard</id>
+      <build>
+        <plugins>
+          <!-- Runs after Shade. The normal developer build remains unchanged. -->
+          <plugin>
+            <groupId>com.github.wvengen</groupId>
+            <artifactId>proguard-maven-plugin</artifactId>
+            <version>2.7.0</version>
+            <dependencies>
+              <dependency>
+                <groupId>com.guardsquare</groupId>
+                <artifactId>proguard-base</artifactId>
+                <version>7.10.0</version>
+              </dependency>
+              <!-- The plugin pins an older proguard-core directly; keep it in step with proguard-base. -->
+              <dependency>
+                <groupId>com.guardsquare</groupId>
+                <artifactId>proguard-core</artifactId>
+                <version>9.4.1</version>
+              </dependency>
+            </dependencies>
+            <executions>
+              <execution>
+                <id>shrink-cli-distribution</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>proguard</goal>
+                </goals>
+                <configuration>
+                  <proguardVersion>7.10.0</proguardVersion>
+                  <injar>${project.build.finalName}.jar</injar>
+                  <attach>true</attach>
+                  <!-- Retain the legacy classifier for local scripts. ProGuard only shrinks. -->
+                  <attachArtifactClassifier>obfuscated</attachArtifactClassifier>
+                  <attachMap>false</attachMap>
+                  <attachSeed>false</attachSeed>
+                  <mappingFileName>${project.build.finalName}-obfuscated-mapping.txt</mappingFileName>
+                  <seedFileName>${project.build.finalName}-obfuscated-seeds.txt</seedFileName>
+                  <includeDependency>false</includeDependency>
+                  <addManifest>true</addManifest>
+                  <inFilter>!META-INF/*.SF,!META-INF/*.DSA,!META-INF/*.RSA</inFilter>
+                  <proguardInclude>${project.basedir}/../${proguard.config.file}</proguardInclude>
+                  <libs>
+                    <lib>${java.home}/jmods</lib>
+                  </libs>
+                  <maxMemory>2g</maxMemory>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

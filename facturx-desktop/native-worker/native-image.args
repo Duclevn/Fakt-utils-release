@@ -1,0 +1,25 @@
+# Flags shared by every platform. build-native-worker.cmd / .sh add the platform-specific
+# ones (-march, class path, output name, metadata directories).
+--no-fallback
+--enable-url-protocols=http,https
+# Build-time initialization would cache the build JVM's JNI field ids on Windows and leave the
+# DNS resolver without name servers at run time.
+--initialize-at-run-time=sun.net.dns.ResolverConfigurationImpl
+# A JVM worker decodes every encoding an XML declaration may name; a native image otherwise
+# carries only the standard charsets.
+-H:+AddAllCharsets
+# Visualize from XML formats dates and amounts in the theme's locale (en-GB); a native image
+# otherwise carries only the build machine's default locale and would fall back to it.
+-H:IncludeLocales=en-GB
+-H:+UnlockExperimentalVMOptions
+-H:+ReportExceptionStackTraces
+# Same heap budget as the JVM worker (-Xmx512m), and like -XX:+ExitOnOutOfMemoryError
+# there: end at once when the heap is exhausted instead of limping on.
+-R:MaxHeapSize=512m
+-R:+ExitOnOutOfMemoryError
+# A 32 MB young generation lowers the peak working set of most operations by a fifth to a third
+# for about 2% more time; larger young generations only cost memory.
+-R:MaxNewSize=32m
+# The worker's command line is exactly "--job <dir>"; never let the runtime consume -D or -XX
+# arguments before main() sees them.
+-H:-ParseRuntimeOptions

@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>INV-1</cbc:ID>
+  <cbc:IssueDate>2026-01-02</cbc:IssueDate>
+  <cbc:DueDate>2026-02-03</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:Note>#AAI#note-1</cbc:Note>
+  <cbc:Note>note-2</cbc:Note>
+  <cbc:TaxPointDate>2026-01-04</cbc:TaxPointDate>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cbc:TaxCurrencyCode>SEK</cbc:TaxCurrencyCode>
+  <cbc:AccountingCost>acc-cost</cbc:AccountingCost>
+  <cbc:BuyerReference>buyer-ref</cbc:BuyerReference>
+  <cac:InvoicePeriod>
+    <cbc:StartDate>2026-01-05</cbc:StartDate>
+    <cbc:EndDate>2026-01-06</cbc:EndDate>
+  </cac:InvoicePeriod>
+  <cac:OrderReference>
+    <cbc:ID>order-id</cbc:ID>
+    <cbc:SalesOrderID>sales-order</cbc:SalesOrderID>
+  </cac:OrderReference>
+  <cac:BillingReference>
+    <cac:InvoiceDocumentReference>
+      <cbc:ID>PREC-1</cbc:ID>
+      <cbc:IssueDate>2025-11-01</cbc:IssueDate>
+    </cac:InvoiceDocumentReference>
+  </cac:BillingReference>
+  <cac:BillingReference>
+    <cac:InvoiceDocumentReference>
+      <cbc:ID>PREC-2</cbc:ID>
+      <cbc:IssueDate>2025-11-02</cbc:IssueDate>
+    </cac:InvoiceDocumentReference>
+  </cac:BillingReference>
+  <cac:DespatchDocumentReference>
+    <cbc:ID>despatch-id</cbc:ID>
+  </cac:DespatchDocumentReference>
+  <cac:ReceiptDocumentReference>
+    <cbc:ID>receipt-id</cbc:ID>
+  </cac:ReceiptDocumentReference>
+  <cac:OriginatorDocumentReference>
+    <cbc:ID>tender-id</cbc:ID>
+  </cac:OriginatorDocumentReference>
+  <cac:ContractDocumentReference>
+    <cbc:ID>contract-id</cbc:ID>
+  </cac:ContractDocumentReference>
+  <cac:AdditionalDocumentReference>
+    <cbc:ID schemeID="ABT">object-id</cbc:ID>
+    <cbc:DocumentTypeCode>130</cbc:DocumentTypeCode>
+  </cac:AdditionalDocumentReference>
+  <cac:AdditionalDocumentReference>
+    <cbc:ID>doc-1</cbc:ID>
+    <cbc:DocumentDescription>doc-desc-1</cbc:DocumentDescription>
+    <cac:Attachment>
+      <cbc:EmbeddedDocumentBinaryObject mimeCode="text/csv" filename="file-1.csv">YWJj</cbc:EmbeddedDocumentBinaryObject>
+      <cac:ExternalReference>
+        <cbc:URI>http://uri-1.example</cbc:URI>
+      </cac:ExternalReference>
+    </cac:Attachment>
+  </cac:AdditionalDocumentReference>
+  <cac:AdditionalDocumentReference>
+    <cbc:ID>doc-2</cbc:ID>
+    <cbc:DocumentDescription>doc-desc-2</cbc:DocumentDescription>
+    <cac:Attachment>
+      <cac:ExternalReference>
+        <cbc:URI>http://uri-2.example</cbc:URI>
+      </cac:ExternalReference>
+    </cac:Attachment>
+  </cac:AdditionalDocumentReference>
+  <cac:ProjectReference>
+    <cbc:ID>project-id</cbc:ID>
+  </cac:ProjectReference>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">seller-endpoint</cbc:EndpointID>
+      <cac:PartyIdentification>
+        <cbc:ID schemeID="0060">seller-id-1</cbc:ID>
+      </cac:PartyIdentification>
+      <cac:PartyIdentification>
+        <cbc:ID>seller-id-2</cbc:ID>
+      </cac:PartyIdentification>
+      <cac:PartyIdentification>
+        <cbc:ID schemeID="SEPA">sepa-creditor</cbc:ID>
+      </cac:PartyIdentification>
+      <cac:PartyName>
+        <cbc:Name>seller-trade</cbc:Name>
+      </cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:StreetName>seller-street</cbc:StreetName>
+        <cbc:AdditionalStreetName>seller-street2</cbc:AdditionalStreetName>
+        <cbc:CityName>seller-city</cbc:CityName>
+        <cbc:PostalZone>seller-zip</cbc:PostalZone>
+        <cbc:CountrySubentity>seller-region</cbc:CountrySubentity>
+        <cac:AddressLine>
+          <cbc:Line>seller-street3</cbc:Line>
+        </cac:AddressLine>
+        <cac:Country>
+          <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>seller-vat</cbc:CompanyID>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>seller-taxreg</cbc:CompanyID>
+        <cac:TaxScheme>
+          <cbc:ID>FC</cbc:ID>
+        </cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>seller-name</cbc:RegistrationName>
+        <cbc:CompanyID schemeID="0002">seller-legal</cbc:CompanyID>
+        <cbc:CompanyLegalForm>seller-legalform</cbc:CompanyLegalForm>
+      </cac:PartyLegalEntity>
+      <cac:Contact>
+        <cbc:Name>seller-contact</cbc:Name>
+        <cbc:Telephone>seller-phone</cbc:Telephone>
+        <cbc:ElectronicMail>seller-mail</cbc:ElectronicMail>
+      </cac:Contact>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0192">buyer-endpoint</cbc:EndpointID>
+      <cac:PartyIdentification>
+        <cbc:ID schemeID="0007">buyer-id</cbc:ID>
+      </cac:PartyIdentification>
+      <cac:PartyName>
+        <cbc:Name>buyer-trade</cbc:Name>
+      </cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:StreetName>buyer-street</cbc:StreetName>
+        <cbc:AdditionalStreetName>buyer-street2</cbc:AdditionalStreetName>
+        <cbc:CityName>buyer-city</cbc:CityName>
+        <cbc:PostalZone>buyer-zip</cbc:PostalZone>
+        <cbc:CountrySubentity>buyer-region</cbc:CountrySubentity>
+        <cac:AddressLine>
+          <cbc:Line>buyer-street3</cbc:Line>
+        </cac:AddressLine>
+        <cac:Country>
+          <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>buyer-vat</cbc:CompanyID>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>buyer-name</cbc:RegistrationName>
+        <cbc:CompanyID schemeID="0184">buyer-legal</cbc:CompanyID>
+      </cac:PartyLegalEntity>
+      <cac:Contact>
+        <cbc:Name>buyer-contact</cbc:Name>
+        <cbc:Telephone>buyer-phone</cbc:Telephone>
+        <cbc:ElectronicMail>buyer-mail</cbc:ElectronicMail>
+      </cac:Contact>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:PayeeParty>
+    <cac:PartyIdentification>
+      <cbc:ID schemeID="0130">payee-id</cbc:ID>
+    </cac:PartyIdentification>
+    <cac:PartyName>
+      <cbc:Name>payee-name</cbc:Name>
+    </cac:PartyName>
+    <cac:PartyLegalEntity>
+      <cbc:CompanyID schemeID="0135">payee-legal</cbc:CompanyID>
+    </cac:PartyLegalEntity>
+  </cac:PayeeParty>
+  <cac:TaxRepresentativeParty>
+    <cac:PartyName>
+      <cbc:Name>rep-name</cbc:Name>
+    </cac:PartyName>
+    <cac:PostalAddress>
+      <cbc:StreetName>rep-street</cbc:StreetName>
+      <cbc:AdditionalStreetName>rep-street2</cbc:AdditionalStreetName>
+      <cbc:CityName>rep-city</cbc:CityName>
+      <cbc:PostalZone>rep-zip</cbc:PostalZone>
+      <cbc:CountrySubentity>rep-region</cbc:CountrySubentity>
+      <cac:AddressLine>
+        <cbc:Line>rep-street3</cbc:Line>
+      </cac:AddressLine>
+      <cac:Country>
+        <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+      </cac:Country>
+    </cac:PostalAddress>
+    <cac:PartyTaxScheme>
+      <cbc:CompanyID>rep-vat</cbc:CompanyID>
+      <cac:TaxScheme>
+        <cbc:ID>VAT</cbc:ID>
+      </cac:TaxScheme>
+    </cac:PartyTaxScheme>
+  </cac:TaxRepresentativeParty>
+  <cac:Delivery>
+    <cbc:ActualDeliveryDate>2026-01-07</cbc:ActualDeliveryDate>
+    <cac:DeliveryLocation>
+      <cbc:ID schemeID="0096">loc-id</cbc:ID>
+      <cac:Address>
+        <cbc:StreetName>loc-street</cbc:StreetName>
+        <cbc:AdditionalStreetName>loc-street2</cbc:AdditionalStreetName>
+        <cbc:CityName>loc-city</cbc:CityName>
+        <cbc:PostalZone>loc-zip</cbc:PostalZone>
+        <cbc:CountrySubentity>loc-region</cbc:CountrySubentity>
+        <cac:AddressLine>
+          <cbc:Line>loc-street3</cbc:Line>
+        </cac:AddressLine>
+        <cac:Country>
+          <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:Address>
+    </cac:DeliveryLocation>
+    <cac:DeliveryParty>
+      <cac:PartyName>
+        <cbc:Name>deliver-name</cbc:Name>
+      </cac:PartyName>
+    </cac:DeliveryParty>
+  </cac:Delivery>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode name="means-card">48</cbc:PaymentMeansCode>
+    <cbc:PaymentID>remit-1</cbc:PaymentID>
+    <cac:CardAccount>
+      <cbc:PrimaryAccountNumberID>card-1234</cbc:PrimaryAccountNumberID>
+      <cbc:NetworkID>card-net</cbc:NetworkID>
+      <cbc:HolderName>card-holder</cbc:HolderName>
+    </cac:CardAccount>
+  </cac:PaymentMeans>
+  <cac:PaymentTerms>
+    <cbc:Note>pay-terms</cbc:Note>
+  </cac:PaymentTerms>
+  <cac:AllowanceCharge>
+    <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+    <cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+    <cbc:AllowanceChargeReason>docallow1-reason</cbc:AllowanceChargeReason>
+    <cbc:MultiplierFactorNumeric>10</cbc:MultiplierFactorNumeric>
+    <cbc:Amount currencyID="EUR">11.11</cbc:Amount>
+    <cbc:BaseAmount currencyID="EUR">111.1</cbc:BaseAmount>
+    <cac:TaxCategory>
+      <cbc:ID>S</cbc:ID>
+      <cbc:Percent>19</cbc:Percent>
+      <cac:TaxScheme>
+        <cbc:ID>VAT</cbc:ID>
+      </cac:TaxScheme>
+    </cac:TaxCategory>
+  </cac:AllowanceCharge>
+  <cac:AllowanceCharge>
+    <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+    <cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+    <cbc:AllowanceChargeReason>docallow2-reason</cbc:AllowanceChargeReason>
+    <cbc:MultiplierFactorNumeric>10.5</cbc:MultiplierFactorNumeric>
+    <cbc:Amount currencyID="EUR">12.12</cbc:Amount>
+    <cbc:BaseAmount currencyID="EUR">121.2</cbc:BaseAmount>
+    <cac:TaxCategory>
+      <cbc:ID>S</cbc:ID>
+      <cbc:Percent>19</cbc:Percent>
+      <cac:TaxScheme>
+        <cbc:ID>VAT</cbc:ID>
+      </cac:TaxScheme>
+    </cac:TaxCategory>
+  </cac:AllowanceCharge>
+  <cac:AllowanceCharge>
+    <cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+    <cbc:AllowanceChargeReasonCode>FC</cbc:AllowanceChargeReasonCode>
+    <cbc:AllowanceChargeReason>doccharge1-reason</cbc:AllowanceChargeReason>
+    <cbc:MultiplierFactorNumeric>11</cbc:MultiplierFactorNumeric>
+    <cbc:Amount currencyID="EUR">13.13</cbc:Amount>
+    <cbc:BaseAmount currencyID="EUR">131.3</cbc:BaseAmount>
+    <cac:TaxCategory>
+      <cbc:ID>S</cbc:ID>
+      <cbc:Percent>19</cbc:Percent>
+      <cac:TaxScheme>
+        <cbc:ID>VAT</cbc:ID>
+      </cac:TaxScheme>
+    </cac:TaxCategory>
+  </cac:AllowanceCharge>
+  <cac:AllowanceCharge>
+    <cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+    <cbc:AllowanceChargeReasonCode>FC</cbc:AllowanceChargeReasonCode>
+    <cbc:AllowanceChargeReason>doccharge2-reason</cbc:AllowanceChargeReason>
+    <cbc:MultiplierFactorNumeric>11.5</cbc:MultiplierFactorNumeric>
+    <cbc:Amount currencyID="EUR">14.14</cbc:Amount>
+    <cbc:BaseAmount currencyID="EUR">141.4</cbc:BaseAmount>
+    <cac:TaxCategory>
+      <cbc:ID>S</cbc:ID>
+      <cbc:Percent>19</cbc:Percent>
+      <cac:TaxScheme>
+        <cbc:ID>VAT</cbc:ID>
+      </cac:TaxScheme>
+    </cac:TaxCategory>
+  </cac:AllowanceCharge>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="EUR">191.91</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">101.01</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">19.19</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">102.02</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID>E</cbc:ID>
+        <cbc:Percent>0</cbc:Percent>
+        <cbc:TaxExemptionReasonCode>VATEX-EU-132</cbc:TaxExemptionReasonCode>
+        <cbc:TaxExemptionReason>exempt-text</cbc:TaxExemptionReason>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="SEK">2222.22</cbc:TaxAmount>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">301.01</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">302.02</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">303.03</cbc:TaxInclusiveAmount>
+    <cbc:AllowanceTotalAmount currencyID="EUR">304.04</cbc:AllowanceTotalAmount>
+    <cbc:ChargeTotalAmount currencyID="EUR">305.05</cbc:ChargeTotalAmount>
+    <cbc:PrepaidAmount currencyID="EUR">306.06</cbc:PrepaidAmount>
+    <cbc:PayableRoundingAmount currencyID="EUR">0.37</cbc:PayableRoundingAmount>
+    <cbc:PayableAmount currencyID="EUR">308.08</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>line-id</cbc:ID>
+    <cbc:Note>line-note</cbc:Note>
+    <cbc:InvoicedQuantity unitCode="DAY">7.5</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">401.01</cbc:LineExtensionAmount>
+    <cbc:AccountingCost>line-cost</cbc:AccountingCost>
+    <cac:InvoicePeriod>
+      <cbc:StartDate>2026-01-08</cbc:StartDate>
+      <cbc:EndDate>2026-01-09</cbc:EndDate>
+    </cac:InvoicePeriod>
+    <cac:OrderLineReference>
+      <cbc:LineID>order-line</cbc:LineID>
+    </cac:OrderLineReference>
+    <cac:DocumentReference>
+      <cbc:ID schemeID="AAB">line-object</cbc:ID>
+      <cbc:DocumentTypeCode>130</cbc:DocumentTypeCode>
+    </cac:DocumentReference>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+      <cbc:AllowanceChargeReason>lineallow1-reason</cbc:AllowanceChargeReason>
+      <cbc:MultiplierFactorNumeric>12</cbc:MultiplierFactorNumeric>
+      <cbc:Amount currencyID="EUR">15.15</cbc:Amount>
+      <cbc:BaseAmount currencyID="EUR">151.5</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+      <cbc:AllowanceChargeReason>lineallow2-reason</cbc:AllowanceChargeReason>
+      <cbc:MultiplierFactorNumeric>12.5</cbc:MultiplierFactorNumeric>
+      <cbc:Amount currencyID="EUR">16.16</cbc:Amount>
+      <cbc:BaseAmount currencyID="EUR">161.6</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReasonCode>FC</cbc:AllowanceChargeReasonCode>
+      <cbc:AllowanceChargeReason>linecharge1-reason</cbc:AllowanceChargeReason>
+      <cbc:MultiplierFactorNumeric>13</cbc:MultiplierFactorNumeric>
+      <cbc:Amount currencyID="EUR">17.17</cbc:Amount>
+      <cbc:BaseAmount currencyID="EUR">171.7</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReasonCode>FC</cbc:AllowanceChargeReasonCode>
+      <cbc:AllowanceChargeReason>linecharge2-reason</cbc:AllowanceChargeReason>
+      <cbc:MultiplierFactorNumeric>13.5</cbc:MultiplierFactorNumeric>
+      <cbc:Amount currencyID="EUR">18.18</cbc:Amount>
+      <cbc:BaseAmount currencyID="EUR">181.8</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:Item>
+      <cbc:Description>item-desc</cbc:Description>
+      <cbc:Name>item-name</cbc:Name>
+      <cac:BuyersItemIdentification>
+        <cbc:ID>item-buyer</cbc:ID>
+      </cac:BuyersItemIdentification>
+      <cac:SellersItemIdentification>
+        <cbc:ID>item-seller</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">item-std</cbc:ID>
+      </cac:StandardItemIdentification>
+      <cac:OriginCountry>
+        <cbc:IdentificationCode>CN</cbc:IdentificationCode>
+      </cac:OriginCountry>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="SR1" listVersionID="lv-1">class-1</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="SR2" listVersionID="lv-2">class-2</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+      <cac:ClassifiedTaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:ClassifiedTaxCategory>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>prop-1</cbc:Name>
+        <cbc:Value>value-1</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>prop-2</cbc:Name>
+        <cbc:Value>value-2</cbc:Value>
+      </cac:AdditionalItemProperty>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="EUR">501.01</cbc:PriceAmount>
+      <cbc:BaseQuantity unitCode="HUR">3</cbc:BaseQuantity>
+      <cac:AllowanceCharge>
+        <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+        <cbc:Amount currencyID="EUR">19.19</cbc:Amount>
+        <cbc:BaseAmount currencyID="EUR">520.2</cbc:BaseAmount>
+      </cac:AllowanceCharge>
+    </cac:Price>
+  </cac:InvoiceLine>
+</Invoice>

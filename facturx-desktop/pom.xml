@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.facturxutils</groupId>
+    <artifactId>facturx-utils-parent</artifactId>
+    <version>2.4.5</version>
+  </parent>
+
+  <artifactId>facturx-desktop</artifactId>
+  <name>Fakt-utils Desktop</name>
+
+  <properties>
+    <!-- JavaFX 25 is compiled for Java 23; core and CLI keep the Java 21 API baseline. -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <!-- JavaFX loads its natives from the class path; the desktop launcher passes the same flag. -->
+    <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.facturxutils</groupId>
+      <artifactId>facturx-core</artifactId>
+      <version>${project.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>com.helger.commons</groupId>
+          <artifactId>ph-jaxb-adapter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <version>${javafx.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-swing</artifactId>
+      <version>${javafx.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.fxmisc.richtext</groupId>
+      <artifactId>richtextfx</artifactId>
+      <version>${richtextfx.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.pdfbox</groupId>
+      <artifactId>pdfbox</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>fakt-utils-${project.version}</finalName>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <!-- The libraries listed in the About dialog, written by the list-dependencies execution below. -->
+      <resource>
+        <directory>${project.build.directory}/generated-resources/dependency-list</directory>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/..</directory>
+        <targetPath>META-INF/legal</targetPath>
+        <includes>
+          <include>LICENSE</include>
+          <include>NOTICE</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/../legal</directory>
+        <targetPath>META-INF/legal</targetPath>
+        <includes>
+          <include>THIRD-PARTY-NOTICES.txt</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <!-- As in the app: the title bar is JavaFX 25's preview HeaderBar. -->
+            <javafx.enablePreview>true</javafx.enablePreview>
+            <javafx.suppressPreviewWarning>true</javafx.suppressPreviewWarning>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- The About dialog's Dependencies tab reads this list. It is produced at build time from the module's
+             own runtime dependencies (JavaFX included, this project's own modules left out), sorted and
+             without duplicates, so the list always matches the libraries bundled in this build. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>list-dependencies</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>list</goal>
+            </goals>
+            <configuration>
+              <includeScope>runtime</includeScope>
+              <excludeGroupIds>com.facturxutils</excludeGroupIds>
+              <sort>true</sort>
+              <outputAbsoluteArtifactFilename>false</outputAbsoluteArtifactFilename>
+              <outputFile>${project.build.directory}/generated-resources/dependency-list/com/facturxutils/desktop/dependencies.txt</outputFile>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <propertiesEncoding>UTF-8</propertiesEncoding>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <configuration>
+          <mainClass>${javafx.mainClass}</mainClass>
+          <classpathScope>runtime</classpathScope>
+          <skip>false</skip>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-maven-plugin</artifactId>
+        <configuration>
+          <mainClass>${javafx.mainClass}</mainClass>
+          <skip>false</skip>
+          <runtimePathOption>CLASSPATH</runtimePathOption>
+          <includePathExceptionsInClasspath>true</includePathExceptionsInClasspath>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>desktop-runnable-jar</id>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                  </excludes>
+                </filter>
+                <!--
+                  Mustang is kept for the Factur-X export only; its visualizer (KoSIT
+                  stylesheets, FreeSans, Source Serif) gave way to phlox. Source Sans Pro
+                  stays: the phlox theme draws with it.
+                -->
+                <filter>
+                  <artifact>org.mustangproject:library</artifact>
+                  <excludes>
+                    <exclude>stylesheets/**</exclude>
+                    <exclude>FreeSans.ttf</exclude>
+                    <exclude>fonts/SourceSerifPro-*</exclude>
+                  </excludes>
+                </filter>
+                <!--
+                  Superseded phive rule versions that validation can never select: it uses
+                  the latest version of each rule set, every non-deprecated set (Peppol
+                  latest-active, for example), and every XRechnung version, because DDD
+                  names XRechnung versions explicitly. The EN16931 versions those XRechnung
+                  sets reuse stay. PhiveRulePruningTest in facturx-core checks this list
+                  against the registry; update both when phive.rules.version changes.
+                -->
+                <filter>
+                  <artifact>com.helger.phive.rules:*</artifact>
+                  <excludes>
+                    <exclude>external/schemas/2.0.1/**</exclude>
+                    <exclude>external/schemas/2.1/**</exclude>
+                    <exclude>external/schemas/2.2/**</exclude>
+                    <exclude>external/schemas/2.3.2/**</exclude>
+                    <exclude>external/schemas/2.3.3/**</exclude>
+                    <exclude>external/schemas/2.4/**</exclude>
+                    <exclude>external/schematron/1.0.0/**</exclude>
+                    <exclude>external/schematron/1.2.0/cii/**</exclude>
+                    <exclude>external/schematron/1.2.0/ubl/**</exclude>
+                    <exclude>external/schematron/1.2.3/**</exclude>
+                    <exclude>external/schematron/1.3.1/**</exclude>
+                    <exclude>external/schematron/1.3.4/**</exclude>
+                    <exclude>external/schematron/1.3.5/**</exclude>
+                    <exclude>external/schematron/1.3.6/**</exclude>
+                    <exclude>external/schematron/1.3.8/**</exclude>
+                    <exclude>external/schematron/1.3.12/**</exclude>
+                    <exclude>external/schematron/1.3.13/**</exclude>
+                    <exclude>external/schematron/1.3.14.1/**</exclude>
+                    <exclude>external/schematron/1.3.14.2/**</exclude>
+                    <exclude>external/schematron/2.0.1/zugferd2p0_*</exclude>
+                    <exclude>external/schematron/2.1/**</exclude>
+                    <exclude>external/schematron/2.2/**</exclude>
+                    <exclude>external/schematron/2.3.2/**</exclude>
+                    <exclude>external/schematron/2.3.3/**</exclude>
+                    <exclude>external/schematron/2.4/**</exclude>
+                    <exclude>external/schematron/ctc/0.1/**</exclude>
+                    <exclude>external/schematron/ctc/1.2.0/**</exclude>
+                    <exclude>external/schematron/ctc/1.3.0/**</exclude>
+                    <exclude>external/schematron/ctc/1.4.0/**</exclude>
+                    <exclude>external/schematron/ctc/1.4.0.03/**</exclude>
+                    <exclude>external/schematron/flux1/0.2/**</exclude>
+                    <exclude>external/schematron/flux10/1.0/**</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>${javafx.mainClass}</mainClass>
+                  <manifestEntries>
+                    <!-- dnsjava's Java 18+ InetAddressResolver provider lives in META-INF/versions/18. -->
+                    <Multi-Release>true</Multi-Release>
+                    <Implementation-Title>Fakt-utils</Implementation-Title>
+                    <Implementation-Version>${project.version}</Implementation-Version>
+                  </manifestEntries>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>proguard</id>
+      <build>
+        <plugins>
+          <!-- Runs after Shade. The normal developer build remains unchanged. -->
+          <plugin>
+            <groupId>com.github.wvengen</groupId>
+            <artifactId>proguard-maven-plugin</artifactId>
+            <version>2.7.0</version>
+            <dependencies>
+              <dependency>
+                <groupId>com.guardsquare</groupId>
+                <artifactId>proguard-base</artifactId>
+                <version>7.10.0</version>
+              </dependency>
+              <!-- The plugin pins an older proguard-core directly; keep it in step with proguard-base. -->
+              <dependency>
+                <groupId>com.guardsquare</groupId>
+                <artifactId>proguard-core</artifactId>
+                <version>9.4.1</version>
+              </dependency>
+            </dependencies>
+            <executions>
+              <execution>
+                <id>shrink-desktop-distribution</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>proguard</goal>
+                </goals>
+                <configuration>
+                  <proguardVersion>7.10.0</proguardVersion>
+                  <injar>${project.build.finalName}.jar</injar>
+                  <attach>true</attach>
+                  <!-- Retain the legacy classifier for local scripts. ProGuard only shrinks. -->
+                  <attachArtifactClassifier>obfuscated</attachArtifactClassifier>
+                  <attachMap>false</attachMap>
+                  <attachSeed>false</attachSeed>
+                  <mappingFileName>${project.build.finalName}-obfuscated-mapping.txt</mappingFileName>
+                  <seedFileName>${project.build.finalName}-obfuscated-seeds.txt</seedFileName>
+                  <includeDependency>false</includeDependency>
+                  <addManifest>true</addManifest>
+                  <inFilter>!META-INF/*.SF,!META-INF/*.DSA,!META-INF/*.RSA</inFilter>
+                  <proguardInclude>${project.basedir}/../${proguard.config.file}</proguardInclude>
+                  <libs>
+                    <lib>${java.home}/jmods</lib>
+                  </libs>
+                  <maxMemory>2g</maxMemory>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <version>3.2.0</version>
+            <executions>
+              <execution>
+                <id>restore-dnsjava-java18-resolver</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>run</goal>
+                </goals>
+                <configuration>
+                  <target>
+                    <!--
+                      ProGuard drops classes below META-INF/versions. dnsjava's
+                      Java 18+ InetAddressResolver service provider is stored
+                      there, while its service descriptor remains at the JAR
+                      root. Restore the two provider classes at the root of the
+                      ProGuard JAR; Java 21+ can load these Java-18 bytecode
+                      classes directly and the service descriptor keeps their
+                      original names.
+                    -->
+                    <mkdir dir="${project.build.directory}/dnsjava-java18-resolver" />
+                    <unzip src="${project.build.directory}/${project.build.finalName}.jar"
+                        dest="${project.build.directory}/dnsjava-java18-resolver">
+                      <patternset>
+                        <include name="META-INF/versions/18/org/xbill/DNS/spi/DnsjavaInetAddressResolver.class" />
+                        <include name="META-INF/versions/18/org/xbill/DNS/spi/DnsjavaInetAddressResolverProvider.class" />
+                      </patternset>
+                    </unzip>
+                    <jar destfile="${project.build.directory}/${project.build.finalName}-obfuscated.jar"
+                        update="true">
+                      <zipfileset dir="${project.build.directory}/dnsjava-java18-resolver/META-INF/versions/18"
+                          includes="org/xbill/DNS/spi/DnsjavaInetAddressResolver*.class" />
+                    </jar>
+                    <delete dir="${project.build.directory}/dnsjava-java18-resolver" />
+                  </target>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>universal</id>
+      <dependencies>
+        <dependency>
+          <groupId>org.openjfx</groupId>
+          <artifactId>javafx-graphics</artifactId>
+          <version>${javafx.version}</version>
+          <classifier>win</classifier>
+        </dependency>
+        <dependency>
+          <groupId>org.openjfx</groupId>
+          <artifactId>javafx-graphics</artifactId>
+          <version>${javafx.version}</version>
+          <classifier>linux</classifier>
+        </dependency>
+        <dependency>
+          <groupId>org.openjfx</groupId>
+          <artifactId>javafx-graphics</artifactId>
+          <version>${javafx.version}</version>
+          <classifier>linux-aarch64</classifier>
+        </dependency>
+        <dependency>
+          <groupId>org.openjfx</groupId>
+          <artifactId>javafx-graphics</artifactId>
+          <version>${javafx.version}</version>
+          <classifier>mac-aarch64</classifier>
+        </dependency>
+      </dependencies>
+
+      <build>
+        <finalName>fakt-utils-${project.version}-universal</finalName>
+        <resources>
+          <resource>
+            <directory>src/main/resources</directory>
+          </resource>
+          <resource>
+            <directory>${project.build.directory}/generated-resources/universal</directory>
+          </resource>
+          <!-- The Dock icon, which the launcher hands to Java on macOS. -->
+          <resource>
+            <directory>src/main/macos</directory>
+            <targetPath>META-INF/peppol-utils-natives/macos-arm64</targetPath>
+          </resource>
+          <resource>
+            <directory>${project.build.directory}/generated-resources/dependency-list</directory>
+          </resource>
+          <resource>
+            <directory>${project.basedir}/..</directory>
+            <targetPath>META-INF/legal</targetPath>
+            <includes>
+              <include>LICENSE</include>
+              <include>NOTICE</include>
+            </includes>
+          </resource>
+          <resource>
+            <directory>${project.basedir}/../legal</directory>
+            <targetPath>META-INF/legal</targetPath>
+            <includes>
+              <include>THIRD-PARTY-NOTICES.txt</include>
+            </includes>
+          </resource>
+        </resources>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>unpack-universal-javafx-natives</id>
+                <phase>generate-resources</phase>
+                <goals>
+                  <goal>unpack</goal>
+                </goals>
+                <configuration>
+                  <markersDirectory>${project.build.directory}/dependency-maven-plugin-markers/universal-natives</markersDirectory>
+                  <artifactItems>
+                    <artifactItem>
+                      <groupId>org.openjfx</groupId>
+                      <artifactId>javafx-graphics</artifactId>
+                      <version>${javafx.version}</version>
+                      <classifier>win</classifier>
+                      <outputDirectory>${project.build.directory}/generated-resources/universal/META-INF/peppol-utils-natives/windows-x64</outputDirectory>
+                      <includes>*.dll</includes>
+                    </artifactItem>
+                    <artifactItem>
+                      <groupId>org.openjfx</groupId>
+                      <artifactId>javafx-graphics</artifactId>
+                      <version>${javafx.version}</version>
+                      <classifier>linux</classifier>
+                      <outputDirectory>${project.build.directory}/generated-resources/universal/META-INF/peppol-utils-natives/linux-x64</outputDirectory>
+                      <includes>*.so</includes>
+                    </artifactItem>
+                    <artifactItem>
+                      <groupId>org.openjfx</groupId>
+                      <artifactId>javafx-graphics</artifactId>
+                      <version>${javafx.version}</version>
+                      <classifier>linux-aarch64</classifier>
+                      <outputDirectory>${project.build.directory}/generated-resources/universal/META-INF/peppol-utils-natives/linux-arm64</outputDirectory>
+                      <includes>*.so</includes>
+                    </artifactItem>
+                    <artifactItem>
+                      <groupId>org.openjfx</groupId>
+                      <artifactId>javafx-graphics</artifactId>
+                      <version>${javafx.version}</version>
+                      <classifier>mac-aarch64</classifier>
+                      <outputDirectory>${project.build.directory}/generated-resources/universal/META-INF/peppol-utils-natives/macos-arm64</outputDirectory>
+                      <includes>*.dylib</includes>
+                    </artifactItem>
+                  </artifactItems>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>desktop-runnable-jar</id>
+                <configuration>
+                  <!-- Appended to the signature and phive filters of the default build. -->
+                  <filters combine.children="append">
+                    <filter>
+                      <artifact>org.openjfx:javafx-graphics</artifact>
+                      <excludes>
+                        <exclude>*.dll</exclude>
+                        <exclude>*.so</exclude>
+                        <exclude>*.dylib</exclude>
+                      </excludes>
+                    </filter>
+                  </filters>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

@@ -1,0 +1,4787 @@
+.root {
+    -app-accent: #2f5d8a;
+    -app-accent-hover: #24476b;
+    -app-accent-soft: #eaf1f8;
+    -app-accent-ink: #24476b;
+    -app-accent-border: #bfd0e0;
+    /* The selected-tab underline: the accent softened, lighter than the text it sits under. */
+    -app-accent-underline: #7f9fbf;
+    /* Peppol tone: graphite on neutral grey. It marks everything that belongs to
+       Peppol (the lookup panel, the participant card, the party and environment
+       choices and their filled actions), and stays distinct from the semantic
+       green/orange registration states, from the Steel Blue app accent and from
+       the white validation tools. The greys carry no hue: the graphite
+       ink and the filled Look up button say "Peppol".
+       Ink on the band is 10:1, on the soft fill 11:1; Slate on the band 4.6:1. */
+    -peppol-accent: #2b3340;
+    -peppol-ink: #2b3340;
+    -peppol-soft: #eff1f4;
+    -peppol-border: #cbd0d8;
+    -peppol-hover: #f6f7f9;
+    /* The lookup panel's header, and the backdrop its result cards sit on. */
+    -peppol-wash: #f5f6f8;
+    -app-link: #175cd3;
+    -app-link-hover: #1849a9;
+    /* Bench: the window's ground. White (-app-surface) is only for content: the
+       Overview cards, the XML editor and its toolbar, the findings list and the
+       lookup result cards. Bench Deep is the status bar and the "not run" state
+       of the validation line. */
+    /* Round 15 (1.9.13): a pale blue-grey ground, like a calendar's: the Overview sits on it without a
+       card, and the Document, the Validation drawer and the lookup panel are white sheets with 16px corners. */
+    -app-canvas: #f8fafd;
+    /* The ground round the sheets, also inside one that has its own -app-canvas (Light's Document card). */
+    -app-sheet-ground: #f8fafd;
+    -app-canvas-deep: #e1e6ed;
+    /* Tool surfaces: the validation drawer. White like the content above it, as in an editor's bottom
+       panel: hairlines, not a tint, set it apart. Tool Deep marks the hovered and the selected finding. */
+    -app-tool-surface: #ffffff;
+    -app-tool-surface-deep: #f3f5f8;
+    -app-tool-border: #e4e7ec;
+    -app-tool-border-strong: #d0d5dd;
+    /* The finding card floats over the white XML editor, so it sits on a light grey with a firmer grey
+       edge, the selected-finding wash of the panel below. Slate text keeps 5.2:1 on it. */
+    -app-finding-surface: #f3f5f8;
+    -app-finding-rule: #e4e7ec;
+    -app-finding-edge: #d0d5dd;
+    -app-surface: #ffffff;
+    -app-surface-subtle: #f9fafb;
+    -app-border: #e4e7ec;
+    /* Hairlines that spacing now replaces: card outlines, the Overview's section rules and the lookup
+       panel's inner lines. Not drawn by default, drawn in High Contrast. */
+    -app-faint-edge: transparent;
+    /* The outline of the white sheets (Document card, Validation drawer, Peppol lookup): a quiet grey a
+       step darker than the hairlines, so the sheets read apart on the pale ground. The Overview has none. */
+    -app-sheet-edge: #b4bcc8;
+    -app-border-strong: #d0d5dd;
+    /* Outline of interactive controls (buttons, fields, combos, radios):
+       3.4:1 on white and 3.2:1 on -app-canvas (WCAG 1.4.11). Dividers and card
+       hairlines keep -app-border / -app-border-strong. */
+    -app-control-edge: #808b9d;
+    -app-control-edge-hover: #5f6b7d;
+    /* Quiet toolbar buttons have no outline at rest (their label or icon is the
+       control); High Contrast gives them a solid one. */
+    -app-quiet-edge: transparent;
+    -app-text: #101828;
+    -app-text-strong: #0f172a;
+    /* Values under a small label (Document types, SMP & AP, Business Card): a blue-grey
+       between Ink and Slate, 9:1 on white. */
+    -app-text-value: #3d4a5c;
+    /* The values a Peppol document type is read for (identifier, process, endpoint URL): a calm
+       blue, set apart from the labels and the black text and from the link blue; 5.8:1 on white. */
+    -app-text-value-accent: #0b6aa2;
+    /* Slate: 5.9:1 on white, 4.9:1 on Bench and 4.5:1 on Bench Deep. */
+    -app-text-secondary: #5d6878;
+    /* Prompt text in fields and combos. A prompt is often the only hint a field
+       shows (the participant ID), so it is Slate; only
+       High Contrast steps it toward the background. */
+    -app-text-placeholder: #5d6878;
+    /* Disabled text only: 2.4:1 on white is too faint for readable text. */
+    -app-text-muted: #98a2b3;
+    -app-on-accent: #ffffff;
+    /* Disabled fill, segmented-control track and table header share one grey. */
+    -app-disabled-bg: -app-surface-header;
+    -app-disabled-text: #98a2b3;
+    /* The Close button of the About, code list and lookup pages: bright red fill, white text. */
+    -app-error: #d92d20;
+    /* Darker error ink for small badge and status text on -app-error-bg. */
+    -app-error-ink: #b42318;
+    -app-error-bg: #fef3f2;
+    -app-error-border: #f1a29b;
+    /* Warnings are yellow, never orange, so they do not read as errors: the ink holds 4.9:1 on white. */
+    -app-warning: #a16207;
+    /* Warning icons and marks: a brighter yellow that still holds 3:1 on white. */
+    -app-warning-icon: #b98000;
+    -app-warning-bg: #fefce8;
+    -app-warning-border: #e9c23f;
+    -app-info: #175cd3;
+    -app-success: #067647;
+    -app-amber: #fec84b;
+    -app-amber-hover: #fdb022;
+    -app-amber-ink: #3b2f00;
+    /* Edge of an amber button on a light surface. */
+    -app-amber-edge: #f79009;
+    /* One keyboard-focus treatment: -app-focus on light surfaces, a white
+       inner ring plus an -app-focus outer ring on filled controls, and
+       -bar-focus-ring on the navy top bar. */
+    -app-focus: #2f5d8a;
+    -app-surface-header: #f3f5f8;
+    /* Track of the Peppol detail segmented control. Slate stays 4.5:1 on it. */
+    /* Hover wash: visible on Bench and on white. The fill alone says that a button is pointed at, and
+       pressed is a step darker than both hover fills. */
+    -app-hover-bg: -app-canvas-deep;
+    -app-button-hover: #eaeff5;
+    -app-button-armed: #d5dce6;
+    -app-border-hover: #aeb7c3;
+    /* 3.6:1 on white and 3.4:1 on the canvas (non-text contrast). */
+    -app-scroll-thumb: #7d8898;
+    -app-scroll-thumb-hover: #5d6878;
+    -app-pdf-backdrop: -app-canvas-deep;
+    -app-tooltip-bg: #1f2937;
+    -app-tooltip-ink: -app-on-accent;
+    -app-selection: #b9d7fb;
+    -app-row-hover: #f3f8fe;
+    -app-row-selected: #e4f0fd;
+    /* Selection bar of an unfocused selected row: 3.5:1 on white. */
+    -app-row-selected-edge: #6b8bad;
+    -app-shadow-xs: rgba(32, 42, 56, 0.06);
+    -app-shadow-md: rgba(32, 42, 56, 0.16);
+    -app-scrim: rgba(248, 250, 253, 0.78);
+    /* Round 15 zone identity: tonal fills instead of edges. The document row's profile badge; the party
+       the lookup shows and its open "Peppol lookup" button; the selected finding row; the finding card's (absent) edge; the lookup
+       panel's environment tiles and its round icon buttons' hover. */
+    -app-badge-fill: #e3ebf5;
+    -app-badge-edge: transparent;
+    /* The party the lookup is showing: a faint tone on the canvas (1.05:1), with the deeper button below. */
+    -overview-active-fill: #f0f4fa;
+    -overview-active-edge: transparent;
+    -overview-active-link-fill: #e1e9f4;
+    /* Every state badge (verdict, endpoint, code list, Directory, "Missing") is an outline, as on GitHub: the edge
+       and the word in the state's colour on the plain surface, 5.6:1 or better. */
+    -state-badge-fill: #ffffff;
+    -state-badge-error: -app-error-ink;
+    -state-badge-warning: #92580a;
+    -state-badge-success: -app-success;
+    -app-finding-row-selected: #eef3fa;
+    -finding-card-edge: transparent;
+    -peppol-tonal: #eef1f5;
+    -peppol-tonal-hover: #e3e7ed;
+    -peppol-tile-selected: -app-surface;
+    -peppol-tile-edge: transparent;
+    /* Round 16 (2.0.0): the lookup panel's field and filters are tonal surfaces, not outlines. Their edge
+       shows only in Dark, which keeps its edges, and in High Contrast. The focused field turns white with a
+       thin focus edge, without a halo. */
+    -lookup-chip-edge: transparent;
+    /* Directory results: no rules between the rows, a tonal wash on the hovered one. */
+    -lookup-row-hover: -peppol-tonal;
+    -lookup-tile-selected-edge: rgba(16,24,40,0.12);
+    -document-open-fill: -peppol-wash;
+    -directory-row-divider: transparent;
+    /* The selected Production or Test segment of the Directory results: a raised white face. */
+    -segment-selected-edge: transparent;
+    -segment-shadow: rgba(16, 24, 40, 0.16);
+    /* The "Copied" note at the foot of the lookup panel, on the tooltip's dark fill. */
+    -copied-note-check: #86efac;
+    -copied-note-value: #cbd5e1;
+    /* XML palette: the element name leads, its namespace prefix steps back, attribute names and
+       values have their own hues (teal is not a status hue, so XML never reads as an error). */
+    -xml-caret: -app-accent;
+    -xml-tag: #0f5ea8;
+    /* 4.95:1 on white: every UBL and CII element name starts with its prefix. */
+    -xml-prefix: #4f7399;
+    -xml-string: #0f766e;
+    -xml-attribute: #7c3aad;
+    /* 4.86:1: brackets and '=' step back from the tag colour without dropping below text contrast. */
+    -xml-punctuation: #677284;
+    /* 5.4:1 on white; italic and lighter than tags keep comments quieter. */
+    -xml-comment: #5f6b7a;
+    -xml-processing: #677284;
+    -xml-cdata: #a15c00;
+    /* Signal Amber marks the one primary command of the screen (Open invoice, then
+       Validate): dark amber ink at 8.5:1 on the fill, 7.2:1 on hover, 5.6:1 pressed. */
+    -amber-action: -app-amber;
+    -amber-action-hover: -app-amber-hover;
+    -amber-action-armed: #f79009;
+    -amber-action-ink: -app-amber-ink;
+    /* The Validate split button: a pale amber face with a soft amber edge, so the one primary command
+       is easy to find without a block of saturated colour. Dark ink 13:1 on the face; the check mark
+       4.9:1. */
+    -validate-fill: #fff4d6;
+    -validate-hover: #ffeab0;
+    -validate-armed: #fedf89;
+    -validate-edge: #fedf89;
+    -validate-glyph: #b54708;
+    /* The top bar's menu labels: the logo's own gold, 4.2:1 on the logo's blue (the owner's choice). */
+    -bar-menu-text: #f6c44d;
+    /* The finding card over the XML: a cool grey, a step deeper than the white editor (1.2:1 against it, with
+       the firm edge and the shadow doing the rest); the text on it stays above 12:1. */
+    -finding-card-fill: #e8edf5;
+    /* The top bar in the logo's blue. Its fields and open-menu washes are navy, not white, so the text on them
+       gains contrast; the borders are translucent here and solid in high contrast. */
+    -bar-surface: #2f5d8a;
+    -bar-border: rgba(255, 255, 255, 0.28);
+    -bar-text: #f8fbff;
+    -bar-muted: #dbe8f5;
+    -bar-disabled-text: #a9c3dc;
+    -bar-field: rgba(0, 35, 73, 0.32);
+    -bar-hover: rgba(255, 255, 255, 0.14);
+    /* The wash under a hovered or open menu: darker than the bar, so the gold label has 5:1 or more on it. */
+    -bar-menu-hover: rgba(0, 35, 73, 0.28);
+    -bar-armed: rgba(0, 35, 73, 0.45);
+    -bar-focus-ring: #9bd0ff;
+    /* The lookup field's border while the lookup page is open. */
+    -bar-field-active: #9bd0ff;
+    /* The top bar's search field: a thin edge in the menu labels' gold while it
+       has focus, a softer one under the pointer. */
+    -bar-field-focus: #f6c44d;
+    -bar-field-hover-edge: rgba(246, 196, 77, 0.55);
+    /* Gutter markers of the XML editor (from the last Validate run only) and their out-of-date state. */
+    -gutter-error: -app-error;
+    -gutter-warning: -app-warning-icon;
+    -gutter-stale: #98a2b3;
+
+    -peppol-count-bg: rgba(43, 51, 64, 0.08);
+    -app-shadow-card: rgba(16, 24, 40, 0.22);
+    -app-shadow-page: rgba(16, 24, 40, 0.028);
+    -app-shadow-overlay: rgba(16, 24, 40, 0.32);
+    -app-shadow-busy: rgba(16, 24, 40, 0.12);
+    -app-shadow-menu: rgba(16, 24, 40, 0.14);
+    -app-card-scrim: rgba(247, 248, 250, 0.72);
+    -app-error-line: rgba(217, 45, 32, 0.10);
+    -app-warning-line: rgba(234, 179, 8, 0.16);
+    -fx-font-family: "Segoe UI", "System", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: -app-text;
+}
+
+.app-root,
+.app-shell {
+    -fx-background-color: -app-canvas;
+}
+
+.button {
+    -fx-alignment: center;
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-control-edge;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-font-weight: 600;
+    -fx-padding: 5px 9px;
+    -fx-text-fill: -app-text;
+    -fx-cursor: hand;
+}
+
+/* Pointing at a control changes its fill or its ink and never draws a box around it: an edge set here would
+   also appear around every button that has none. HoverOutlineTest checks each style class in each theme. */
+.button:hover {
+    -fx-background-color: -app-button-hover;
+}
+
+.button:armed {
+    -fx-background-color: -app-button-armed;
+}
+
+.button:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -app-disabled-bg;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-disabled-text;
+    -fx-cursor: default;
+}
+
+/* Toolbar actions beside a filled primary action: no fill and no outline at
+   rest, a wash on hover. A row of outlined boxes made the toolbars heavier
+   than the document under them. */
+.quiet-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -app-quiet-edge;
+}
+
+.quiet-button:hover {
+    -fx-background-color: -app-hover-bg;
+    -fx-border-color: -app-quiet-edge;
+}
+
+.quiet-button:armed {
+    -fx-background-color: -app-button-armed;
+}
+
+.quiet-button:disabled {
+    -fx-background-color: transparent;
+    -fx-border-color: -app-quiet-edge;
+    -fx-text-fill: -app-disabled-text;
+}
+
+/* Page and zoom buttons: an 18px icon in a box as tall as a text button. */
+.toolbar-icon-button {
+    -fx-padding: 4px 7px;
+}
+
+.toolbar-icon {
+    -fx-fill: -app-text;
+}
+
+.toolbar-icon-button:disabled .toolbar-icon {
+    -fx-fill: -app-disabled-text;
+}
+
+.text-field,
+.combo-box {
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-control-edge;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-prompt-text-fill: -app-text-placeholder;
+}
+
+.text-field {
+    -fx-padding: 5px 8px;
+}
+
+.hyperlink {
+    -fx-padding: 0;
+    -fx-text-fill: -app-link;
+}
+
+.hyperlink:hover,
+.hyperlink:visited {
+    -fx-text-fill: -app-link-hover;
+}
+
+/* A link reached with Tab is ringed like a button; a click leaves no ring. */
+.hyperlink:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-style: solid;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 4px;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -app-text;
+}
+
+.tooltip {
+    -fx-background-color: -app-tooltip-bg;
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 9px;
+    -fx-text-fill: -app-tooltip-ink;
+}
+
+.progress-indicator {
+    -fx-progress-color: -app-accent;
+}
+
+/* The spinner follows the interface zoom. */
+.busy-indicator {
+    -fx-max-width: 4em;
+    -fx-max-height: 4em;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2px;
+}
+
+/* A scrollbar shows while the pointer is over its area or focus is inside it, so a window at rest
+   carries no vertical lines. Its space stays reserved, so nothing moves when it appears. */
+.scroll-pane > .scroll-bar,
+.virtualized-scroll-pane > .scroll-bar,
+.list-view .scroll-bar,
+.table-view .scroll-bar {
+    -fx-opacity: 0;
+}
+
+.scroll-pane:hover > .scroll-bar,
+.scroll-pane:focus-within > .scroll-bar,
+.virtualized-scroll-pane:hover > .scroll-bar,
+.virtualized-scroll-pane:focus-within > .scroll-bar,
+.list-view:hover .scroll-bar,
+.list-view:focus-within .scroll-bar,
+.table-view:hover .scroll-bar,
+.table-view:focus-within .scroll-bar {
+    -fx-opacity: 1;
+}
+
+/* A pane that always keeps its vertical bar's room shows no bar while its content fits. */
+.scroll-pane:no-overflow > .scroll-bar:vertical {
+    -fx-opacity: 0;
+}
+
+/* The thumb is drawn half as wide as before 2.2.2. Only its drawing is thin: the whole width of the bar
+   still catches the mouse. */
+.scroll-bar .thumb {
+    -fx-background-color: -app-scroll-thumb;
+    -fx-background-insets: 4.8px;
+    -fx-background-radius: 999px;
+}
+
+.scroll-bar .thumb:hover,
+.scroll-bar .thumb:pressed {
+    -fx-background-color: -app-scroll-thumb-hover;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 2px;
+}
+
+/* The arrows are not drawn: the thumb and the track are the whole scrollbar.
+   They keep their size, because it is what gives the bar its thickness. */
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+}
+
+/* Saved or Unsaved in the document row: plain text, no badge; Unsaved is the one to notice. */
+.document-state {
+    -fx-max-width: 9em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.document-unsaved {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-warning;
+}
+
+/* The tab strip is 44px tall at 100% and sits on Bench with no fill of its own;
+   its first label is 16px from the window edge (6px strip padding + 10px tab
+   padding), the same gutter as the top bar, the tab content and the status bar. */
+.workbench-tabs {
+    -fx-background-color: -app-canvas;
+    -fx-tab-min-height: 3.667em;
+    -fx-tab-max-height: 3.667em;
+}
+
+/* No bottom padding: the selected tab's underline lies on the strip's hairline. */
+.workbench-tabs > .tab-header-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0 27em 0 6px;
+}
+
+.workbench-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: -app-canvas;
+    -fx-border-color: transparent transparent -app-border-strong transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+/* The hover wash is a rounded pill kept clear of the strip's top edge
+   and of the underline space at the bottom. */
+.workbench-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 7px 2px 5px 2px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 0;
+    -fx-padding: 0 10px;
+    -fx-cursor: hand;
+}
+
+.workbench-tabs > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: -app-hover-bg;
+}
+
+.workbench-tabs > .tab-header-area > .headers-region > .tab:selected {
+    /* The selected tab has no wash; its one signal is a 3px -app-accent
+       underline as wide as the label, lying on the strip's hairline. The accent
+       layer shows only below the surface layer, which stops 3px short of the
+       bottom; stacked backgrounds never change the measured size of the tab. */
+    -fx-background-color: -app-accent, -app-canvas;
+    -fx-background-insets: 0 10px 0 10px, 0 0 3px 0;
+    -fx-background-radius: 0, 0;
+}
+
+/* Keyboard focus is a 2px -app-focus ring around the label drawn with stacked
+   backgrounds, so it never changes the measured size of a tab, and it ends 2px
+   above the underline. A tab header is never the focus owner (the TabPane is),
+   so the ring follows the pane's :focus-ring onto the selected tab; arrow keys
+   move the selection with it. */
+.workbench-tabs:focus-ring > .tab-header-area > .headers-region > .tab:selected {
+    -fx-border-width: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-background-color: -app-accent, -app-canvas, -app-focus, -app-canvas;
+    -fx-background-insets: 0 10px 0 10px, 0 0 3px 0, 7px 1px 5px 1px, 9px 3px 7px 3px;
+    -fx-background-radius: 0, 0, 7px, 5px;
+}
+
+.workbench-tabs:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator,
+.workbench-tabs > .tab-header-area > .headers-region > .tab:focused .focus-indicator {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.workbench-tabs > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-font-size: 1em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.workbench-tabs > .tab-header-area > .headers-region > .tab:hover .tab-label {
+    -fx-text-fill: -app-text;
+}
+
+.workbench-tabs > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: -app-accent-ink;
+}
+
+.workbench-tabs > .tab-header-area > .headers-region > .tab:disabled {
+    -fx-opacity: 1;
+    -fx-cursor: default;
+}
+
+.workbench-tabs > .tab-header-area > .headers-region > .tab:disabled .tab-label {
+    -fx-text-fill: -app-disabled-text;
+}
+
+.workbench-tabs > .tab-content-area {
+    -fx-background-color: -app-canvas;
+}
+
+.content-pane {
+    -fx-background-color: -app-canvas;
+}
+
+.toolbar-status {
+    -fx-font-weight: normal;
+    -fx-padding: 0 0 0 4px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* The XML editor's text size, between its minus and plus buttons. The width
+   is fixed so the buttons do not move between 90% and 100%. */
+.xml-zoom-status {
+    -fx-alignment: center;
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+    -fx-min-width: 3.4em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* The File, Tools and About menus, the profile chip, the Saved/Unsaved state and the lookup field, on navy. */
+.top-bar {
+    -fx-background-color: -bar-surface;
+}
+
+/* The combined title bar keeps one height in every window state and theme: 36px at 100 % (3em of the
+   12px base), close to VS Code's 35px title bar with its search and between Windows' 32px standard and
+   48px search-box bars, and a whole number of device pixels at 125, 150 and 175 % display scaling. The
+   26px search field leaves 5px above and below it. */
+.window-header {
+    -fx-min-height: 3em;
+    -fx-pref-height: 3em;
+    -fx-max-height: 3em;
+}
+
+/* Plain text menus, VS Code style: no icon, no border, a light wash on hover or while open. */
+.top-bar-menu-bar {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.top-bar-menu-bar .menu {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+    -fx-padding: 0.25em 8px;
+    -fx-cursor: hand;
+}
+
+/* A mid amber, a little lighter than the logo's: 6.6:1 on the top of the navy bar and 8.0:1 at the bottom. */
+.top-bar-menu-bar .menu .label {
+    /* 13px: at the body's 12px the menus looked small, at 14px too large. */
+    -fx-font-size: 1.083em;
+    -fx-text-fill: -bar-menu-text;
+}
+
+/* JavaFX draws Segoe UI thinner than Chromium does, so the same 13px looked lighter than in VS Code. A hair of
+   the menu's own ink around the letters makes up for it; Semibold was too much. Only the labels on the bar. */
+.top-bar-menu-bar > .container > .menu > .label > .text {
+    -fx-stroke: -bar-menu-text;
+    -fx-stroke-width: 0.15px;
+}
+
+.top-bar-menu-bar .menu:hover,
+.top-bar-menu-bar .menu:focused,
+.top-bar-menu-bar .menu:showing {
+    -fx-background-color: -bar-menu-hover;
+}
+
+/* From the keyboard (Alt, F10, arrows) the menu bar marks its current menu as hovered, so the wash
+   alone (about 1.3:1) was all that showed where the user was. In keyboard modality that menu also
+   gets the bar's focus ring, drawn outside the menu's box so the label does not move. Moving the
+   mouse ends that modality (FocusRing), so a menu that is only pointed at has no ring. */
+.root:keyboard-modality .top-bar-menu-bar .menu:hover,
+.root:keyboard-modality .top-bar-menu-bar .menu:showing {
+    -fx-border-color: -bar-focus-ring;
+    -fx-border-width: 2px;
+    -fx-border-insets: -2px;
+    -fx-border-radius: 6px;
+}
+
+.top-bar-lookup {
+    /* 300px at 100%, and no narrower than 130px before it collapses to the magnifier. */
+    -fx-pref-width: 25em;
+    -fx-min-width: 11em;
+    -fx-max-width: 28em;
+}
+
+.top-bar-lookup-field {
+    -fx-background-color: -bar-field;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: -bar-border;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-min-height: 2.167em;
+    -fx-padding: 0.3em 0.8em 0.3em 2.4em;
+    -fx-text-fill: -bar-text;
+    -fx-prompt-text-fill: -bar-muted;
+    -fx-highlight-fill: -bar-field-active;
+    -fx-highlight-text-fill: -app-amber-ink;
+}
+
+.top-bar .top-bar-lookup-field:hover {
+    -fx-border-color: -bar-field-hover-edge;
+}
+
+.top-bar .top-bar-lookup-field:focused {
+    -fx-border-color: -bar-field-focus;
+    -fx-border-width: 1px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 6px;
+}
+
+.top-bar-lookup-glyph {
+    -fx-fill: -bar-muted;
+}
+
+.top-bar-lookup-button {
+    -fx-background-color: -bar-field;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: -bar-border;
+    -fx-border-radius: 6px;
+    -fx-min-height: 2.167em;
+    -fx-padding: 3px 9px;
+    -fx-cursor: hand;
+}
+
+.top-bar-lookup-button:hover {
+    -fx-background-color: -bar-hover;
+}
+
+.top-bar-lookup-button:armed {
+    -fx-background-color: -bar-armed;
+}
+
+.top-bar-lookup-button:focus-ring {
+    -fx-border-color: -bar-focus-ring;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 7px;
+}
+
+/* The theme button beside the window buttons: the sun, moon or tree in the menus' ink, with their wash. */
+.menu-button.top-bar-theme-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-min-height: 2.167em;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.menu-button.top-bar-theme-button > .label {
+    -fx-padding: 0 0.667em;
+}
+
+.menu-button.top-bar-theme-button > .arrow-button,
+.menu-button.top-bar-theme-button > .arrow-button > .arrow {
+    -fx-padding: 0;
+    -fx-shape: null;
+    -fx-background-color: transparent;
+}
+
+.top-bar-theme-glyph {
+    -fx-fill: -bar-menu-text;
+}
+
+.menu-button.top-bar-theme-button:hover,
+.menu-button.top-bar-theme-button:showing {
+    -fx-background-color: -bar-menu-hover;
+}
+
+.menu-button.top-bar-theme-button:focus-ring {
+    -fx-border-color: -bar-focus-ring;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 7px;
+}
+
+.menu-button.top-bar-theme-button:disabled {
+    -fx-opacity: 1;
+    -fx-cursor: default;
+}
+
+.menu-button.top-bar-theme-button:disabled .top-bar-theme-glyph {
+    -fx-fill: -bar-disabled-text;
+}
+
+.context-menu .menu-item .rule-set-description,
+.context-menu .menu-item:focused .rule-set-description,
+.context-menu .menu-item:hover .rule-set-description {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.work-area,
+.invoice-view {
+    -fx-background-color: -app-canvas;
+}
+
+/* The lookup panel beside the invoice: 400px at 100% at the least, and the
+   invoice keeps 280px. A Firm Hairline edge separates the two. */
+/* The header and scrolling results share the panel fill. Cards inside keep their own surfaces. */
+.lookup-page {
+    -lookup-panel-fill: -app-surface;
+    -fx-background-color: -lookup-panel-fill;
+    -fx-background-radius: 16px;
+    -fx-min-width: 28.333em;
+}
+
+.lookup-column {
+    -fx-background-color: -app-canvas;
+}
+
+/* The whole 8px gutter between the invoice and the lookup card is the divider. Like the Validation drawer's,
+   it draws nothing: the resize pointer says that it can be dragged. */
+.work-area-split > .split-pane-divider {
+    -fx-background-color: -app-canvas;
+    -fx-background-insets: 0;
+    -fx-padding: 0 4px;
+}
+
+.work-area-split > .split-pane-divider > .horizontal-grabber {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.work-area-split {
+    /* Let the width listener move lookup into Document before the three column minima cause overflow. */
+    -fx-min-width: 0;
+    -fx-background-color: -app-canvas;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.lookup-page .lookup-page-field:invalid,
+.lookup-page .lookup-page-field:invalid:focused {
+    -fx-background-color: -app-error-border, -app-surface;
+    -fx-background-insets: 0, 2px;
+    -fx-border-color: transparent;
+}
+
+.lookup-close-glyph {
+    -fx-fill: -peppol-ink;
+}
+
+/* The identifier field leaves room at its end for the privacy shield laid over it. */
+/* The field is a tonal pill; it turns white while focused, with a thin focus edge. */
+.lookup-page .lookup-page-field {
+    -fx-background-color: -peppol-tonal;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: -lookup-chip-edge;
+    -fx-border-insets: 0;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-padding: 6px 34px 6px 14px;
+}
+
+.lookup-page .lookup-page-field:focused {
+    -fx-background-color: -app-focus, -app-surface;
+    -fx-background-insets: 0, 1px;
+    -fx-background-radius: 999px;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-border-insets: 0;
+}
+
+.lookup-page .peppol-action {
+    -fx-background-radius: 999px;
+    -fx-border-radius: 999px;
+}
+
+.lookup-page .peppol-action:focus-ring {
+    -fx-border-radius: 999px, 999px;
+}
+
+/* The privacy shield: a 22px round icon button at the end of the field; its tooltip says what a lookup sends. */
+.lookup-privacy-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-min-width: 1.833em;
+    -fx-pref-width: 1.833em;
+    -fx-max-width: 1.833em;
+    -fx-min-height: 1.833em;
+    -fx-pref-height: 1.833em;
+    -fx-max-height: 1.833em;
+    -fx-cursor: hand;
+}
+
+.lookup-privacy-glyph {
+    -fx-fill: -app-text-secondary;
+}
+
+.lookup-privacy-button:hover,
+.lookup-privacy-button:focused,
+.lookup-privacy-button:armed {
+    -fx-background-color: -peppol-tonal-hover;
+}
+
+.lookup-privacy-button:hover .lookup-privacy-glyph,
+.lookup-privacy-button:focused .lookup-privacy-glyph,
+.lookup-privacy-button:armed .lookup-privacy-glyph {
+    -fx-fill: -peppol-ink;
+}
+
+.lookup-privacy-button:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-radius: 999px;
+}
+
+.lookup-privacy-tooltip {
+    -fx-wrap-text: true;
+    -fx-max-width: 25em;
+}
+
+/* Close on the lookup panel is the X alone: a 28px round button, no edge, a soft round fill under the pointer. */
+.lookup-close-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-min-width: 2.333em;
+    -fx-pref-width: 2.333em;
+    -fx-max-width: 2.333em;
+    -fx-min-height: 2.333em;
+    -fx-pref-height: 2.333em;
+    -fx-max-height: 2.333em;
+}
+
+.lookup-close-button .lookup-close-glyph {
+    -fx-fill: -app-text-value;
+}
+
+.lookup-close-button:hover,
+.lookup-close-button:armed {
+    -fx-background-color: -peppol-tonal-hover;
+}
+
+.lookup-close-button:hover .lookup-close-glyph,
+.lookup-close-button:armed .lookup-close-glyph {
+    -fx-fill: -peppol-ink;
+}
+
+.lookup-close-button:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-radius: 999px;
+}
+
+.lookup-page .utility-scroll,
+.lookup-page .utility-scroll > .viewport,
+.lookup-page .utility-canvas {
+    -fx-background-color: -lookup-panel-fill;
+}
+
+/* Production and Test are tonal tiles with 12px corners; the selected one is white with a graphite ring. */
+.lookup-page .peppol-environment-card {
+    -fx-background-color: -peppol-tonal;
+    -fx-background-radius: 12px;
+    -fx-border-color: -peppol-tile-edge;
+    -fx-border-radius: 12px;
+}
+
+.lookup-page .peppol-environment-card:hover {
+    -fx-background-color: -peppol-tonal-hover;
+}
+
+/* The selected tile is a raised white face with a hairline, like the Directory's segmented control;
+   the radio's dot says which one. High Contrast widens the edge in its own sheet. */
+.lookup-page .peppol-environment-card:selected {
+    -fx-background-color: -peppol-tile-selected;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12px;
+    -fx-border-color: -lookup-tile-selected-edge;
+    -fx-effect: dropshadow(gaussian, -segment-shadow, 3, 0, 0, 1);
+}
+
+.lookup-result-checked {
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* In the lookup panel the results sit 12px from its edges, and the detail card holds its rows
+   edge to edge: each row and sheet keeps its own 14px padding, so the text is not indented twice. */
+.lookup-page .utility-content {
+    -fx-padding: 10px 14px 14px 14px;
+}
+
+.lookup-page .peppol-detail-surface {
+    -fx-padding: 2px 0 4px 0;
+}
+
+.lookup-page-title {
+    -fx-font-size: 1.25em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -peppol-ink;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 4px;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 8px;
+    -fx-text-fill: -app-text;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: -app-accent-soft;
+    -fx-text-fill: -app-accent-ink;
+}
+
+.combo-box-popup .list-cell:filled:focused,
+.combo-box-popup .list-cell:filled:selected,
+.combo-box-popup .list-cell:filled:selected:hover {
+    -fx-background-color: -app-accent;
+    -fx-text-fill: -app-on-accent;
+}
+
+/* Keyboard focus is a crisp 2px ring hugging the control's edge. The stroke
+   sits 1px outside the box (-1px insets), so the control's insets stay at the
+   1px of its resting border and nothing moves. Rings use :focus-ring, which
+   FocusRing sets only while the user works from the keyboard, so a mouse
+   click leaves no ring; text fields keep :focused to show where typing goes.
+   No focus state uses a drop shadow: a JavaFX effect shadows the whole node,
+   text and icon included, and blurs them through a translucent fill. */
+.button:focus-ring,
+.combo-box:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 7px;
+}
+
+/* What a click or the pointer highlights is never outlined thicker than 1px (HoverOutlineTest). */
+.text-field:focused {
+    -fx-border-color: -app-focus;
+}
+
+.primary-action {
+    -fx-background-color: -app-accent;
+    -fx-border-color: -app-accent;
+    -fx-text-fill: -app-on-accent;
+    -fx-font-weight: 600;
+}
+
+.primary-action:hover {
+    -fx-background-color: -app-accent-hover;
+    -fx-border-color: -app-accent-hover;
+}
+
+.primary-action:armed {
+    -fx-background-color: derive(-app-accent-hover, -8%);
+    -fx-border-color: derive(-app-accent-hover, -8%);
+}
+
+/* The Peppol-filled action: Look up in the lookup panel and the check button in Overview.
+   Graphite fill, white text, and the same shape and focus rules as primary-action. */
+.peppol-action {
+    -fx-background-color: -peppol-accent;
+    -fx-border-color: -peppol-accent;
+    -fx-text-fill: -app-on-accent;
+    -fx-font-weight: 600;
+}
+
+.peppol-action:hover {
+    -fx-background-color: derive(-peppol-accent, 14%);
+    -fx-border-color: derive(-peppol-accent, 14%);
+}
+
+.peppol-action:armed {
+    -fx-background-color: derive(-peppol-accent, -20%);
+    -fx-border-color: derive(-peppol-accent, -20%);
+}
+
+.peppol-action:disabled {
+    -fx-background-color: -app-disabled-bg;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.lookup-button-glyph {
+    -fx-fill: -app-on-accent;
+}
+
+.peppol-action:disabled .lookup-button-glyph {
+    -fx-fill: -app-disabled-text;
+}
+
+/* A white hairline inside the fill, then the focus ring just outside it. */
+.primary-action:focus-ring,
+.peppol-action:focus-ring,
+.tab-empty-state-button:focus-ring {
+    -fx-border-color: -app-on-accent, -app-focus;
+    -fx-border-width: 1px, 2px;
+    -fx-border-insets: 0, -2px;
+    -fx-border-radius: 6px, 8px;
+}
+
+.primary-action:disabled {
+    -fx-background-color: -app-disabled-bg;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.summary-canvas,
+.validation-scroll,
+.validation-scroll > .viewport {
+    -fx-background-color: -app-canvas;
+}
+
+.validation-scroll {
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+}
+
+/* Invoice tab: two cards on the canvas. The Overview is a fixed 350px that scrolls on its own;
+   the Document card takes the rest. Both are a surface with a hairline and an 8px radius. */
+.invoice-card {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 16px;
+    -fx-border-color: -app-faint-edge;
+    -fx-border-radius: 16px;
+}
+
+/* Round 15: the Overview has no card; it sits on the ground like a calendar's sidebar (its edge is drawn
+   in High Contrast only). */
+.invoice-card.overview-card {
+    -fx-background-color: transparent;
+}
+
+/* The covers that round the Document card (DesktopUi.coverCorners). */
+.sheet-corner {
+    -fx-fill: -app-sheet-ground;
+}
+
+/* Round 15b: the outline of the white sheets, drawn in front of their content (DesktopUi.sheetEdge). */
+.sheet-edge {
+    -fx-border-color: -app-sheet-edge;
+    -fx-border-width: 1px;
+    -fx-border-radius: 16px;
+}
+
+.invoice-card-header {
+    -fx-padding: 12px 14px 8px 14px;
+}
+
+.invoice-card-title {
+    -fx-font-size: 1.25em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+.overview-scroll,
+.overview-scroll > .viewport,
+.overview-sheet {
+    -fx-background-color: transparent;
+}
+
+.overview-scroll {
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.overview-sheet {
+    -fx-padding: 0 8px 8px 8px;
+}
+
+/* A section is set off by space, not a rule (a hairline above it in High Contrast), except the first.
+   The 1px border is always there (transparent when it is not drawn), so marking a party never moves
+   its rows. */
+.overview-section {
+    -fx-padding: 8px 6px 8px 6px;
+    -fx-border-color: -app-faint-edge transparent transparent transparent;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+}
+
+.overview-section-first {
+    -fx-border-color: transparent;
+}
+
+/* The party whose participant the lookup panel is showing: a faint tonal box, no ring. */
+.overview-party-section:lookup-active {
+    -fx-background-color: -overview-active-fill;
+    -fx-border-color: -overview-active-edge;
+}
+
+.overview-section-title {
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+/* Icons are one family: quiet slate, and a Peppol graphite only inside the Peppol lookup. */
+.overview-section-icon {
+    -fx-fill: -app-text-secondary;
+}
+
+.overview-label {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.overview-label-cell {
+    -fx-min-width: 7.5em;
+    -fx-pref-width: 7.5em;
+    -fx-max-width: 7.5em;
+}
+
+/* A Seller or Buyer title may give up the label column's spare width when the Overview is at its narrowest
+   (a laptop at 150%), so the header with its Peppol lookup button never pushes the section past the
+   card's edge, where its ring was cut off. */
+.overview-section-header > .overview-label-cell {
+    -fx-min-width: -1;
+}
+
+.overview-value {
+    -fx-text-fill: -app-text;
+}
+
+.overview-strong,
+.overview-strong .content {
+    -fx-font-weight: 700;
+}
+
+.overview-mono,
+.overview-mono .content {
+    -fx-font-family: "Consolas", "Cascadia Mono", monospace;
+    -fx-font-size: 0.917em;
+}
+
+/* "⋯" (More document actions) at the end of the rendering's toolbar: the glyph alone, no arrow. */
+.menu-button.document-more {
+    -fx-padding: 0 0.583em;
+}
+.menu-button.document-more:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 7px;
+}
+.document-more-glyph {
+    -fx-fill: -app-text-secondary;
+}
+.menu-button.document-more:hover .document-more-glyph,
+.menu-button.document-more:showing .document-more-glyph {
+    -fx-fill: -app-text;
+}
+.menu-button.document-more > .arrow-button,
+.menu-button.document-more > .arrow-button > .arrow {
+    -fx-padding: 0;
+    -fx-shape: null;
+    -fx-background-color: transparent;
+}
+.overview-party-lookup {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-padding: 0.167em 0.667em 0.167em 6px;
+    -fx-font-size: 0.917em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-link;
+    -fx-graphic-text-gap: 6px;
+}
+
+.overview-party-lookup .peppol-lookup-glyph {
+    -fx-fill: -app-link;
+}
+
+/* The wash and the (absent) edge are the button's own box in every state; the generic button's hover
+   edge is switched off so no outline appears around it. */
+.overview-party-lookup:hover,
+.overview-party-lookup:armed {
+    -fx-background-color: -app-accent-soft;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-link-hover;
+}
+
+.overview-party-lookup:hover .peppol-lookup-glyph,
+.overview-party-lookup:armed .peppol-lookup-glyph,
+.overview-party-lookup:lookup-active .peppol-lookup-glyph {
+    -fx-fill: -app-link-hover;
+}
+
+/* The open lookup's button: a deeper tone on the tonal section. */
+.overview-party-lookup:lookup-active {
+    -fx-background-color: -overview-active-link-fill;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-link-hover;
+}
+
+.overview-party-lookup:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+}
+
+.overview-party-lookup:disabled {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-opacity: 1;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.overview-party-lookup:disabled .peppol-lookup-glyph {
+    -fx-fill: -app-disabled-text;
+}
+
+/* The lookup panel in the Document card's place: the same card outline, in the Peppol edge. */
+.lookup-page.lookup-in-card {
+    -fx-border-color: -app-faint-edge;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+}
+
+/* Production and Test are two equal one-line cards: the radio and the environment, then
+   the registration mark with its short state in muted text. In a narrow card the text
+   gives way and the mark stands alone. The radio keeps the focus and the accessible text;
+   the card is the click target. */
+.peppol-environment-selector {
+    -fx-hgap: 8px;
+}
+
+.peppol-environment-card {
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7px;
+    -fx-border-color: -app-faint-edge;
+    -fx-border-radius: 7px;
+    -fx-border-width: 1px;
+    -fx-padding: 7px 9px;
+    -fx-spacing: 4px;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.peppol-environment-card:hover {
+    -fx-background-color: -peppol-hover;
+}
+
+.peppol-environment-card:selected {
+    -fx-background-color: -peppol-wash;
+    -fx-border-color: -app-border-hover;
+}
+
+.peppol-environment-card:focus-ring {
+    -fx-border-color: -peppol-accent;
+    -fx-border-width: 2px;
+    -fx-padding: 6px 8px;
+    -fx-effect: dropshadow(gaussian, -peppol-border, 0, 4, 0, 0);
+}
+
+.peppol-environment-card .peppol-environment-option {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-alignment: center-left;
+    -fx-font-size: 1em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -peppol-ink;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* The radio and its dot are em (14px and 5px at 100%), so they follow the zoom
+   with the option text. */
+.peppol-environment-option .radio {
+    -fx-min-width: 1.167em;
+    -fx-pref-width: 1.167em;
+    -fx-max-width: 1.167em;
+    -fx-min-height: 1.167em;
+    -fx-pref-height: 1.167em;
+    -fx-max-height: 1.167em;
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: -app-control-edge;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-padding: 0;
+}
+
+.peppol-environment-option:selected .radio {
+    -fx-border-color: -peppol-accent;
+}
+
+.peppol-environment-option:selected .radio .dot {
+    -fx-min-width: 0.417em;
+    -fx-pref-width: 0.417em;
+    -fx-max-width: 0.417em;
+    -fx-min-height: 0.417em;
+    -fx-pref-height: 0.417em;
+    -fx-max-height: 0.417em;
+    -fx-background-color: -peppol-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-padding: 0;
+}
+
+.peppol-environment-state {
+    -fx-alignment: center-left;
+    -fx-spacing: 5px;
+}
+
+/* The state text is always muted: the mark beside it carries the state, in a shape of its
+   own, so neither the tint nor the text is the only cue. */
+.peppol-environment-state-text {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.peppol-environment-loading .progress-indicator {
+    -fx-progress-color: -peppol-accent;
+    -fx-padding: 0;
+    /* 12px at 100% inside the 0.917em state row. */
+    -fx-min-width: 1.091em;
+    -fx-pref-width: 1.091em;
+    -fx-max-width: 1.091em;
+    -fx-min-height: 1.091em;
+    -fx-pref-height: 1.091em;
+    -fx-max-height: 1.091em;
+}
+
+.peppol-environment-loading .progress-indicator .percentage {
+    -fx-fill: transparent;
+}
+
+/* The detail tabs are underlined tabs with round count badges: a 2px graphite bar
+   under the tab that is showing and no rule under the row, so two lines never
+   sit one above the other. A selection is the bar and the ink, with no fill. */
+.peppol-detail-tabs {
+    -fx-padding: 0 2px 0 2px;
+}
+
+.peppol-detail-tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-radius: 0;
+    -fx-border-width: 0 0 2px 0;
+    -fx-padding: 0;
+    -fx-min-height: 2.833em;
+    -fx-pref-height: 2.833em;
+    -fx-max-height: 2.833em;
+    -fx-font-size: 1em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-secondary;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: hand;
+}
+
+.peppol-detail-tab:hover {
+    -fx-text-fill: -peppol-ink;
+}
+
+.peppol-detail-tab:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.peppol-detail-tab:selected,
+.peppol-detail-tab:selected:hover {
+    -fx-border-color: transparent transparent -app-accent-underline transparent;
+    -fx-border-width: 0 0 2px 0;
+    -fx-border-radius: 0;
+    -fx-text-fill: -peppol-ink;
+}
+
+.peppol-detail-tab:selected:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+}
+
+.peppol-detail-tab-count {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: 600;
+    -fx-min-width: 1.35em;
+    -fx-min-height: 1.5em;
+    -fx-pref-height: 1.5em;
+    -fx-max-height: 1.5em;
+    -fx-padding: 0 4px 0 4px;
+    -fx-alignment: center;
+    -fx-background-color: -peppol-count-bg;
+    -fx-background-radius: 0.75em;
+    /* The same quiet badge on the selected tab and the others: the tab's underline marks the selection. */
+    -fx-text-fill: -peppol-ink;
+}
+
+.peppol-detail-content {
+    -fx-padding: 2px 0 0 0;
+}
+
+.validation-pane {
+    -fx-background-color: -app-tool-surface;
+}
+
+.validation-pane .split-pane-divider {
+    -fx-background-color: -app-border;
+    -fx-padding: 0 0.5px;
+}
+
+/* White belongs to the invoice (the XML editor, the PDF page); the tools around it, the findings
+   table and the finding card, sit on the Tool surface so they never blend into it. */
+.validation-results {
+    -fx-background-color: -app-tool-surface;
+}
+
+/* A report that no longer matches the XML or profile stays readable but
+   neutral: no verdict colour, secondary text, and a subtle surface. */
+.validation-stale {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.validation-results.validation-stale {
+    -fx-background-color: -app-tool-surface;
+}
+
+/* The findings: a table with one 24px line per finding, a header line over it and, with several
+   validation sets, a header line per set. One hairline under the header is the only rule: no line per
+   finding, no bands, no striped empty rows. */
+.validation-list,
+.validation-list:focused {
+    -fx-background-color: -app-tool-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.validation-list .list-cell {
+    -fx-background-color: -app-tool-surface;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.validation-list .list-cell:empty {
+    -fx-background-color: -app-tool-surface;
+    -fx-border-color: transparent;
+}
+
+.validation-list .list-cell:filled:hover {
+    -fx-background-color: -app-tool-surface-deep;
+}
+
+/* A selected row always carries a 3px bar drawn as a stacked background, so
+   focus changes never shift the cells: -app-row-selected-edge while the list
+   is unfocused, -app-focus while it has keyboard focus. */
+.validation-list .list-cell:filled:selected {
+    -fx-background-color: -app-row-selected-edge, -app-finding-row-selected;
+    -fx-background-insets: 0, 0 0 0 3px;
+}
+
+.validation-list:focused .list-cell:filled:selected {
+    -fx-background-color: -app-focus, -app-finding-row-selected;
+    -fx-background-insets: 0, 0 0 0 3px;
+}
+
+.validation-results.validation-stale .validation-list .list-cell {
+    -fx-background-color: -app-tool-surface;
+}
+
+.validation-results.validation-stale .validation-list .list-cell:filled:hover {
+    -fx-background-color: -app-tool-surface-deep;
+}
+
+.validation-results.validation-stale .validation-list .list-cell:filled:selected {
+    -fx-background-color: -app-row-selected-edge, -app-finding-row-selected;
+    -fx-background-insets: 0, 0 0 0 3px;
+}
+
+.validation-results.validation-stale .validation-list:focused .list-cell:filled:selected {
+    -fx-background-color: -app-focus, -app-finding-row-selected;
+    -fx-background-insets: 0, 0 0 0 3px;
+}
+
+/* A set's header line: not a finding, never selected. */
+.validation-list .list-cell.finding-group-cell,
+.validation-list .list-cell.finding-group-cell:filled:hover,
+.validation-list .list-cell.finding-group-cell:filled:selected {
+    -fx-background-color: -app-tool-surface;
+    -fx-background-insets: 0;
+}
+
+.finding-group {
+    -fx-padding: 0 10px 0 10px;
+}
+
+.finding-group-label {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.finding-header-line {
+    -fx-background-color: -app-tool-surface;
+    -fx-border-color: transparent transparent -app-tool-border transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.finding-header {
+    -fx-padding: 0 8px;
+}
+
+.finding-header-label {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.finding-line {
+    -fx-padding: 0 8px;
+}
+
+.finding-line .finding-missing-tag {
+    -fx-padding: 0 4px;
+}
+
+.issue-rule {
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text;
+}
+
+.issue-line {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.issue-message {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.issue-element {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.list-cell:selected .issue-message {
+    -fx-text-fill: -app-text;
+}
+
+.issue-severity.severity-fatal .validation-severity-icon {
+    -fx-fill: -app-error;
+}
+
+.issue-severity.severity-warning .validation-severity-icon {
+    -fx-fill: -app-warning-icon;
+}
+
+.issue-severity.severity-info .validation-severity-icon {
+    -fx-fill: -app-info;
+}
+
+/* Out-of-date severity icons drop their colour instead of fading: the shape still says which. */
+.validation-results.validation-stale .issue-severity .validation-severity-icon {
+    -fx-fill: -app-text-secondary;
+}
+
+.validation-results.validation-stale .issue-rule,
+.validation-results.validation-stale .issue-message,
+.validation-results.validation-stale .list-cell:selected .issue-message {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.validation-empty-message {
+    -fx-max-width: 60em;
+    -fx-padding: 3px 8px;
+    -fx-text-alignment: center;
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* The finding card: under the finding's line in the XML editor, and in place under a table row for a
+   finding without a place in the XML. It sits on a light grey with a firmer grey edge, so it never
+   blends into the white editor; the icon, the code and the marked line say the severity. */
+.finding-card {
+    -fx-background-color: -app-finding-surface;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 10px 6px 10px;
+    -fx-spacing: 6px;
+    -fx-border-color: -app-finding-edge;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(gaussian, -app-shadow-card, 14, 0.1, 0, 4);
+    -fx-font-family: "Segoe UI", "System", "Arial", sans-serif;
+    -fx-font-size: 1em;
+}
+
+.finding-card.finding-card-row {
+    -fx-effect: null;
+    -fx-border-color: transparent;
+    -fx-background-radius: 0;
+    -fx-padding: 6px 12px 10px 44px;
+}
+
+/* One family and two sizes in the card: 1em for the header and the message, 0.917em for everything under
+   them; one weight change (the bold code) and two text colours (primary, secondary). */
+.finding-card .label {
+    -fx-font-family: "Segoe UI", "System", "Arial", sans-serif;
+}
+
+.finding-code {
+    -fx-font-weight: bold;
+    -fx-text-fill: -app-text;
+}
+
+.finding-set {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.finding-position {
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-size: 0.917em;
+}
+
+.finding-message {
+    -fx-font-size: 1em;
+    -fx-text-fill: -app-text;
+    -fx-line-spacing: 2px;
+}
+
+.finding-note {
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-style: italic;
+}
+
+.finding-label {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.finding-term {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text;
+}
+
+.finding-crumb {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.finding-guidance {
+    -fx-text-fill: -app-text;
+}
+
+/* "Missing" for a warning: in the warning's yellow, not the error red. */
+.finding-missing-tag.finding-missing-warning {
+    -fx-text-fill: -state-badge-warning;
+    -fx-border-color: -state-badge-warning;
+}
+
+/* The card is tinted by severity: light red for an error, light yellow for a warning. */
+/* The card over the XML is white with a firm grey edge, a 4px bar in the severity colour on its left and a
+   deeper shadow, so it stands out from the white editor without a whole card of red or yellow. The row
+   variant under a table row stays flat grey. */
+/* Round 15: 12px corners, no edge (drawn in Dark and High Contrast) and a softer, wider shadow. */
+.finding-card.finding-card-tinted {
+    -fx-background-color: -finding-card-fill;
+    -fx-background-radius: 12;
+    -fx-border-color: -finding-card-edge;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, -app-shadow-overlay, 22, 0.04, 0, 7);
+}
+
+.finding-card.finding-card-tinted.finding-card-error {
+    -fx-background-color: -app-error, -finding-card-fill;
+    -fx-background-insets: 0, 0 0 0 4;
+    -fx-background-radius: 12, 9 11 11 9;
+    -fx-border-color: -finding-card-edge -finding-card-edge -finding-card-edge -app-error;
+}
+
+.finding-card.finding-card-tinted.finding-card-warning {
+    -fx-background-color: -app-warning-icon, -finding-card-fill;
+    -fx-background-insets: 0, 0 0 0 4;
+    -fx-background-radius: 12, 9 11 11 9;
+    -fx-border-color: -finding-card-edge -finding-card-edge -finding-card-edge -app-warning-icon;
+}
+
+.finding-card.finding-card-tinted.finding-card-row {
+    -fx-background-color: -app-finding-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+.finding-notch {
+    -fx-background-color: -finding-card-fill;
+    -fx-border-color: -finding-card-edge transparent transparent -finding-card-edge;
+}
+.finding-card.finding-card-tinted.finding-card-error .finding-code {
+    -fx-text-fill: -app-error-ink;
+}
+
+/* The badge's deeper yellow: the card's tint takes the plain warning ink below 4.5:1. */
+.finding-card.finding-card-tinted.finding-card-warning .finding-code {
+    -fx-text-fill: -state-badge-warning;
+}
+
+/* "Missing": the element a finding names is not in the XML; dashed, like the ghost line. */
+.finding-missing-tag {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+    -fx-text-fill: -state-badge-error;
+    -fx-border-color: -state-badge-error;
+    -fx-background-color: -state-badge-fill;
+    -fx-border-style: dashed;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 0 7px 0 7px;
+}
+
+.finding-nav-button {
+    -fx-padding: 3px;
+}
+
+.finding-tech {
+    -fx-border-color: -app-finding-rule transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 6px 0 0 0;
+}
+
+.finding-tech-toggle {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
+    -fx-border-color: transparent;
+    -fx-padding: 2px 6px 2px 4px;
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-size: 0.917em;
+}
+
+.finding-tech-toggle:hover {
+    -fx-background-color: -app-row-hover;
+}
+
+.finding-tech-toggle:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-radius: 4px;
+}
+
+.finding-tech-summary {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* The technical details are content to read and copy: they sit on a white inset inside the card. */
+.finding-tech-grid {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 6px;
+    -fx-padding: 6px 8px 6px 8px;
+}
+
+.finding-tech-name {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* The codes, paths and tests share the card's one family: an earlier monospace rule was always
+   overridden by `.finding-card .label`, so the card never showed it. */
+.finding-tech-value,
+.finding-tech-mono {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text;
+}
+
+.finding-could-not-run {
+    -fx-padding: 14px 18px 14px 21px;
+    -fx-effect: null;
+}
+
+/* The layer over the XML editor: the line's mark and the card hanging under it. */
+.finding-line-band {
+    -fx-background-color: -app-error-line;
+}
+
+.finding-line-band.finding-line-warning {
+    -fx-background-color: -app-warning-line;
+}
+
+/* A row of small dots under the finding's text (FindingCardOverlay sets their size and pitch with the
+   interface zoom): it points at the element without the noise of a wavy line. */
+.finding-line-dots {
+    -fx-stroke: -app-error;
+    -fx-fill: transparent;
+    -fx-opacity: 0.85;
+}
+
+.finding-line-dots.finding-line-warning {
+    -fx-stroke: -app-warning-border;
+}
+
+.finding-notch {
+    -fx-border-width: 1px 0 0 1px;
+}
+
+/* One quiet line under the tabs: where the XML came from and that it is not saved. No band, no rule. */
+.generated-banner {
+    -fx-padding: 6px 16px 2px 16px;
+    -fx-background-color: -app-surface;
+}
+
+.generated-banner .label {
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-size: 0.917em;
+}
+
+/* 520px at 100%. */
+.expandable-error-dialog {
+    -fx-min-width: 43.333em;
+}
+
+/* Decision dialogs (DesktopDialogs.alert): one template. A white pane with a 22px status icon at
+   the left, a bold header over the content, and the button bar on Bench. There is no Modena header
+   panel and no stock graphic. Three button roles: constructive is filled (primary-action), risky
+   is outlined in the error colour, Cancel and Close are the plain outlined button. */
+.app-dialog {
+    -fx-background-color: -app-surface;
+    -fx-padding: 0;
+}
+
+.app-dialog-body {
+    -fx-alignment: top-left;
+    -fx-padding: 20px 20px 18px 20px;
+}
+
+.app-dialog-header {
+    -fx-font-size: 1.25em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+.app-dialog-content {
+    -fx-font-size: 1em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.app-dialog-icon-warning {
+    -fx-fill: -app-warning-icon;
+}
+
+.app-dialog-icon-error {
+    -fx-fill: -app-error;
+}
+
+.app-dialog-icon-info {
+    -fx-fill: -app-info;
+}
+
+.app-dialog > .button-bar {
+    -fx-background-color: -app-canvas;
+    -fx-border-color: -app-border transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.app-dialog > .button-bar > .container {
+    -fx-padding: 12px 16px;
+    -fx-spacing: 8px;
+}
+
+.dialog-risky-action {
+    -fx-text-fill: -app-error-ink;
+    -fx-border-color: -app-error-border;
+}
+
+.dialog-risky-action:hover {
+    -fx-background-color: -app-error-bg;
+    -fx-border-color: -app-error;
+}
+
+.dialog-risky-action:armed {
+    -fx-background-color: -app-error-bg;
+}
+
+/* The Enter-default button keeps the size and outline of the buttons beside it: a filled default is
+   marked by its fill, a plain one (Cancel in a risky dialog) by an accent outline. The focus ring
+   comes only with keyboard focus, as everywhere else. */
+.app-dialog .button:default {
+    -fx-border-color: -app-focus;
+}
+
+.app-dialog .primary-action:default {
+    -fx-border-color: -app-accent;
+}
+
+.app-dialog .primary-action:default:hover {
+    -fx-border-color: -app-accent-hover;
+}
+
+.app-dialog .primary-action:default:armed {
+    -fx-border-color: derive(-app-accent-hover, -8%);
+}
+
+.app-dialog .primary-action:default:focus-ring {
+    -fx-border-color: -app-on-accent, -app-focus;
+}
+
+/* About is a page on Canvas under the top bar: a title line with Close, then white cards. */
+.about-page {
+    -fx-background-color: -app-canvas;
+    -fx-padding: 12px 16px 16px 16px;
+}
+
+.about-page-title {
+    -fx-font-size: 1.25em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+.about-card {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8px;
+}
+
+.about-close-glyph,
+.about-copy-glyph {
+    -fx-fill: -app-text-secondary;
+}
+
+/* Close on the About, Peppol code lists and Peppol lookup pages: one button, a bright red fill with a
+   white label and glyph. */
+/* Close is a quiet outline button: leaving a page is not a warning, so it carries no red. */
+.page-close-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -app-border-strong;
+    -fx-text-fill: -app-text-value;
+}
+
+.page-close-button:hover {
+    -fx-background-color: -app-button-hover;
+}
+
+.page-close-button:armed {
+    -fx-background-color: -app-surface-header;
+    -fx-border-color: -app-border-hover;
+}
+
+.page-close-button .about-close-glyph,
+.page-close-button .lookup-close-glyph {
+    -fx-fill: -app-text-value;
+}
+
+.about-key {
+    -fx-min-width: 4.5em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.about-scroll,
+.about-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.about-content {
+    -fx-padding: 14px 16px;
+    -fx-background-color: transparent;
+}
+
+.about-app-name {
+    -fx-font-size: 1.25em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+.about-text {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.about-section-title {
+    -fx-font-size: 1em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+.about-link {
+    -fx-text-fill: -app-link;
+    -fx-padding: 0;
+}
+
+.about-link:hover,
+.about-link:visited {
+    -fx-text-fill: -app-link-hover;
+}
+
+/* The Libraries card: name with its group beneath in a muted tone, and the version in
+   monospace at the right. */
+.about-tabs {
+    -fx-background-color: transparent;
+    -fx-tab-min-height: 2.25em;
+    -fx-tab-max-height: 2.25em;
+}
+
+/* The page tabs (About, Peppol code lists) are underlined like the Document card's: the labels start
+   on the page's left edge, the tab that is showing has a 2px underline as wide as its label just
+   below it, and there is no rule under the row, so two lines never sit one above the other. Every
+   tab keeps a transparent 2px bottom border, so a selection never moves a label. */
+.about-tabs > .tab-header-area {
+    -fx-padding: 0;
+}
+
+.about-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.about-tabs > .tab-header-area > .headers-region > .tab,
+.about-tabs > .tab-header-area > .headers-region > .tab:hover,
+.about-tabs > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0 22px 0 0;
+    -fx-border-width: 0;
+}
+
+/* The underline is the label box's bottom border, so it is exactly as wide as the label. */
+.about-tabs > .tab-header-area > .headers-region > .tab > .tab-container {
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.about-tabs > .tab-header-area > .headers-region > .tab:selected > .tab-container {
+    -fx-border-color: transparent transparent -app-accent transparent;
+}
+
+/* Keyboard focus: a 2px ring around the selected label, clear of its underline. */
+.about-tabs:focus-ring > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -app-focus, -app-canvas;
+    -fx-background-insets: 4px 16px 6px -6px, 6px 18px 8px -4px;
+    -fx-background-radius: 6px, 4px;
+}
+
+.about-tabs > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -app-text-value;
+}
+
+.about-tabs > .tab-header-area > .headers-region > .tab:hover .tab-label,
+.about-tabs > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: -app-text;
+}
+
+.about-tabs > .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 14px 0 0 0;
+}
+
+.about-dependency-list,
+.about-dependency-list:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.about-dependency-list .list-cell,
+.about-dependency-list .list-cell:filled:hover,
+.about-dependency-list .list-cell:filled:selected,
+.about-dependency-list .list-cell:filled:selected:hover {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Only for the keyboard: the list's ring and its current row. */
+.about-dependency-list:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -2px;
+    -fx-border-radius: 4px;
+}
+
+.about-dependency-list:focus-ring .list-cell:filled:selected,
+.about-dependency-list:focus-ring .list-cell:filled:selected:hover {
+    -fx-background-color: -app-focus, -app-tool-surface-deep;
+    -fx-background-insets: 0, 0 0 0 3px;
+}
+
+.about-dependency-row {
+    -fx-padding: 6px 2px;
+    -fx-border-color: transparent transparent -app-border transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.about-dependency-name {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text;
+}
+
+.about-dependency-group {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.about-dependency-version {
+    -fx-font-family: "Consolas", "Cascadia Mono", monospace;
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text;
+}
+
+.busy-overlay {
+    -fx-background-color: -app-scrim;
+}
+
+/* Over the Document card only: a light veil in the card's shape, so the rest of the
+   window stays as it was. */
+.busy-overlay.busy-overlay-in-card {
+    -fx-background-color: -app-card-scrim;
+    -fx-background-radius: 16px;
+}
+
+/* Keep the running verdict readable. The overlay still intercepts input across the entire slot. */
+.busy-overlay-in-card.validation-running {
+    -fx-background-color: transparent;
+}
+
+.busy-overlay-in-card .busy-panel {
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, -app-shadow-busy, 12, 0, 0, 2);
+}
+
+.busy-panel .button {
+    -fx-min-width: 6em;
+}
+
+.busy-panel {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 24px 30px;
+    -fx-effect: dropshadow(gaussian, -app-shadow-md, 22, 0.14, 0, 7);
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text;
+}
+
+.pdf-page-scroll,
+.pdf-page-scroll > .viewport {
+    -fx-background-color: -app-pdf-backdrop;
+}
+
+/* No scroll-pane frame: the pages run to the card's edges, with no strip of backdrop along them. */
+.pdf-page-scroll {
+    -fx-padding: 0;
+}
+
+.pdf-page-viewport {
+    -fx-background-color: -app-pdf-backdrop;
+}
+
+/* A page reads as a sheet of paper on the backdrop. Its place is white from the start, so a page
+   that is not rendered yet, or has been given up while out of view, is still a sheet. */
+/* The soft edge is four thin rings, not an effect: a dropshadow blurs the whole page again in every
+   frame of a scroll. */
+.pdf-page-slot {
+    -fx-background-color: -app-shadow-page, -app-shadow-page, -app-shadow-page, -app-shadow-page, white;
+    -fx-background-insets: -3 -4 -5 -4, -2 -3 -4 -3, -1 -2 -3 -2, 0 -1 -2 -1, 0;
+    -fx-background-radius: 4, 3, 2, 1, 0;
+}
+
+.xml-editor-scroll,
+.xml-editor-scroll > .viewport {
+    -fx-background-color: -app-surface;
+}
+
+/* RichTextFX adds its own sheet to every CodeArea (.code-area sets the
+   generic monospace family, Courier New on Windows). A node's own sheet wins
+   over the scene's at equal specificity, so this rule names both classes. */
+.xml-editor.code-area {
+    -fx-background-color: -app-surface;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 1em;
+}
+
+/* Cascadia Mono when the machine has it (the editor picks the class in code, because JavaFX
+   does not fall back along a family list). */
+.xml-editor.code-area.xml-font-cascadia,
+.xml-editor.xml-font-cascadia .lineno {
+    -fx-font-family: "Cascadia Mono";
+}
+
+/* Line spacing is proportional to the XML zoom, and stays between 1.3 and 1.45 times the text at every zoom: JavaFX
+   rounds a font's own height up unevenly, so larger padding made some sizes 1.65. RichTextFX's own
+   stylesheet sits on the editor and gives a paragraph -0.5px of padding, so these rules carry the editor's
+   class twice to win over it. Cascadia Mono needs less padding than Consolas. */
+.xml-editor.code-area .paragraph-box {
+    -fx-padding: 0.071em 0 0.071em 0;
+}
+
+.xml-editor.code-area.xml-font-cascadia .paragraph-box {
+    -fx-padding: 0.036em 0 0.036em 0;
+}
+
+.xml-editor .paragraph-text {
+    -fx-padding: 0 0 0 4px;
+}
+
+.xml-editor .paragraph-box:first-paragraph .paragraph-text {
+    -fx-padding: 6px 0 0 4px;
+}
+
+.xml-editor .paragraph-box:first-paragraph .lineno {
+    -fx-padding: 6px 4px 0 10px;
+}
+
+.xml-editor .paragraph-box:first-paragraph .xml-fold {
+    -fx-padding: 6px 0 0 0;
+}
+
+.xml-editor .text {
+    -fx-fill: -app-text;
+}
+
+.xml-editor .caret {
+    -fx-stroke: -xml-caret;
+}
+
+.xml-editor .selection {
+    -fx-fill: -app-selection;
+}
+
+/* The gutter is the editor's own surface with quiet numbers, so the XML leads.
+   LineNumberFactory sets an italic font of its own; the gutter uses the
+   editor's upright monospace instead. */
+.xml-editor .lineno {
+    -fx-background-color: -app-surface;
+    -fx-text-fill: -app-text-secondary;
+    -fx-padding: 0 4px 0 10px;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-style: normal;
+    /* The editor's size, so the numbers follow the editor zoom. */
+    -fx-font-size: 1em;
+}
+
+/* The whole gutter is opaque: scrolled to the right, the XML passes under it instead of showing
+   beside the mark and between the numbers. */
+.xml-editor .xml-gutter {
+    -fx-background-color: -app-surface;
+}
+
+/* A label draws its text with a .text node, which the editor rule above
+   would otherwise paint in ink. */
+.xml-editor .lineno .text {
+    -fx-fill: -app-text-secondary;
+}
+
+/* The chevron between the number and the text collapses and expands an element. Every line keeps its room. */
+.xml-fold {
+    -fx-min-width: 1.4em;
+    -fx-pref-width: 1.4em;
+    -fx-max-width: 1.4em;
+    -fx-min-height: 1em;
+    -fx-background-color: -app-surface;
+}
+
+.xml-fold-toggle {
+    -fx-cursor: hand;
+}
+
+.xml-fold-glyph {
+    -fx-background-color: -app-text-secondary;
+}
+
+.xml-fold-toggle:hover .xml-fold-glyph {
+    -fx-background-color: -app-text;
+}
+
+.xml-fold-expanded {
+    -fx-shape: "M0 1 L1 0 L5 4 L9 0 L10 1 L5 6 Z";
+    -fx-min-width: 0.7em;
+    -fx-max-width: 0.7em;
+    -fx-min-height: 0.42em;
+    -fx-max-height: 0.42em;
+}
+
+.xml-fold-collapsed {
+    -fx-shape: "M1 0 L0 1 L4 5 L0 9 L1 10 L6 5 Z";
+    -fx-min-width: 0.42em;
+    -fx-max-width: 0.42em;
+    -fx-min-height: 0.7em;
+    -fx-max-height: 0.7em;
+}
+
+/* The mark after a collapsed line: drawn, not text. */
+.xml-fold-more {
+    -fx-background-color: -app-selection;
+    -fx-background-radius: 3px;
+    -fx-text-fill: -app-text;
+    -fx-padding: 0 4px;
+}
+
+.xml-editor .xml-fold-more .text {
+    -fx-fill: -app-text;
+}
+
+/* A ghost line: a missing element drawn where it would go. Not text. The paragraph above it gets one
+   line of room under its text (about 18px for a line at the default 12.6px text size), and the gutter's
+   graphic draws the line in that room. */
+.xml-editor.code-area .paragraph-box.xml-ghost-after {
+    -fx-padding: 0.071em 0 1.5em 0;
+}
+
+.xml-editor.code-area.xml-font-cascadia .paragraph-box.xml-ghost-after {
+    -fx-padding: 0.036em 0 1.5em 0;
+}
+
+.xml-ghost-band {
+    -fx-background-color: -app-error-bg;
+}
+
+.xml-ghost-mark {
+    -fx-background-color: -app-error;
+}
+
+/* The scope bar: the lines of the element the missing one belongs in, at the gutter's right edge. */
+.xml-scope-bar {
+    -fx-background-color: -app-error-border;
+}
+
+.xml-ghost-content {
+    -fx-alignment: center-left;
+}
+
+.xml-ghost-indent {
+    -fx-padding: 0;
+}
+
+.xml-ghost-tag {
+    -fx-font-style: italic;
+    -fx-text-fill: -app-error-ink;
+    -fx-border-color: -app-error;
+    -fx-border-style: segments(3, 2) line-cap butt;
+    -fx-border-radius: 3px;
+    -fx-border-width: 1px;
+    -fx-padding: 0 4px 0 4px;
+}
+
+.xml-ghost-why {
+    -fx-font-size: 0.85em;
+    -fx-text-fill: -app-error-ink;
+    -fx-padding: 0 0 0 8px;
+}
+
+/* The editor paints every .text node in ink; the ghost line's labels keep the error ink. */
+.xml-editor .xml-ghost-tag .text,
+.xml-editor .xml-ghost-why .text {
+    -fx-fill: -app-error-ink;
+}
+
+/* A ghost line that only warnings point at is drawn in the warning's yellow. */
+.xml-ghost-warning .xml-ghost-band {
+    -fx-background-color: -app-warning-bg;
+}
+
+.xml-ghost-warning .xml-ghost-mark {
+    -fx-background-color: -app-warning-border;
+}
+
+.xml-ghost-warning .xml-ghost-tag {
+    -fx-text-fill: -app-warning;
+    -fx-border-color: -app-warning-border;
+}
+
+.xml-ghost-warning .xml-ghost-why {
+    -fx-text-fill: -app-warning;
+}
+
+.xml-editor .xml-ghost-warning .xml-ghost-tag .text,
+.xml-editor .xml-ghost-warning .xml-ghost-why .text {
+    -fx-fill: -app-warning;
+}
+
+.xml-scope-bar.xml-scope-warning {
+    -fx-background-color: -app-warning-border;
+}
+
+/* The find bar floats over the editor: a raised card, not a band. */
+.xml-search-bar {
+    -fx-background-color: -app-surface-subtle;
+    -fx-background-radius: 8px;
+    -fx-border-color: -app-border-strong;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, -app-shadow-md, 12, 0, 0, 3);
+}
+
+.xml-search-status {
+    -fx-alignment: center-right;
+    -fx-text-fill: -app-text-secondary;
+    -fx-min-width: 5em;
+}
+
+/* The result heading holds focus while the requested control is unavailable. */
+.xml-search-status:focus-ring,
+.lookup-result-heading:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -3px -5px;
+    -fx-border-radius: 6px;
+}
+
+.tab-empty-state-button {
+    -fx-background-color: -app-accent;
+    -fx-background-radius: 6px;
+    -fx-border-color: -app-accent;
+    -fx-border-radius: 6px;
+    -fx-text-fill: -app-on-accent;
+    -fx-font-size: 1em;
+    -fx-font-weight: 600;
+    -fx-padding: 5px 9px;
+}
+
+.tab-empty-state-button:hover {
+    -fx-background-color: -app-accent-hover;
+    -fx-border-color: -app-accent-hover;
+}
+
+.tab-empty-state-button:armed {
+    -fx-background-color: derive(-app-accent-hover, -8%);
+    -fx-border-color: derive(-app-accent-hover, -8%);
+}
+
+.tab-empty-state-button:disabled {
+    -fx-background-color: -app-disabled-bg;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-disabled-text;
+}
+
+/* Validate in the drawer (before the first run, and after one that could not run) is the same command as
+   the document row's Validate, in the same colours in every theme. */
+.button.validate-action {
+    -fx-background-color: -validate-fill;
+    -fx-background-radius: 8px;
+    -fx-border-color: -validate-edge;
+    -fx-border-radius: 8px;
+    -fx-text-fill: -amber-action-ink;
+    -fx-padding: 5px 12px;
+}
+
+.button.validate-action:hover {
+    -fx-background-color: -validate-hover;
+    -fx-border-color: -validate-edge;
+}
+
+.button.validate-action:armed {
+    -fx-background-color: -validate-armed;
+    -fx-border-color: -validate-edge;
+}
+
+.button.validate-action:focus-ring {
+    -fx-border-color: -validate-edge, -app-focus;
+    -fx-border-radius: 8px, 10px;
+}
+
+.button.validate-action:disabled {
+    -fx-background-color: -app-disabled-bg;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-disabled-text;
+}
+
+/* The start screen's Open invoice and Validate are the Signal Amber command,
+   with an amber edge so the light fill holds its shape on the canvas. */
+.empty-state-primary-button {
+    -fx-background-color: -amber-action;
+    -fx-border-color: -app-amber-edge;
+    -fx-text-fill: -amber-action-ink;
+}
+
+.empty-state-primary-button:hover {
+    -fx-background-color: -amber-action-hover;
+    -fx-border-color: -app-amber-edge;
+}
+
+.empty-state-primary-button:armed {
+    -fx-background-color: -amber-action-armed;
+    -fx-border-color: -app-amber-edge;
+}
+
+/* After :hover so a focused, hovered button keeps both rings. */
+.empty-state-primary-button:focus-ring {
+    -fx-border-color: -app-amber-edge, -app-focus;
+}
+
+.empty-state-primary-button:disabled {
+    -fx-background-color: -app-disabled-bg;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-disabled-text;
+}
+
+/* Start screen: one scroll surface over the seasonal illustration. */
+.start-screen {
+    -fx-background-color: -app-surface;
+}
+.start-scroll, .start-scroll > .viewport {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+.start-content {
+    -fx-max-width: 64em;
+    -fx-padding: 2em;
+    -fx-spacing: 2.5em;
+}
+.start-header {
+    -fx-spacing: 1.167em;
+}
+/* Regular weight throughout: size and ink alone make the order. */
+.start-title {
+    -fx-font-size: 2.167em;
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text;
+}
+.start-section-title {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text-secondary;
+}
+.start-columns {
+    -fx-hgap: 4em;
+    -fx-vgap: 2em;
+}
+.start-actions, .start-history {
+    -fx-spacing: 0.167em;
+}
+/* The headings of both columns are as high as Clear, so they stand on one line with or without it. */
+.start-actions .start-section-title, .start-history .start-section-title {
+    -fx-min-height: 2em;
+}
+/* In line with the names of the files under it. */
+.start-history .start-section-title, .start-no-files {
+    -fx-padding: 0 0 0 0.75em;
+}
+.start-no-files {
+    -fx-text-fill: -app-text-secondary;
+}
+.start-history .link-button {
+    -fx-font-weight: normal;
+}
+.start-command-line {
+    -fx-spacing: 0.833em;
+}
+.start-command-icon {
+    -fx-fill: -app-accent;
+}
+.start-secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.start-secondary:hover {
+    -fx-background-color: -app-hover-bg;
+    -fx-border-color: transparent;
+}
+.start-secondary:armed {
+    -fx-background-color: -app-button-armed;
+}
+.start-secondary:focus-ring {
+    -fx-border-color: -app-focus;
+}
+.start-row-title {
+    -fx-text-fill: -app-text;
+    -fx-font-weight: normal;
+}
+.start-screen .start-row {
+    -fx-padding: 0.5em 0.667em;
+}
+.start-row-description, .start-shortcut {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text-secondary;
+}
+.start-file-line {
+    -fx-spacing: 0.833em;
+}
+/* The cross shows on the row under the pointer or the keyboard focus. */
+.start-remove {
+    -fx-opacity: 0;
+}
+.start-file:hover > .start-remove, .start-file:focus-within > .start-remove {
+    -fx-opacity: 1;
+}
+/* What the app does with an open invoice: one quiet line, not more buttons. */
+.start-with-invoice {
+    -fx-spacing: 0.833em;
+}
+.start-features {
+    -fx-hgap: 0.5em;
+    -fx-vgap: 0.333em;
+}
+.start-feature,
+.start-feature-separator {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.summary-empty-copy {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.severity-info {
+    -fx-text-fill: -app-info;
+}
+
+.severity-warning {
+    -fx-text-fill: -app-warning;
+}
+
+.severity-fatal {
+    -fx-text-fill: -app-error-ink;
+}
+
+.selectable-text,
+.selectable-text .scroll-pane,
+.selectable-text .scroll-pane > .viewport,
+.selectable-text .content {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.selectable-text {
+    -fx-border-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+/* A read-only value reads as text: a click to select draws no focus line; the selection
+   highlight is the only mark. */
+.selectable-text:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* A read-only value never scrolls. Without this, a value a pixel short of its height gets a
+   vertical scroll bar that, although invisible, narrows the viewport and wraps the text. */
+.selectable-text .scroll-pane {
+    -fx-vbar-policy: never;
+}
+
+.selectable-text .scroll-bar {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+.status-warning {
+    -fx-text-fill: -app-warning;
+}
+
+.status-fatal {
+    -fx-text-fill: -app-error-ink;
+}
+
+.status-success {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-success;
+}
+
+/* 32px at 100 % (2.667em) in every theme, to balance the title bar's 36px, and a whole number of device pixels at
+   125, 150 and 175 % scaling. It was 24px (32px in Christmas) and looked thin under the title bar. */
+.status-bar {
+    -fx-background-color: -app-canvas-deep;
+    -fx-border-color: -app-border-strong transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-min-height: 2.667em;
+    -fx-pref-height: 2.667em;
+    -fx-max-height: 2.667em;
+}
+
+.status-message {
+    -fx-font-size: 1em;
+    /* At least 5:1 on the deeper canvas of the bar. */
+    -fx-text-fill: -app-text-value;
+}
+
+/* With a screen reader running, an operation's outcome moves focus to the
+   status message (JavaFX 21 has no live regions). The ring stands off the
+   text inside the bar's padding, so the bar never changes height. */
+.status-announcer:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -3px -5px;
+    -fx-border-radius: 6px;
+}
+
+.status-message.status-warning {
+    -fx-text-fill: -app-warning;
+}
+
+.status-message.status-fatal {
+    -fx-text-fill: -app-error-ink;
+}
+
+.status-message.status-success {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-success;
+}
+
+.status-segment {
+    -fx-font-size: 1em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.status-segment.status-fatal,
+.status-segment.status-warning,
+.status-segment.status-success {
+    -fx-font-weight: normal;
+}
+
+/* Registration and support marks are drawn icons; DesktopUi scales them
+   and their boxes with the interface zoom. */
+.peppol-registration-icon.peppol-registration-neutral {
+    -fx-fill: -app-text-secondary;
+}
+
+.peppol-registration-icon.peppol-registration-registered {
+    -fx-fill: -app-success;
+}
+
+.peppol-support-icon {
+    -fx-fill: -app-text-secondary;
+}
+
+.peppol-support-icon.peppol-invoice-support-supported {
+    -fx-fill: -app-success;
+}
+
+.peppol-support-icon.peppol-invoice-support-not-supported {
+    -fx-fill: -app-warning-icon;
+}
+
+.peppol-support-icon.peppol-invoice-support-checking {
+    -fx-fill: -app-accent;
+}
+
+.peppol-endpoint-status {
+    -fx-padding: 2px 7px;
+    -fx-background-radius: 999px;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-background-color: -state-badge-fill;
+    -fx-border-color: -app-text-secondary;
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+}
+
+.peppol-endpoint-status-active {
+    -fx-text-fill: -state-badge-success;
+    -fx-border-color: -state-badge-success;
+}
+
+.peppol-endpoint-status-future {
+    -fx-text-fill: -state-badge-warning;
+    -fx-border-color: -state-badge-warning;
+}
+
+.peppol-endpoint-status-expired {
+    -fx-text-fill: -state-badge-error;
+    -fx-border-color: -state-badge-error;
+}
+
+.peppol-endpoint-status-inactive {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.peppol-invoice-support-supported, .peppol-invoice-support-supported .content {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-success;
+}
+
+.peppol-invoice-support-not-supported, .peppol-invoice-support-not-supported .content {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-warning;
+}
+
+.peppol-invoice-support-checking, .peppol-invoice-support-checking .content {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-accent;
+}
+
+.peppol-invoice-support-unknown, .peppol-invoice-support-unknown .content {
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.utility-scroll,
+.utility-scroll > .viewport,
+.utility-canvas {
+    -fx-background-color: -app-canvas;
+}
+
+.utility-content {
+    /* 920px at 100%. */
+    -fx-max-width: 76.667em;
+    -fx-padding: 20px;
+}
+
+.utility-results-title {
+    -fx-font-size: 1em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+.utility-empty-state {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.utility-empty-state {
+    -fx-padding: 18px;
+    -fx-max-width: infinity;
+    -fx-alignment: center;
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8px;
+}
+
+.utility-message {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.utility-message-error {
+    -fx-text-fill: -app-error-ink;
+    -fx-font-weight: normal;
+}
+
+.peppol-detail-surface {
+    -fx-padding: 8px 10px 10px 10px;
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8px;
+    -fx-border-color: -app-faint-edge;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.peppol-detail-scroll,
+.peppol-detail-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.peppol-detail-scroll {
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+}
+
+/* The JavaFX code keeps the vertical gutter reserved and changes only the
+   scrollbar opacity after measuring the active content. Starting hidden avoids
+   a one-pulse flash before the skin has been measured. */
+.peppol-detail-scroll > .scroll-bar:vertical {
+    -fx-opacity: 0;
+}
+
+/* Overview, SMP & AP and Business Card: flat label and value sheets on the
+   white surface. A sheet lines its text up with a document-type row (14px);
+   sections are separated by a hairline and a 700 title. */
+.peppol-flat-sheet {
+    -fx-padding: 0.667em 1.167em;
+    -fx-spacing: 3px;
+}
+
+.peppol-flat-title {
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+.peppol-flat-divider {
+    -fx-background-color: -app-faint-edge;
+}
+
+/* Document types: one flat list, like the Directory results. A row is a TitledPane title (the
+   arrow is hidden, the row draws its own chevron) with no rule between rows: the pointer tints it
+   in a rounded box, and an open row and its sheet form one rounded wash. High Contrast keeps the
+   rules (-directory-row-divider). */
+.peppol-document-list {
+    -fx-padding: 0;
+}
+
+.peppol-document-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: -directory-row-divider transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.peppol-document-pane-first {
+    -fx-border-width: 0;
+}
+
+.peppol-document-pane > .title {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 0.583em 1.167em;
+    -fx-cursor: hand;
+}
+
+.peppol-document-pane:expanded > .title {
+    -fx-background-color: -document-open-fill;
+    -fx-background-radius: 10px 10px 0 0;
+}
+.peppol-document-pane > .title:hover {
+    -fx-background-color: -lookup-row-hover;
+}
+
+.peppol-document-pane:focus-ring > .title {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 10px;
+}
+.peppol-document-pane:expanded:focus-ring > .title {
+    -fx-border-radius: 10px 10px 0 0;
+}
+
+.peppol-document-pane > .title > .arrow-button {
+    -fx-padding: 0;
+    -fx-min-width: 0;
+    -fx-pref-width: 0;
+    -fx-max-width: 0;
+    -fx-opacity: 0;
+}
+
+.peppol-document-pane > .title > .arrow-button > .arrow {
+    -fx-padding: 0;
+}
+
+.peppol-document-pane > *.content {
+    -fx-background-color: -document-open-fill;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 0 10px 10px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.peppol-document-header {
+    -fx-spacing: 0.667em;
+    -fx-padding: 0;
+}
+
+.peppol-document-chevron {
+    -fx-fill: -app-text-secondary;
+}
+
+/* The main name is not a link: Ink at 600, with the rest of the name in Slate. */
+.peppol-document-name {
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text;
+}
+
+.peppol-document-remainder,
+.peppol-document-count {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.peppol-this-invoice {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -peppol-ink;
+    -fx-background-color: -peppol-soft;
+    -fx-background-radius: 999px;
+    -fx-border-color: -peppol-border;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-padding: 0 0.583em;
+}
+
+/* The best lifecycle state among the type's endpoints; the same colours as the
+   endpoint status badge. */
+.peppol-document-dot {
+    -fx-background-radius: 999px;
+}
+
+.peppol-document-dot-active {
+    -fx-background-color: -app-success;
+}
+
+.peppol-document-dot-future {
+    -fx-background-color: -app-warning;
+}
+
+.peppol-document-dot-expired {
+    -fx-background-color: -app-error;
+}
+
+.peppol-document-dot-inactive {
+    -fx-background-color: -app-text-secondary;
+}
+
+/* The expanded sheet, indented to the main name: 14px row padding, the 14px
+   chevron and its 8px gap. */
+.peppol-document-sheet {
+    -fx-padding: 0 1.167em 0.833em 3.167em;
+    -fx-spacing: 3px;
+}
+
+.peppol-sheet-label,
+.peppol-inline-lead {
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* The document-type sheet reads as a short record: the label in Slate, in a narrow column in
+   sentence case, and the value regular in the quieter value ink, with the scheme small after it. */
+.peppol-document-sheet .peppol-inline-value,
+.peppol-document-sheet .peppol-inline-value .content,
+.peppol-document-sheet .peppol-inline-identifier,
+.peppol-document-sheet .peppol-inline-identifier .content {
+    -fx-text-fill: -app-text-value;
+}
+
+.peppol-document-sheet .peppol-sheet-value,
+.peppol-document-sheet .peppol-sheet-value .content {
+    -fx-text-fill: -app-text-value-accent;
+}
+
+.peppol-sheet-divider {
+    -fx-background-color: -peppol-border;
+}
+
+.peppol-inline-value,
+.peppol-inline-value .content {
+    -fx-text-fill: -app-text;
+}
+
+/* Identifiers and URLs read in the same text face as every other value (as in the
+   Overview): a heavy code face beside light labels was hard on the eyes. */
+.peppol-inline-identifier,
+.peppol-inline-identifier .content {
+    -fx-text-fill: -app-text;
+}
+
+.peppol-inline-strong,
+.peppol-inline-strong .content {
+    -fx-font-weight: 600;
+}
+
+.peppol-inline-muted,
+.peppol-inline-muted .content {
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* Schemes, transport profiles and periods: small secondary text after the value. */
+.peppol-inline-muted {
+    -fx-font-size: 0.917em;
+}
+
+.peppol-copy-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.peppol-copy-button:hover {
+    -fx-background-color: -peppol-soft;
+}
+
+/* After :hover so a hovered, focused button keeps its ring. */
+.peppol-copy-button:focus-ring,
+.peppol-copy-button:focus-ring:hover {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 7px;
+}
+
+.peppol-copy-icon {
+    -fx-fill: -app-text-secondary;
+}
+
+/* A copy button that has just copied shows a check mark for a moment. */
+.peppol-copied-icon {
+    -fx-fill: -app-success;
+}
+
+/* The "Copied" note at the foot of the lookup panel: the tooltip's fill, a green check mark and the
+   copied value in the monospace face of identifiers. */
+.lookup-copied-note {
+    -fx-background-color: -app-tooltip-bg;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px 12px;
+    -fx-effect: dropshadow(gaussian, -app-shadow-card, 16, 0, 0, 6);
+}
+
+.lookup-copied-glyph {
+    -fx-fill: -copied-note-check;
+}
+
+.lookup-copied-text {
+    -fx-text-fill: -app-tooltip-ink;
+}
+
+.lookup-copied-value {
+    -fx-font-family: "Consolas", "Cascadia Mono", monospace;
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -copied-note-value;
+}
+
+.peppol-copy-button:hover .peppol-copy-icon {
+    -fx-fill: -peppol-ink;
+}
+
+.peppol-document-empty {
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-style: italic;
+    -fx-padding: 0.833em 1.167em;
+}
+
+/* Element text is the invoice's data: plain ink. Element names are the one
+   colour, at regular weight, and the punctuation around them steps back. */
+.xml-editor .xml-value {
+    -fx-fill: -app-text;
+}
+
+.xml-editor .xml-bracket {
+    -fx-fill: -xml-punctuation;
+}
+
+.xml-editor .xml-element {
+    -fx-fill: -xml-tag;
+}
+
+.xml-editor .xml-prefix {
+    -fx-fill: -xml-prefix;
+}
+
+.xml-editor .xml-attribute {
+    -fx-fill: -xml-attribute;
+}
+
+.xml-editor .xml-equals {
+    -fx-fill: -xml-punctuation;
+}
+
+.xml-editor .xml-attribute-value {
+    -fx-fill: -xml-string;
+}
+
+.xml-editor .xml-comment {
+    -fx-fill: -xml-comment;
+    -fx-font-style: italic;
+}
+
+.xml-editor .xml-processing {
+    -fx-fill: -xml-processing;
+}
+
+.xml-editor .xml-cdata {
+    -fx-fill: -xml-cdata;
+}
+
+/* The Validate split button: the window's one amber command. The label part validates with the
+   current rule set; the arrow part changes it. Both parts share one flat amber face: Modena paints
+   the parts of a split menu button with its own gradients, so each part is reset to transparent. */
+/* Both skins lay out a label and an arrow button. Only the parent paints the face and edge. */
+.convert-menu,
+.validate-split {
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-min-height: 2.333em;
+    -fx-padding: 0;
+}
+
+.validate-split {
+    -split-line: rgba(59, 47, 0, 0.4);
+    -fx-background-color: -validate-fill;
+    -fx-border-color: -validate-edge;
+    -fx-graphic-text-gap: 6px;
+    -fx-cursor: hand;
+}
+
+/* The check mark is dark amber on the pale face. */
+.validate-glyph {
+    -fx-fill: -validate-glyph;
+}
+
+.validate-split:disabled .validate-glyph {
+    -fx-fill: -app-disabled-text;
+}
+
+.validate-split > .label,
+.validate-split:hover > .label,
+.validate-split:armed > .label,
+.validate-split:focused > .label,
+.validate-split:showing > .label {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-font-weight: 600;
+    -fx-padding: 0 12px;
+    -fx-text-fill: -amber-action-ink;
+}
+
+.document-row .convert-menu > .label,
+.document-row .validate-split > .label {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0 12px;
+}
+
+.document-row .convert-menu > .arrow-button,
+.document-row .validate-split > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    /* A short line sets the arrow apart from the command: "Convert | v", "Validate | v". */
+    -fx-border-color: transparent transparent transparent -split-line;
+    -fx-border-width: 0 0 0 1px;
+    -fx-border-insets: 0.5em 0;
+    -fx-border-radius: 0;
+    -fx-padding: 0 9px;
+}
+
+.document-row .convert-menu:disabled,
+.document-row .validate-split:disabled {
+    -split-line: -app-border;
+}
+
+/* A single triangle, without Modena's one-pixel downward paint extension. */
+.convert-menu > .arrow-button > .arrow,
+.validate-split > .arrow-button > .arrow {
+    -fx-shape: "M 0 0 L 8 0 L 4 4 Z";
+    -fx-padding: 0.167em 0.333em;
+    -fx-background-color: -app-text-secondary;
+    -fx-background-insets: 0;
+}
+
+.validate-split:hover {
+    -fx-background-color: -validate-hover;
+}
+
+.validate-split:armed,
+.validate-split:pressed,
+.validate-split:showing {
+    -fx-background-color: -validate-armed;
+}
+
+.validate-split:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -app-disabled-bg;
+    -fx-border-color: -app-border;
+    -fx-cursor: default;
+}
+
+.validate-split:disabled > .label {
+    -fx-text-fill: -app-disabled-text;
+}
+
+.validate-split:disabled > .arrow-button > .arrow,
+.validate-split > .arrow-button:disabled > .arrow {
+    -fx-background-color: -app-disabled-text;
+}
+
+.validate-split:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 9px;
+}
+
+.convert-menu {
+    -split-line: -app-border-strong;
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border-strong;
+    -fx-font-weight: 600;
+    -fx-graphic-text-gap: 6px;
+    -fx-cursor: hand;
+}
+
+.convert-glyph {
+    -fx-fill: -app-text;
+}
+
+.convert-menu:disabled .convert-glyph {
+    -fx-fill: -app-disabled-text;
+}
+
+/* Centred in the width it takes from Validate. */
+.document-row .convert-menu > .label {
+    -fx-alignment: center;
+}
+
+.convert-menu .label {
+    -fx-text-fill: -app-text;
+}
+
+.convert-menu:hover,
+.convert-menu:showing {
+    -fx-background-color: -app-hover-bg;
+}
+
+.convert-menu:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -app-disabled-bg;
+    -fx-border-color: -app-border;
+    -fx-cursor: default;
+}
+
+.convert-menu:disabled .label {
+    -fx-text-fill: -app-disabled-text;
+}
+
+.convert-menu:disabled > .arrow-button > .arrow {
+    -fx-background-color: -app-disabled-text;
+}
+
+.convert-menu:focus-ring {
+    -fx-border-radius: 9px;
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+}
+
+.rule-set-name {
+    -fx-text-fill: -app-text;
+}
+
+.rule-set-description {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* A rule-set item shows its name and description in the graphic; the item's own text stays for
+   screen readers only. */
+.context-menu .menu-item.rule-set-item > .label {
+    visibility: hidden;
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-max-width: 0;
+}
+
+/* Menu popups (File, Convert and the rule sets) follow the surface tokens. */
+.context-menu {
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8px;
+    -fx-padding: 4px;
+    -fx-effect: dropshadow(gaussian, -app-shadow-menu, 14, 0.0, 0, 5);
+}
+
+.context-menu .menu-item {
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 10px;
+}
+
+.context-menu .menu-item .label {
+    -fx-text-fill: -app-text;
+}
+
+/* The current item of a menu is filled with the accent, like the current row of a combo box:
+   the former soft wash (1.14:1) did not show a keyboard user where they were. Pointing at an
+   item makes it the current one too. */
+.context-menu .menu-item:focused,
+.context-menu .menu-item:hover {
+    -fx-background-color: -app-accent;
+}
+
+.context-menu .menu-item:focused .label,
+.context-menu .menu-item:hover .label,
+.context-menu .menu-item:focused .accelerator-text,
+.context-menu .menu-item:hover .accelerator-text {
+    -fx-text-fill: -app-on-accent;
+}
+
+/* The check of the current theme and a submenu's arrow keep their contrast on the accent fill. */
+.context-menu .radio-menu-item:checked:focused > .left-container > .radio,
+.context-menu .check-menu-item:checked:focused > .left-container > .check,
+.context-menu .menu:focused > .right-container > .arrow {
+    -fx-background-color: -app-on-accent;
+}
+
+.context-menu .menu-item:disabled .label {
+    -fx-text-fill: -app-disabled-text;
+}
+
+/* One light hairline: only the top border is drawn, so the line region is not a box. */
+.context-menu .separator {
+    -fx-padding: 4px 0 4px 0;
+}
+
+.context-menu .separator .line {
+    -fx-border-color: -app-border transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-border-insets: 0;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Ctrl+Shift+P: the command palette floats under the title bar, over the window, with the menus' surface
+   and their accent-filled current row. The window behind stays as it is: no scrim. */
+.command-palette-layer {
+    -fx-padding: 3.333em 1em 1em 1em;
+}
+
+.command-palette {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 10px;
+    -fx-border-color: -app-border-strong;
+    -fx-border-radius: 10px;
+    -fx-padding: 8px;
+    -fx-spacing: 6px;
+    -fx-pref-width: 50em;
+    -fx-max-width: 50em;
+    -fx-effect: dropshadow(gaussian, -app-shadow-overlay, 24, 0.1, 0, 8);
+}
+
+.command-palette-field {
+    -fx-font-size: 1.083em;
+    -fx-padding: 0.5em 0.667em;
+}
+
+.command-palette-list,
+.command-palette-list:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.command-palette-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-padding: 0 10px;
+}
+
+.command-palette-list .list-cell:filled:hover {
+    -fx-background-color: -app-hover-bg;
+}
+
+.command-palette-list .list-cell:filled:selected,
+.command-palette-list .list-cell:filled:selected:hover {
+    -fx-background-color: -app-accent;
+}
+
+.command-palette-title {
+    -fx-text-fill: -app-text;
+}
+
+.command-palette-detail,
+.command-palette-shortcut,
+.command-palette-keys {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+/* A command that cannot run now is dimmed; its reason beside it stays readable. */
+.command-palette-list .list-cell:unavailable .command-palette-title,
+.command-palette-list .list-cell:unavailable .command-palette-shortcut {
+    -fx-text-fill: -app-disabled-text;
+}
+
+.command-palette-list .list-cell:filled:selected .label {
+    -fx-text-fill: -app-on-accent;
+}
+
+/* The current row that cannot run has a quiet fill, so it does not look ready to run. */
+.command-palette-list .list-cell:filled:selected:unavailable,
+.command-palette-list .list-cell:filled:selected:unavailable:hover {
+    -fx-background-color: -app-hover-bg;
+}
+
+.command-palette-list .list-cell:filled:selected:unavailable .label {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.command-palette-message {
+    -fx-padding: 6px 10px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.command-palette-keys {
+    -fx-padding: 2px 10px;
+}
+
+/* Overview: the quiet "Peppol lookup" button of the Seller and Buyer sections, and the
+   reason it is unavailable under the section. */
+
+.peppol-lookup-glyph {
+    -fx-fill: -peppol-ink;
+}
+
+.peppol-action-reason {
+    -fx-text-fill: -app-text-secondary;
+    -fx-font-size: 0.917em;
+}
+
+/* An electronic address the invoice gives wrong: warning ink and a warning mark, so it reads as a problem. */
+.peppol-action-reason-warning {
+    -fx-text-fill: -app-warning;
+}
+
+/* The results share the Document edge. Leave a straight run below the scrollbar
+   so neither the thumb nor the end button reaches the 16px corner. */
+.validation-drawer-panel {
+    -fx-background-color: -app-tool-surface;
+}
+
+.validation-drawer-panel:open {
+    -fx-padding: 0 0 16px 0;
+}
+
+.validation-drawer-bar {
+    -fx-background-color: -app-surface-header;
+    -fx-border-color: -app-tool-border-strong transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.drawer-caption,
+.drawer-plain {
+    -fx-fill: -app-text;
+}
+
+.drawer-caption,
+.drawer-version-label {
+    -fx-font-weight: bold;
+}
+
+.drawer-errors {
+    -fx-fill: -app-error-ink;
+}
+
+.drawer-warnings {
+    -fx-fill: -app-warning;
+}
+
+.drawer-passed {
+    -fx-fill: -app-success;
+}
+
+.drawer-result {
+    -fx-text-fill: -app-text;
+}
+
+.chip-icon-warning {
+    -fx-fill: -app-warning-icon;
+}
+
+.drawer-meta {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.drawer-separator {
+    -fx-background-color: -app-border;
+    -fx-min-width: 1px;
+    -fx-pref-width: 1px;
+    -fx-max-width: 1px;
+    -fx-min-height: 1.5em;
+    -fx-pref-height: 1.5em;
+    -fx-max-height: 1.5em;
+}
+
+/* A flat button face with the full release names in the native combo's popup. */
+.drawer-version-label {
+    -fx-text-fill: -app-text;
+}
+
+.drawer-version-box {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-insets: 0;
+    -fx-border-radius: 6px;
+    -fx-min-height: 2em;
+    -fx-pref-height: 2em;
+    -fx-max-height: infinity;
+    -fx-padding: 0;
+}
+
+.drawer-version-box > .arrow-button {
+    -fx-padding: 0 4px;
+    -fx-background-color: transparent;
+}
+
+.drawer-version-box > .list-cell {
+    -fx-padding: 0 2px;
+    -fx-text-fill: -app-accent-ink;
+    -fx-font-weight: normal;
+    -fx-background-color: transparent;
+}
+
+.drawer-version-box > .arrow-button > .arrow {
+    -fx-background-color: -app-accent-ink;
+}
+
+.drawer-version-box:older {
+    -fx-background-color: -app-warning-bg;
+}
+
+.drawer-version-box:older > .list-cell {
+    -fx-text-fill: -app-warning;
+}
+
+.drawer-version-box:older > .arrow-button > .arrow {
+    -fx-background-color: -app-warning;
+}
+
+/* During a run the choice is locked, but the name still identifies the rules on screen. */
+.validation-drawer-bar .drawer-version-box:disabled,
+.validation-drawer-bar .drawer-version-box:disabled > .list-cell {
+    -fx-opacity: 1;
+}
+
+.validation-drawer-bar .drawer-version-box:disabled > .arrow-button {
+    -fx-opacity: 0.45;
+}
+
+.drawer-version-box:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 7px;
+}
+
+.drawer-set-filter,
+.drawer-set-filter:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 6;
+    -fx-min-height: 2em;
+    -fx-pref-height: 2em;
+    -fx-max-height: 2em;
+}
+
+.drawer-set-filter:hover {
+    -fx-background-color: -app-hover-bg;
+}
+
+.drawer-set-filter:showing {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-focus;
+}
+
+.drawer-set-filter:focus-ring {
+    -fx-border-color: -app-focus;
+}
+
+.drawer-set-filter > .list-cell {
+    -fx-text-fill: -app-text-secondary;
+    -fx-background-color: transparent;
+}
+
+.drawer-set-filter > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* Icon-only buttons of a bar: flat at rest, a wash on hover. */
+.quiet-icon-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6;
+    -fx-padding: 6px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: hand;
+}
+
+.quiet-icon-button:hover,
+.quiet-icon-button:showing {
+    -fx-background-color: -app-hover-bg;
+    -fx-border-color: transparent;
+}
+
+.quiet-icon-button:armed {
+    -fx-background-color: -app-button-armed;
+}
+
+.quiet-icon-button:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+}
+
+/* A disabled quiet button (Save with nothing to save) stays flat: the generic disabled fill and edge
+   would draw a box round it. */
+.quiet-icon-button:disabled {
+    -fx-opacity: 0.45;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.quiet-icon {
+    -fx-fill: -app-text-secondary;
+}
+
+.quiet-icon-button:hover .quiet-icon,
+.quiet-icon-button:showing .quiet-icon {
+    -fx-fill: -app-text;
+}
+
+.validation-drawer-bar .quiet-icon-button {
+    -fx-min-width: 2em;
+    -fx-pref-width: 2em;
+    -fx-min-height: 2em;
+    -fx-pref-height: 2em;
+    -fx-padding: 0;
+}
+
+.validation-drawer-bar .quiet-icon-button:hover,
+.validation-drawer-bar .drawer-set-filter:hover {
+    -fx-background-color: transparent;
+}
+
+/* An icon and a short word ("Pretty print", "Copy"): a quiet icon button that keeps its label. */
+.quiet-text-button {
+    -fx-padding: 6px 9px 6px 7px;
+    -fx-graphic-text-gap: 6px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.quiet-text-button:hover,
+.quiet-text-button:showing {
+    -fx-text-fill: -app-text;
+}
+
+/* A hairline between the XML's document actions and its view controls (Find, text size). */
+.toolbar-divider {
+    -fx-min-width: 17px;
+    -fx-pref-width: 17px;
+    -fx-max-width: 17px;
+    -fx-background-color: -app-border;
+    -fx-background-insets: 7px 8px 7px 8px;
+}
+
+/* The three-dot menu has no arrow of its own. */
+.drawer-more > .arrow-button {
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-min-width: 0;
+    -fx-max-width: 0;
+}
+
+.drawer-more > .arrow-button > .arrow {
+    -fx-padding: 0;
+    -fx-shape: null;
+}
+
+/* A text link in the accent colour: "Show in XML", "Validate again". */
+.link-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: transparent;
+    -fx-border-radius: 5;
+    -fx-padding: 0 8px 0 8px;
+    -fx-min-height: 2em;
+    -fx-text-fill: -app-accent;
+    -fx-font-weight: 600;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: hand;
+}
+
+.link-button:hover {
+    -fx-background-color: -app-accent-soft;
+    -fx-text-fill: -app-accent-hover;
+}
+
+.link-button:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+}
+
+.link-button:disabled {
+    -fx-text-fill: -app-disabled-text;
+}
+/* Document card: its own tabs (Original PDF, XML, Visualize from XML) on white, an underline marking the
+   one on screen; paging and zoom of the PDF and the rendering sit at the right of the same row. */
+.document-toolbar {
+    -fx-background-color: -app-surface;
+    -fx-border-color: transparent transparent -app-faint-edge transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.document-toolbar .button {
+    -fx-min-height: 2.333em;
+}
+
+.document-modes {
+    -fx-spacing: 18px;
+}
+
+.document-mode {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2px 0;
+    -fx-padding: 0 2px 0 2px;
+    -fx-min-height: 2.667em;
+    -fx-max-height: 2.667em;
+    -fx-text-fill: -app-text-secondary;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: hand;
+}
+
+.document-mode:hover {
+    -fx-text-fill: -app-text;
+}
+
+.document-mode:selected,
+.document-mode:selected:hover {
+    -fx-border-color: transparent transparent -app-accent-underline transparent;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text;
+}
+
+.document-mode:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+    -fx-border-insets: 5px -4px 5px -4px;
+}
+
+.document-mode:selected:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+}
+
+.document-mode:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* The document row above the three columns: the file (and each generated output) as a tab, its
+   format badge and Saved or Unsaved, then Convert and Validate at the right. */
+/* Round 15: the row lies on the ground with no rule under it. */
+.document-row {
+    -fx-background-color: -app-canvas;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.document-tab {
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2px 0;
+    -fx-padding: 0;
+}
+
+.document-tab-selected {
+    -fx-border-color: transparent transparent -app-accent-underline transparent;
+}
+
+/* A lone file tab is not underlined: there is no other tab to tell it from. */
+.document-tab-only.document-tab-selected {
+    -fx-border-color: transparent;
+}
+
+.document-tab-select {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5px;
+    -fx-border-color: transparent;
+    -fx-padding: 5px 8px;
+    -fx-max-width: 26em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-secondary;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: hand;
+}
+
+.document-tab-selected .document-tab-select {
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text;
+}
+
+.document-tab-select:hover {
+    -fx-background-color: -app-hover-bg;
+}
+
+/* The tab on screen is already selected: a click does nothing, so it shows no hand and no hover wash.
+   Only another tab, which a click selects, does. */
+.document-tab-selected .document-tab-select {
+    -fx-cursor: default;
+}
+
+.document-tab-selected .document-tab-select:hover {
+    -fx-background-color: transparent;
+}
+
+.document-tab-select:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+}
+
+.document-tab-glyph {
+    -fx-fill: -app-text-secondary;
+}
+
+.document-tab-selected .document-tab-glyph {
+    -fx-fill: -app-text;
+}
+
+.document-tab-close {
+    -fx-padding: 2px;
+    -fx-min-width: 1.5em;
+    -fx-min-height: 1.5em;
+}
+
+.document-profile-badge {
+    -fx-background-color: -app-badge-fill;
+    -fx-background-radius: 10px;
+    -fx-border-color: -app-badge-edge;
+    -fx-border-radius: 10px;
+    -fx-padding: 1px 8px;
+    -fx-max-width: 22em;
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-accent-ink;
+}
+
+/* XML gutter markers: findings of the last explicit validation run. */
+.gutter-mark {
+    -fx-min-width: 8px;
+    -fx-pref-width: 8px;
+    -fx-max-width: 8px;
+    -fx-min-height: 8px;
+    -fx-pref-height: 8px;
+    -fx-max-height: 8px;
+    -fx-background-radius: 4px;
+    -fx-background-color: transparent;
+}
+
+.gutter-mark-error {
+    -fx-background-color: -gutter-error;
+}
+
+.gutter-mark-warning {
+    -fx-background-color: -gutter-warning;
+}
+
+.gutter-mark-stale {
+    -fx-background-color: transparent;
+    -fx-border-color: -gutter-stale;
+    -fx-border-radius: 4px;
+    -fx-border-width: 1.5px;
+}
+
+/* The pane is 2px wider than the page on each side (CodeListsPage), so a focused field's ring, which lies 1px
+   outside its box, is not clipped at the pane's edge; the tab labels and the content take the 2px back. */
+.code-lists-tabs > .tab-header-area {
+    -fx-padding: 0 2px;
+}
+
+.code-lists-tabs > .tab-content-area {
+    -fx-padding: 14px 2px 0 2px;
+}
+
+/* Tools > Peppol code lists: the About page's cards, with a table and a details card side by side.
+   The table reads like the findings list: a quiet header over one hairline, rows split by hairlines,
+   no column rules, no bands, no striped empty rows; the selected row carries the 3px edge bar. */
+.code-lists-table-card {
+    -fx-padding: 0;
+}
+
+.code-lists-filters {
+    -fx-padding: 0 0 2px 0;
+}
+
+/* The code lists' search and About's library filter look like the Peppol lookup field: a tonal pill that
+   turns white while focused, with a thin focus edge and no 2px ring. */
+.text-field.tonal-search-field {
+    -fx-background-color: -peppol-tonal;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: -lookup-chip-edge;
+    -fx-border-insets: 0;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-padding: 6px 14px;
+}
+
+.text-field.tonal-search-field:focused {
+    -fx-background-color: -app-focus, -app-surface;
+    -fx-background-insets: 0, 1px;
+    -fx-background-radius: 999px;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-border-insets: 0;
+}
+
+.text-field.code-lists-search {
+    -fx-padding: 0.5em 0.667em 0.5em 2.333em;
+}
+
+/* Keep the longest facet name readable when the filters share a narrow row. */
+.code-lists-filter {
+    -fx-min-width: 0;
+    -fx-pref-width: 1px;
+    -fx-max-width: 16em;
+}
+
+.code-lists-filter > .list-cell {
+    -fx-padding: 0.25em 0.08em 0.25em 0.5em;
+}
+
+.code-lists-filter > .arrow-button {
+    -fx-padding: 0 0.5em 0 0.2em;
+}
+
+.code-lists-search-glyph {
+    -fx-fill: -app-text-secondary;
+}
+
+/* A filter at rest is a plain combo; one that narrows the rows takes the accent tint, so the
+   filters in force can be told apart at a glance. */
+.code-lists-filter:filtering {
+    -fx-background-color: -app-accent-soft;
+    -fx-border-color: -app-accent-border;
+}
+
+.code-lists-filter:filtering > .list-cell {
+    -fx-text-fill: -app-accent-ink;
+    -fx-font-weight: 600;
+}
+
+.code-lists-filter:filtering > .arrow-button > .arrow {
+    -fx-background-color: -app-accent-ink;
+}
+
+.code-lists-filter:filtering:focused {
+    -fx-border-color: -app-focus;
+}
+
+.code-lists-count {
+    -fx-text-fill: -app-text-secondary;
+    -fx-padding: 0 0 0 4px;
+}
+
+.code-lists-table,
+.code-lists-table:focused {
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-padding: 0;
+    /* Room for the keyboard ring, kept at rest so the rows do not move when it appears. */
+    -fx-border-color: transparent;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-table-cell-border-color: transparent;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* The table shows where keyboard focus is even before a row is selected. */
+.code-lists-table:focus-ring {
+    -fx-border-color: -app-focus;
+}
+
+.code-lists-table > .column-header-background {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-border-color: transparent transparent -app-tool-border transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 0;
+}
+
+.code-lists-table > .column-header-background > .filler,
+.code-lists-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 2.667em;
+}
+
+.code-lists-table .column-header:hover {
+    -fx-background-color: -app-tool-surface-deep;
+}
+
+.code-lists-table .column-header .label {
+    -fx-alignment: center-left;
+    -fx-padding: 0 10px 0 10px;
+    -fx-font-size: 0.917em;
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.code-lists-table .column-header .arrow {
+    -fx-background-color: -app-text-secondary;
+}
+
+.code-lists-table .column-resize-line {
+    -fx-background-color: -app-focus;
+}
+
+.code-lists-table .column-overlay {
+    -fx-background-color: -app-accent-soft;
+    -fx-opacity: 0.6;
+}
+
+.code-lists-table .table-row-cell {
+    -fx-cell-size: 2.333em;
+    -fx-background-color: -app-border, -app-surface;
+    -fx-background-insets: 0, 0 0 1px 0;
+    -fx-border-color: transparent;
+}
+
+.code-lists-table .table-row-cell:empty {
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+}
+
+.code-lists-table .table-row-cell:filled:hover {
+    -fx-background-color: -app-border, -app-tool-surface-deep;
+    -fx-background-insets: 0, 0 0 1px 0;
+}
+
+.code-lists-table .table-row-cell:filled:selected {
+    -fx-background-color: -app-border, -app-row-selected-edge, -app-tool-surface-deep;
+    -fx-background-insets: 0, 0 0 1px 0, 0 0 1px 3px;
+}
+
+.code-lists-table:focused .table-row-cell:filled:selected {
+    -fx-background-color: -app-border, -app-focus, -app-tool-surface-deep;
+    -fx-background-insets: 0, 0 0 1px 0, 0 0 1px 3px;
+}
+
+.code-lists-table .table-cell {
+    -fx-alignment: center-left;
+    -fx-padding: 0 10px 0 10px;
+    -fx-border-color: transparent;
+    -fx-text-fill: -app-text-value;
+}
+
+.code-lists-table .code-lists-primary-cell,
+.code-lists-table .table-row-cell:filled:selected .code-lists-primary-cell {
+    -fx-text-fill: -app-text;
+}
+
+.code-lists-table .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: -app-text;
+}
+
+.code-lists-placeholder {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.code-lists-mono {
+    -fx-font-family: "Consolas", "Cascadia Mono", monospace;
+}
+
+.code-lists-details {
+    -fx-spacing: 12px;
+    -fx-padding: 14px 16px;
+}
+
+.code-lists-detail-title {
+    -fx-font-size: 1.25em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+/* The code on a grey well, with its Copy at the top right. */
+.code-lists-code-well {
+    -fx-background-color: -app-surface-header;
+    -fx-background-radius: 8px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 6px 8px 12px;
+}
+
+.code-lists-code,
+.code-lists-code .content {
+    -fx-text-fill: -app-text;
+}
+
+/* The Copy of a field lines up with the Copy inside the code well above it. */
+.code-lists-key-line {
+    -fx-padding: 0 7px 0 0;
+}
+
+/* Labels above their values, as in the Peppol lookup: a small Slate label, the value in the value ink. */
+.code-lists-key {
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.code-lists-value,
+.code-lists-value .content {
+    -fx-text-fill: -app-text-value;
+}
+
+.code-lists-link {
+    -fx-text-fill: -app-link;
+    -fx-border-color: transparent;
+}
+
+.code-lists-link:hover {
+    -fx-text-fill: -app-link-hover;
+    -fx-underline: true;
+}
+
+.code-lists-link:visited {
+    -fx-text-fill: -app-link;
+}
+
+/* The resting rule clears Modena's dashed edge; from the keyboard the ring still shows. */
+.code-lists-link:focus-ring {
+    -fx-border-color: -app-focus;
+}
+
+.code-lists-copy-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.code-lists-copy-button:hover {
+    -fx-background-color: -app-hover-bg;
+}
+
+.code-lists-copy-button:focus-ring,
+.code-lists-copy-button:focus-ring:hover {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 7px;
+}
+
+.code-lists-copy-glyph {
+    -fx-fill: -app-text-secondary;
+}
+
+.code-lists-copy-button:hover .code-lists-copy-glyph {
+    -fx-fill: -app-text;
+}
+
+.code-lists-copied .code-lists-copy-glyph,
+.code-lists-copied:hover .code-lists-copy-glyph {
+    -fx-fill: -app-success;
+}
+
+/* A state is a word in its colour on a neutral badge. */
+.code-lists-state {
+    -fx-background-color: -state-badge-fill;
+    -fx-border-color: -app-text-secondary;
+    -fx-font-size: 0.917em;
+    -fx-font-weight: normal;
+    -fx-padding: 1px 8px;
+    -fx-background-radius: 999px;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+}
+
+.code-lists-state-active {
+    -fx-text-fill: -state-badge-success;
+    -fx-border-color: -state-badge-success;
+}
+
+.code-lists-state-deprecated {
+    -fx-text-fill: -state-badge-warning;
+    -fx-border-color: -state-badge-warning;
+}
+
+.code-lists-state-removed {
+    -fx-text-fill: -state-badge-error;
+    -fx-border-color: -state-badge-error;
+}
+
+/* Peppol Directory search (2.0.0). The lookup panel's filter row, the pinned note that the
+   results come from the Directory, and the flat result list: hairline rows, a country chip,
+   the name at 600, the participant ID, and a pill that says whether a Billing invoice is
+   listed (its words carry the meaning, the ink only repeats it). Only existing tokens, so
+   the dark and high-contrast sheets re-colour it. */
+.lookup-filter-row {
+    -fx-padding: 0 0 0 1px;
+}
+
+/* The two Directory filters are chips: tonal at rest, the country a dropdown as wide as its value,
+   Billing invoice filled with the Peppol ink and a check mark while it is on. */
+.lookup-page .lookup-filter-country,
+.lookup-page .lookup-filter-billing {
+    -fx-background-color: -peppol-tonal;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: -lookup-chip-edge;
+    -fx-border-insets: 0;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+
+.lookup-page .lookup-filter-country:hover,
+.lookup-page .lookup-filter-country:showing,
+.lookup-page .lookup-filter-billing:hover {
+    -fx-background-color: -peppol-tonal-hover;
+}
+
+.lookup-page .lookup-filter-country:focus-ring,
+.lookup-page .lookup-filter-billing:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 999px;
+}
+
+.lookup-page .lookup-filter-country > .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4px 2px 4px 12px;
+    -fx-text-fill: -app-text;
+}
+
+.lookup-page .lookup-filter-country > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0 11px 0 6px;
+}
+
+.lookup-page .lookup-filter-billing {
+    -fx-padding: 4px 12px;
+    -fx-label-padding: 0;
+    -fx-text-fill: -app-text;
+}
+
+.lookup-page .lookup-filter-billing:selected {
+    -fx-background-color: -peppol-ink;
+    -fx-label-padding: 0 0 0 0.417em;
+    -fx-text-fill: -app-on-accent;
+}
+
+.lookup-page .lookup-filter-billing:selected:hover {
+    -fx-background-color: derive(-peppol-ink, 14%);
+}
+
+.lookup-page .lookup-filter-billing > .box {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.lookup-page .lookup-filter-billing > .box > .mark {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.lookup-page .lookup-filter-billing:selected > .box > .mark {
+    -fx-background-color: -app-on-accent;
+    -fx-padding: 0.333em 0.375em;
+}
+
+/* A tinted line, not a framed box: it must stay visible, but it is read once and need not
+   compete with the results under it. */
+/* The Directory note is an aside: small italic text in the secondary ink after the info icon,
+   visible but quieter than the results under it. */
+.directory-note {
+    -fx-background-color: transparent;
+    -fx-padding: 0 2px;
+}
+
+.directory-note-icon {
+    -fx-fill: -app-info;
+}
+
+.directory-note-text {
+    -fx-fill: -app-text-secondary;
+    -fx-font-size: 0.917em;
+    -fx-font-style: italic;
+}
+
+.directory-note-title {
+    -fx-font-weight: normal;
+    -fx-fill: -app-text-secondary;
+}
+
+/* The Directory tiles are a switch between two lists: lower than the lookup's tiles. */
+/* The Directory's Production and Test tiles are one segmented control: a tonal track, the selected
+   segment a raised face, the radio drawn without its circle. */
+.lookup-page .environment-segments {
+    -fx-hgap: 2px;
+    -fx-padding: 2px;
+    -fx-background-color: -peppol-tonal;
+    -fx-background-radius: 10px;
+    -fx-border-color: -lookup-chip-edge;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+}
+
+.lookup-page .peppol-environment-card.environment-segment {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent;
+    -fx-border-insets: 0;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 2px 9px;
+    -fx-effect: null;
+}
+
+.lookup-page .peppol-environment-card.environment-segment:hover {
+    -fx-background-color: -peppol-tonal-hover;
+}
+
+.lookup-page .peppol-environment-card.environment-segment:selected {
+    -fx-background-color: -peppol-tile-selected;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: -segment-selected-edge;
+    -fx-effect: dropshadow(gaussian, -segment-shadow, 3, 0, 0, 1);
+}
+
+.lookup-page .peppol-environment-card.environment-segment:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-padding: 1px 8px;
+}
+
+.lookup-page .environment-segment .peppol-environment-option {
+    -fx-label-padding: 0;
+    -fx-font-weight: normal;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.lookup-page .environment-segment:selected .peppol-environment-option {
+    -fx-font-weight: 600;
+    -fx-text-fill: -peppol-ink;
+}
+
+.lookup-page .environment-segment .peppol-environment-option > .radio,
+.lookup-page .environment-segment .peppol-environment-option > .radio > .dot {
+    -fx-min-width: 0;
+    -fx-pref-width: 0;
+    -fx-max-width: 0;
+    -fx-min-height: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+}
+
+
+.environment-segment .progress-indicator {
+    -fx-progress-color: -peppol-accent;
+    -fx-padding: 0;
+}
+
+.environment-segment .progress-indicator .percentage {
+    -fx-fill: transparent;
+}
+
+/* The rows sit on the panel itself: one hairline between rows is the only line in the list. */
+.directory-result-list {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-spacing: 2px;
+}
+
+.directory-result-row {
+    -fx-border-color: transparent transparent -directory-row-divider transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 0;
+}
+
+.directory-result-list > .directory-result-row:last-child {
+    -fx-border-color: transparent;
+}
+
+.directory-result-open {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 5px 8px;
+    -fx-cursor: hand;
+}
+
+/* Hover and press tint the row only; the generic button's hover edge would draw a box around it. */
+.directory-result-open:hover {
+    -fx-background-color: -lookup-row-hover;
+    -fx-border-color: transparent;
+}
+
+.directory-result-open:armed {
+    -fx-background-color: -peppol-tonal-hover;
+    -fx-border-color: transparent;
+}
+
+.directory-result-open:focus-ring {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 11px;
+}
+
+.directory-result-open:disabled {
+    -fx-opacity: 1;
+    -fx-cursor: default;
+}
+
+.directory-result-open:disabled .directory-result-chevron {
+    -fx-fill: transparent;
+}
+
+/* The country of a result: plain secondary text before the name, not a chip. */
+.directory-country-chip {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-font-size: 0.917em;
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text-secondary;
+    -fx-min-width: 1.818em;
+    -fx-alignment: center;
+}
+
+.directory-result-name {
+    -fx-font-weight: 600;
+    -fx-text-fill: -app-text-strong;
+}
+
+.directory-result-name-missing {
+    -fx-font-style: italic;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.directory-result-id {
+    -fx-font-family: "Consolas", "Cascadia Mono", monospace;
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.directory-result-types {
+    -fx-font-size: 0.917em;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.directory-pill {
+    -fx-background-color: -state-badge-fill;
+    -fx-background-radius: 999px;
+    -fx-border-color: -app-text-secondary;
+    -fx-border-radius: 999px;
+    -fx-padding: 1px 8px;
+    -fx-font-size: 0.833em;
+    -fx-font-weight: 600;
+}
+
+.directory-pill-billing {
+    -fx-text-fill: -state-badge-success;
+    -fx-border-color: -state-badge-success;
+}
+
+.directory-pill-missing {
+    -fx-text-fill: -state-badge-warning;
+    -fx-border-color: -state-badge-warning;
+}
+
+.directory-result-chevron {
+    -fx-fill: -app-text-secondary;
+}
+
+.directory-footer {
+    -fx-padding: 0 2px;
+}
+
+.directory-count {
+    -fx-text-fill: -app-text-secondary;
+}
+
+.directory-state {
+    -fx-padding: 14px 16px;
+    -fx-max-width: infinity;
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8px;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8px;
+    -fx-text-fill: -app-text-secondary;
+}
+
+.directory-state-title {
+    -fx-text-fill: -app-text;
+    -fx-font-weight: 600;
+}
+
+.directory-state-failed {
+    -fx-background-color: -app-error-bg;
+    -fx-border-color: -app-error-border;
+    -fx-text-fill: -app-error-ink;
+}
+
+.directory-state-wait {
+    -fx-background-color: -app-warning-bg;
+    -fx-border-color: -app-warning-border;
+    -fx-text-fill: -app-text;
+}
+
+.directory-back-link,
+.directory-suggestion-link {
+    -fx-padding: 0;
+    -fx-border-width: 0;
+}
+
+.directory-back-glyph {
+    -fx-fill: -app-link;
+}
+
+/* File > New test invoice: the form and, beside it, the fictional companies and the totals. */
+.test-invoice-columns {
+    -fx-hgap: 8px;
+    -fx-vgap: 8px;
+}
+
+.test-invoice-card {
+    -fx-padding: 1.5em 1.667em;
+    -fx-spacing: 1em;
+}
+
+.test-invoice-fields {
+    -fx-hgap: 1em;
+    -fx-vgap: 0.833em;
+    -fx-padding: 0 0 1em 0;
+}
+
+.test-invoice-lines {
+    -fx-hgap: 0.583em;
+    -fx-vgap: 0.5em;
+}
+
+.test-invoice-quantity {
+    -fx-pref-width: 6.5em;
+    -fx-min-width: 4.5em;
+}
+
+.test-invoice-price {
+    -fx-pref-width: 8.75em;
+    -fx-min-width: 6.5em;
+}
+
+.test-invoice-number {
+    -fx-alignment: center-right;
+}
+
+.test-invoice-rate {
+    -fx-pref-width: 6.833em;
+    -fx-min-width: 6.333em;
+}
+
+.test-invoice-amount {
+    -fx-min-width: 5.5em;
+    -fx-alignment: center-right;
+    -fx-text-fill: -app-text;
+}
+
+.test-invoice-date {
+    -fx-pref-width: 7.667em;
+    -fx-min-width: 7.667em;
+}
+
+.test-invoice-kind {
+    -fx-min-width: 7.333em;
+    -fx-padding: 0 0 0 9px;
+    -fx-text-fill: -app-text;
+}
+
+.test-invoice-facts {
+    -fx-hgap: 1.333em;
+    -fx-vgap: 0.5em;
+}
+
+.test-invoice-next-section {
+    -fx-padding: 0.833em 0 0 0;
+}
+
+.test-invoice-total {
+    -fx-font-weight: 700;
+    -fx-text-fill: -app-text;
+}
+
+.test-invoice-problem {
+    -fx-text-fill: -app-error-ink;
+}
+
+.test-invoice-page .text-field:invalid,
+.test-invoice-page .text-field:invalid:focused {
+    -fx-border-color: -app-error;
+}
+
+/* An open list keeps its thin edge, in the focus colour. */
+.test-invoice-page .combo-box:showing {
+    -fx-border-color: -app-focus;
+}
+
+.test-invoice-page .radio-button {
+    -fx-text-fill: -app-text;
+}
+
+.test-invoice-page .radio-button > .radio {
+    -fx-background-color: -app-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-border-color: -app-control-edge;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-padding: 0.25em;
+}
+
+.test-invoice-page .radio-button > .radio > .dot {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999px;
+    -fx-padding: 0.25em;
+}
+
+.test-invoice-page .radio-button:selected > .radio {
+    -fx-border-color: -app-accent;
+}
+
+.test-invoice-page .radio-button:selected > .radio > .dot {
+    -fx-background-color: -app-accent;
+}
+
+.test-invoice-page .radio-button:focus-ring > .radio {
+    -fx-border-color: -app-focus;
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+}

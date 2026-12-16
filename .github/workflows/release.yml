@@ -1,0 +1,222 @@
+name: Build and attest release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  build:
+    if: github.repository == 'Duclevn/Fakt-utils-release' && github.event.repository.private == false && !github.event.deleted
+    runs-on: windows-2025
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      actions: read
+    env:
+      NO_PAUSE: '1'
+      REQUIRE_CLEAN_RELEASE: '1'
+      IMAGE: facturx-desktop/target/native-desktop
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - run: git config --system core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Match the tag to the checked-out Maven version
+        id: release
+        run: |
+          $version = ([xml](Get-Content -Raw pom.xml)).project.version
+          if ($version -notmatch '^\d+\.\d+\.\d+$' -or $env:GITHUB_REF_NAME -cne "v$version") {
+            throw 'Expected v followed by the exact project version'
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "VERSION=$version" >> $env:GITHUB_ENV
+          "SETUP=Fakt-utils-$version-windows-x64-setup.exe" >> $env:GITHUB_ENV
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+      - name: Test and shrink the universal JAR with ProGuard
+        env:
+          PROGUARD_DIAGNOSTICS_DIR: ${{ runner.temp }}/proguard
+        run: .\build-desktop-proguard.cmd
+      - name: Package and check the CLI
+        run: |
+          .\mvnw.cmd -B -pl facturx-cli -am package
+          if ($LASTEXITCODE) { throw 'CLI build failed' }
+          $jar = "facturx-cli/target/fakt-utils-cli-$env:VERSION.jar"
+          $entries = & "$env:JAVA_HOME/bin/jar.exe" tf $jar
+          foreach ($name in 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.txt') {
+            if ($entries -cnotcontains "META-INF/legal/$name") { throw "CLI is missing $name" }
+          }
+          java -jar $jar --help
+          if ($LASTEXITCODE) { throw 'CLI help failed' }
+          .\tools\cli-package-smoke.ps1 -JarPath $jar
+      - name: Install GraalVM Community JDK 25.0.5.0.3 and Inno Setup 7
+        run: |
+          ./.github/scripts/install-graalvm.ps1
+          ./.github/scripts/install-inno.ps1
+      - name: Build the native Windows desktop
+        run: .\build-native-desktop.cmd
+
+      - name: Stage desktop for SignPath
+        if: vars.SIGNPATH_ENABLED == 'true'
+        id: desktop
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: unsigned-desktop-${{ github.run_attempt }}
+          path: facturx-desktop/target/native-desktop/Fakt-utils.exe
+          if-no-files-found: error
+          retention-days: 1
+      - name: Sign desktop
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_DESKTOP_CONFIGURATION }}
+          github-artifact-id: ${{ steps.desktop.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: ${{ runner.temp }}/signed-desktop
+      - name: Require a valid signature on the returned desktop
+        if: vars.SIGNPATH_ENABLED == 'true'
+        run: |
+          $destination = "$env:IMAGE/Fakt-utils.exe"
+          $signed = Join-Path "$env:RUNNER_TEMP/signed-desktop" (Split-Path -Leaf $destination)
+          if ((Get-AuthenticodeSignature -LiteralPath $signed).Status -ne 'Valid') { throw 'Invalid desktop signature' }
+          Copy-Item -LiteralPath $signed -Destination $destination -Force
+
+      - name: Check the final native image and its worker
+        run: |
+          .\tools\native-desktop\smoke-image.ps1 -Directory $env:IMAGE
+          $exe = (Resolve-Path "$env:IMAGE/Fakt-utils.exe").Path
+          .\mvnw.cmd -B -pl facturx-desktop -am test '-Dtest=NativeWorker*Test,InvoiceWorkerClientTest' `
+            '-Dsurefire.failIfNoSpecifiedTests=false' "-Dpeppolutils.worker.nativeExecutable=$exe"
+      - name: Compile the installer with the final executable
+        run: |
+          $image = (Resolve-Path $env:IMAGE).Path
+          & $env:INNO_SETUP_COMPILER /Qp "/DAppVersion=$env:VERSION" "/DSourceDir=$image" "/DOutputDir=$PWD\build" installer\windows\peppol-utils.iss
+          if ($LASTEXITCODE -or !(Test-Path "build/$env:SETUP" -PathType Leaf)) { throw 'Installer build failed' }
+
+      - name: Stage installer for SignPath
+        if: vars.SIGNPATH_ENABLED == 'true'
+        id: installer
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: unsigned-installer-${{ github.run_attempt }}
+          path: build/Fakt-utils-${{ steps.release.outputs.version }}-windows-x64-setup.exe
+          if-no-files-found: error
+          retention-days: 1
+      - name: Sign installer
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_INSTALLER_CONFIGURATION }}
+          github-artifact-id: ${{ steps.installer.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: ${{ runner.temp }}/signed-installer
+      - name: Require a valid signature on the returned installer
+        if: vars.SIGNPATH_ENABLED == 'true'
+        run: |
+          $destination = "build/$env:SETUP"
+          $signed = Join-Path "$env:RUNNER_TEMP/signed-installer" (Split-Path -Leaf $destination)
+          if ((Get-AuthenticodeSignature -LiteralPath $signed).Status -ne 'Valid') { throw 'Invalid installer signature' }
+          Copy-Item -LiteralPath $signed -Destination $destination -Force
+
+      - name: Check installed application and stage only the release files
+        run: |
+          $setup = Get-Item -LiteralPath "build/$env:SETUP"
+          $digest = (Get-FileHash -LiteralPath $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest *$env:SETUP" | Set-Content -Encoding ascii -LiteralPath "$($setup.FullName).sha256"
+          @{
+            version = $env:VERSION
+            artifact = $env:SETUP
+            commit = $env:GITHUB_SHA
+            size = $setup.Length
+            sha256 = $digest
+            authenticodeSigned = (Get-AuthenticodeSignature -LiteralPath $setup.FullName).Status -eq 'Valid'
+          } | ConvertTo-Json | Set-Content -LiteralPath "$($setup.FullName).build.json"
+          .\tools\windows-installer-smoke.ps1 -InstallerPath "build/$env:SETUP" -ExpectedVersion $env:VERSION
+          $out = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/downloads"
+          foreach ($path in "build/fakt-utils-$env:VERSION.jar", "facturx-cli/target/fakt-utils-cli-$env:VERSION.jar", "build/$env:SETUP") {
+            $file = Copy-Item -LiteralPath $path -Destination $out.FullName -PassThru
+            $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            [IO.File]::WriteAllText("$($file.FullName).sha256", "$hash *$($file.Name)" + [char]10)
+          }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: downloads
+          path: ${{ runner.temp }}/downloads/
+          if-no-files-found: error
+          retention-days: 3
+
+  macos:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: downloads
+          path: downloads
+      - name: Check the release JAR on Apple Silicon
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: bash tools/macos-desktop-smoke.sh "$PWD/downloads/fakt-utils-$VERSION.jar" "$RUNNER_TEMP/smoke"
+
+  draft:
+    needs: [build, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: downloads
+          path: downloads
+      - name: Verify names and digests before attesting
+        working-directory: downloads
+        run: |
+          test "$(find . -mindepth 1 | wc -l)" -eq 6
+          for file in "fakt-utils-$VERSION.jar" "fakt-utils-cli-$VERSION.jar" "Fakt-utils-$VERSION-windows-x64-setup.exe"; do
+            test -s "$file"
+            sha256sum --binary "$file" | diff - "$file.sha256"
+          done
+      - name: Attest all three downloads and their checksums
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: downloads/*
+          create-storage-record: false
+      - name: Create a draft for owner review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" downloads/* --repo "$GITHUB_REPOSITORY" \
+            --draft --verify-tag --title "Fakt-utils $VERSION" \
+            --notes "See [release notes](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README-RELEASES.md) and [verify a download](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/END_USER_GUIDE.md#verify-a-download)."

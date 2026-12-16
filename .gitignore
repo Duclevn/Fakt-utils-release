@@ -1,0 +1,16 @@
+target/
+.mvn/apache-maven-*/
+.mvn/apache-maven-*.zip
+dependency-reduced-pom.xml
+.idea/
+.vscode/
+settings.local.json
+output/
+build/
+/facturx-core/bin/
+/facturx-core/local-test-fixtures/
+__pycache__/
+*.py[cod]
+*.iml
+*.log
+*.backup-*.pdf

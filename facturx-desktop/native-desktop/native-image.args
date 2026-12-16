@@ -1,0 +1,8 @@
+# Extra native-image flags for the Windows desktop image (JavaFX UI and invoice worker in one
+# executable), used by build-native-desktop.cmd after ../native-worker/native-image.args.
+#
+# JavaFX's DLLs are loaded at run time from the "javafx" folder beside the exe (NativeDesktopMain
+# sets java.library.path); the metadata deliberately carries no *.dll resources, so JavaFX never
+# extracts DLLs to ~/.openjfx/cache.
+# No extra flags beyond the worker's were needed: the traced metadata in metadata/generated and
+# metadata/manual is enough.

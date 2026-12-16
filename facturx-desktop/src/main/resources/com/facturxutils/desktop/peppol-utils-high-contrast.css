@@ -1,0 +1,263 @@
+/* Windows High Contrast. FacturxDesktopApp adds this sheet after
+   peppol-utils.css only while JavaFX reports a Modena high-contrast theme
+   (a -fx-base other than the default #ececec). It re-points every colour
+   token in .root at the platform theme, so the layout, spacing and shapes
+   stay and only the palette is replaced. Meaning that colour carried alone
+   (severity, selection) is also carried by the icons, labels and the 3px
+   selection bar. HighContrastModeTest keeps this list in step with .root. */
+.validation-drawer-bar .drawer-version-box {
+    -fx-border-color: -hc-fg;
+    -fx-border-width: 1px;
+}
+
+.validation-drawer-bar .drawer-version-box:focus-ring {
+    -fx-border-width: 2px;
+}
+
+.root {
+    -hc-bg: -fx-base;
+    -hc-fg: -fx-box-border;
+    -hc-tint: ladder(-hc-bg, derive(-hc-bg, 28%) 49%, derive(-hc-bg, -28%) 50%);
+    /* Disabled and placeholder text: the foreground stepped toward the background. */
+    -hc-dim: ladder(-hc-bg, derive(-hc-fg, -45%) 49%, derive(-hc-fg, 45%) 50%);
+
+    /* Surfaces: the theme background. */
+    -app-canvas: -hc-bg;
+    -app-sheet-ground: -hc-bg;
+    -app-canvas-deep: -hc-bg;
+    -app-tool-surface: -hc-bg;
+    -app-tool-surface-deep: -hc-bg;
+    -app-tool-border: -hc-fg;
+    -app-tool-border-strong: -hc-fg;
+    -app-finding-surface: -hc-bg;
+    -app-finding-rule: -hc-fg;
+    -app-finding-edge: -hc-fg;
+    -app-surface: -hc-bg;
+    -app-surface-subtle: -hc-bg;
+    -app-surface-header: -hc-bg;
+    -app-disabled-bg: -hc-bg;
+    -app-pdf-backdrop: -hc-bg;
+    -app-error-bg: -hc-bg;
+    -app-warning-bg: -hc-bg;
+    -app-on-accent: -hc-bg;
+    -app-amber-ink: -hc-bg;
+    -bar-surface: -hc-bg;
+
+    /* Tints: a quiet step from the background for hover, selection and washes; text stays readable on it. */
+    -app-accent-soft: -hc-tint;
+    -peppol-soft: -hc-tint;
+    -peppol-hover: -hc-tint;
+    -app-hover-bg: -hc-tint;
+    -app-button-hover: -hc-tint;
+    -app-button-armed: -hc-tint;
+    -amber-action: -hc-tint;
+    -amber-action-hover: -hc-tint;
+    -amber-action-armed: -hc-tint;
+    -validate-fill: -hc-tint;
+    -validate-hover: -hc-tint;
+    -validate-armed: -hc-tint;
+    -validate-edge: -hc-fg;
+    -validate-glyph: -hc-fg;
+    -bar-menu-text: -hc-fg;
+    -finding-card-fill: -hc-bg;
+    -bar-field: -hc-tint;
+    -bar-hover: -hc-tint;
+    -bar-menu-hover: -hc-tint;
+    -bar-armed: -hc-tint;
+    -app-selection: -hc-tint;
+    -app-row-hover: -hc-tint;
+    -app-row-selected: -hc-tint;
+
+    /* Text, icons, accents, borders and focus: the theme foreground. */
+    -app-accent: -hc-fg;
+    -app-accent-hover: -hc-fg;
+    -app-accent-ink: -hc-fg;
+    -app-accent-border: -hc-fg;
+    -app-accent-underline: -hc-fg;
+    -peppol-accent: -hc-fg;
+    -peppol-ink: -hc-fg;
+    -peppol-border: -hc-fg;
+    -peppol-wash: -hc-bg;
+    -app-link: -hc-fg;
+    -app-link-hover: -hc-fg;
+    -app-border: -hc-fg;
+    -app-faint-edge: -hc-fg;
+    -app-sheet-edge: -hc-fg;
+    -app-border-strong: -hc-fg;
+    -app-control-edge: -hc-fg;
+    -app-control-edge-hover: -hc-fg;
+    -app-dropdown-arrow: -hc-fg;
+    -app-border-hover: -hc-fg;
+    -app-focus: -hc-fg;
+    -app-text: -hc-fg;
+    -app-text-strong: -hc-fg;
+    -app-text-value: -hc-fg;
+    -app-text-secondary: -hc-fg;
+    -app-text-value-accent: -hc-fg;
+    -app-text-placeholder: -hc-dim;
+    -app-text-muted: -hc-dim;
+    -app-disabled-text: -hc-dim;
+    -app-error: -hc-fg;
+    -app-error-ink: -hc-fg;
+    -app-error-border: -hc-fg;
+    -app-warning: -hc-fg;
+    -app-warning-icon: -hc-fg;
+    -app-warning-border: -hc-fg;
+    -app-info: -hc-fg;
+    -app-success: -hc-fg;
+    -app-amber: -hc-fg;
+    -app-amber-hover: -hc-fg;
+    -app-amber-edge: -hc-fg;
+    -app-scroll-thumb: -hc-fg;
+    -app-scroll-thumb-hover: -hc-fg;
+    -app-tooltip-bg: -hc-fg;
+    -app-tooltip-ink: -hc-bg;
+    -app-row-selected-edge: -hc-fg;
+    -xml-caret: -app-accent;
+    -xml-tag: -hc-fg;
+    -xml-prefix: -hc-fg;
+    -xml-string: -hc-fg;
+    -xml-attribute: -hc-fg;
+    -xml-punctuation: -hc-fg;
+    -xml-comment: -hc-fg;
+    -xml-processing: -hc-fg;
+    -xml-cdata: -hc-fg;
+    -app-quiet-edge: -hc-fg;
+    -amber-action-ink: -hc-fg;
+    -bar-border: -hc-fg;
+    -bar-text: -hc-fg;
+    -bar-muted: -hc-fg;
+    -bar-disabled-text: -hc-dim;
+    -bar-focus-ring: -hc-fg;
+    -bar-field-active: -hc-fg;
+    -bar-field-focus: -hc-fg;
+    -bar-field-hover-edge: -hc-fg;
+    -gutter-error: -hc-fg;
+    -gutter-warning: -hc-fg;
+    -gutter-stale: -hc-dim;
+
+    /* Depth is flat in high contrast: no shadows or scrims. */
+    -app-shadow-xs: transparent;
+    -app-shadow-md: transparent;
+    -app-scrim: transparent;
+
+    -peppol-count-bg: -hc-tint;
+
+    /* Round 15 zone identity: fills follow the background, edges the foreground. */
+    -app-badge-fill: -hc-bg;
+    -app-badge-edge: -hc-fg;
+    -overview-active-fill: -hc-bg;
+    -overview-active-edge: -hc-fg;
+    -overview-active-link-fill: -hc-tint;
+    -state-badge-fill: -hc-bg;
+    -state-badge-error: -hc-fg;
+    -state-badge-warning: -hc-fg;
+    -state-badge-success: -hc-fg;
+    -app-finding-row-selected: -hc-bg;
+    -finding-card-edge: -hc-fg;
+    -peppol-tonal: -hc-bg;
+    -peppol-tonal-hover: -hc-tint;
+    -peppol-tile-selected: -hc-bg;
+    -peppol-tile-edge: -hc-fg;
+    -lookup-tile-selected-edge: -hc-fg;
+    -document-open-fill: -hc-bg;
+    /* Round 16: the lookup's tonal field, filters and segmented control get a foreground edge; the rows
+       keep their rules; the selected segment its edge. */
+    -lookup-chip-edge: -hc-fg;
+    -lookup-row-hover: -hc-tint;
+    -directory-row-divider: -hc-fg;
+    -segment-selected-edge: -hc-fg;
+    -segment-shadow: transparent;
+    -copied-note-check: -hc-bg;
+    -copied-note-value: -hc-bg;
+    -app-shadow-card: transparent;
+    -app-shadow-page: transparent;
+    -app-shadow-overlay: transparent;
+    -app-shadow-busy: transparent;
+    -app-shadow-menu: transparent;
+    -app-card-scrim: transparent;
+    -app-error-line: transparent;
+    -app-warning-line: transparent;
+}
+
+/* Disabled controls also lose their solid edge, so the state does not rest on
+   the dimmer text alone. */
+.button:disabled,
+.primary-action:disabled,
+.peppol-action:disabled,
+.combo-box:disabled,
+.text-field:disabled {
+    -fx-border-style: dashed;
+}
+
+/* The finding card and its mark: the tinted band becomes two rules (solid for an error, dashed for a
+   warning), so the line stays readable and the severity does not rest on colour. */
+.finding-line-band,
+.finding-line-band.finding-line-warning {
+    -fx-background-color: transparent;
+    -fx-border-color: -hc-fg transparent -hc-fg transparent;
+    -fx-border-width: 1px 0 1px 0;
+}
+
+.finding-line-band.finding-line-warning {
+    -fx-border-style: segments(4, 3);
+}
+
+.finding-card .finding-code,
+.finding-card .finding-term,
+.finding-card .finding-message {
+    -fx-text-fill: -hc-fg;
+}
+
+.finding-missing-tag {
+    -fx-background-color: -hc-bg;
+    -fx-border-color: -hc-fg;
+    -fx-text-fill: -hc-fg;
+}
+
+/* The dotted underline at full strength: the default theme softens it. */
+.finding-line-dots {
+    -fx-opacity: 1;
+}
+
+/* Separate the lookup header from its results with a foreground rule. */
+.lookup-page-header {
+    -fx-border-color: transparent transparent -hc-fg transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+/* A selected Production or Test card keeps a heavier edge here: the default theme softens it and leans on
+   the radio, but a high-contrast edge is the second cue that does not rest on colour. */
+.peppol-environment-card:selected {
+    -fx-border-width: 2px;
+    -fx-padding: 6px 8px;
+}
+
+/* A focused field: a 2px foreground edge, since the colour alone does not change here. */
+.text-field:focused {
+    -fx-border-width: 2px;
+    -fx-border-insets: -1px;
+    -fx-border-radius: 7px;
+}
+
+.lookup-page .lookup-page-field:focused,
+.text-field.tonal-search-field:focused {
+    -fx-background-insets: 0, 2px;
+}
+
+/* The selected Directory segment keeps a heavier edge, the cue that does not rest on colour. */
+.lookup-page .peppol-environment-card.environment-segment:selected {
+    -fx-border-width: 2px;
+    -fx-padding: 1px 8px;
+}
+
+/* The line before the arrow of Convert and Validate. */
+.convert-menu,
+.validate-split {
+    -split-line: -hc-fg;
+}
+
+.document-row .convert-menu:disabled,
+.document-row .validate-split:disabled {
+    -split-line: -hc-dim;
+}

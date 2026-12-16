@@ -1,0 +1,6 @@
+# France CTC resources are integrity-checked against their upstream byte hashes.
+# Do not let Git rewrite their line endings on checkout or commit.
+/docs/flow1/** -text
+
+# Shell scripts must keep LF endings on every platform.
+*.sh text eol=lf

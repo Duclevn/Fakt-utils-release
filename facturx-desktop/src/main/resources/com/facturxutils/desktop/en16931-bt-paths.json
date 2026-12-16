@@ -1,0 +1,2241 @@
+{
+ "formatVersion": 1,
+ "sources": [
+  "BT ids, names (abbreviations written out), UBL and CII paths: phax/en16931-cii2ubl docs/en16931-2017-syntax.md (Apache License 2.0, commit e6edbce)",
+  "Child order and path check: UN/CEFACT CII D16B and OASIS UBL 2.1 XSDs (ph-cii-d16b, ph-ubl21)"
+ ],
+ "terms": {
+  "BT-1": {
+   "name": "Invoice number",
+   "ubl": "/Invoice/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:ID"
+  },
+  "BT-2": {
+   "name": "Invoice issue date",
+   "ubl": "/Invoice/cbc:IssueDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:IssueDateTime/udt:DateTimeString"
+  },
+  "BT-3": {
+   "name": "Invoice type code",
+   "ubl": "/Invoice/cbc:InvoiceTypeCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:TypeCode",
+   "ublCreditNote": "/CreditNote/cbc:CreditNoteTypeCode"
+  },
+  "BT-5": {
+   "name": "Invoice currency code",
+   "ubl": "/Invoice/cbc:DocumentCurrencyCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceCurrencyCode"
+  },
+  "BT-6": {
+   "name": "VAT accounting currency code",
+   "ubl": "/Invoice/cbc:TaxCurrencyCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:TaxCurrencyCode"
+  },
+  "BT-7": {
+   "name": "Value added tax point date",
+   "ubl": "/Invoice/cbc:TaxPointDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:TaxPointDate/udt:DateString"
+  },
+  "BT-8": {
+   "name": "Value added tax point date code",
+   "ubl": "/Invoice/cac:InvoicePeriod/cbc:DescriptionCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:DueDateTypeCode"
+  },
+  "BT-9": {
+   "name": "Payment due date",
+   "ubl": "/Invoice/cbc:DueDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DueDateDateTime/udt:DateTimeString",
+   "ublCreditNote": "/CreditNote/cac:PaymentMeans/cbc:PaymentDueDate"
+  },
+  "BT-10": {
+   "name": "Buyer reference",
+   "ubl": "/Invoice/cbc:BuyerReference",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerReference"
+  },
+  "BT-11": {
+   "name": "Project reference",
+   "ubl": "/Invoice/cac:ProjectReference/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SpecifiedProcuringProject/ram:ID",
+   "ublCreditNote": ""
+  },
+  "BT-12": {
+   "name": "Contract reference",
+   "ubl": "/Invoice/cac:ContractDocumentReference/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:ContractReferencedDocument/ram:IssuerAssignedID"
+  },
+  "BT-13": {
+   "name": "Purchase order reference",
+   "ubl": "/Invoice/cac:OrderReference/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerOrderReferencedDocument/ram:IssuerAssignedID"
+  },
+  "BT-14": {
+   "name": "Sales order reference",
+   "ubl": "/Invoice/cac:OrderReference/cbc:SalesOrderID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerOrderReferencedDocument/ram:IssuerAssignedID"
+  },
+  "BT-15": {
+   "name": "Receiving advice reference",
+   "ubl": "/Invoice/cac:ReceiptDocumentReference/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ReceivingAdviceReferencedDocument/ram:IssuerAssignedID"
+  },
+  "BT-16": {
+   "name": "Despatch advice reference",
+   "ubl": "/Invoice/cac:DespatchDocumentReference/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:DespatchAdviceReferencedDocument/ram:IssuerAssignedID"
+  },
+  "BT-19": {
+   "name": "Buyer accounting reference",
+   "ubl": "/Invoice/cbc:AccountingCost",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ReceivableSpecifiedTradeAccountingAccount/ram:ID"
+  },
+  "BT-20": {
+   "name": "Payment terms",
+   "ubl": "/Invoice/cac:PaymentTerms/cbc:Note",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:Description"
+  },
+  "BT-22": {
+   "name": "Invoice note",
+   "ubl": "/Invoice/cbc:Note",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:IncludedNote/ram:Content"
+  },
+  "BT-23": {
+   "name": "Business process type",
+   "ubl": "/Invoice/cbc:ProfileID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocumentContext/ram:BusinessProcessSpecifiedDocumentContextParameter/ram:ID"
+  },
+  "BT-24": {
+   "name": "Specification identifier",
+   "ubl": "/Invoice/cbc:CustomizationID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocumentContext/ram:GuidelineSpecifiedDocumentContextParameter/ram:ID"
+  },
+  "BT-25": {
+   "name": "Preceding Invoice reference",
+   "ubl": "/Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceReferencedDocument/ram:IssuerAssignedID"
+  },
+  "BT-26": {
+   "name": "Preceding Invoice issue date",
+   "ubl": "/Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceReferencedDocument/ram:FormattedIssueDateTime/qdt:DateTimeString"
+  },
+  "BT-27": {
+   "name": "Seller name",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:Name"
+  },
+  "BT-28": {
+   "name": "Seller trading name",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:TradingBusinessName"
+  },
+  "BT-29": {
+   "name": "Seller identifier",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:ID"
+  },
+  "BT-30": {
+   "name": "Seller legal registration identifier",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:ID"
+  },
+  "BT-31": {
+   "name": "Seller VAT identifier",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedTaxRegistration/ram:ID"
+  },
+  "BT-33": {
+   "name": "Seller additional legal information",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyLegalForm",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:Description"
+  },
+  "BT-34": {
+   "name": "Seller electronic address",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:URIUniversalCommunication/ram:URIID"
+  },
+  "BT-35": {
+   "name": "Seller address line 1",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:LineOne"
+  },
+  "BT-36": {
+   "name": "Seller address line 2",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:LineTwo"
+  },
+  "BT-37": {
+   "name": "Seller city",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:CityName"
+  },
+  "BT-38": {
+   "name": "Seller post code",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:PostcodeCode"
+  },
+  "BT-39": {
+   "name": "Seller country subdivision",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:CountrySubDivisionName"
+  },
+  "BT-40": {
+   "name": "Seller country code",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:CountryID"
+  },
+  "BT-41": {
+   "name": "Seller contact point",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact/ram:PersonName"
+  },
+  "BT-42": {
+   "name": "Seller contact telephone number",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:CompleteNumber"
+  },
+  "BT-43": {
+   "name": "Seller contact email address",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:URIID"
+  },
+  "BT-44": {
+   "name": "Buyer name",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:Name"
+  },
+  "BT-45": {
+   "name": "Buyer trading name",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:SpecifiedLegalOrganization/ram:TradingBusinessName"
+  },
+  "BT-46": {
+   "name": "Buyer identifier",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:ID"
+  },
+  "BT-47": {
+   "name": "Buyer legal registration identifier",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:SpecifiedLegalOrganization/ram:ID"
+  },
+  "BT-48": {
+   "name": "Buyer VAT identifier",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:SpecifiedTaxRegistration/ram:ID"
+  },
+  "BT-49": {
+   "name": "Buyer electronic address",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:URIUniversalCommunication/ram:URIID"
+  },
+  "BT-50": {
+   "name": "Buyer address line 1",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:LineOne"
+  },
+  "BT-51": {
+   "name": "Buyer address line 2",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:AdditionalStreetName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:LineTwo"
+  },
+  "BT-52": {
+   "name": "Buyer city",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:CityName"
+  },
+  "BT-53": {
+   "name": "Buyer post code",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:PostcodeCode"
+  },
+  "BT-54": {
+   "name": "Buyer country subdivision",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:CountrySubDivisionName"
+  },
+  "BT-55": {
+   "name": "Buyer country code",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:CountryID"
+  },
+  "BT-56": {
+   "name": "Buyer contact point",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:DefinedTradeContact/ram:PersonName"
+  },
+  "BT-57": {
+   "name": "Buyer contact telephone number",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telephone",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:CompleteNumber"
+  },
+  "BT-58": {
+   "name": "Buyer contact email address",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ElectronicMail",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:URIID"
+  },
+  "BT-59": {
+   "name": "Payee name",
+   "ubl": "/Invoice/cac:PayeeParty/cac:PartyName/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty/ram:Name"
+  },
+  "BT-60": {
+   "name": "Payee identifier",
+   "ubl": "/Invoice/cac:PayeeParty/cac:PartyIdentification/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty/ram:ID"
+  },
+  "BT-61": {
+   "name": "Payee legal registration identifier",
+   "ubl": "/Invoice/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty/ram:SpecifiedLegalOrganization/ram:ID"
+  },
+  "BT-62": {
+   "name": "Seller tax representative name",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PartyName/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:Name"
+  },
+  "BT-63": {
+   "name": "Seller tax representative VAT identifier",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme/cbc:CompanyID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:SpecifiedTaxRegistration/ram:ID"
+  },
+  "BT-64": {
+   "name": "Tax representative address line 1",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:StreetName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress/ram:LineOne"
+  },
+  "BT-65": {
+   "name": "Tax representative address line 2",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:AdditionalStreetName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress/ram:LineTwo"
+  },
+  "BT-66": {
+   "name": "Tax representative city",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CityName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress/ram:CityName"
+  },
+  "BT-67": {
+   "name": "Tax representative post code",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:PostalZone",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress/ram:PostcodeCode"
+  },
+  "BT-68": {
+   "name": "Tax representative country subdivision",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cbc:CountrySubentity",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress/ram:CountrySubDivisionName"
+  },
+  "BT-69": {
+   "name": "Tax representative country code",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress/ram:CountryID"
+  },
+  "BT-70": {
+   "name": "Deliver to party name",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryParty/cac:PartyName/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:Name"
+  },
+  "BT-71": {
+   "name": "Deliver to location identifier",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryLocation/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:ID"
+  },
+  "BT-72": {
+   "name": "Actual delivery date",
+   "ubl": "/Invoice/cac:Delivery/cbc:ActualDeliveryDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ActualDeliverySupplyChainEvent/ram:OccurrenceDateTime/udt:DateTimeString"
+  },
+  "BT-73": {
+   "name": "Invoicing period start date",
+   "ubl": "/Invoice/cac:InvoicePeriod/cbc:StartDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:BillingSpecifiedPeriod/ram:StartDateTime/udt:DateTimeString"
+  },
+  "BT-74": {
+   "name": "Invoicing period end date",
+   "ubl": "/Invoice/cac:InvoicePeriod/cbc:EndDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:BillingSpecifiedPeriod/ram:EndDateTime/udt:DateTimeString"
+  },
+  "BT-75": {
+   "name": "Deliver to address line 1",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:StreetName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:LineOne"
+  },
+  "BT-76": {
+   "name": "Deliver to address line 2",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:AdditionalStreetName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:LineTwo"
+  },
+  "BT-77": {
+   "name": "Deliver to city",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:CityName"
+  },
+  "BT-78": {
+   "name": "Deliver to post code",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PostalZone",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:PostcodeCode"
+  },
+  "BT-79": {
+   "name": "Deliver to country subdivision",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CountrySubentity",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:CountrySubDivisionName"
+  },
+  "BT-80": {
+   "name": "Deliver to country code",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:CountryID"
+  },
+  "BT-81": {
+   "name": "Payment means type code",
+   "ubl": "/Invoice/cac:PaymentMeans/cbc:PaymentMeansCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:TypeCode"
+  },
+  "BT-83": {
+   "name": "Remittance information",
+   "ubl": "/Invoice/cac:PaymentMeans/cbc:PaymentID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:PaymentReference"
+  },
+  "BT-84": {
+   "name": "Payment account identifier",
+   "ubl": "/Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:PayeePartyCreditorFinancialAccount/ram:IBANID"
+  },
+  "BT-85": {
+   "name": "Payment account name",
+   "ubl": "/Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:PayeePartyCreditorFinancialAccount/ram:AccountName"
+  },
+  "BT-86": {
+   "name": "Payment service provider identifier",
+   "ubl": "/Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cac:FinancialInstitutionBranch/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:PayeeSpecifiedCreditorFinancialInstitution/ram:BICID"
+  },
+  "BT-87": {
+   "name": "Payment card primary account number",
+   "ubl": "/Invoice/cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:ID"
+  },
+  "BT-88": {
+   "name": "Payment card holder name",
+   "ubl": "/Invoice/cac:PaymentMeans/cac:CardAccount/cbc:HolderName",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:CardholderName"
+  },
+  "BT-89": {
+   "name": "Mandate reference identifier",
+   "ubl": "/Invoice/cac:PaymentMeans/cac:PaymentMandate/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DirectDebitMandateID"
+  },
+  "BT-91": {
+   "name": "Debited account identifier",
+   "ubl": "/Invoice/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:PayerPartyDebtorFinancialAccount/ram:IBANID"
+  },
+  "BT-106": {
+   "name": "Sum of Invoice line net amount",
+   "ubl": "/Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:LineTotalAmount"
+  },
+  "BT-107": {
+   "name": "Sum of allowances on document level",
+   "ubl": "/Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:AllowanceTotalAmount"
+  },
+  "BT-108": {
+   "name": "Sum of charges on document level",
+   "ubl": "/Invoice/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:ChargeTotalAmount"
+  },
+  "BT-109": {
+   "name": "Invoice total amount without VAT",
+   "ubl": "/Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxBasisTotalAmount"
+  },
+  "BT-110": {
+   "name": "Invoice total VAT amount",
+   "ubl": "/Invoice/cac:TaxTotal/cbc:TaxAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxTotalAmount"
+  },
+  "BT-112": {
+   "name": "Invoice total amount with VAT",
+   "ubl": "/Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:GrandTotalAmount"
+  },
+  "BT-113": {
+   "name": "Paid amount",
+   "ubl": "/Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TotalPrepaidAmount"
+  },
+  "BT-114": {
+   "name": "Rounding amount",
+   "ubl": "/Invoice/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:RoundingAmount"
+  },
+  "BT-115": {
+   "name": "Amount due for payment",
+   "ubl": "/Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:DuePayableAmount"
+  },
+  "BT-116": {
+   "name": "VAT category taxable amount",
+   "ubl": "/Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:BasisAmount"
+  },
+  "BT-117": {
+   "name": "VAT category tax amount",
+   "ubl": "/Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:CalculatedAmount"
+  },
+  "BT-118": {
+   "name": "VAT category code",
+   "ubl": "/Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:CategoryCode"
+  },
+  "BT-119": {
+   "name": "VAT category rate",
+   "ubl": "/Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:RateApplicablePercent"
+  },
+  "BT-120": {
+   "name": "VAT exemption reason text",
+   "ubl": "/Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:ExemptionReason"
+  },
+  "BT-121": {
+   "name": "VAT exemption reason code",
+   "ubl": "/Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:ExemptionReasonCode"
+  },
+  "BT-126": {
+   "name": "Invoice line identifier",
+   "ubl": "/Invoice/cac:InvoiceLine/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:AssociatedDocumentLineDocument/ram:LineID",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cbc:ID"
+  },
+  "BT-127": {
+   "name": "Invoice line note",
+   "ubl": "/Invoice/cac:InvoiceLine/cbc:Note",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:AssociatedDocumentLineDocument/ram:IncludedNote/ram:Content",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cbc:Note"
+  },
+  "BT-129": {
+   "name": "Invoiced quantity",
+   "ubl": "/Invoice/cac:InvoiceLine/cbc:InvoicedQuantity",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeDelivery/ram:BilledQuantity",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity"
+  },
+  "BT-131": {
+   "name": "Invoice line net amount",
+   "ubl": "/Invoice/cac:InvoiceLine/cbc:LineExtensionAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeSettlementLineMonetarySummation/ram:LineTotalAmount",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cbc:LineExtensionAmount"
+  },
+  "BT-132": {
+   "name": "Referenced purchase order line reference",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:OrderLineReference/cbc:LineID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:BuyerOrderReferencedDocument/ram:LineID",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:OrderLineReference/cbc:LineID"
+  },
+  "BT-133": {
+   "name": "Invoice line Buyer accounting reference",
+   "ubl": "/Invoice/cac:InvoiceLine/cbc:AccountingCost",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:ReceivableSpecifiedTradeAccountingAccount/ram:ID",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cbc:AccountingCost"
+  },
+  "BT-134": {
+   "name": "Invoice line period start date",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:StartDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:BillingSpecifiedPeriod/ram:StartDateTime/udt:DateTimeString",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:InvoicePeriod/cbc:StartDate"
+  },
+  "BT-135": {
+   "name": "Invoice line period end date",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:EndDate",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:BillingSpecifiedPeriod/ram:EndDateTime/udt:DateTimeString",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:InvoicePeriod/cbc:EndDate"
+  },
+  "BT-146": {
+   "name": "Item net price",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Price/cbc:PriceAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:ChargeAmount",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Price/cbc:PriceAmount"
+  },
+  "BT-148": {
+   "name": "Item gross price",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:GrossPriceProductTradePrice/ram:ChargeAmount",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount"
+  },
+  "BT-149": {
+   "name": "Item price base quantity",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Price/cbc:BaseQuantity",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:BasisQuantity",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Price/cbc:BaseQuantity"
+  },
+  "BT-151": {
+   "name": "Invoiced item VAT category code",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:CategoryCode",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID"
+  },
+  "BT-152": {
+   "name": "Invoiced item VAT rate",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:RateApplicablePercent",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"
+  },
+  "BT-153": {
+   "name": "Item name",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:Name",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cbc:Name"
+  },
+  "BT-154": {
+   "name": "Item description",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cbc:Description",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:Description",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cbc:Description"
+  },
+  "BT-155": {
+   "name": "Item Seller's identifier",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:SellersItemIdentification/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:SellerAssignedID",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:SellersItemIdentification/cbc:ID"
+  },
+  "BT-156": {
+   "name": "Item Buyer's identifier",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:BuyersItemIdentification/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:BuyerAssignedID",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:BuyersItemIdentification/cbc:ID"
+  },
+  "BT-157": {
+   "name": "Item standard identifier",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:GlobalID",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:StandardItemIdentification/cbc:ID"
+  },
+  "BT-158": {
+   "name": "Item classification identifier",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:DesignatedProductClassification/ram:ClassCode",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode"
+  },
+  "BT-159": {
+   "name": "Item country of origin",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:OriginTradeCountry/ram:ID",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode"
+  },
+  "BT-160": {
+   "name": "Item attribute name",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Name",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:ApplicableProductCharacteristic/ram:Description",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Name"
+  },
+  "BT-161": {
+   "name": "Item attribute value",
+   "ubl": "/Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Value",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:ApplicableProductCharacteristic/ram:Value",
+   "ublCreditNote": "/CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Value"
+  },
+  "BT-162": {
+   "name": "Seller address line 3",
+   "ubl": "/Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:LineThree"
+  },
+  "BT-163": {
+   "name": "Buyer address line 3",
+   "ubl": "/Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:LineThree"
+  },
+  "BT-164": {
+   "name": "Tax representative address line 3",
+   "ubl": "/Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine/cbc:Line",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress/ram:LineThree"
+  },
+  "BT-165": {
+   "name": "Deliver to address line 3",
+   "ubl": "/Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:AddressLine/cbc:Line",
+   "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:LineThree"
+  }
+ },
+ "ciiOrder": {
+  "ActualDeliverySupplyChainEvent": [
+   "ID",
+   "OccurrenceDateTime",
+   "TypeCode",
+   "Description",
+   "DescriptionBinaryObject",
+   "UnitQuantity",
+   "LatestOccurrenceDateTime",
+   "EarliestOccurrenceDateTime",
+   "OccurrenceSpecifiedPeriod",
+   "OccurrenceLogisticsLocation"
+  ],
+  "ApplicableHeaderTradeAgreement": [
+   "Reference",
+   "BuyerReference",
+   "SellerTradeParty",
+   "BuyerTradeParty",
+   "SalesAgentTradeParty",
+   "BuyerRequisitionerTradeParty",
+   "BuyerAssignedAccountantTradeParty",
+   "SellerAssignedAccountantTradeParty",
+   "BuyerTaxRepresentativeTradeParty",
+   "SellerTaxRepresentativeTradeParty",
+   "ProductEndUserTradeParty",
+   "ApplicableTradeDeliveryTerms",
+   "SellerOrderReferencedDocument",
+   "BuyerOrderReferencedDocument",
+   "QuotationReferencedDocument",
+   "OrderResponseReferencedDocument",
+   "ContractReferencedDocument",
+   "DemandForecastReferencedDocument",
+   "SupplyInstructionReferencedDocument",
+   "PromotionalDealReferencedDocument",
+   "PriceListReferencedDocument",
+   "AdditionalReferencedDocument",
+   "RequisitionerReferencedDocument",
+   "BuyerAgentTradeParty",
+   "PurchaseConditionsReferencedDocument",
+   "SpecifiedProcuringProject",
+   "UltimateCustomerOrderReferencedDocument"
+  ],
+  "ApplicableHeaderTradeDelivery": [
+   "RelatedSupplyChainConsignment",
+   "ShipToTradeParty",
+   "UltimateShipToTradeParty",
+   "ShipFromTradeParty",
+   "ActualDespatchSupplyChainEvent",
+   "ActualPickUpSupplyChainEvent",
+   "ActualDeliverySupplyChainEvent",
+   "ActualReceiptSupplyChainEvent",
+   "AdditionalReferencedDocument",
+   "DespatchAdviceReferencedDocument",
+   "ReceivingAdviceReferencedDocument",
+   "DeliveryNoteReferencedDocument",
+   "ConsumptionReportReferencedDocument",
+   "PreviousDeliverySupplyChainEvent",
+   "PackingListReferencedDocument"
+  ],
+  "ApplicableHeaderTradeSettlement": [
+   "DuePayableAmount",
+   "CreditorReferenceTypeCode",
+   "CreditorReferenceType",
+   "CreditorReferenceIssuerID",
+   "CreditorReferenceID",
+   "PaymentReference",
+   "TaxCurrencyCode",
+   "InvoiceCurrencyCode",
+   "PaymentCurrencyCode",
+   "InvoiceIssuerReference",
+   "InvoiceDateTime",
+   "NextInvoiceDateTime",
+   "CreditReasonCode",
+   "CreditReason",
+   "InvoicerTradeParty",
+   "InvoiceeTradeParty",
+   "PayeeTradeParty",
+   "PayerTradeParty",
+   "TaxApplicableTradeCurrencyExchange",
+   "InvoiceApplicableTradeCurrencyExchange",
+   "PaymentApplicableTradeCurrencyExchange",
+   "SpecifiedTradeSettlementPaymentMeans",
+   "ApplicableTradeTax",
+   "BillingSpecifiedPeriod",
+   "SpecifiedTradeAllowanceCharge",
+   "SubtotalCalculatedTradeTax",
+   "SpecifiedLogisticsServiceCharge",
+   "SpecifiedTradePaymentTerms",
+   "SpecifiedTradeSettlementHeaderMonetarySummation",
+   "SpecifiedFinancialAdjustment",
+   "InvoiceReferencedDocument",
+   "ProFormaInvoiceReferencedDocument",
+   "LetterOfCreditReferencedDocument",
+   "FactoringAgreementReferencedDocument",
+   "FactoringListReferencedDocument",
+   "PayableSpecifiedTradeAccountingAccount",
+   "ReceivableSpecifiedTradeAccountingAccount",
+   "PurchaseSpecifiedTradeAccountingAccount",
+   "SalesSpecifiedTradeAccountingAccount",
+   "SpecifiedTradeSettlementFinancialCard",
+   "SpecifiedAdvancePayment",
+   "UltimatePayeeTradeParty"
+  ],
+  "ApplicableProductCharacteristic": [
+   "ID",
+   "TypeCode",
+   "Description",
+   "ValueMeasure",
+   "MeasurementMethodCode",
+   "Value",
+   "ValueCode",
+   "ValueDateTime",
+   "ValueIndicator",
+   "ContentTypeCode",
+   "ValueSpecifiedBinaryFile",
+   "ApplicableProductCharacteristicCondition",
+   "ApplicableReferencedStandard"
+  ],
+  "ApplicableTradeSettlementFinancialCard": [
+   "MicrochipIndicator",
+   "ID",
+   "TypeCode",
+   "CardholderName",
+   "ExpiryDate",
+   "VerificationNumeric",
+   "ValidFromDateTime",
+   "CreditLimitAmount",
+   "CreditAvailableAmount",
+   "InterestRatePercent",
+   "IssuingCompanyName",
+   "Description"
+  ],
+  "ApplicableTradeTax": [
+   "CalculatedAmount",
+   "TypeCode",
+   "ExemptionReason",
+   "CalculatedRate",
+   "CalculationSequenceNumeric",
+   "BasisQuantity",
+   "BasisAmount",
+   "UnitBasisAmount",
+   "LineTotalBasisAmount",
+   "AllowanceChargeBasisAmount",
+   "CategoryCode",
+   "CurrencyCode",
+   "Jurisdiction",
+   "CustomsDutyIndicator",
+   "ExemptionReasonCode",
+   "TaxBasisAllowanceRate",
+   "TaxPointDate",
+   "Type",
+   "InformationAmount",
+   "CategoryName",
+   "DueDateTypeCode",
+   "RateApplicablePercent",
+   "SpecifiedTradeAccountingAccount",
+   "ServiceSupplyTradeCountry",
+   "BuyerRepayableTaxSpecifiedTradeAccountingAccount",
+   "SellerPayableTaxSpecifiedTradeAccountingAccount",
+   "SellerRefundableTaxSpecifiedTradeAccountingAccount",
+   "BuyerDeductibleTaxSpecifiedTradeAccountingAccount",
+   "BuyerNonDeductibleTaxSpecifiedTradeAccountingAccount",
+   "PlaceApplicableTradeLocation"
+  ],
+  "AssociatedDocumentLineDocument": [
+   "LineID",
+   "ParentLineID",
+   "LineStatusCode",
+   "LineStatusReasonCode",
+   "IncludedNote"
+  ],
+  "BillingSpecifiedPeriod": [
+   "DurationMeasure",
+   "InclusiveIndicator",
+   "Description",
+   "StartDateTime",
+   "EndDateTime",
+   "CompleteDateTime",
+   "OpenIndicator",
+   "SeasonCode",
+   "ID",
+   "Name",
+   "SequenceNumeric",
+   "StartDateFlexibilityCode",
+   "ContinuousIndicator",
+   "PurposeCode"
+  ],
+  "BusinessProcessSpecifiedDocumentContextParameter": [
+   "ID",
+   "Value",
+   "SpecifiedDocumentVersion"
+  ],
+  "BuyerOrderReferencedDocument": [
+   "IssuerAssignedID",
+   "URIID",
+   "StatusCode",
+   "CopyIndicator",
+   "LineID",
+   "TypeCode",
+   "GlobalID",
+   "RevisionID",
+   "Name",
+   "AttachmentBinaryObject",
+   "Information",
+   "ReferenceTypeCode",
+   "SectionName",
+   "PreviousRevisionID",
+   "FormattedIssueDateTime",
+   "EffectiveSpecifiedPeriod",
+   "IssuerTradeParty",
+   "AttachedSpecifiedBinaryFile"
+  ],
+  "BuyerTradeParty": [
+   "ID",
+   "GlobalID",
+   "Name",
+   "RoleCode",
+   "Description",
+   "SpecifiedLegalOrganization",
+   "DefinedTradeContact",
+   "PostalTradeAddress",
+   "URIUniversalCommunication",
+   "SpecifiedTaxRegistration",
+   "EndPointURIUniversalCommunication",
+   "LogoAssociatedSpecifiedBinaryFile"
+  ],
+  "ContractReferencedDocument": [
+   "IssuerAssignedID",
+   "URIID",
+   "StatusCode",
+   "CopyIndicator",
+   "LineID",
+   "TypeCode",
+   "GlobalID",
+   "RevisionID",
+   "Name",
+   "AttachmentBinaryObject",
+   "Information",
+   "ReferenceTypeCode",
+   "SectionName",
+   "PreviousRevisionID",
+   "FormattedIssueDateTime",
+   "EffectiveSpecifiedPeriod",
+   "IssuerTradeParty",
+   "AttachedSpecifiedBinaryFile"
+  ],
+  "CrossIndustryInvoice": [
+   "ExchangedDocumentContext",
+   "ExchangedDocument",
+   "SupplyChainTradeTransaction",
+   "ValuationBreakdownStatement"
+  ],
+  "DefinedTradeContact": [
+   "ID",
+   "PersonName",
+   "DepartmentName",
+   "TypeCode",
+   "JobTitle",
+   "Responsibility",
+   "PersonID",
+   "TelephoneUniversalCommunication",
+   "DirectTelephoneUniversalCommunication",
+   "MobileTelephoneUniversalCommunication",
+   "FaxUniversalCommunication",
+   "EmailURIUniversalCommunication",
+   "TelexUniversalCommunication",
+   "VOIPUniversalCommunication",
+   "InstantMessagingUniversalCommunication",
+   "SpecifiedNote",
+   "SpecifiedContactPerson"
+  ],
+  "DesignatedProductClassification": [
+   "SystemID",
+   "SystemName",
+   "ClassCode",
+   "ClassName",
+   "SubClassCode",
+   "ClassProductCharacteristic",
+   "ApplicableReferencedStandard"
+  ],
+  "DespatchAdviceReferencedDocument": [
+   "IssuerAssignedID",
+   "URIID",
+   "StatusCode",
+   "CopyIndicator",
+   "LineID",
+   "TypeCode",
+   "GlobalID",
+   "RevisionID",
+   "Name",
+   "AttachmentBinaryObject",
+   "Information",
+   "ReferenceTypeCode",
+   "SectionName",
+   "PreviousRevisionID",
+   "FormattedIssueDateTime",
+   "EffectiveSpecifiedPeriod",
+   "IssuerTradeParty",
+   "AttachedSpecifiedBinaryFile"
+  ],
+  "EmailURIUniversalCommunication": [
+   "URIID",
+   "ChannelCode",
+   "CompleteNumber"
+  ],
+  "ExchangedDocument": [
+   "ID",
+   "Name",
+   "TypeCode",
+   "IssueDateTime",
+   "CopyIndicator",
+   "Purpose",
+   "ControlRequirementIndicator",
+   "LanguageID",
+   "PurposeCode",
+   "RevisionDateTime",
+   "VersionID",
+   "GlobalID",
+   "RevisionID",
+   "PreviousRevisionID",
+   "CategoryCode",
+   "IncludedNote",
+   "EffectiveSpecifiedPeriod",
+   "IssuerTradeParty"
+  ],
+  "ExchangedDocumentContext": [
+   "SpecifiedTransactionID",
+   "TestIndicator",
+   "BusinessProcessSpecifiedDocumentContextParameter",
+   "BIMSpecifiedDocumentContextParameter",
+   "ScenarioSpecifiedDocumentContextParameter",
+   "ApplicationSpecifiedDocumentContextParameter",
+   "GuidelineSpecifiedDocumentContextParameter",
+   "SubsetSpecifiedDocumentContextParameter",
+   "MessageStandardSpecifiedDocumentContextParameter"
+  ],
+  "GrossPriceProductTradePrice": [
+   "TypeCode",
+   "ChargeAmount",
+   "BasisQuantity",
+   "MinimumQuantity",
+   "MaximumQuantity",
+   "ChangeReason",
+   "OrderUnitConversionFactorNumeric",
+   "AppliedTradeAllowanceCharge",
+   "ValiditySpecifiedPeriod",
+   "IncludedTradeTax",
+   "DeliveryTradeLocation",
+   "TradeComparisonReferencePrice",
+   "AssociatedReferencedDocument"
+  ],
+  "GuidelineSpecifiedDocumentContextParameter": [
+   "ID",
+   "Value",
+   "SpecifiedDocumentVersion"
+  ],
+  "IncludedNote": [
+   "Subject",
+   "ContentCode",
+   "Content",
+   "SubjectCode",
+   "ID"
+  ],
+  "IncludedSupplyChainTradeLineItem": [
+   "DescriptionCode",
+   "AssociatedDocumentLineDocument",
+   "SpecifiedTradeProduct",
+   "SpecifiedLineTradeAgreement",
+   "SpecifiedLineTradeDelivery",
+   "SpecifiedLineTradeSettlement",
+   "IncludedSubordinateTradeLineItem"
+  ],
+  "InvoiceReferencedDocument": [
+   "IssuerAssignedID",
+   "URIID",
+   "StatusCode",
+   "CopyIndicator",
+   "LineID",
+   "TypeCode",
+   "GlobalID",
+   "RevisionID",
+   "Name",
+   "AttachmentBinaryObject",
+   "Information",
+   "ReferenceTypeCode",
+   "SectionName",
+   "PreviousRevisionID",
+   "FormattedIssueDateTime",
+   "EffectiveSpecifiedPeriod",
+   "IssuerTradeParty",
+   "AttachedSpecifiedBinaryFile"
+  ],
+  "NetPriceProductTradePrice": [
+   "TypeCode",
+   "ChargeAmount",
+   "BasisQuantity",
+   "MinimumQuantity",
+   "MaximumQuantity",
+   "ChangeReason",
+   "OrderUnitConversionFactorNumeric",
+   "AppliedTradeAllowanceCharge",
+   "ValiditySpecifiedPeriod",
+   "IncludedTradeTax",
+   "DeliveryTradeLocation",
+   "TradeComparisonReferencePrice",
+   "AssociatedReferencedDocument"
+  ],
+  "OriginTradeCountry": [
+   "ID",
+   "Name",
+   "SubordinateTradeCountrySubDivision"
+  ],
+  "PayeePartyCreditorFinancialAccount": [
+   "IBANID",
+   "AccountName",
+   "ProprietaryID"
+  ],
+  "PayeeSpecifiedCreditorFinancialInstitution": [
+   "BICID",
+   "CHIPSUniversalID",
+   "NewZealandNCCID",
+   "IrishNSCID",
+   "UKSortCodeID",
+   "CHIPSParticipantID",
+   "SwissBCID",
+   "FedwireRoutingNumberID",
+   "PortugueseNCCID",
+   "RussianCentralBankID",
+   "ItalianDomesticID",
+   "AustrianBankleitzahlID",
+   "CanadianPaymentsAssociationID",
+   "SICID",
+   "GermanBankleitzahlID",
+   "SpanishDomesticInterbankingID",
+   "SouthAfricanNCCID",
+   "HongKongBankID",
+   "AustralianBSBID",
+   "IndianFinancialSystemID",
+   "HellenicBankID",
+   "PolishNationalClearingID",
+   "Name",
+   "ClearingSystemName",
+   "JapanFinancialInstitutionCommonID",
+   "LocationFinancialInstitutionAddress",
+   "SubDivisionBranchFinancialInstitution"
+  ],
+  "PayeeTradeParty": [
+   "ID",
+   "GlobalID",
+   "Name",
+   "RoleCode",
+   "Description",
+   "SpecifiedLegalOrganization",
+   "DefinedTradeContact",
+   "PostalTradeAddress",
+   "URIUniversalCommunication",
+   "SpecifiedTaxRegistration",
+   "EndPointURIUniversalCommunication",
+   "LogoAssociatedSpecifiedBinaryFile"
+  ],
+  "PayerPartyDebtorFinancialAccount": [
+   "IBANID",
+   "AccountName",
+   "ProprietaryID"
+  ],
+  "PostalTradeAddress": [
+   "ID",
+   "PostcodeCode",
+   "PostOfficeBox",
+   "BuildingName",
+   "LineOne",
+   "LineTwo",
+   "LineThree",
+   "LineFour",
+   "LineFive",
+   "StreetName",
+   "CityName",
+   "CitySubDivisionName",
+   "CountryID",
+   "CountryName",
+   "CountrySubDivisionID",
+   "CountrySubDivisionName",
+   "AttentionOf",
+   "CareOf",
+   "BuildingNumber",
+   "DepartmentName",
+   "AdditionalStreetName"
+  ],
+  "ReceivableSpecifiedTradeAccountingAccount": [
+   "ID",
+   "SetTriggerCode",
+   "TypeCode",
+   "AmountTypeCode",
+   "Name",
+   "CostReferenceDimensionPattern"
+  ],
+  "ReceivingAdviceReferencedDocument": [
+   "IssuerAssignedID",
+   "URIID",
+   "StatusCode",
+   "CopyIndicator",
+   "LineID",
+   "TypeCode",
+   "GlobalID",
+   "RevisionID",
+   "Name",
+   "AttachmentBinaryObject",
+   "Information",
+   "ReferenceTypeCode",
+   "SectionName",
+   "PreviousRevisionID",
+   "FormattedIssueDateTime",
+   "EffectiveSpecifiedPeriod",
+   "IssuerTradeParty",
+   "AttachedSpecifiedBinaryFile"
+  ],
+  "SellerOrderReferencedDocument": [
+   "IssuerAssignedID",
+   "URIID",
+   "StatusCode",
+   "CopyIndicator",
+   "LineID",
+   "TypeCode",
+   "GlobalID",
+   "RevisionID",
+   "Name",
+   "AttachmentBinaryObject",
+   "Information",
+   "ReferenceTypeCode",
+   "SectionName",
+   "PreviousRevisionID",
+   "FormattedIssueDateTime",
+   "EffectiveSpecifiedPeriod",
+   "IssuerTradeParty",
+   "AttachedSpecifiedBinaryFile"
+  ],
+  "SellerTaxRepresentativeTradeParty": [
+   "ID",
+   "GlobalID",
+   "Name",
+   "RoleCode",
+   "Description",
+   "SpecifiedLegalOrganization",
+   "DefinedTradeContact",
+   "PostalTradeAddress",
+   "URIUniversalCommunication",
+   "SpecifiedTaxRegistration",
+   "EndPointURIUniversalCommunication",
+   "LogoAssociatedSpecifiedBinaryFile"
+  ],
+  "SellerTradeParty": [
+   "ID",
+   "GlobalID",
+   "Name",
+   "RoleCode",
+   "Description",
+   "SpecifiedLegalOrganization",
+   "DefinedTradeContact",
+   "PostalTradeAddress",
+   "URIUniversalCommunication",
+   "SpecifiedTaxRegistration",
+   "EndPointURIUniversalCommunication",
+   "LogoAssociatedSpecifiedBinaryFile"
+  ],
+  "ShipToTradeParty": [
+   "ID",
+   "GlobalID",
+   "Name",
+   "RoleCode",
+   "Description",
+   "SpecifiedLegalOrganization",
+   "DefinedTradeContact",
+   "PostalTradeAddress",
+   "URIUniversalCommunication",
+   "SpecifiedTaxRegistration",
+   "EndPointURIUniversalCommunication",
+   "LogoAssociatedSpecifiedBinaryFile"
+  ],
+  "SpecifiedLegalOrganization": [
+   "LegalClassificationCode",
+   "Name",
+   "ID",
+   "TradingBusinessName",
+   "PostalTradeAddress",
+   "AuthorizedLegalRegistration"
+  ],
+  "SpecifiedLineTradeAgreement": [
+   "BuyerReference",
+   "BuyerRequisitionerTradeParty",
+   "ApplicableTradeDeliveryTerms",
+   "SellerOrderReferencedDocument",
+   "BuyerOrderReferencedDocument",
+   "QuotationReferencedDocument",
+   "ContractReferencedDocument",
+   "DemandForecastReferencedDocument",
+   "PromotionalDealReferencedDocument",
+   "AdditionalReferencedDocument",
+   "GrossPriceProductTradePrice",
+   "NetPriceProductTradePrice",
+   "RequisitionerReferencedDocument",
+   "ItemSellerTradeParty",
+   "ItemBuyerTradeParty",
+   "IncludedSpecifiedMarketplace",
+   "UltimateCustomerOrderReferencedDocument"
+  ],
+  "SpecifiedLineTradeDelivery": [
+   "RequestedQuantity",
+   "ReceivedQuantity",
+   "BilledQuantity",
+   "ChargeFreeQuantity",
+   "PackageQuantity",
+   "ProductUnitQuantity",
+   "PerPackageUnitQuantity",
+   "NetWeightMeasure",
+   "GrossWeightMeasure",
+   "TheoreticalWeightMeasure",
+   "DespatchedQuantity",
+   "SpecifiedDeliveryAdjustment",
+   "IncludedSupplyChainPackaging",
+   "RelatedSupplyChainConsignment",
+   "ShipToTradeParty",
+   "UltimateShipToTradeParty",
+   "ShipFromTradeParty",
+   "ActualDespatchSupplyChainEvent",
+   "ActualPickUpSupplyChainEvent",
+   "RequestedDeliverySupplyChainEvent",
+   "ActualDeliverySupplyChainEvent",
+   "ActualReceiptSupplyChainEvent",
+   "AdditionalReferencedDocument",
+   "DespatchAdviceReferencedDocument",
+   "ReceivingAdviceReferencedDocument",
+   "DeliveryNoteReferencedDocument",
+   "ConsumptionReportReferencedDocument",
+   "PackingListReferencedDocument"
+  ],
+  "SpecifiedLineTradeSettlement": [
+   "PaymentReference",
+   "InvoiceIssuerReference",
+   "TotalAdjustmentAmount",
+   "DiscountIndicator",
+   "ApplicableTradeTax",
+   "BillingSpecifiedPeriod",
+   "SpecifiedTradeAllowanceCharge",
+   "SubtotalCalculatedTradeTax",
+   "SpecifiedLogisticsServiceCharge",
+   "SpecifiedTradePaymentTerms",
+   "SpecifiedTradeSettlementLineMonetarySummation",
+   "SpecifiedFinancialAdjustment",
+   "InvoiceReferencedDocument",
+   "AdditionalReferencedDocument",
+   "PayableSpecifiedTradeAccountingAccount",
+   "ReceivableSpecifiedTradeAccountingAccount",
+   "PurchaseSpecifiedTradeAccountingAccount",
+   "SalesSpecifiedTradeAccountingAccount",
+   "SpecifiedTradeSettlementFinancialCard"
+  ],
+  "SpecifiedProcuringProject": [
+   "ID",
+   "Description",
+   "Name"
+  ],
+  "SpecifiedTaxRegistration": [
+   "ID",
+   "AssociatedRegisteredTax"
+  ],
+  "SpecifiedTradePaymentTerms": [
+   "ID",
+   "FromEventCode",
+   "SettlementPeriodMeasure",
+   "Description",
+   "DueDateDateTime",
+   "TypeCode",
+   "InstructionTypeCode",
+   "DirectDebitMandateID",
+   "PartialPaymentPercent",
+   "PaymentMeansID",
+   "PartialPaymentAmount",
+   "ApplicableTradePaymentPenaltyTerms",
+   "ApplicableTradePaymentDiscountTerms",
+   "PayeeTradeParty"
+  ],
+  "SpecifiedTradeProduct": [
+   "ID",
+   "GlobalID",
+   "SellerAssignedID",
+   "BuyerAssignedID",
+   "ManufacturerAssignedID",
+   "Name",
+   "TradeName",
+   "Description",
+   "TypeCode",
+   "NetWeightMeasure",
+   "GrossWeightMeasure",
+   "ProductGroupID",
+   "EndItemTypeCode",
+   "EndItemName",
+   "AreaDensityMeasure",
+   "UseDescription",
+   "BrandName",
+   "SubBrandName",
+   "DrainedNetWeightMeasure",
+   "VariableMeasureIndicator",
+   "ColourCode",
+   "ColourDescription",
+   "Designation",
+   "FormattedCancellationAnnouncedLaunchDateTime",
+   "FormattedLatestProductDataChangeDateTime",
+   "ApplicableProductCharacteristic",
+   "ApplicableMaterialGoodsCharacteristic",
+   "DesignatedProductClassification",
+   "IndividualTradeProductInstance",
+   "CertificationEvidenceReferenceReferencedDocument",
+   "InspectionReferenceReferencedDocument",
+   "OriginTradeCountry",
+   "LinearSpatialDimension",
+   "MinimumLinearSpatialDimension",
+   "MaximumLinearSpatialDimension",
+   "ManufacturerTradeParty",
+   "PresentationSpecifiedBinaryFile",
+   "MSDSReferenceReferencedDocument",
+   "AdditionalReferenceReferencedDocument",
+   "LegalRightsOwnerTradeParty",
+   "BrandOwnerTradeParty",
+   "IncludedReferencedProduct",
+   "InformationNote"
+  ],
+  "SpecifiedTradeSettlementHeaderMonetarySummation": [
+   "LineTotalAmount",
+   "ChargeTotalAmount",
+   "AllowanceTotalAmount",
+   "TaxBasisTotalAmount",
+   "TaxTotalAmount",
+   "RoundingAmount",
+   "GrandTotalAmount",
+   "InformationAmount",
+   "TotalPrepaidAmount",
+   "TotalDiscountAmount",
+   "TotalAllowanceChargeAmount",
+   "DuePayableAmount",
+   "RetailValueExcludingTaxInformationAmount",
+   "TotalDepositFeeInformationAmount",
+   "ProductValueExcludingTobaccoTaxInformationAmount",
+   "TotalRetailValueInformationAmount",
+   "GrossLineTotalAmount",
+   "NetLineTotalAmount",
+   "NetIncludingTaxesLineTotalAmount"
+  ],
+  "SpecifiedTradeSettlementLineMonetarySummation": [
+   "LineTotalAmount",
+   "ChargeTotalAmount",
+   "AllowanceTotalAmount",
+   "TaxBasisTotalAmount",
+   "TaxTotalAmount",
+   "GrandTotalAmount",
+   "InformationAmount",
+   "TotalAllowanceChargeAmount",
+   "TotalRetailValueInformationAmount",
+   "GrossLineTotalAmount",
+   "NetLineTotalAmount",
+   "NetIncludingTaxesLineTotalAmount",
+   "ProductWeightLossInformationAmount"
+  ],
+  "SpecifiedTradeSettlementPaymentMeans": [
+   "PaymentChannelCode",
+   "TypeCode",
+   "GuaranteeMethodCode",
+   "PaymentMethodCode",
+   "Information",
+   "ID",
+   "ApplicableTradeSettlementFinancialCard",
+   "PayerPartyDebtorFinancialAccount",
+   "PayeePartyCreditorFinancialAccount",
+   "PayerSpecifiedDebtorFinancialInstitution",
+   "PayeeSpecifiedCreditorFinancialInstitution"
+  ],
+  "SupplyChainTradeTransaction": [
+   "IncludedSupplyChainTradeLineItem",
+   "ApplicableHeaderTradeAgreement",
+   "ApplicableHeaderTradeDelivery",
+   "ApplicableHeaderTradeSettlement"
+  ],
+  "TelephoneUniversalCommunication": [
+   "URIID",
+   "ChannelCode",
+   "CompleteNumber"
+  ],
+  "URIUniversalCommunication": [
+   "URIID",
+   "ChannelCode",
+   "CompleteNumber"
+  ]
+ },
+ "ublOrder": {
+  "AccountingCustomerParty": [
+   "CustomerAssignedAccountID",
+   "SupplierAssignedAccountID",
+   "AdditionalAccountID",
+   "Party",
+   "DeliveryContact",
+   "AccountingContact",
+   "BuyerContact"
+  ],
+  "AccountingSupplierParty": [
+   "CustomerAssignedAccountID",
+   "AdditionalAccountID",
+   "DataSendingCapability",
+   "Party",
+   "DespatchContact",
+   "AccountingContact",
+   "SellerContact"
+  ],
+  "AdditionalItemProperty": [
+   "ID",
+   "Name",
+   "NameCode",
+   "TestMethod",
+   "Value",
+   "ValueQuantity",
+   "ValueQualifier",
+   "ImportanceCode",
+   "ListValue",
+   "UsabilityPeriod",
+   "ItemPropertyGroup",
+   "RangeDimension",
+   "ItemPropertyRange"
+  ],
+  "Address": [
+   "ID",
+   "AddressTypeCode",
+   "AddressFormatCode",
+   "Postbox",
+   "Floor",
+   "Room",
+   "StreetName",
+   "AdditionalStreetName",
+   "BlockName",
+   "BuildingName",
+   "BuildingNumber",
+   "InhouseMail",
+   "Department",
+   "MarkAttention",
+   "MarkCare",
+   "PlotIdentification",
+   "CitySubdivisionName",
+   "CityName",
+   "PostalZone",
+   "CountrySubentity",
+   "CountrySubentityCode",
+   "Region",
+   "District",
+   "TimezoneOffset",
+   "AddressLine",
+   "Country",
+   "LocationCoordinate"
+  ],
+  "AddressLine": [
+   "Line"
+  ],
+  "AllowanceCharge": [
+   "ID",
+   "ChargeIndicator",
+   "AllowanceChargeReasonCode",
+   "AllowanceChargeReason",
+   "MultiplierFactorNumeric",
+   "PrepaidIndicator",
+   "SequenceNumeric",
+   "Amount",
+   "BaseAmount",
+   "AccountingCostCode",
+   "AccountingCost",
+   "PerUnitAmount",
+   "TaxCategory",
+   "TaxTotal",
+   "PaymentMeans"
+  ],
+  "BillingReference": [
+   "InvoiceDocumentReference",
+   "SelfBilledInvoiceDocumentReference",
+   "CreditNoteDocumentReference",
+   "SelfBilledCreditNoteDocumentReference",
+   "DebitNoteDocumentReference",
+   "ReminderDocumentReference",
+   "AdditionalDocumentReference",
+   "BillingReferenceLine"
+  ],
+  "BuyersItemIdentification": [
+   "ID",
+   "ExtendedID",
+   "BarcodeSymbologyID",
+   "PhysicalAttribute",
+   "MeasurementDimension",
+   "IssuerParty"
+  ],
+  "CardAccount": [
+   "PrimaryAccountNumberID",
+   "NetworkID",
+   "CardTypeCode",
+   "ValidityStartDate",
+   "ExpiryDate",
+   "IssuerID",
+   "IssueNumberID",
+   "CV2ID",
+   "CardChipCode",
+   "ChipApplicationID",
+   "HolderName"
+  ],
+  "ClassifiedTaxCategory": [
+   "ID",
+   "Name",
+   "Percent",
+   "BaseUnitMeasure",
+   "PerUnitAmount",
+   "TaxExemptionReasonCode",
+   "TaxExemptionReason",
+   "TierRange",
+   "TierRatePercent",
+   "TaxScheme"
+  ],
+  "CommodityClassification": [
+   "NatureCode",
+   "CargoTypeCode",
+   "CommodityCode",
+   "ItemClassificationCode"
+  ],
+  "Contact": [
+   "ID",
+   "Name",
+   "Telephone",
+   "Telefax",
+   "ElectronicMail",
+   "Note",
+   "OtherCommunication"
+  ],
+  "ContractDocumentReference": [
+   "ID",
+   "CopyIndicator",
+   "UUID",
+   "IssueDate",
+   "IssueTime",
+   "DocumentTypeCode",
+   "DocumentType",
+   "XPath",
+   "LanguageID",
+   "LocaleCode",
+   "VersionID",
+   "DocumentStatusCode",
+   "DocumentDescription",
+   "Attachment",
+   "ValidityPeriod",
+   "IssuerParty",
+   "ResultOfVerification"
+  ],
+  "Country": [
+   "IdentificationCode",
+   "Name"
+  ],
+  "CreditNote": [
+   "UBLExtensions",
+   "UBLVersionID",
+   "CustomizationID",
+   "ProfileID",
+   "ProfileExecutionID",
+   "ID",
+   "CopyIndicator",
+   "UUID",
+   "IssueDate",
+   "IssueTime",
+   "TaxPointDate",
+   "CreditNoteTypeCode",
+   "Note",
+   "DocumentCurrencyCode",
+   "TaxCurrencyCode",
+   "PricingCurrencyCode",
+   "PaymentCurrencyCode",
+   "PaymentAlternativeCurrencyCode",
+   "AccountingCostCode",
+   "AccountingCost",
+   "LineCountNumeric",
+   "BuyerReference",
+   "InvoicePeriod",
+   "DiscrepancyResponse",
+   "OrderReference",
+   "BillingReference",
+   "DespatchDocumentReference",
+   "ReceiptDocumentReference",
+   "ContractDocumentReference",
+   "AdditionalDocumentReference",
+   "StatementDocumentReference",
+   "OriginatorDocumentReference",
+   "Signature",
+   "AccountingSupplierParty",
+   "AccountingCustomerParty",
+   "PayeeParty",
+   "BuyerCustomerParty",
+   "SellerSupplierParty",
+   "TaxRepresentativeParty",
+   "Delivery",
+   "DeliveryTerms",
+   "PaymentMeans",
+   "PaymentTerms",
+   "TaxExchangeRate",
+   "PricingExchangeRate",
+   "PaymentExchangeRate",
+   "PaymentAlternativeExchangeRate",
+   "AllowanceCharge",
+   "TaxTotal",
+   "LegalMonetaryTotal",
+   "CreditNoteLine"
+  ],
+  "CreditNoteLine": [
+   "ID",
+   "UUID",
+   "Note",
+   "CreditedQuantity",
+   "LineExtensionAmount",
+   "TaxPointDate",
+   "AccountingCostCode",
+   "AccountingCost",
+   "PaymentPurposeCode",
+   "FreeOfChargeIndicator",
+   "InvoicePeriod",
+   "OrderLineReference",
+   "DiscrepancyResponse",
+   "DespatchLineReference",
+   "ReceiptLineReference",
+   "BillingReference",
+   "DocumentReference",
+   "PricingReference",
+   "OriginatorParty",
+   "Delivery",
+   "PaymentTerms",
+   "TaxTotal",
+   "AllowanceCharge",
+   "Item",
+   "Price",
+   "DeliveryTerms",
+   "SubCreditNoteLine",
+   "ItemPriceExtension"
+  ],
+  "Delivery": [
+   "ID",
+   "Quantity",
+   "MinimumQuantity",
+   "MaximumQuantity",
+   "ActualDeliveryDate",
+   "ActualDeliveryTime",
+   "LatestDeliveryDate",
+   "LatestDeliveryTime",
+   "ReleaseID",
+   "TrackingID",
+   "DeliveryAddress",
+   "DeliveryLocation",
+   "AlternativeDeliveryLocation",
+   "RequestedDeliveryPeriod",
+   "PromisedDeliveryPeriod",
+   "EstimatedDeliveryPeriod",
+   "CarrierParty",
+   "DeliveryParty",
+   "NotifyParty",
+   "Despatch",
+   "DeliveryTerms",
+   "MinimumDeliveryUnit",
+   "MaximumDeliveryUnit",
+   "Shipment"
+  ],
+  "DeliveryLocation": [
+   "ID",
+   "Description",
+   "Conditions",
+   "CountrySubentity",
+   "CountrySubentityCode",
+   "LocationTypeCode",
+   "InformationURI",
+   "Name",
+   "ValidityPeriod",
+   "Address",
+   "SubsidiaryLocation",
+   "LocationCoordinate"
+  ],
+  "DeliveryParty": [
+   "MarkCareIndicator",
+   "MarkAttentionIndicator",
+   "WebsiteURI",
+   "LogoReferenceID",
+   "EndpointID",
+   "IndustryClassificationCode",
+   "PartyIdentification",
+   "PartyName",
+   "Language",
+   "PostalAddress",
+   "PhysicalLocation",
+   "PartyTaxScheme",
+   "PartyLegalEntity",
+   "Contact",
+   "Person",
+   "AgentParty",
+   "ServiceProviderParty",
+   "PowerOfAttorney",
+   "FinancialAccount"
+  ],
+  "DespatchDocumentReference": [
+   "ID",
+   "CopyIndicator",
+   "UUID",
+   "IssueDate",
+   "IssueTime",
+   "DocumentTypeCode",
+   "DocumentType",
+   "XPath",
+   "LanguageID",
+   "LocaleCode",
+   "VersionID",
+   "DocumentStatusCode",
+   "DocumentDescription",
+   "Attachment",
+   "ValidityPeriod",
+   "IssuerParty",
+   "ResultOfVerification"
+  ],
+  "FinancialInstitutionBranch": [
+   "ID",
+   "Name",
+   "FinancialInstitution",
+   "Address"
+  ],
+  "Invoice": [
+   "UBLExtensions",
+   "UBLVersionID",
+   "CustomizationID",
+   "ProfileID",
+   "ProfileExecutionID",
+   "ID",
+   "CopyIndicator",
+   "UUID",
+   "IssueDate",
+   "IssueTime",
+   "DueDate",
+   "InvoiceTypeCode",
+   "Note",
+   "TaxPointDate",
+   "DocumentCurrencyCode",
+   "TaxCurrencyCode",
+   "PricingCurrencyCode",
+   "PaymentCurrencyCode",
+   "PaymentAlternativeCurrencyCode",
+   "AccountingCostCode",
+   "AccountingCost",
+   "LineCountNumeric",
+   "BuyerReference",
+   "InvoicePeriod",
+   "OrderReference",
+   "BillingReference",
+   "DespatchDocumentReference",
+   "ReceiptDocumentReference",
+   "StatementDocumentReference",
+   "OriginatorDocumentReference",
+   "ContractDocumentReference",
+   "AdditionalDocumentReference",
+   "ProjectReference",
+   "Signature",
+   "AccountingSupplierParty",
+   "AccountingCustomerParty",
+   "PayeeParty",
+   "BuyerCustomerParty",
+   "SellerSupplierParty",
+   "TaxRepresentativeParty",
+   "Delivery",
+   "DeliveryTerms",
+   "PaymentMeans",
+   "PaymentTerms",
+   "PrepaidPayment",
+   "AllowanceCharge",
+   "TaxExchangeRate",
+   "PricingExchangeRate",
+   "PaymentExchangeRate",
+   "PaymentAlternativeExchangeRate",
+   "TaxTotal",
+   "WithholdingTaxTotal",
+   "LegalMonetaryTotal",
+   "InvoiceLine"
+  ],
+  "InvoiceDocumentReference": [
+   "ID",
+   "CopyIndicator",
+   "UUID",
+   "IssueDate",
+   "IssueTime",
+   "DocumentTypeCode",
+   "DocumentType",
+   "XPath",
+   "LanguageID",
+   "LocaleCode",
+   "VersionID",
+   "DocumentStatusCode",
+   "DocumentDescription",
+   "Attachment",
+   "ValidityPeriod",
+   "IssuerParty",
+   "ResultOfVerification"
+  ],
+  "InvoiceLine": [
+   "ID",
+   "UUID",
+   "Note",
+   "InvoicedQuantity",
+   "LineExtensionAmount",
+   "TaxPointDate",
+   "AccountingCostCode",
+   "AccountingCost",
+   "PaymentPurposeCode",
+   "FreeOfChargeIndicator",
+   "InvoicePeriod",
+   "OrderLineReference",
+   "DespatchLineReference",
+   "ReceiptLineReference",
+   "BillingReference",
+   "DocumentReference",
+   "PricingReference",
+   "OriginatorParty",
+   "Delivery",
+   "PaymentTerms",
+   "AllowanceCharge",
+   "TaxTotal",
+   "WithholdingTaxTotal",
+   "Item",
+   "Price",
+   "DeliveryTerms",
+   "SubInvoiceLine",
+   "ItemPriceExtension"
+  ],
+  "InvoicePeriod": [
+   "StartDate",
+   "StartTime",
+   "EndDate",
+   "EndTime",
+   "DurationMeasure",
+   "DescriptionCode",
+   "Description"
+  ],
+  "Item": [
+   "Description",
+   "PackQuantity",
+   "PackSizeNumeric",
+   "CatalogueIndicator",
+   "Name",
+   "HazardousRiskIndicator",
+   "AdditionalInformation",
+   "Keyword",
+   "BrandName",
+   "ModelName",
+   "BuyersItemIdentification",
+   "SellersItemIdentification",
+   "ManufacturersItemIdentification",
+   "StandardItemIdentification",
+   "CatalogueItemIdentification",
+   "AdditionalItemIdentification",
+   "CatalogueDocumentReference",
+   "ItemSpecificationDocumentReference",
+   "OriginCountry",
+   "CommodityClassification",
+   "TransactionConditions",
+   "HazardousItem",
+   "ClassifiedTaxCategory",
+   "AdditionalItemProperty",
+   "ManufacturerParty",
+   "InformationContentProviderParty",
+   "OriginAddress",
+   "ItemInstance",
+   "Certificate",
+   "Dimension"
+  ],
+  "LegalMonetaryTotal": [
+   "LineExtensionAmount",
+   "TaxExclusiveAmount",
+   "TaxInclusiveAmount",
+   "AllowanceTotalAmount",
+   "ChargeTotalAmount",
+   "PrepaidAmount",
+   "PayableRoundingAmount",
+   "PayableAmount",
+   "PayableAlternativeAmount"
+  ],
+  "OrderLineReference": [
+   "LineID",
+   "SalesOrderLineID",
+   "UUID",
+   "LineStatusCode",
+   "OrderReference"
+  ],
+  "OrderReference": [
+   "ID",
+   "SalesOrderID",
+   "CopyIndicator",
+   "UUID",
+   "IssueDate",
+   "IssueTime",
+   "CustomerReference",
+   "OrderTypeCode",
+   "DocumentReference"
+  ],
+  "OriginCountry": [
+   "IdentificationCode",
+   "Name"
+  ],
+  "Party": [
+   "MarkCareIndicator",
+   "MarkAttentionIndicator",
+   "WebsiteURI",
+   "LogoReferenceID",
+   "EndpointID",
+   "IndustryClassificationCode",
+   "PartyIdentification",
+   "PartyName",
+   "Language",
+   "PostalAddress",
+   "PhysicalLocation",
+   "PartyTaxScheme",
+   "PartyLegalEntity",
+   "Contact",
+   "Person",
+   "AgentParty",
+   "ServiceProviderParty",
+   "PowerOfAttorney",
+   "FinancialAccount"
+  ],
+  "PartyIdentification": [
+   "ID"
+  ],
+  "PartyLegalEntity": [
+   "RegistrationName",
+   "CompanyID",
+   "RegistrationDate",
+   "RegistrationExpirationDate",
+   "CompanyLegalFormCode",
+   "CompanyLegalForm",
+   "SoleProprietorshipIndicator",
+   "CompanyLiquidationStatusCode",
+   "CorporateStockAmount",
+   "FullyPaidSharesIndicator",
+   "RegistrationAddress",
+   "CorporateRegistrationScheme",
+   "HeadOfficeParty",
+   "ShareholderParty"
+  ],
+  "PartyName": [
+   "Name"
+  ],
+  "PartyTaxScheme": [
+   "RegistrationName",
+   "CompanyID",
+   "TaxLevelCode",
+   "ExemptionReasonCode",
+   "ExemptionReason",
+   "RegistrationAddress",
+   "TaxScheme"
+  ],
+  "PayeeFinancialAccount": [
+   "ID",
+   "Name",
+   "AliasName",
+   "AccountTypeCode",
+   "AccountFormatCode",
+   "CurrencyCode",
+   "PaymentNote",
+   "FinancialInstitutionBranch",
+   "Country"
+  ],
+  "PayeeParty": [
+   "MarkCareIndicator",
+   "MarkAttentionIndicator",
+   "WebsiteURI",
+   "LogoReferenceID",
+   "EndpointID",
+   "IndustryClassificationCode",
+   "PartyIdentification",
+   "PartyName",
+   "Language",
+   "PostalAddress",
+   "PhysicalLocation",
+   "PartyTaxScheme",
+   "PartyLegalEntity",
+   "Contact",
+   "Person",
+   "AgentParty",
+   "ServiceProviderParty",
+   "PowerOfAttorney",
+   "FinancialAccount"
+  ],
+  "PayerFinancialAccount": [
+   "ID",
+   "Name",
+   "AliasName",
+   "AccountTypeCode",
+   "AccountFormatCode",
+   "CurrencyCode",
+   "PaymentNote",
+   "FinancialInstitutionBranch",
+   "Country"
+  ],
+  "PaymentMandate": [
+   "ID",
+   "MandateTypeCode",
+   "MaximumPaymentInstructionsNumeric",
+   "MaximumPaidAmount",
+   "SignatureID",
+   "PayerParty",
+   "PayerFinancialAccount",
+   "ValidityPeriod",
+   "PaymentReversalPeriod",
+   "Clause"
+  ],
+  "PaymentMeans": [
+   "ID",
+   "PaymentMeansCode",
+   "PaymentDueDate",
+   "PaymentChannelCode",
+   "InstructionID",
+   "InstructionNote",
+   "PaymentID",
+   "CardAccount",
+   "PayerFinancialAccount",
+   "PayeeFinancialAccount",
+   "CreditAccount",
+   "PaymentMandate",
+   "TradeFinancing"
+  ],
+  "PaymentTerms": [
+   "ID",
+   "PaymentMeansID",
+   "PrepaidPaymentReferenceID",
+   "Note",
+   "ReferenceEventCode",
+   "SettlementDiscountPercent",
+   "PenaltySurchargePercent",
+   "PaymentPercent",
+   "Amount",
+   "SettlementDiscountAmount",
+   "PenaltyAmount",
+   "PaymentTermsDetailsURI",
+   "PaymentDueDate",
+   "InstallmentDueDate",
+   "InvoicingPartyReference",
+   "SettlementPeriod",
+   "PenaltyPeriod",
+   "ExchangeRate",
+   "ValidityPeriod"
+  ],
+  "PostalAddress": [
+   "ID",
+   "AddressTypeCode",
+   "AddressFormatCode",
+   "Postbox",
+   "Floor",
+   "Room",
+   "StreetName",
+   "AdditionalStreetName",
+   "BlockName",
+   "BuildingName",
+   "BuildingNumber",
+   "InhouseMail",
+   "Department",
+   "MarkAttention",
+   "MarkCare",
+   "PlotIdentification",
+   "CitySubdivisionName",
+   "CityName",
+   "PostalZone",
+   "CountrySubentity",
+   "CountrySubentityCode",
+   "Region",
+   "District",
+   "TimezoneOffset",
+   "AddressLine",
+   "Country",
+   "LocationCoordinate"
+  ],
+  "Price": [
+   "PriceAmount",
+   "BaseQuantity",
+   "PriceChangeReason",
+   "PriceTypeCode",
+   "PriceType",
+   "OrderableUnitFactorRate",
+   "ValidityPeriod",
+   "PriceList",
+   "AllowanceCharge",
+   "PricingExchangeRate"
+  ],
+  "ProjectReference": [
+   "ID",
+   "UUID",
+   "IssueDate",
+   "WorkPhaseReference"
+  ],
+  "ReceiptDocumentReference": [
+   "ID",
+   "CopyIndicator",
+   "UUID",
+   "IssueDate",
+   "IssueTime",
+   "DocumentTypeCode",
+   "DocumentType",
+   "XPath",
+   "LanguageID",
+   "LocaleCode",
+   "VersionID",
+   "DocumentStatusCode",
+   "DocumentDescription",
+   "Attachment",
+   "ValidityPeriod",
+   "IssuerParty",
+   "ResultOfVerification"
+  ],
+  "SellersItemIdentification": [
+   "ID",
+   "ExtendedID",
+   "BarcodeSymbologyID",
+   "PhysicalAttribute",
+   "MeasurementDimension",
+   "IssuerParty"
+  ],
+  "StandardItemIdentification": [
+   "ID",
+   "ExtendedID",
+   "BarcodeSymbologyID",
+   "PhysicalAttribute",
+   "MeasurementDimension",
+   "IssuerParty"
+  ],
+  "TaxCategory": [
+   "ID",
+   "Name",
+   "Percent",
+   "BaseUnitMeasure",
+   "PerUnitAmount",
+   "TaxExemptionReasonCode",
+   "TaxExemptionReason",
+   "TierRange",
+   "TierRatePercent",
+   "TaxScheme"
+  ],
+  "TaxRepresentativeParty": [
+   "MarkCareIndicator",
+   "MarkAttentionIndicator",
+   "WebsiteURI",
+   "LogoReferenceID",
+   "EndpointID",
+   "IndustryClassificationCode",
+   "PartyIdentification",
+   "PartyName",
+   "Language",
+   "PostalAddress",
+   "PhysicalLocation",
+   "PartyTaxScheme",
+   "PartyLegalEntity",
+   "Contact",
+   "Person",
+   "AgentParty",
+   "ServiceProviderParty",
+   "PowerOfAttorney",
+   "FinancialAccount"
+  ],
+  "TaxSubtotal": [
+   "TaxableAmount",
+   "TaxAmount",
+   "CalculationSequenceNumeric",
+   "TransactionCurrencyTaxAmount",
+   "Percent",
+   "BaseUnitMeasure",
+   "PerUnitAmount",
+   "TierRange",
+   "TierRatePercent",
+   "TaxCategory"
+  ],
+  "TaxTotal": [
+   "TaxAmount",
+   "RoundingAmount",
+   "TaxEvidenceIndicator",
+   "TaxIncludedIndicator",
+   "TaxSubtotal"
+  ]
+ }
+}

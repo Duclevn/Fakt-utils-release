@@ -1,0 +1,131 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - name: Enable long paths on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+          cache: maven
+      - name: Test on Windows
+        if: runner.os == 'Windows'
+        run: .\mvnw.cmd clean test
+      - name: Test on Linux
+        if: runner.os == 'Linux'
+        run: ./mvnw clean test
+
+  package-smoke:
+    name: Package smoke test (Windows)
+    runs-on: windows-latest
+    steps:
+      - name: Enable long paths
+        shell: pwsh
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+          cache: maven
+      - name: Resolve Maven project version
+        id: project-version
+        shell: pwsh
+        run: |
+          $version = (& .\mvnw.cmd -q help:evaluate '-Dexpression=project.version' '-DforceStdout' | Select-Object -Last 1).Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+(?:[-.][0-9A-Za-z-]+)*$') {
+            throw "Could not resolve a valid Maven project version: $version"
+          }
+          "project-version=$version" >> $env:GITHUB_OUTPUT
+      - name: Package command-line application
+        run: .\mvnw.cmd -pl facturx-cli -am package -DskipTests
+      - name: Run command-line help from the shaded jar
+        shell: pwsh
+        run: java -jar "facturx-cli\target\fakt-utils-cli-${{ steps.project-version.outputs.project-version }}.jar" --help
+      - name: Run operational command-line smoke from the shaded jar
+        shell: pwsh
+        run: .\tools\cli-package-smoke.ps1 -JarPath "facturx-cli\target\fakt-utils-cli-${{ steps.project-version.outputs.project-version }}.jar"
+      - name: Package desktop application
+        run: .\mvnw.cmd -pl facturx-desktop -am package -DskipTests
+      - name: Verify embedded ph-jaxb-adapter provenance
+        shell: pwsh
+        run: |
+          $jar = Get-ChildItem -LiteralPath facturx-core\target -Filter "facturx-core-${{ steps.project-version.outputs.project-version }}.jar" -File | Select-Object -First 1
+          if (-not $jar) { throw 'Core JAR was not produced for provenance verification.' }
+          .\tools\verify-embedded-adapter.ps1 -JarPath $jar.FullName
+      - name: Package ProGuard universal desktop artifact
+        run: .\mvnw.cmd -pl facturx-desktop -am package -DskipTests -Puniversal,proguard
+      - name: Smoke-test final ProGuard artifact
+        shell: pwsh
+        run: |
+          $pattern = "fakt-utils-${{ steps.project-version.outputs.project-version }}-universal-obfuscated.jar"
+          $jar = Get-ChildItem -LiteralPath facturx-desktop\target -Filter $pattern -File | Select-Object -First 1
+          if (-not $jar) { throw "ProGuard universal artifact was not found: $pattern" }
+          .\tools\protected-artifact-smoke.ps1 -JarPath $jar.FullName
+
+  installer-smoke:
+    name: Windows installer build/install/worker/startup/uninstall smoke
+    runs-on: windows-latest
+    steps:
+      - name: Enable long paths
+        shell: pwsh
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+          cache: maven
+      - name: Install GraalVM Community JDK 25.0.5.0.3 for native-image
+        shell: pwsh
+        run: ./.github/scripts/install-graalvm.ps1
+      - name: Install Inno Setup 7
+        shell: pwsh
+        run: ./.github/scripts/install-inno.ps1
+      - name: Build disposable Windows installer release
+        shell: pwsh
+        env:
+          NO_PAUSE: '1'
+          PROGUARD_DIAGNOSTICS_DIR: ${{ runner.temp }}\peppol-utils-proguard
+          REQUIRE_CLEAN_RELEASE: '1'
+        run: |
+          .\build-desktop-proguard.cmd
+          if ($LASTEXITCODE -ne 0) { throw 'ProGuard universal prerequisite build failed.' }
+          .\build-desktop-windows-installer.cmd
+          if ($LASTEXITCODE -ne 0) { throw 'Windows installer build failed.' }
+      - name: Install, exercise, and uninstall the packaged application
+        shell: pwsh
+        run: |
+          $version = (& .\mvnw.cmd -q help:evaluate '-Dexpression=project.version' '-DforceStdout' | Select-Object -Last 1).Trim()
+          .\tools\windows-installer-smoke.ps1 `
+            -InstallerPath "build\Fakt-utils-$version-windows-x64-setup.exe" `
+            -ExpectedVersion $version

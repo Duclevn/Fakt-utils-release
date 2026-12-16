@@ -1,0 +1,220 @@
+/* Christmas: the light theme with a cranberry top bar, warm snow-white ground, pine accents and gold
+   commands. Flat like the other themes: every surface is one colour, without gradients or a second edge. Loaded over peppol-utils.css only when Tools > Appearance > Christmas is chosen (never over
+   Dark or Windows High Contrast), so it only re-maps tokens and adds a few rules. The meaning colours stay:
+   error red, warning yellow, success green and the XML gutter marks are not touched, and
+   no festive red is used inside the content, so it never reads as an error. Contrast notes are on white
+   unless stated. */
+.lookup-page {
+    -lookup-panel-fill: #f0f6f0;
+}
+
+.root {
+    /* Top bar: one flat cranberry, darker and cooler than the error red; white text 7.4:1. */
+    -bar-surface: #a8162d;
+    -bar-border: rgba(255, 255, 255, 0.30);
+    /* The navy logo stands out on cranberry by itself. */
+    -bar-text: #ffffff;
+    /* Prompt and magnifier on the field: 5.0:1. */
+    -bar-muted: #fdeef1;
+    -bar-disabled-text: #e7a9b4;
+    -bar-field: rgba(255, 255, 255, 0.13);
+    -bar-hover: rgba(255, 255, 255, 0.18);
+    -bar-menu-hover: rgba(255, 255, 255, 0.14);
+    -bar-armed: rgba(60, 0, 12, 0.35);
+    -bar-focus-ring: #ffffff;
+    -bar-field-active: #ffe9a8;
+    -bar-field-focus: #ffffff;
+    -bar-field-hover-edge: rgba(255, 255, 255, 0.62);
+    -bar-menu-text: #ffffff;
+
+    /* Ground: warm snow under white sheets, like a Christmas card; the sheets keep their white. */
+    -app-canvas: #faf7f2;
+    -app-sheet-ground: #faf7f2;
+    -app-canvas-deep: #eee6da;
+    -app-sheet-edge: #cfc1af;
+    -app-surface-header: #f5f0e8;
+    -app-tool-surface-deep: #f5f0e8;
+    -app-finding-surface: #f5f0e8;
+    -finding-card-fill: #f1e9dc;
+    -app-button-hover: #f4eee4;
+    -app-button-armed: #e4d9c8;
+    -app-border-hover: #c4b39c;
+    /* 3.5:1 on white and 3.3:1 on the canvas (non-text contrast). */
+    -app-scroll-thumb: #968671;
+    -app-scroll-thumb-hover: #6f604c;
+    -app-scrim: rgba(250, 247, 242, 0.78);
+    -app-card-scrim: rgba(250, 247, 242, 0.72);
+
+    /* Pine replaces Steel Blue as the accent: selected tabs, focus, filled default buttons, links.
+       #1f6b4a is 6.6:1 on white and 6.2:1 on the ground. */
+    -app-accent: #1f6b4a;
+    -app-accent-hover: #175a3d;
+    -app-accent-soft: #e8f2ec;
+    -app-accent-ink: #175a3d;
+    -app-accent-border: #b5d3c1;
+    -app-accent-underline: #2f7a55;
+    -app-focus: #1f6b4a;
+    -app-link: #1f6b4a;
+    -app-link-hover: #175a3d;
+    -app-selection: #fbe3a3;
+    -app-row-hover: #fbf6ee;
+    -app-row-selected: #f6ecda;
+    -app-row-selected-edge: #9a7329;
+    -app-finding-row-selected: #f6efe3;
+    -app-tooltip-bg: #173f2e;
+
+    /* The profile badge and the active party: champagne, beside the gold Validate. Pine ink 6.1:1. */
+    -app-badge-fill: #f5e9cf;
+    -overview-active-fill: #f7f1e6;
+    -overview-active-link-fill: #efe3cc;
+
+    /* Peppol keeps its graphite ink; its filled actions (Look up, Search) and the selected environment
+       turn pine, and its tonal surfaces take the warm ground. */
+    -peppol-accent: #1f5c43;
+    -peppol-soft: #f3eee7;
+    -peppol-border: #d8ccbc;
+    -peppol-hover: #f8f4ee;
+    -peppol-wash: #f8f5f0;
+    -peppol-tonal: #f2ece3;
+    -peppol-tonal-hover: #e9e0d3;
+
+    /* Flat warm gold for the one primary command (Validate, Open invoice), with a cranberry check mark. The
+       face is its own edge, as in Light. The amber ink is 8.2:1 or better, the check mark 6.0:1. */
+    -validate-fill: #fcdf8a;
+    -validate-hover: #f9d36b;
+    -validate-armed: #f5c64c;
+    -validate-edge: -validate-fill;
+    -validate-glyph: #a3142c;
+    -amber-action: #f9d36b;
+    -amber-action-hover: #f5c64c;
+    -amber-action-armed: #eeb52c;
+    -app-amber-edge: #d9a12a;
+
+    /* The status bar's pine and its inks (see below). */
+    -status-bar-fill: #1f5c43;
+    -status-bar-ink: #f3f8f5;
+    -status-bar-warning: #fde68a;
+    -status-bar-fatal: #fecdd3;
+    -status-bar-success: #bbf7d0;
+}
+
+/* The status bar is one flat pine, under a string of lights (ChristmasDecor.statusLights): white text 7.3:1; a
+   warning in pale gold 6.3:1; a fatal failure in pale rose 5.6:1. The top padding leaves room for the bulbs. */
+.status-bar {
+    -fx-background-color: -status-bar-fill;
+    -fx-border-color: transparent;
+    -fx-padding: 8px 8px 0 8px;
+}
+
+.status-message,
+.status-bar .status-segment {
+    -fx-text-fill: -status-bar-ink;
+}
+
+.status-message.status-warning,
+.status-bar .status-warning {
+    -fx-text-fill: -status-bar-warning;
+}
+
+.status-message.status-fatal,
+.status-bar .status-fatal {
+    -fx-text-fill: -status-bar-fatal;
+}
+
+.status-bar .status-success {
+    -fx-text-fill: -status-bar-success;
+}
+
+.status-announcer:focus-ring {
+    -fx-border-color: #ffffff;
+}
+
+/* One card in front of the winter scene, so the text stays legible over the village: white, with a quiet edge,
+   lifted by two faint rings below it (rings, not an effect, as on the PDF pages), with bells on its corner. */
+.start-content {
+    -fx-background-color: rgba(60, 80, 110, 0.05), rgba(60, 80, 110, 0.06), #ffffff;
+    -fx-background-radius: 19px, 17.5px, 16px;
+    -fx-background-insets: 0.5em 0.417em 0.25em 0.417em, 0.583em 0.542em 0.458em 0.542em, 0.667em;
+    -fx-border-color: #d5dee8;
+    -fx-border-width: 1px;
+    -fx-border-radius: 16px;
+    -fx-border-insets: 0.667em;
+    -fx-padding: 2em 2.333em;
+}
+
+/* The start screen's Open invoice: the top bar's cranberry with white ink, 7.4:1, so the one command on
+   the page reads as part of the season; Validate keeps its gold in the document row. */
+.start-screen .empty-state-primary-button {
+    -fx-background-color: #a8162d;
+    -fx-border-color: #a8162d;
+    -fx-text-fill: #ffffff;
+}
+
+.start-screen .empty-state-primary-button:hover {
+    -fx-background-color: #911226;
+    -fx-border-color: #911226;
+}
+
+.start-screen .empty-state-primary-button:armed {
+    -fx-background-color: #7a0f20;
+    -fx-border-color: #7a0f20;
+}
+
+.start-screen .empty-state-primary-button:focus-ring {
+    -fx-border-color: #a8162d, -app-focus;
+}
+
+/* The start screen's sky: a pale winter blue over the white snow of its valley. */
+.start-screen,
+.start-card {
+    -fx-background-color: #f2f6fa;
+}
+
+/* Convert: a filled pine command beside the gold Validate, white ink 6.6:1; no festive red in the content. */
+.convert-menu {
+    -split-line: rgba(255, 255, 255, 0.6);
+    -fx-background-color: #1f6b4a;
+    -fx-border-color: transparent;
+}
+
+.convert-menu:hover {
+    -fx-background-color: #175a3d;
+}
+
+.convert-menu:armed,
+.convert-menu:showing {
+    -fx-background-color: #12482f;
+}
+
+.convert-menu .label {
+    -fx-text-fill: #ffffff;
+}
+
+.convert-glyph {
+    -fx-fill: #ffffff;
+}
+
+.convert-menu > .arrow-button > .arrow {
+    -fx-background-color: #ffffff;
+}
+
+/* Validation is a single surface at the foot of Document. */
+.validation-drawer-panel {
+    -app-tool-surface: #faf9f5;
+}
+
+.validation-drawer-bar {
+    -fx-background-color: #f1ece2;
+}
+
+.drawer-errors {
+    -fx-fill: #b21f35;
+}
+
+.drawer-warnings {
+    -fx-fill: #884900;
+}
+
+.drawer-passed {
+    -fx-fill: #066942;
+}

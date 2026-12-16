@@ -1,0 +1,448 @@
+/* What only the Light theme has, over peppol-utils.css: its command colours and the slate Document card.
+   Loaded while Light is chosen, never with another theme or Windows High Contrast; Christmas, a variant of
+   peppol-utils.css, keeps its own buttons and its white card. */
+.lookup-page {
+    -lookup-panel-fill: #fcfbfb;
+}
+
+.root {
+    /* Validate: the logo's gold with navy ink, 8.4:1. */
+    -validate-fill: #f6c44d;
+    -validate-hover: #efb830;
+    -validate-armed: #e2a71b;
+    -validate-edge: -validate-fill;
+    -validate-glyph: -amber-action-ink;
+    -amber-action-ink: #1d2f45;
+
+    /* Convert: brick red with white ink. */
+    -convert-fill: #9f3a38;
+    -convert-hover: #8b302e;
+    -convert-armed: #782826;
+    -convert-ink: #ffffff;
+}
+
+.validate-split {
+    -split-line: rgba(29, 47, 69, 0.5);
+}
+
+.validate-split > .arrow-button > .arrow {
+    -fx-background-color: -amber-action-ink;
+}
+
+/* Convert: brick red with white ink, 6.7:1. Filled, so it is not taken for an outlined "Failed" badge. */
+.convert-menu {
+    -split-line: rgba(255, 255, 255, 0.6);
+    -fx-background-color: -convert-fill;
+    -fx-border-color: transparent;
+}
+
+.convert-menu:hover {
+    -fx-background-color: -convert-hover;
+}
+
+.convert-menu:armed,
+.convert-menu:showing {
+    -fx-background-color: -convert-armed;
+}
+
+.convert-menu .label {
+    -fx-text-fill: -convert-ink;
+}
+
+.convert-glyph {
+    -fx-fill: -convert-ink;
+}
+
+.convert-menu > .arrow-button > .arrow {
+    -fx-background-color: -convert-ink;
+}
+
+/* Open invoice on the start screen: the title bar's blue with white ink, 6.9:1, and no second edge. */
+.empty-state-primary-button {
+    -fx-background-color: -app-accent;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8px;
+    -fx-padding: 7px 18px;
+    -fx-text-fill: -app-on-accent;
+}
+
+.empty-state-primary-button:hover {
+    -fx-background-color: -app-accent-hover;
+    -fx-border-color: transparent;
+}
+
+.empty-state-primary-button:armed {
+    -fx-background-color: derive(-app-accent-hover, -8%);
+    -fx-border-color: transparent;
+}
+
+.empty-state-primary-button:focus-ring {
+    -fx-border-color: transparent, -app-focus;
+}
+
+/* Let the slate toolbar reach the corner masks. The foreground edge is the only outline. */
+.document-card {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.document-card > .sheet-edge {
+    -fx-border-color: #4d6178;
+    -fx-border-radius: 15.5px;
+}
+
+/* The Document card (XML, Original PDF, Visualize from XML) is slate, the title bar's blue taken dark and
+   quiet: it sets the document apart from the Overview and the lookup without the black of 2.2.0. The card
+   re-maps every colour token for itself, so its tabs, toolbar, find bar and menus change together. The XML
+   is soft gold, clay and green with cream text, 5:1 or better. The pages stay white paper. */
+.document-pane,
+.busy-overlay-in-card {
+    -app-canvas-deep: #263342;
+    -app-canvas: #2a3848;
+    /* Not slate: the covers of the card's corners show the window round it. */
+    -app-sheet-ground: #f8fafd;
+    -app-surface: #2e3d4f;
+    -app-surface-subtle: #334356;
+    -app-surface-header: #38495d;
+    -app-tool-surface: -app-surface;
+    -app-tool-surface-deep: #41546a;
+    -app-finding-surface: -app-surface-header;
+    -finding-card-fill: #3b4d62;
+    -app-pdf-backdrop: -app-surface;
+    -app-border: #283545;
+    -app-border-strong: -app-control-edge;
+    -app-faint-edge: transparent;
+    -app-sheet-edge: #4d6178;
+    -app-tool-border: -app-border;
+    -app-tool-border-strong: -app-border-strong;
+    -app-border-hover: -app-control-edge-hover;
+    -app-finding-rule: -app-sheet-edge;
+    -app-finding-edge: -app-sheet-edge;
+    -app-scroll-thumb: #8c9bac;
+    -app-scroll-thumb-hover: #b8c4d1;
+    -app-accent-border: -app-control-edge;
+    -app-accent-underline: #f6c44d;
+    -app-row-selected-edge: -app-accent-underline;
+    -app-control-edge: -fx-text-box-border;
+    -app-control-edge-hover: #c3cdd8;
+    -app-dropdown-arrow: #c3cdd8;
+    -app-quiet-edge: transparent;
+    -app-focus: #f6c44d;
+    -app-hover-bg: #40536a;
+    -app-button-hover: -app-hover-bg;
+    -app-button-armed: #4a5f78;
+    -app-row-hover: -app-hover-bg;
+    -app-selection: #3b526d;
+    -app-accent-soft: -app-selection;
+    -app-row-selected: -app-accent-soft;
+    -app-disabled-bg: -app-surface-header;
+    -app-text: #dfe5ec;
+    -app-text-strong: #f2f5f8;
+    -app-text-value: #e8edf2;
+    -app-text-secondary: #bac6d3;
+    -app-text-placeholder: -app-text-secondary;
+    -app-text-muted: -app-text-secondary;
+    -app-disabled-text: #8090a1;
+    -app-on-accent: -app-surface;
+    -app-accent: #f6c44d;
+    -app-accent-ink: -app-accent;
+    -app-accent-hover: #f9d67f;
+    -app-link: #9fcbf0;
+    -app-link-hover: #c0def7;
+    -app-text-value-accent: -app-link;
+    -app-tooltip-bg: -finding-card-fill;
+    -app-tooltip-ink: -app-text;
+    -peppol-accent: #b9bcba;
+    -peppol-ink: -app-text;
+    -peppol-wash: -app-canvas;
+    -peppol-soft: -app-surface-header;
+    -peppol-hover: -app-hover-bg;
+    -peppol-border: -app-tool-surface-deep;
+    -peppol-count-bg: -app-hover-bg;
+    -app-badge-fill: -app-accent-soft;
+    -app-badge-edge: -app-accent-border;
+    -overview-active-fill: #35465a;
+    -overview-active-edge: transparent;
+    -overview-active-link-fill: -app-selection;
+    -state-badge-fill: -app-surface;
+    -state-badge-error: -app-error-ink;
+    -state-badge-warning: -app-warning;
+    -state-badge-success: -app-success;
+    -app-finding-row-selected: -app-tool-surface-deep;
+    -finding-card-edge: -app-sheet-edge;
+    -peppol-tonal: -app-surface-header;
+    -peppol-tonal-hover: -app-hover-bg;
+    -peppol-tile-selected: -app-accent-soft;
+    -peppol-tile-edge: transparent;
+    -lookup-tile-selected-edge: -peppol-accent;
+    -document-open-fill: -app-row-hover;
+    -lookup-chip-edge: -app-control-edge;
+    -lookup-row-hover: -app-row-hover;
+    -directory-row-divider: transparent;
+    -segment-selected-edge: transparent;
+    -segment-shadow: transparent;
+    -copied-note-check: -app-success;
+    -copied-note-value: -app-text-secondary;
+    -app-error: #ff9a8b;
+    -app-error-ink: -app-error;
+    -app-error-bg: #4d3d48;
+    -app-error-border: #d9776b;
+    -app-warning: #f0c95a;
+    -app-warning-icon: -app-warning;
+    -app-warning-bg: #494a45;
+    -app-warning-border: #ad9656;
+    -app-info: -app-link;
+    -app-success: #9fd07a;
+    -xml-caret: #f6c44d;
+    -xml-tag: #e3c379;
+    -xml-prefix: -xml-tag;
+    -xml-attribute: #e2ab88;
+    -xml-string: #afce92;
+    -xml-comment: #a5b2c0;
+    -xml-processing: -xml-tag;
+    -xml-punctuation: #a9b4c0;
+    -xml-cdata: #cddc8a;
+    -app-amber: #c5a635;
+    -app-amber-hover: #dfc268;
+    -app-amber-ink: #241f12;
+    -app-amber-edge: #c5a635;
+    -amber-action: -app-amber;
+    -amber-action-hover: -app-amber-hover;
+    -amber-action-armed: #b99a32;
+    -amber-action-ink: -app-amber-ink;
+    -validate-fill: #d0b344;
+    -validate-hover: -amber-action-hover;
+    -validate-armed: -app-amber-edge;
+    -validate-edge: -validate-fill;
+    -validate-glyph: -amber-action-ink;
+    -gutter-error: -app-error;
+    -gutter-warning: -app-warning-icon;
+    -gutter-stale: -app-text-muted;
+    -app-error-line: rgba(255, 154, 139, 0.06);
+    -app-warning-line: rgba(240, 201, 90, 0.05);
+    -app-shadow-xs: rgba(0, 0, 0, 0.30);
+    -app-shadow-md: rgba(12, 20, 30, 0.45);
+    -app-shadow-card: -app-shadow-md;
+    -app-shadow-page: rgba(12, 20, 30, 0.06);
+    -app-shadow-overlay: rgba(0, 0, 0, 0.68);
+    -app-shadow-busy: -app-shadow-xs;
+    -app-shadow-menu: rgba(0, 0, 0, 0.42);
+    -app-scrim: rgba(46, 61, 79, 0.78);
+    -app-card-scrim: rgba(42, 56, 72, 0.72);
+    -fx-background: -app-canvas;
+    -fx-color: -app-surface-subtle;
+    -fx-hover-base: -app-hover-bg;
+    -fx-pressed-base: -app-button-armed;
+    -fx-control-inner-background: -app-surface;
+    -fx-control-inner-background-alt: -app-surface-subtle;
+    -fx-text-base-color: -app-text;
+    -fx-text-background-color: -app-text;
+    -fx-text-inner-color: -app-text;
+    -fx-mark-color: -app-text-secondary;
+    -fx-focused-mark-color: -app-accent-ink;
+    -fx-accent: -app-accent;
+    -fx-focus-color: -app-focus;
+    -fx-box-border: -app-border;
+    -fx-text-box-border: #93a2b3;
+    -fx-selection-bar: -app-selection;
+    -fx-selection-bar-non-focused: -app-row-selected;
+    -fx-selection-bar-text: -app-text;
+    -fx-focused-text-base-color: -app-text;
+    -fx-cell-hover-color: -app-row-hover;
+}
+
+/* The dark themes' rules for the controls the card has. */
+.document-pane .text-field {
+    -app-control-edge: -fx-text-box-border;
+}
+
+.document-pane .text-input {
+    -fx-highlight-fill: -app-selection;
+    -fx-highlight-text-fill: -app-text;
+}
+
+.document-pane .scroll-pane > .corner {
+    -fx-background-color: -app-surface;
+}
+
+.document-pane .document-mode:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.document-pane .quiet-icon-button:disabled,
+.document-pane .quiet-text-button:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: -app-disabled-text;
+}
+
+.document-pane .quiet-icon-button:disabled .quiet-icon {
+    -fx-fill: -app-disabled-text;
+}
+
+/* The values in the XML are cream, not the toolbar's cool white. The editor lies a step deeper than the
+   card's slate (#2e3d4f), so the text no longer seems to sit behind a haze; it stays lighter than the
+   Dimmed theme's ground. */
+.document-pane .xml-editor-scroll {
+    -app-surface: #253242;
+    -app-text: #f3ecdf;
+}
+
+/* The finding card keeps Light's own colours, so an error or a warning stands out on the slate. The values
+   repeat .root of peppol-utils.css; LightThemeTest keeps them in step. */
+.document-pane .finding-card,
+.document-pane .finding-card-row,
+.document-pane .finding-notch {
+    -app-canvas-deep: #e1e6ed;
+    -app-canvas: #f8fafd;
+    -app-sheet-ground: #f8fafd;
+    -app-surface: #ffffff;
+    -app-surface-subtle: #f9fafb;
+    -app-surface-header: #f3f5f8;
+    -app-tool-surface: #ffffff;
+    -app-tool-surface-deep: #f3f5f8;
+    -app-finding-surface: #f3f5f8;
+    -finding-card-fill: #e8edf5;
+    -app-pdf-backdrop: -app-canvas-deep;
+    -app-border: #e4e7ec;
+    -app-border-strong: #d0d5dd;
+    -app-faint-edge: transparent;
+    -app-sheet-edge: #b4bcc8;
+    -app-tool-border: #e4e7ec;
+    -app-tool-border-strong: #d0d5dd;
+    -app-border-hover: #aeb7c3;
+    -app-finding-rule: #e4e7ec;
+    -app-finding-edge: #d0d5dd;
+    -app-scroll-thumb: #7d8898;
+    -app-scroll-thumb-hover: #5d6878;
+    -app-accent-border: #bfd0e0;
+    -app-accent-underline: #7f9fbf;
+    -app-row-selected-edge: #6b8bad;
+    -app-control-edge: #808b9d;
+    -app-control-edge-hover: #5f6b7d;
+    -app-quiet-edge: transparent;
+    -app-focus: #2f5d8a;
+    -app-hover-bg: -app-canvas-deep;
+    -app-button-hover: #eaeff5;
+    -app-button-armed: #d5dce6;
+    -app-row-hover: #f3f8fe;
+    -app-selection: #b9d7fb;
+    -app-accent-soft: #eaf1f8;
+    -app-row-selected: #e4f0fd;
+    -app-disabled-bg: -app-surface-header;
+    -app-text: #101828;
+    -app-text-strong: #0f172a;
+    -app-text-value: #3d4a5c;
+    -app-text-secondary: #5d6878;
+    -app-text-placeholder: #5d6878;
+    -app-text-muted: #98a2b3;
+    -app-disabled-text: #98a2b3;
+    -app-on-accent: #ffffff;
+    -app-accent: #2f5d8a;
+    -app-accent-ink: #24476b;
+    -app-accent-hover: #24476b;
+    -app-link: #175cd3;
+    -app-link-hover: #1849a9;
+    -app-text-value-accent: #0b6aa2;
+    -app-tooltip-bg: #1f2937;
+    -app-tooltip-ink: -app-on-accent;
+    -peppol-accent: #2b3340;
+    -peppol-ink: #2b3340;
+    -peppol-wash: #f5f6f8;
+    -peppol-soft: #eff1f4;
+    -peppol-hover: #f6f7f9;
+    -peppol-border: #cbd0d8;
+    -peppol-count-bg: rgba(43, 51, 64, 0.08);
+    -app-badge-fill: #e3ebf5;
+    -app-badge-edge: transparent;
+    -overview-active-fill: #f0f4fa;
+    -overview-active-edge: transparent;
+    -overview-active-link-fill: #e1e9f4;
+    -state-badge-fill: #ffffff;
+    -state-badge-error: -app-error-ink;
+    -state-badge-warning: #92580a;
+    -state-badge-success: -app-success;
+    -app-finding-row-selected: #eef3fa;
+    -finding-card-edge: transparent;
+    -peppol-tonal: #eef1f5;
+    -peppol-tonal-hover: #e3e7ed;
+    -peppol-tile-selected: -app-surface;
+    -peppol-tile-edge: transparent;
+    -lookup-tile-selected-edge: rgba(16,24,40,0.12);
+    -document-open-fill: -peppol-wash;
+    -lookup-chip-edge: transparent;
+    -lookup-row-hover: -peppol-tonal;
+    -directory-row-divider: transparent;
+    -segment-selected-edge: transparent;
+    -segment-shadow: rgba(16, 24, 40, 0.16);
+    -copied-note-check: #86efac;
+    -copied-note-value: #cbd5e1;
+    -app-error: #d92d20;
+    -app-error-ink: #b42318;
+    -app-error-bg: #fef3f2;
+    -app-error-border: #f1a29b;
+    -app-warning: #a16207;
+    -app-warning-icon: #b98000;
+    -app-warning-bg: #fefce8;
+    -app-warning-border: #e9c23f;
+    -app-info: #175cd3;
+    -app-success: #067647;
+    -xml-caret: -app-accent;
+    -xml-tag: #0f5ea8;
+    -xml-prefix: #4f7399;
+    -xml-attribute: #7c3aad;
+    -xml-string: #0f766e;
+    -xml-comment: #5f6b7a;
+    -xml-processing: #677284;
+    -xml-punctuation: #677284;
+    -xml-cdata: #a15c00;
+    -app-amber: #fec84b;
+    -app-amber-hover: #fdb022;
+    -app-amber-ink: #3b2f00;
+    -app-amber-edge: #f79009;
+    -amber-action: -app-amber;
+    -amber-action-hover: -app-amber-hover;
+    -amber-action-armed: #f79009;
+    -amber-action-ink: -app-amber-ink;
+    -validate-fill: #fff4d6;
+    -validate-hover: #ffeab0;
+    -validate-armed: #fedf89;
+    -validate-edge: #fedf89;
+    -validate-glyph: #b54708;
+    -gutter-error: -app-error;
+    -gutter-warning: -app-warning-icon;
+    -gutter-stale: #98a2b3;
+    -app-error-line: rgba(217, 45, 32, 0.10);
+    -app-warning-line: rgba(234, 179, 8, 0.16);
+    -app-shadow-xs: rgba(32, 42, 56, 0.06);
+    -app-shadow-md: rgba(32, 42, 56, 0.16);
+    -app-shadow-card: rgba(16, 24, 40, 0.22);
+    -app-shadow-page: rgba(16, 24, 40, 0.028);
+    -app-shadow-overlay: rgba(16, 24, 40, 0.32);
+    -app-shadow-busy: rgba(16, 24, 40, 0.12);
+    -app-shadow-menu: rgba(16, 24, 40, 0.14);
+    -app-scrim: rgba(248, 250, 253, 0.78);
+    -app-card-scrim: rgba(247, 248, 250, 0.72);
+}
+
+/* Validation is a single surface at the foot of Document. */
+.validation-drawer-panel {
+    -app-tool-surface: #f7f9fc;
+}
+
+.validation-drawer-bar {
+    -fx-background-color: #e8eef6;
+}
+
+.drawer-errors {
+    -fx-fill: #b42318;
+}
+
+.drawer-warnings {
+    -fx-fill: #884900;
+}
+
+.drawer-passed {
+    -fx-fill: #066942;
+}

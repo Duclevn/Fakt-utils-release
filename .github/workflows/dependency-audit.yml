@@ -1,0 +1,70 @@
+name: Dependency audit
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    name: SBOM, vulnerability, license, and dependency review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          check-latest: true
+          cache: maven
+      - name: Prepare report directories
+        run: mkdir -p build/sbom build/licenses build/dependency-check build/dependency-trees
+      - name: Generate dependency trees for every Maven module (pinned plugin)
+        run: |
+          set -euo pipefail
+          for module in facturx-core facturx-cli facturx-desktop; do
+            ./mvnw -B -pl "$module" -am -DskipTests \
+              org.apache.maven.plugins:maven-dependency-plugin:3.11.0:tree \
+              -DoutputFile="$GITHUB_WORKSPACE/build/dependency-trees/$module.txt" \
+              -DoutputType=text
+          done
+          for module in facturx-core facturx-cli facturx-desktop; do
+            test -s "build/dependency-trees/$module.txt"
+          done
+      - name: Generate CycloneDX SBOM (pinned plugin)
+        run: ./mvnw -B -DskipTests org.cyclonedx:cyclonedx-maven-plugin:2.9.3:makeAggregateBom -DoutputDirectory=build/sbom
+      - name: Generate license evidence for every Maven module (pinned plugin)
+        run: |
+          set -euo pipefail
+          for module in facturx-core facturx-cli facturx-desktop; do
+            mkdir -p "build/licenses/$module"
+            ./mvnw -B -pl "$module" -am -DskipTests \
+              org.codehaus.mojo:license-maven-plugin:2.7.1:download-licenses \
+              -DlicensesOutputDirectory="$GITHUB_WORKSPACE/build/licenses/$module" \
+              -DlicensesOutputFile="$GITHUB_WORKSPACE/build/licenses/$module/licenses.xml" \
+              -DcleanLicensesOutputDirectory=true
+          done
+          find build/licenses -type f -size +0c -print -quit | grep -q .
+          for module in facturx-core facturx-cli facturx-desktop; do
+            test -d "build/licenses/$module"
+            test -s "build/licenses/$module/licenses.xml"
+          done
+      - name: Run OWASP dependency-check report (CVSS 7 gate)
+        run: ./mvnw -B -DskipTests org.owasp:dependency-check-maven:12.2.2:aggregate -DskipTestScope=true -Dformat=ALL -DfailBuildOnCVSS=7 -DoutputDirectory=build/dependency-check -DsuppressionFile=.github/dependency-check-suppressions.xml
+      - name: Upload dependency review artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dependency-review-${{ github.run_id }}
+          if-no-files-found: error
+          path: |
+            build/dependency-trees
+            build/sbom
+            build/licenses
+            build/dependency-check
