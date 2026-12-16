@@ -39,7 +39,7 @@ jobs:
           "SETUP=Fakt-utils-$version-windows-x64-setup.exe" >> $env:GITHUB_ENV
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
-          distribution: temurin
+          distribution: oracle
           java-version: '25'
           check-latest: true
       - name: Test and shrink the universal JAR with ProGuard
@@ -174,7 +174,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
-          distribution: temurin
+          distribution: oracle
           java-version: '25'
           check-latest: true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8

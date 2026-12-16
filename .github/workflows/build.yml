@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
-          distribution: temurin
+          distribution: oracle
           java-version: '25'
           check-latest: true
           cache: maven
@@ -50,7 +50,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
-          distribution: temurin
+          distribution: oracle
           java-version: '25'
           check-latest: true
           cache: maven
@@ -80,7 +80,7 @@ jobs:
           if (-not $jar) { throw 'Core JAR was not produced for provenance verification.' }
           .\tools\verify-embedded-adapter.ps1 -JarPath $jar.FullName
       - name: Package ProGuard universal desktop artifact
-        run: .\mvnw.cmd -pl facturx-desktop -am package -DskipTests -Puniversal,proguard
+        run: .\mvnw.cmd -pl facturx-desktop -am package -DskipTests '-Puniversal,proguard'
       - name: Smoke-test final ProGuard artifact
         shell: pwsh
         run: |
@@ -101,7 +101,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
-          distribution: temurin
+          distribution: oracle
           java-version: '25'
           check-latest: true
           cache: maven

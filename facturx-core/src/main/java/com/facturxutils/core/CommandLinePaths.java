@@ -60,7 +60,11 @@ public final class CommandLinePaths {
                 current.add(Path.of(names[0] + "\\"));
                 next = 1;
             } else if (names.length > 0 && names[0].isEmpty()) {
-                current.add(Path.of("").toAbsolutePath().getRoot());
+                Path root = Path.of("").toAbsolutePath().getRoot();
+                if (root == null) {
+                    return List.of();
+                }
+                current.add(root);
                 next = 1;
             } else {
                 current.add(Path.of("").toAbsolutePath());
@@ -173,6 +177,9 @@ public final class CommandLinePaths {
             next = 1;
         } else if (names.length > 0 && names[0].isEmpty()) {
             current = Path.of("").toAbsolutePath().getRoot();
+            if (current == null) {
+                return Optional.empty();
+            }
             next = 1;
         } else {
             current = Path.of("").toAbsolutePath();

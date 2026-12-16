@@ -21,6 +21,9 @@ if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $digests[$pl
 tar -xf $archive -C $dir.FullName
 if ($LASTEXITCODE) { throw 'Cannot extract GraalVM' }
 $tool = if ($IsWindows) { 'native-image.cmd' } else { 'native-image' }
-$tools = @(Get-ChildItem -LiteralPath $dir.FullName -Recurse -File -Filter $tool | Where-Object { $_.Directory.Name -eq 'bin' })
+# Linux and macOS also carry lib/svm/bin/native-image; only the one in the JDK's own bin counts.
+$tools = @(Get-ChildItem -LiteralPath $dir.FullName -Recurse -File -Filter $tool | Where-Object {
+    $_.Directory.Name -eq 'bin' -and (Test-Path -LiteralPath (Join-Path $_.Directory.Parent.FullName 'release'))
+})
 if ($tools.Count -ne 1) { throw "Expected a single $tool" }
 "GRAALVM_HOME=$($tools[0].Directory.Parent.FullName)" >> $env:GITHUB_ENV
