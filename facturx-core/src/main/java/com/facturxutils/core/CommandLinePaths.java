@@ -100,10 +100,13 @@ public final class CommandLinePaths {
         if (!Files.isDirectory(directory)) {
             return true;
         }
+        boolean listedByName = false;
         try (DirectoryStream<Path> entries = Files.newDirectoryStream(directory)) {
             for (Path entry : entries) {
                 String entryName = entry.getFileName().toString();
-                if (entryName.equalsIgnoreCase(name) || matchesLostCharacters(name, entryName)) {
+                boolean sameName = entryName.equalsIgnoreCase(name);
+                listedByName |= sameName;
+                if (sameName || matchesLostCharacters(name, entryName)) {
                     found.add(entry);
                     if (found.size() > MAX_CANDIDATES) {
                         return false;
@@ -111,13 +114,17 @@ public final class CommandLinePaths {
                 }
             }
         } catch (IOException | SecurityException unreadable) {
-            // A directory that cannot be listed may still be entered: use the name as written.
+            // A directory that cannot be listed may still be entered: the name as written is tried below.
+        }
+        if (!listedByName) {
+            // The name as written can exist without being listed: a Windows short (8.3) name such as
+            // RUNNER~1 names a directory entry that a listing shows only by its long name.
             Path child = existingChild(directory, name);
-            if (child != null) {
+            if (child != null && !found.contains(child)) {
                 found.add(child);
             }
         }
-        return true;
+        return found.size() <= MAX_CANDIDATES;
     }
 
     private static List<Path> asWrittenIfExists(String argument) {
