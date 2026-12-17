@@ -15,6 +15,8 @@ every inspection, validation, conversion, visualization, and
 Peppol lookup job. There is no JVM worker on Windows; the universal JAR (Java
 25) remains the alternative for machines where the native executable cannot run.
 
+Fakt-utils is also distributed through the Microsoft Store.
+
 ## Prerequisites
 
 - JDK 25, selected through `JAVA25_HOME` when more than one JDK is installed.
@@ -216,20 +218,3 @@ signed executable. The JDK DLLs keep their original signatures
 `LICENSE`, `NOTICE` and `legal/THIRD-PARTY-NOTICES.txt` ship beside `Fakt-utils.exe` in the native folder, installer and MSIX. Inno Setup displays the Apache License 2.0 and removes the previous agreement on upgrade. The desktop and CLI JARs carry all three files under `META-INF/legal/`.
 
 After a dependency change, run `.\mvnw.cmd -q -pl facturx-desktop -am compile` and then `.\tools\legal\generate-third-party-notices.ps1` and review the diff. The script reads each library's POM license, picks the license for dual-licensed libraries (veraPDF: MPL-2.0; RichTextFX: BSD-2-Clause), collects the NOTICE files of the JARs and stops on a license it has not been taught, so a new license is reviewed by a person. The license texts are in `legal\licenses`. The static sections (native runtime, JavaFX, rule sets, code lists) are in the script.
-
-## Microsoft Store package (MSIX)
-
-`installer\windows\msix\build-msix.ps1` packs the native desktop folder
-(`facturx-desktop\target\native-desktop`, from `build-native-desktop.cmd`) as
-`Fakt-utils-<version>.0-x64.msix` with `makeappx.exe` from the Windows SDK. The manifest
-(`AppxManifest.template.xml`) declares a full-trust desktop app (`runFullTrust`) and lists it
-under `Open with` for `.pdf` and `.xml` (the file is passed as the only argument; it does not become
-the default app). The package is unsigned: the Store signs a submitted MSIX itself. `IdentityName` and
-`Publisher` default to placeholders and must be replaced with the values Partner Center shows for the
-reserved name. The package `DisplayName` (in `AppxManifest.template.xml`, twice) is `Fakt-utils`: before the upload the owner must reserve **Fakt-utils** in Partner Center (Product management > Manage app names), because the package `DisplayName` must match a reserved name. The Identity Name `LeMinhDuc.Peppol-utils` and the Publisher stay as Partner Center assigned them for the first reservation. `-SelfSign` signs a test package with a self-signed certificate, which installs only
-after an administrator trusts it; `-KeepStage` keeps the staged folder so that
-`Add-AppxPackage -Register <OutputDir>\stage\AppxManifest.xml` can install it loose in Developer
-Mode without a signature or administrator rights. The logos are scaled from
-`peppol-utils-logo-1024.png`. The 44x44 logo also comes in `targetsize` sizes from 16 to 256 px, each with the
-`altform-unplated` and `altform-lightunplated` forms, indexed by a `resources.pri` that `makepri.exe` builds;
-without them Windows draws the taskbar, Start list and `Open with` icon on a plate of the accent colour. The MSIX is not part of the release scripts' six `build\` files.

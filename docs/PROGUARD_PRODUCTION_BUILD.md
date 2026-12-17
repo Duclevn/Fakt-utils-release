@@ -27,7 +27,7 @@ Build the universal desktop JAR and run the smoke checks before cleaning Maven o
 .\tools\protected-artifact-smoke.ps1 -JarPath facturx-desktop\target\fakt-utils-2.4.5-universal-obfuscated.jar
 ```
 
-On Windows, `.\build-desktop-proguard.cmd` automates the universal build, moves the JAR to `build\fakt-utils-2.4.5.jar`, writes SHA-256 and local `.build.json` sidecars, archives seeds, runs the smoke checks and cleans Maven output. It resolves the version from Maven. Set `REQUIRE_CLEAN_RELEASE=1` to reject a dirty checkout. The [Windows installer](installer/windows/README.md) builds the native image from the default shaded desktop JAR.
+On Windows, `.\build-desktop-proguard.cmd` automates the universal build, moves the JAR to `build\fakt-utils-2.4.5.jar`, writes SHA-256 and local `.build.json` sidecars, archives seeds, runs the smoke checks and cleans Maven output. It resolves the version from Maven. Set `REQUIRE_CLEAN_RELEASE=1` to reject a dirty checkout. The [Windows installer](../installer/windows/README.md) builds the native image from the default shaded desktop JAR.
 
 ## What shrinking retains
 
@@ -47,7 +47,7 @@ The default archive root is `%LOCALAPPDATA%\Peppol-utils\proguard-diagnostics`. 
 
 ## Release checks
 
-[GitHub Actions](.github/workflows/release.yml) builds the shrunk universal JAR, the standard shaded CLI and the Windows installer from the public tag. The draft contains those files and their SHA-256 sidecars. [Verify each download](README.md#verify-a-download) before publication.
+[GitHub Actions](../.github/workflows/release.yml) builds the shrunk universal JAR, the standard shaded CLI and the Windows installer from the public tag. The draft contains those files and their SHA-256 sidecars. [Verify each download](../README.md#verify-a-download) before publication.
 
 - Keep the universal JAR below 80,000,000 bytes. The smoke script checks the size, readable application classes, legal files, four JavaFX native platforms, synthetic invoice operations and desktop startup.
 - Check the CLI with `--help` and offline JSON commands. After dependency or keep-rule changes, check XML and PDF validation, both conversion directions, visualization, service discovery and the supported desktop platforms.

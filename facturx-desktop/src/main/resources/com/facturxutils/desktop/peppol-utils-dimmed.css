@@ -43,7 +43,7 @@
     -app-button-hover: -app-hover-bg;
     -app-button-armed: #404040;
     -app-row-hover: -app-hover-bg;
-    /* VS Code editor.selectionBackground (#676b7180) composited over the owner's #1f1f1f. */
+    /* VS Code editor.selectionBackground (#676b7180) composited over the editor background #1f1f1f. */
     -app-selection: #434548;
     -app-accent-soft: -app-selection;
     -app-row-selected: -app-accent-soft;

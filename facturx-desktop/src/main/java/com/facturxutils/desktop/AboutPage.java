@@ -194,10 +194,8 @@ final class AboutPage {
                     + "Find LICENSE, NOTICE and THIRD-PARTY-NOTICES.txt beside Fakt-utils.exe "
                     + "or under META-INF/legal/ in the JAR.")),
             section("How it was made",
-                text(appName + " was shaped by its author through an iterative, hands-on vibe-coding "
-                    + "process, with AI coding assistants as development collaborators: OpenAI Codex, and "
-                    + "Claude by Anthropic through Claude Code. The author decides what is built, reviews "
-                    + "the results and makes every release.")),
+                text("Development used OpenAI Codex and Claude Code. "
+                    + "The author reviews changes and publishes releases.")),
             section("Quick start",
                 text("1. Open a Factur-X PDF or standalone XML invoice.\n"
                     + "2. The Overview card sits beside the Document card, which has its own tabs: Original PDF "

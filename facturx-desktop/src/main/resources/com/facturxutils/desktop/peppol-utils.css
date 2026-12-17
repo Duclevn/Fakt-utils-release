@@ -190,7 +190,7 @@
     -validate-armed: #fedf89;
     -validate-edge: #fedf89;
     -validate-glyph: #b54708;
-    /* The top bar's menu labels: the logo's own gold, 4.2:1 on the logo's blue (the owner's choice). */
+    /* The gold menu labels in the top bar have 4.2:1 contrast against the logo's blue. */
     -bar-menu-text: #f6c44d;
     /* The finding card over the XML: a cool grey, a step deeper than the white editor (1.2:1 against it, with
        the firm edge and the shadow doing the rest); the text on it stays above 12:1. */

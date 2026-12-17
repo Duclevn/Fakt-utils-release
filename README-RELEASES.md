@@ -258,7 +258,7 @@ Peppol-utils 1.9.15 fixes the Peppol lookup of the Microsoft Store app and polis
 - **Peppol lookup in the Store app.** On some PCs (seen on Windows build 26300), every Peppol lookup of the Microsoft Store app failed at once with `DNS technical failure … (TRY_AGAIN): network error`, before anything was sent; the installer, the JAR and the same program copied elsewhere worked. The lookup's DNS client wakes itself through a local socket that Java creates in the temporary folder below AppData, and Windows virtualizes AppData for an app installed from the Store, where connecting to that socket failed. The worker now keeps that socket in its own jobs folder (`%USERPROFILE%\.peppol-utils\worker-jobs`), outside AppData. Nothing else is sent or stored differently.
 - **A clean icon.** The Store app's icon on the taskbar, in Start's app list and under Open with no longer sits on a square of the Windows accent colour: the package now carries the "unplated" logo sizes Windows looks for.
 - **Open with.** The Store app is listed under Open with for `.pdf` and `.xml` files. It does not become the default app.
-- **About.** `What this app does` lists today's features; `How it was made` names OpenAI Codex and Claude by Anthropic (through Claude Code) as development collaborators of the author; `Quick start` mentions the Tools menu and links the release page instead of a guide that is not shipped; `Privacy and network use` says what a lookup sends (the participant ID, and the revocation-list downloads over plain HTTP); `Built with` adds veraPDF, en16931-cii2ubl, ph-redact and the OpenPeppol code lists v9.7.
+- **About.** `What this app does` lists today's features; `How it was made` credits OpenAI Codex and Claude Code as development tools; `Quick start` mentions the Tools menu and links the release page instead of a guide that is not shipped; `Privacy and network use` says what a lookup sends (the participant ID, and the revocation-list downloads over plain HTTP); `Built with` adds veraPDF, en16931-cii2ubl, ph-redact and the OpenPeppol code lists v9.7.
 
 ---
 
@@ -269,7 +269,7 @@ Peppol-utils 1.9.14 sharpens the zones of the main window and gives the Dark the
 - **Outlined sheets.** The Document card, the Validation drawer and the Peppol lookup have a 1px grey outline, drawn over their content so that no edge is lost, so the three white sheets read apart from each other and from the pale ground. The Overview keeps no card.
 - **Tighter gaps.** The gaps between the Overview, the Document card, the Validation drawer and the Peppol lookup are 8px instead of 12px, which gives a laptop screen back some room. The status bar text lines up with them.
 - **A plain Peppol query.** The lookup's title, identifier field, shield and `Look up` button sit on the panel's own background; the grey rounded box behind them is gone.
-- **One Dark Pro.** Dark replaces the Monokai Pro palette with One Dark Pro: grey-blue surfaces, brighter text and One Dark's own XML colours (red tags and prefixes, orange attribute names, green values, grey comments). Those syntax colours keep at least 3:1 against the editor, below the usual 4.5:1 for small text, by the owner's choice; all other text keeps 4.5:1. Buttons with a label have a clearer outline. The Peppol lookup's `Look up` button, the selected environment and the ring round the Seller or Buyer being looked up are One Dark blue. The top bar is unchanged.
+- **One Dark Pro.** Dark replaces the Monokai Pro palette with One Dark Pro: grey-blue surfaces, brighter text and One Dark's own XML colours (red tags and prefixes, orange attribute names, green values, grey comments). Those syntax colours keep at least 3:1 against the editor, below the usual 4.5:1 for small text. All other text keeps 4.5:1. Buttons with a label have a clearer outline. The Peppol lookup's `Look up` button, the selected environment and the ring round the Seller or Buyer being looked up are One Dark blue. The top bar is unchanged.
 - **No cut-off ring.** When the Overview is at its narrowest (for example a 14-inch Full HD laptop at 150%), the Seller or Buyer whose lookup is open no longer has the right edge of its ring cut off: the section title gives up some of its spare width instead.
 - **The drawer's right edge beside the lookup.** With the lookup open as the third column, the Validation drawer's outline keeps its right edge.
 
@@ -349,7 +349,7 @@ Peppol-utils 1.9.9 adds an optional Dark theme and Replace in the XML editor, an
 
 Peppol-utils 1.9.8 is a design-review release: a calmer layout, one icon family and the removal of a real company's identifier from examples.
 
-- **Examples use a dummy participant.** The two Peppol identifier errors and the release and capacity notes use `0225:123456789`, never a real company's identifier.
+- **Examples use a dummy participant.** The two Peppol identifier errors and the release notes use `0225:123456789`, never a real company's identifier.
 - **The window title names the app.** It reads `Peppol-utils - Your local e-invoice workbench`; the document row below already shows the file name.
 - **Amber menu labels.** `File`, `Tools` and `About` take a mid amber (`#fed875`) on the navy bar, 6.6:1 or more at rest and 5.1:1 or more on the hover wash.
 - **Tooltips stay inside the window and wrap.** A tooltip that would cross the window's right edge slides left, and a long one wraps at 360px instead of running on in one line (`TooltipPlacement`).
@@ -559,9 +559,7 @@ are unchanged.
 - Selected text in a value no longer shows a focus line, and the selection clears when
   another value is selected. Visualize and Validate show their progress over the
   Document card only. On a wide window the lookup column starts at 30% of the width.
-- The native desktop window metadata was regenerated for this layout. Verified on
-  Windows: 229 desktop tests, the 48 native worker equivalence tests (1 skipped), and
-  48 UI flow checks on the native `Peppol-utils.exe`.
+- The native desktop window metadata was regenerated for this layout.
 
 ## Also in 1.8.0: the 1.7.2 interface polish
 
@@ -632,8 +630,7 @@ unchanged.
 - The native window metadata was regenerated for the new window, and the native
   metadata registers the `Screen.notifySettingsChanged` JNI callback that `glass.dll`
   makes when Windows reports a display or DPI change (without it the window threw
-  `NoSuchMethodError` on the JavaFX thread). The UI flows and the native worker
-  equivalence tests passed against the new `Peppol-utils.exe`.
+  `NoSuchMethodError` on the JavaFX thread).
 
 # Peppol-utils 1.7.0 release notes
 
@@ -651,8 +648,7 @@ before; the Windows installer ships the native `Peppol-utils.exe`.
 - Unchanged: validation and conversion rules, the strict save flow (which still validates with `Default`), the worker, the CLI and the privacy rules (no network on open, lookups only on an explicit action, nothing cached).
 - The save dialog's review button is now `Review findings`; it opens the validation drawer.
 - The native window metadata was regenerated for the new window with
-  `tools/native-desktop/regenerate-ui-metadata.cmd`, and the UI flows and the native
-  worker equivalence tests passed against the new `Peppol-utils.exe`.
+  `tools/native-desktop/regenerate-ui-metadata.cmd`.
 
 # Peppol-utils 1.6.3 release notes (shipped in 1.7.0)
 
@@ -676,8 +672,6 @@ unchanged from 1.6.2.
 - The installed app has no JVM fallback. If `Peppol-utils.exe` cannot start its
   own worker copy, the operation fails with a message that suggests reinstalling
   or using the universal JAR. A native result is never retried on a JVM.
-  `NativeWorkerEquivalenceTest` and `InvoiceWorkerClientTest` pass against
-  `Peppol-utils.exe`.
 - The executable carries the application icon, version information and a
   manifest (per-monitor DPI awareness, Common Controls 6, `asInvoker`).
 - The window caps the free heap it keeps at 4 MB and runs one full collection
@@ -704,8 +698,9 @@ unchanged from 1.6.2.
 - The native build can start on a machine where Direct3D cannot initialise (a
   virtual machine without a GPU, some remote sessions, a blocklisted driver):
   the image now carries the Prism software pipeline, and the whole window renders
-  with it. Verified here by forcing it (`-Dprism.order=sw`) on a diagnostic build
-  and running the UI flows; not verified on a machine without Direct3D.
+  with it. The UI flows ran on a diagnostic build with software rendering
+  forced by `-Dprism.order=sw`. Rendering on a machine without Direct3D
+  remains unverified.
 
 ## Desktop
 
@@ -719,10 +714,10 @@ unchanged from 1.6.2.
 
 ## Not changed in this release
 
-The four findings carried over from 1.6.2 are still open. A visualization failure
-under the ar-SA locale on the JVM path ("Only 8-bit characters allowed") is known
-and not fixed. The UDP fallback of the Peppol DNS query was not tested on a network
-that blocks DNS over TCP.
+The known issues listed in the 1.6.2 release notes remain open. On the JVM,
+visualization still fails under the ar-SA locale ("Only 8-bit characters allowed").
+The Peppol DNS query's UDP fallback remains untested on networks that block
+DNS over TCP.
 
 # Peppol-utils 1.6.2 release notes
 
@@ -783,8 +778,7 @@ mappings, the CLI commands and the desktop screens are unchanged from 1.6.0.
 ## Packaging
 
 The installer is about 91 MB and the ProGuard universal JAR 71.8 MB (limit 80,000,000
-bytes). The installer is not signed, because there is no signing certificate on the
-build machine.
+bytes). The installer is unsigned.
 
 # Peppol-utils 1.6.0 release notes
 

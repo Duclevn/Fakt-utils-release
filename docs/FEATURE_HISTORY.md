@@ -49,7 +49,7 @@ Version 2.4.0 renames the product from Peppol-utils to Fakt-utils, because the M
 - Kept for compatibility: the `facturx-*` modules, `com.facturxutils`, `~/.peppol-utils`, the Java Preferences, the `peppolutils.*` properties, the CSS/icon file names, the MSIX Identity and the Inno `AppId`.
 - `About` > `Check for updates` and the About page point to `github.com/Duclevn/Fakt-utils-release`. An installed 2.3.x or older still asks `github.com/Duclevn/Peppol-utils-release/releases/latest` and accepts only a redirect to a release tag of that repository, without following redirects: if the old repository is renamed, GitHub's rename redirect points elsewhere and the old `Check for updates` reports an error. Old installs learn about 2.4.0 only while `Peppol-utils-release` itself has a `v2.4.0` release.
 - The window title's tagline is `Check, edit and convert e-invoices` (`APP_TAGLINE`); the app no longer calls itself a workbench, a word another Store app has in its name.
-- `MSIX`: the package `DisplayName` is `Fakt-utils`, which must be reserved in Partner Center before the upload.
+- The MSIX package `DisplayName` changed to `Fakt-utils`.
 
 ## Version 2.3.3 highlights
 
@@ -160,7 +160,7 @@ Version 1.9.15 fixes the Peppol lookup of the Microsoft Store app and polishes i
 
 - In the Microsoft Store app, a Peppol lookup could fail at once with "DNS technical failure … network error" on some PCs; it now works there as in the installer and the JAR.
 - The Store app's icon no longer sits on a coloured square on the taskbar and in Start, and the app is listed under Open with for `.pdf` and `.xml` files.
-- About describes the app as it is today, including how it was made with OpenAI Codex and Claude.
+- About describes the app and credits OpenAI Codex and Claude Code as development tools.
 - Details are in `README-RELEASES.md`.
 
 ## Version 1.9.14 highlights
@@ -306,7 +306,7 @@ The 1.9.0 window has three columns and no top Invoice/XML tabs. A document row a
 - The top bar's `Menu` button is now `File`; the validation drawer shows two-line findings with count chips, an `All sets` list and a `⋯` menu; Peppol lookup tabs are underlined.
 - The XML editor has a new colour palette and Cascadia Mono 13px (Consolas when it is not installed).
 - A finding about a missing business term (`BT-27`) shows a ghost line in the XML editor, with the parent element's scope bar, from an Apache-2.0 EN 16931 BT path table; selecting the finding opens its card under the line where the element belongs.
-- The [user documentation](../README.md) is rewritten as a short guide with screenshots in `docs/images/` (it is also published as `readme.md` in `Duclevn/Peppol-utils-release`).
+- The [user documentation](../README.md) was rewritten as a short guide with screenshots in `docs/images/`. The guide was also published as `readme.md` in `Duclevn/Peppol-utils-release`.
 - Details are in `README-RELEASES.md`.
 
 ## Version 1.8.1 highlights

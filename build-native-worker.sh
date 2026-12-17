@@ -14,7 +14,8 @@
 #   NATIVE_WORKER_CACERTS    trust store to ship (default: lib/security/cacerts of the JDK 25)
 #   NATIVE_WORKER_EXTRA_ARGS additional native-image arguments (diagnostic builds)
 #
-# Linux and macOS support is unverified: no Linux or macOS machine has run this script yet.
+# Run ./build-native-worker.sh on Linux or macOS. Native worker CI builds and tests
+# this worker on Linux by default and on macOS when selected for a manual run.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

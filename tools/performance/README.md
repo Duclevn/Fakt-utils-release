@@ -56,9 +56,9 @@ exit status and cleanup. Separate JVM launches are labelled as cold samples,
 but the harness does not claim to clear OS file/page caches. Full remains
 `partial` when an optional scenario is unavailable.
 
-`-Mode Diagnostic` currently preserves the safe probe flow and marks the result
-as `scaffolded`; robust JFR/NMT capture, JavaFX pulse analysis, and a low-end
-hardware matrix are explicitly deferred.
+`-Mode Diagnostic` records the same single samples as Quick for each operation,
+launcher startup and UI readiness, along with process memory measurements.
+It marks the result as `scaffolded`.
 
 ## Privacy and cleanup
 

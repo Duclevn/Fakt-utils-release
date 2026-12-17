@@ -119,7 +119,7 @@ Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with
 - `facturx-desktop` contains the JavaFX application.
 - `facturx-cli` provides the command-line interface with JSON output.
 
-[Development guide](docs/DEVELOPMENT.md) · [Validation architecture](docs/VALIDATION_ARCHITECTURE.md) · [ProGuard builds](PROGUARD_PRODUCTION_BUILD.md) · [Windows installer](installer/windows/README.md)
+[Development guide](docs/DEVELOPMENT.md) · [Validation architecture](docs/VALIDATION_ARCHITECTURE.md) · [ProGuard builds](docs/PROGUARD_PRODUCTION_BUILD.md) · [Windows installer](installer/windows/README.md)
 
 ---
 

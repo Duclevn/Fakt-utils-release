@@ -47,7 +47,7 @@ $env:NO_PAUSE = "1"
 .\build-desktop-proguard.cmd
 ```
 
-The script performs a clean universal build, resolves the project version from Maven, moves the final release JAR into `build\fakt-utils-<version>.jar`, creates verified `.sha256` and `.build.json` sidecars, and cleans Maven output again. The resulting JAR supports Windows x64, Linux x64/ARM64, and macOS on Apple Silicon. ProGuard removes unused code and keeps readable names and line numbers. Before cleanup, the wrapper archives the ProGuard seed file in the per-user `%LOCALAPPDATA%\Peppol-utils\proguard-diagnostics` directory by default. Set `PROGUARD_DIAGNOSTICS_DIR` to override that private location; it must be outside the repository. See [PROGUARD_PRODUCTION_BUILD.md](../PROGUARD_PRODUCTION_BUILD.md) for the shrinking rules and build variants.
+The script performs a clean universal build, resolves the project version from Maven, moves the final release JAR into `build\fakt-utils-<version>.jar`, creates verified `.sha256` and `.build.json` sidecars, and cleans Maven output again. The resulting JAR supports Windows x64, Linux x64/ARM64, and macOS on Apple Silicon. ProGuard removes unused code and keeps readable names and line numbers. Before cleanup, the wrapper archives the ProGuard seed file in the per-user `%LOCALAPPDATA%\Peppol-utils\proguard-diagnostics` directory by default. Set `PROGUARD_DIAGNOSTICS_DIR` to override that private location; it must be outside the repository. See [PROGUARD_PRODUCTION_BUILD.md](PROGUARD_PRODUCTION_BUILD.md) for the shrinking rules and build variants.
 
 ### Native desktop (Windows installer)
 
@@ -71,7 +71,9 @@ $env:NO_PAUSE = "1"
 .\build-native-worker.cmd     # -> facturx-desktop\target\native-worker\
 ```
 
-On Linux and macOS, use `./build-native-worker.sh`; those builds are scripted and have CI jobs, but no Linux or macOS build has been verified yet. The worker is compiled from the original shaded JAR, never from the ProGuard output, and does not change the universal JAR. See [facturx-desktop/native-worker/README.md](../facturx-desktop/native-worker/README.md) for the reachability metadata, its regeneration, and the JVM-versus-native equivalence test.
+On Linux and macOS, run `./build-native-worker.sh`. The [native worker workflow](../.github/workflows/native-worker.yml) builds and tests the worker on Windows and Linux by default and on macOS when selected for a manual run. To regenerate metadata on Linux or macOS, run `./tools/native-worker/regenerate-metadata.sh` manually.
+
+The worker is compiled from the original shaded JAR, never from the ProGuard output, and does not change the universal JAR. See [facturx-desktop/native-worker/README.md](../facturx-desktop/native-worker/README.md) for the reachability metadata, its regeneration, and the JVM-versus-native equivalence test.
 
 Java archives use the repository's fixed Maven output timestamp so repeated
 builds from the same source revision are reproducible. Verify this locally with
@@ -79,7 +81,7 @@ builds from the same source revision are reproducible. Verify this locally with
 clean JDK 25 reactor packages and compares SHA-256 hashes for every produced
 Maven JAR.
 
-Run `tools/release-validation.ps1` locally with approved PDF paths and their SHA-256 digests for optional real-document validation. Keep these files outside Git and public CI.
+For optional local PDF regression tests, see [Tests and CI](#tests-and-ci).
 
 ## CLI
 
@@ -136,12 +138,16 @@ Run core tests or a focused class:
 .\mvnw.cmd -pl facturx-core -Dtest=FacturxServiceTest test
 ```
 
-Optional local Factur-X PDF regression fixtures belong in the ignored
-`facturx-core/local-test-fixtures/` directory. The core tests pick up
-`official-en16931-sample.pdf` and `official-extended-sample.pdf` there
-automatically; use `-Dfacturx.sample.pdf=...` or
-`-Dfacturx.extended.sample.pdf=...` for another location. The French-pilot
-fallback test remains opt-in through `-Dfacturx.french-pilot.sample.pdf=...`.
+The repository omits all three optional Factur-X PDF samples. `FacturxServiceTest`
+skips tests whose sample is missing. To run them locally, put each PDF in the
+ignored `facturx-core/local-test-fixtures/` directory under the name below or
+pass its path to Maven. Keep these PDFs out of Git and public CI.
+
+| Sample file | Maven property for another location |
+| --- | --- |
+| `official-en16931-sample.pdf` | `-Dfacturx.sample.pdf=<path>` |
+| `official-extended-sample.pdf` | `-Dfacturx.extended.sample.pdf=<path>` |
+| `french-pilot-sample.pdf` | `-Dfacturx.french-pilot.sample.pdf=<path>` |
 
 Compare a built native worker, or the native desktop executable, with the JVM worker on about 175 scenarios (the client
 tests then also run on the native worker):

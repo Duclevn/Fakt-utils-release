@@ -12,7 +12,8 @@
 #                            paths from the metadata, and the native lookup then fails.
 #   NATIVE_WORKER_FIXTURES   directory with local official PDFs (never committed), optional
 #
-# Linux and macOS support is unverified: no Linux or macOS machine has run this script yet.
+# On Linux or macOS, run ./tools/native-worker/regenerate-metadata.sh manually.
+# Native worker CI builds and tests the worker using the committed metadata.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

@@ -217,7 +217,7 @@ jobs:
         with:
           subject-path: downloads/*
           create-storage-record: false
-      - name: Create a draft for owner review
+      - name: Create a draft for maintainer review
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
