@@ -1,7 +1,7 @@
 # Fakt-utils 2.4.5 release notes
 
 - **Open source.** Fakt-utils is now available under the [Apache License 2.0](LICENSE). About and the Windows installer show the new license. Third-party components keep their [own terms](legal/THIRD-PARTY-NOTICES.txt).
-- **Verifiable downloads.** GitHub Actions builds the JARs and Windows installer from the release tag in [Duclevn/Fakt-utils-release](https://github.com/Duclevn/Fakt-utils-release). Compare each file with its `.sha256` and check its build provenance with `gh attestation verify FILE --repo Duclevn/Fakt-utils-release`. [Follow the verification steps](END_USER_GUIDE.md#verify-a-download).
+- **Verifiable downloads.** GitHub Actions builds the JARs and Windows installer from the release tag in [Duclevn/Fakt-utils-release](https://github.com/Duclevn/Fakt-utils-release). Compare each file with its `.sha256` and check its build provenance with `gh attestation verify FILE --repo Duclevn/Fakt-utils-release`. [Follow the verification steps](README.md#verify-a-download).
 - **Readable stack traces.** ProGuard removes unused code while preserving original class names, source filenames and line numbers. The app’s commands and invoice processing are unchanged.
 - **Run as administrator.** Under Run as administrator, or with UAC turned off, validation, conversion and every other worker task failed with "Desktop state is not owned by the current user". They now work.
 - **Short Windows paths.** A file passed through a short (8.3) path such as `C:\Users\LONGNA~1\...` is found again.
@@ -1268,7 +1268,7 @@ The universal JAR supports Windows x64, Linux x64/ARM64, and macOS
 Intel/Apple Silicon. The Windows installer includes its own private Java 21
 runtime; run the setup EXE and launch Peppol-utils from the installed shortcut.
 
-For workflows and troubleshooting, see [END_USER_GUIDE.md](END_USER_GUIDE.md).
+For workflows and troubleshooting, see [the user guide](README.md).
 
 # Peppol-utils 0.9.0 release notes
 
@@ -1329,4 +1329,4 @@ The universal JAR supports Windows x64, Linux x64/ARM64, and macOS
 Intel/Apple Silicon. The Windows installer includes its own private Java 21
 runtime; run the setup EXE and launch Peppol-utils from the installed shortcut.
 
-For workflows and troubleshooting, see [END_USER_GUIDE.md](END_USER_GUIDE.md).
+For workflows and troubleshooting, see [the user guide](README.md).

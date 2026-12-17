@@ -45,7 +45,7 @@ import javafx.scene.text.TextFlow;
  * JavaFX application thread.
  */
 final class DirectoryResults {
-    /** Keep in step with the Peppol lookup section of END_USER_GUIDE.md. */
+    /** Keep in step with the Peppol lookup section of README.md. */
     static final String SOURCE_NOTE_TITLE = "From the Peppol Directory,";
     static final String SOURCE_NOTE = " which can lag behind the SMP. Open a result or search an exact "
         + "participant ID for live data.";

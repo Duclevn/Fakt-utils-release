@@ -223,4 +223,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" downloads/* --repo "$GITHUB_REPOSITORY" \
             --draft --verify-tag --title "Fakt-utils $VERSION" \
-            --notes "See [release notes](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README-RELEASES.md) and [verify a download](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/END_USER_GUIDE.md#verify-a-download)."
+            --notes "See [release notes](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README-RELEASES.md) and [verify a download](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README.md#verify-a-download)."

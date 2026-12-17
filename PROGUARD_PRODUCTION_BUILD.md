@@ -47,7 +47,7 @@ The default archive root is `%LOCALAPPDATA%\Peppol-utils\proguard-diagnostics`. 
 
 ## Release checks
 
-[GitHub Actions](.github/workflows/release.yml) builds the shrunk universal JAR, the standard shaded CLI and the Windows installer from the public tag. The draft contains those files and their SHA-256 sidecars. [Verify each download](END_USER_GUIDE.md#verify-a-download) before publication.
+[GitHub Actions](.github/workflows/release.yml) builds the shrunk universal JAR, the standard shaded CLI and the Windows installer from the public tag. The draft contains those files and their SHA-256 sidecars. [Verify each download](README.md#verify-a-download) before publication.
 
 - Keep the universal JAR below 80,000,000 bytes. The smoke script checks the size, readable application classes, legal files, four JavaFX native platforms, synthetic invoice operations and desktop startup.
 - Check the CLI with `--help` and offline JSON commands. After dependency or keep-rule changes, check XML and PDF validation, both conversion directions, visualization, service discovery and the supported desktop platforms.

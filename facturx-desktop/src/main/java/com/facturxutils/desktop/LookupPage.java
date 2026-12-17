@@ -54,7 +54,7 @@ final class LookupPage {
     private static final String FIELD_NAME = "Search Peppol lookup panel";
     static final String FIELD_HELP = "Press Enter: a participant ID is looked up live on Production and Test; "
         + "other text searches the Peppol Directory";
-    /** What a search or lookup sends; keep in step with the Privacy section of END_USER_GUIDE.md. */
+    /** What a search or lookup sends; keep in step with the Privacy section of README.md. */
     static final String PRIVACY_TEXT = "A name, a VAT number or other text: that text, the country and the "
         + "Billing invoice filter are sent to the Peppol Directory (directory.peppol.eu and "
         + "test-directory.peppol.eu). A participant ID, or a result you open, is looked up live on the Production "
