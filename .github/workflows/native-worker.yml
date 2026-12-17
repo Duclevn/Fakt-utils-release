@@ -2,8 +2,9 @@ name: Native worker
 
 # Builds the GraalVM native-image invoice worker and requires it to return the
 # same results as the JVM worker on every NativeWorkerScenarios case. Windows is
-# the shipped platform; Linux is a readiness check for a future installer, and
-# macOS runs only on demand because its runner minutes are expensive.
+# the shipped platform and runs on every push and pull request. Linux and macOS
+# run only on demand: no installer ships them yet, the Linux reachability
+# metadata still has to be regenerated, and macOS runner minutes are expensive.
 
 on:
   push:
@@ -30,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.macos && '["windows-latest","ubuntu-latest","macos-latest"]' || '["windows-latest","ubuntu-latest"]') }}
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && (inputs.macos && '["windows-latest","ubuntu-latest","macos-latest"]' || '["windows-latest","ubuntu-latest"]') || '["windows-latest"]') }}
     env:
       NO_PAUSE: '1'
       NATIVE_NETWORK: ${{ github.event_name == 'workflow_dispatch' && inputs.network && 'true' || 'false' }}

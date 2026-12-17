@@ -71,7 +71,7 @@ $env:NO_PAUSE = "1"
 .\build-native-worker.cmd     # -> facturx-desktop\target\native-worker\
 ```
 
-On Linux and macOS, run `./build-native-worker.sh`. The [native worker workflow](../.github/workflows/native-worker.yml) builds and tests the worker on Windows and Linux by default and on macOS when selected for a manual run. To regenerate metadata on Linux or macOS, run `./tools/native-worker/regenerate-metadata.sh` manually.
+On Linux and macOS, run `./build-native-worker.sh`. The [native worker workflow](../.github/workflows/native-worker.yml) builds and tests the worker on Windows for every push and pull request. A manual run adds Linux, and macOS when selected. Linux stays manual until its reachability metadata is regenerated: the current Linux worker fails part of the equivalence test. To regenerate metadata on Linux or macOS, run `./tools/native-worker/regenerate-metadata.sh` manually.
 
 The worker is compiled from the original shaded JAR, never from the ProGuard output, and does not change the universal JAR. See [facturx-desktop/native-worker/README.md](../facturx-desktop/native-worker/README.md) for the reachability metadata, its regeneration, and the JVM-versus-native equivalence test.
 

@@ -15,7 +15,7 @@
 #   NATIVE_WORKER_EXTRA_ARGS additional native-image arguments (diagnostic builds)
 #
 # Run ./build-native-worker.sh on Linux or macOS. Native worker CI builds and tests
-# this worker on Linux by default and on macOS when selected for a manual run.
+# this worker on Linux, and on macOS when selected, in a manual run.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
