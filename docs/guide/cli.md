@@ -4,7 +4,7 @@ Use the CLI to inspect an invoice, extract embedded XML, validate a file or repl
 
 ## Start the CLI
 
-1. [Download the CLI JAR](install.md#run-a-jar) and use Java 21 or newer.
+1. [Build the CLI JAR](install.md#get-the-command-line-jar) and use Java 21 or newer to run it. The build writes it to `facturx-cli\target\fakt-utils-cli-2.4.7.jar`.
 2. Run `java -jar fakt-utils-cli-2.4.7.jar --version` to identify the build.
 3. Run `java -jar fakt-utils-cli-2.4.7.jar --help` for the syntax below. Replace `fakt-utils` with `java -jar fakt-utils-cli-2.4.7.jar` when using the JAR. Quote paths containing spaces.
 

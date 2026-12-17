@@ -1,5 +1,6 @@
 # Fakt-utils 2.4.7 release notes
 
+- **Downloads.** The GitHub release offers the universal JAR for every system. On Windows, install Fakt-utils from Microsoft Store or with `winget install --id 9N5H0WNG3QSJ --source msstore`. The Windows installer and the CLI JAR are no longer published; build the CLI from source.
 - **Updated validation and invoice libraries.** Validation uses phive-rules 5.1.3 with phive 13.0.3 and ph-schematron 11.2.2. Factur-X export uses Mustang 2.27.0, profile detection DDD 1.0.0, Save anonymized copy ph-redact 2.0.0, and Visualize from XML phlox 0.7.0. ph-commons, Jackson, JAXB, Apache HttpClient, Rhino and other supporting libraries take their latest patch releases.
 - **Visualize from XML.** Tabs in invoice values show as spaces. In a PDF saved from the rendering, only `http://`, `https://` and `mailto:` references to supporting documents become links; other references stay readable as text.
 - **Christmas start screen.** The start commands follow the same layout as in the other themes.

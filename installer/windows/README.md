@@ -15,7 +15,7 @@ every inspection, validation, conversion, visualization, and
 Peppol lookup job. There is no JVM worker on Windows; the universal JAR (Java
 25) remains the alternative for machines where the native executable cannot run.
 
-Fakt-utils is also distributed through the Microsoft Store.
+On Windows, Fakt-utils is distributed through Microsoft Store (also with winget). GitHub releases no longer publish this installer; the scripts remain for local builds and the release workflow checks.
 
 ## Prerequisites
 
@@ -62,7 +62,7 @@ $env:NO_PAUSE = "1"
 
 The installer stage preserves the three universal prerequisite files, removes
 stale installer sidecars and other unexpected `build\` contents, cleans Maven,
-builds the native desktop, and then leaves the two public artifacts and their
+builds the native desktop, and then leaves the two artifacts and their
 verified SHA-256/build metadata sidecars directly inside `build\`:
 
 - `fakt-utils-<version>.jar` — the ProGuard universal JAR for Windows,
@@ -73,7 +73,7 @@ verified SHA-256/build metadata sidecars directly inside `build\`:
   created by the second stage.
 
 No ZIP, application directory, or Maven `target` directory is retained by the
-successful command. End users download one EXE, run it, and use the Start
+successful command. The installer installs for all users with Start
 Menu/Desktop shortcuts. Upgrades reuse the same Inno `AppId` and install over
 the existing version.
 

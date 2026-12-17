@@ -10,16 +10,16 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 
 ## Install
 
-- **Windows x64** — [Download the installer](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.7/Fakt-utils-2.4.7-windows-x64-setup.exe) or [get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). No separate Java installation needed.
+- **Windows x64** — [Get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj) or run `winget install --id 9N5H0WNG3QSJ --source msstore` in a terminal. No separate Java installation needed.
 - **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.7/fakt-utils-2.4.7.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.7.jar` in the download folder.
 
-For command-line use, [download the CLI JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.7/fakt-utils-cli-2.4.7.jar) and run `java -jar fakt-utils-cli-2.4.7.jar --help`.
+For command-line use, build the CLI JAR from source as the [development guide](docs/DEVELOPMENT.md#cli) describes.
 
 More: [Installation and updates](docs/guide/install.md) · [Command line](docs/guide/cli.md)
 
 ## Verify a download
 
-On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the file and its matching `.sha256`. In the download folder, substitute the actual filename for `FILE` below.
+On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the JAR and its matching `.sha256`. In the download folder, substitute the actual filename, such as `fakt-utils-2.4.7.jar`, for `FILE` below.
 
 1. Calculate the SHA-256 with `Get-FileHash -Algorithm SHA256 .\FILE` in PowerShell, `shasum -a 256 FILE` on macOS or `sha256sum FILE` on Linux. Compare all 64 digits with the sidecar. Letter case does not matter.
 2. For releases built from a public source tag, use the [GitHub CLI](https://cli.github.com/) to verify the build provenance. Sign in with `gh auth login` if needed.
@@ -30,7 +30,7 @@ On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), d
 
    Look for a successful verification from `.github/workflows/release.yml` for the version you chose. The checksum detects a changed download. The attestation ties the file to a build in this repository.
 
-Stop before opening the file if the digest differs or verification fails. Older releases may have no attestation. These instructions apply to GitHub downloads only. More: [Troubleshooting](docs/guide/troubleshooting.md#smartscreen-warns-about-setup)
+Stop before opening the file if the digest differs or verification fails. Older releases may have no attestation. These instructions apply to GitHub downloads only. Microsoft Store and winget install the Store package, which Microsoft signs.
 
 ## Appearance
 
@@ -107,7 +107,7 @@ More: [Privacy and local storage](docs/guide/privacy.md) · [Anonymized copies](
 
 Fakt-utils is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and the [third-party notices](legal/THIRD-PARTY-NOTICES.txt) for attribution and license details.
 
-GitHub Actions builds the downloads from the public release tag and provides SHA-256 files and build provenance attestations. [Verify a download](#verify-a-download) before opening it.
+GitHub Actions builds the universal JAR from the public release tag and provides its SHA-256 file and build provenance attestation. [Verify a download](#verify-a-download) before opening it.
 
 Read the [contributing guide](CONTRIBUTING.md), the [code signing policy](docs/CODE_SIGNING_POLICY.md) or [report a security issue privately](SECURITY.md).
 

@@ -156,7 +156,8 @@ jobs:
           } | ConvertTo-Json | Set-Content -LiteralPath "$($setup.FullName).build.json"
           .\tools\windows-installer-smoke.ps1 -InstallerPath "build/$env:SETUP" -ExpectedVersion $env:VERSION
           $out = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/downloads"
-          foreach ($path in "build/fakt-utils-$env:VERSION.jar", "facturx-cli/target/fakt-utils-cli-$env:VERSION.jar", "build/$env:SETUP") {
+          # The CLI and the installer are built and checked above; the release publishes only the universal JAR.
+          foreach ($path in @("build/fakt-utils-$env:VERSION.jar")) {
             $file = Copy-Item -LiteralPath $path -Destination $out.FullName -PassThru
             $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             [IO.File]::WriteAllText("$($file.FullName).sha256", "$hash *$($file.Name)" + [char]10)
@@ -207,12 +208,12 @@ jobs:
       - name: Verify names and digests before attesting
         working-directory: downloads
         run: |
-          test "$(find . -mindepth 1 | wc -l)" -eq 6
-          for file in "fakt-utils-$VERSION.jar" "fakt-utils-cli-$VERSION.jar" "Fakt-utils-$VERSION-windows-x64-setup.exe"; do
+          test "$(find . -mindepth 1 | wc -l)" -eq 2
+          for file in "fakt-utils-$VERSION.jar"; do
             test -s "$file"
             sha256sum --binary "$file" | diff - "$file.sha256"
           done
-      - name: Attest all three downloads and their checksums
+      - name: Attest the download and its checksum
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: downloads/*

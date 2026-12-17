@@ -2,21 +2,17 @@
 
 Resolve installation, startup, path and online lookup problems.
 
-## SmartScreen warns about setup
-
-An unsigned Windows installer may trigger SmartScreen. Check that the filename matches the release you chose. [Verify the checksum and provenance](../../README.md#verify-a-download) before opening the file. Stop if verification fails. The [Microsoft Store listing](install.md#install-from-microsoft-store) is another installation option.
-
 ## A JAR fails to start
 
 1. In the same terminal, run `java -version`.
 2. Check which JAR you downloaded. The desktop needs Java 25.0.5.1 or newer. The CLI needs Java 21 or newer.
-3. Run the [launch command](install.md#run-a-jar) from the folder containing the file. Check that the desktop download supports your platform.
+3. Run the [launch command](install.md#run-the-universal-jar) from the folder containing the file. Check that the desktop download supports your platform.
 
 ## The Windows app or a background task will not start
 
-The Windows installation includes its native components. Installing Java separately is unnecessary. If a component cannot start, reinstall Fakt-utils or use the [universal JAR](install.md#run-a-jar). The installed app cannot switch to Java automatically.
+The Windows installation includes its native components. Installing Java separately is unnecessary. If a component cannot start, reinstall Fakt-utils or use the [universal JAR](install.md#run-the-universal-jar). The installed app cannot switch to Java automatically.
 
-Setup requires administrator rights. The desktop supports **Run as administrator** and systems with User Account Control turned off. Validation and conversion use a worker under the current user. Keep its [local state](privacy.md#where-local-state-lives) accessible to that account.
+The desktop supports **Run as administrator** and systems with User Account Control turned off. Validation and conversion use a worker under the current user. Keep its [local state](privacy.md#where-local-state-lives) accessible to that account.
 
 ## Windows cannot find a file
 

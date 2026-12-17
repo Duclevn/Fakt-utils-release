@@ -1,8 +1,8 @@
 # Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+GitHub releases contain the universal JAR and its SHA-256 file. GitHub Actions builds them from the release tag of this repository ([release workflow](../.github/workflows/release.yml)) and attests them. [Verify a download](../README.md#verify-a-download) with its SHA-256 file and build provenance attestation.
 
-Once signing is in place, the Windows files `Fakt-utils.exe` and `Fakt-utils-<version>-windows-x64-setup.exe` are signed. GitHub Actions builds them from the release tag of this repository ([release workflow](../.github/workflows/release.yml)), and a maintainer approves each signing request. Releases up to 2.4.7 are not signed. [Verify a download](../README.md#verify-a-download) with its SHA-256 file and build provenance attestation either way.
+On Windows, Fakt-utils is installed from Microsoft Store, directly or with winget, and Microsoft signs that package. GitHub releases publish no Windows executable. The Windows installers of earlier releases are not signed.
 
 ## Team roles
 

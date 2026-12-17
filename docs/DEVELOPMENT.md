@@ -166,7 +166,7 @@ manual dispatch), and runs the
 scheduled dependency-review workflow. The dependency workflow publishes a
 pinned-plugin dependency tree, CycloneDX SBOM, license inventory, and OWASP
 Dependency-Check report; it is a visibility/review control and does not claim
-that a particular CVE is present or absent. For a public release the tagged workflow builds, checks and attests the downloads before creating a draft.
+that a particular CVE is present or absent. For a public release the tagged workflow builds and checks the JARs, the native desktop and the installer, then attests and drafts only the universal JAR; Windows users install from Microsoft Store or winget.
 
 ## Main libraries
 
