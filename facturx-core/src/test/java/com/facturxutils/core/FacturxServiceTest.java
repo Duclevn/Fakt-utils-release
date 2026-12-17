@@ -48,6 +48,8 @@ import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.PDFont;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 import org.apache.pdfbox.pdmodel.graphics.form.PDFormXObject;
+import org.apache.pdfbox.pdmodel.interactive.action.PDActionURI;
+import org.apache.pdfbox.pdmodel.interactive.annotation.PDAnnotationLink;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
@@ -93,11 +95,41 @@ class FacturxServiceTest {
     }
 
     @Test
-    void visualizesXmlIntoPdf() {
-        byte[] pdf = service.visualizeXmlIntoPdf(validInvoiceXml("INV-PDF").getBytes(StandardCharsets.UTF_8));
+    void visualizesXmlIntoPdf() throws IOException {
+        String xml = validInvoiceXml("INV-PDF").replace(">Seller<", ">Sample\tSeller<");
+        byte[] pdf = service.visualizeXmlIntoPdf(xml.getBytes(StandardCharsets.UTF_8));
 
         assertTrue(pdf.length > 0);
         assertEquals("%PDF", new String(pdf, 0, 4, StandardCharsets.US_ASCII));
+        try (PDDocument document = Loader.loadPDF(pdf)) {
+            String text = new PDFTextStripper().getText(document);
+            assertTrue(text.contains("22 Jun 2026"), text);
+            assertTrue(text.contains("Sample Seller"), text);
+        }
+    }
+
+    @Test
+    void visualizesSupportingDocumentReferencesEvenWhenTheLinkSchemeIsBlocked() throws IOException {
+        String xml;
+        try (var input = getClass().getResourceAsStream("complete-ubl-invoice.xml")) {
+            xml = new String(input.readAllBytes(), StandardCharsets.UTF_8)
+                .replace("http://uri-2.example", "ftp://uri-2.example");
+        }
+        byte[] pdf = service.visualizeXmlIntoPdf(xml.getBytes(StandardCharsets.UTF_8));
+        try (PDDocument document = Loader.loadPDF(pdf)) {
+            String text = new PDFTextStripper().getText(document);
+            assertTrue(text.contains("ftp://uri-2.example"), text);
+            List<String> targets = new ArrayList<>();
+            for (PDPage page : document.getPages()) {
+                for (var annotation : page.getAnnotations()) {
+                    if (annotation instanceof PDAnnotationLink link && link.getAction() instanceof PDActionURI uri) {
+                        targets.add(uri.getURI());
+                    }
+                }
+            }
+            assertTrue(targets.contains("http://uri-1.example"), targets.toString());
+            assertFalse(targets.contains("ftp://uri-2.example"), targets.toString());
+        }
     }
 
     @Test

@@ -12,6 +12,13 @@
 # otherwise carries only the build machine's default locale and would fall back to it.
 -H:IncludeLocales=en-GB
 -H:+UnlockExperimentalVMOptions
+# GraalVM 25.x calls the Math.cbrt intrinsic as a call that never stops for a safepoint, but its
+# target, Math.cbrt, does: a GC that arrives while a thread is inside it finds no reference map for
+# the caller and the process dies ("No reference map information found"; JavaFX's Marlin renderer
+# calls Math.cbrt when it strokes curves). Fixed upstream by oracle/graal commit 234da76e95, which
+# the GraalVM release used here does not contain yet. A plain call is safe; drop this line once the
+# GraalVM in use carries that fix.
+-H:DisableIntrinsics=Math.cbrt
 -H:+ReportExceptionStackTraces
 # Same heap budget as the JVM worker (-Xmx512m), and like -XX:+ExitOnOutOfMemoryError
 # there: end at once when the heap is exhausted instead of limping on.

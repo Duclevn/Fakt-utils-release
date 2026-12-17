@@ -6,7 +6,7 @@ enum DesktopTheme {
     LIGHT("Light", DesktopUi.SUN_ICON),
     DARK("Dark", DesktopUi.MOON_ICON),
     DIMMED("Dimmed", DesktopUi.DIMMED_ICON),
-    CHRISTMAS("Christmas", DesktopUi.TREE_ICON);
+    CHRISTMAS("Christmas", DesktopUi.SNOWFLAKE_ICON);
 
     final String label;
     final String icon;

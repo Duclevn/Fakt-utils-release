@@ -2,7 +2,7 @@
 param(
     [ValidateSet('Quick', 'Full', 'Diagnostic')]
     [string]$Mode = 'Quick',
-    [string]$ArtifactPath = (Join-Path $PSScriptRoot '..\..\build\fakt-utils-2.4.5.jar'),
+    [string]$ArtifactPath = (Join-Path $PSScriptRoot '..\..\build\fakt-utils-2.4.7.jar'),
     [string]$OutputPath = '',
     [int]$IdleSeconds = 2,
     [switch]$KeepTemp

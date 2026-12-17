@@ -15197,16 +15197,67 @@
       "glob" : "external/schematron/3.0.2/XRechnung-UBL-validation.xslt"
     },
     {
+      "glob" : "external/schematron/ctc/0.1/xslt/20250731_BR-FR-Flux2-Schematron-CII_V0.1.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/0.1/xslt/20250731_BR-FR-Flux2-Schematron-UBL_V0.1.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.2.0/xslt/20251114_BR-FR-Flux2-Schematron-CII_V1.2.0.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.2.0/xslt/20251114_BR-FR-Flux2-Schematron-UBL_V1.2.0.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.3.0/xslt/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.3.0/xslt/20260216_BR-FR-Flux2-Schematron-UBL_V1.3.0.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.3.0/xslt/20260216_EXTENDED-CTC-FR-CII-V1.3.0.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.3.1/xslt/20260430_BR-FR-Flux2-Schematron-CII_V1.3.1.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.3.1/xslt/20260430_BR-FR-Flux2-Schematron-UBL_V1.3.1.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.3.1/xslt/20260430_EXTENDED-CTC-FR-CII-V1.3.1.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.4.0.03/xslt/20260804_BR-FR-Flux2-Schematron-CII_V1.4.0.03.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.4.0.03/xslt/20260804_BR-FR-Flux2-Schematron-UBL_V1.4.0.03.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.4.0.03/xslt/20260804_EXTENDED-CTC-FR-CII-V1.4.0.03.xslt"
+    },
+    {
       "glob" : "external/schematron/ctc/1.4.0.04/xslt/20260903_BR-FR-Flux2-Schematron-CII_V1.4.0.04.xslt"
     },
     {
       "glob" : "external/schematron/ctc/1.4.0.04/xslt/20260903_BR-FR-Flux2-Schematron-UBL_V1.4.0.04.xslt"
     },
     {
+      "glob" : "external/schematron/ctc/1.4.0.04/xslt/20260903_EXTENDED-CTC-FR-CII-V1.4.0.04.xslt"
+    },
+    {
       "glob" : "external/schematron/ctc/1.4.0.04/xslt/20260903_FACTUR-X_EXTENDED_V1.4.0.04.xslt"
     },
     {
       "glob" : "external/schematron/ctc/1.4.0.04/xslt/FACTUR-X_EXTENDED_codedb.xml"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.4.0/xslt/20260630_BR-FR-Flux2-Schematron-CII_V1.4.0.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.4.0/xslt/20260630_BR-FR-Flux2-Schematron-UBL_V1.4.0.xslt"
+    },
+    {
+      "glob" : "external/schematron/ctc/1.4.0/xslt/20260630_EXTENDED-CTC-FR-CII-V1.4.0.xslt"
     },
     {
       "glob" : "external/schematron/flux1/0.2/xslt/PPF_Flux1_CII_1_8_CIBLE_v0_2.xslt"
@@ -15324,6 +15375,9 @@
     },
     {
       "glob" : "org/glassfish/jaxb/runtime/v2/runtime/unmarshaller/Messages_en_US.properties"
+    },
+    {
+      "glob" : "org/mustangproject/ZUGFeRD/version.properties"
     },
     {
       "glob" : "org/publicsuffix/list/effective_tld_names.dat"

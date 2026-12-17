@@ -129,18 +129,8 @@
     -fx-border-color: #ffffff;
 }
 
-/* One card in front of the winter scene, so the text stays legible over the village: white, with a quiet edge,
-   lifted by two faint rings below it (rings, not an effect, as on the PDF pages), with bells on its corner. */
-.start-content {
-    -fx-background-color: rgba(60, 80, 110, 0.05), rgba(60, 80, 110, 0.06), #ffffff;
-    -fx-background-radius: 19px, 17.5px, 16px;
-    -fx-background-insets: 0.5em 0.417em 0.25em 0.417em, 0.583em 0.542em 0.458em 0.542em, 0.667em;
-    -fx-border-color: #d5dee8;
-    -fx-border-width: 1px;
-    -fx-border-radius: 16px;
-    -fx-border-insets: 0.667em;
-    -fx-padding: 2em 2.333em;
-}
+/* The start screen has no card: its content stands in the open sky above the street, laid out as in the other
+   themes. */
 
 /* The start screen's Open invoice: the top bar's cranberry with white ink, 7.4:1, so the one command on
    the page reads as part of the season; Validate keeps its gold in the document row. */
@@ -164,10 +154,10 @@
     -fx-border-color: #a8162d, -app-focus;
 }
 
-/* The start screen's sky: a pale winter blue over the white snow of its valley. */
+/* The start screen's sky: a warm evening light that deepens to apricot over the street. */
 .start-screen,
 .start-card {
-    -fx-background-color: #f2f6fa;
+    -fx-background-color: linear-gradient(to bottom, #fff8eb 0%, #fffdf6 30%, #fff7e6 58%, #ffcb98 87%);
 }
 
 /* Convert: a filled pine command beside the gold Validate, white ink 6.6:1; no festive red in the content. */

@@ -63,6 +63,18 @@ class InvoiceAnonymizationTest {
     }
 
     @Test
+    void refusesACopyWithoutDisclosingAPartyNameThatSurvivesAsAnItemName() {
+        String seller = "Ateliers Dupont SARL";
+        for (String invoice : List.of(cii(), ubl())) {
+            String xml = invoice.replace("Consulting service", seller);
+            FacturxException error = assertThrows(FacturxException.class,
+                () -> service.anonymizeXml(xml.getBytes(StandardCharsets.UTF_8)));
+            assertTrue(error.getMessage().contains("no copy was made"));
+            assertFalse(error.getMessage().contains(seller));
+        }
+    }
+
+    @Test
     void anonymizesAnAnonymizedInvoiceAgainAndAllowsAnInvoiceNumberReusedAsALineId() {
         byte[] once = service.anonymizeXml(ubl().getBytes(StandardCharsets.UTF_8));
         byte[] twice = service.anonymizeXml(once);

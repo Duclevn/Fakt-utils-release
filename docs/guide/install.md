@@ -10,7 +10,7 @@ Choose a desktop download or the command-line JAR and learn how to check for upd
 
 ## Install or upgrade on Windows
 
-1. Use the [download links](../../README.md#install) to get `Fakt-utils-2.4.5-windows-x64-setup.exe`.
+1. Use the [download links](../../README.md#install) to get `Fakt-utils-2.4.7-windows-x64-setup.exe`.
 2. [Verify the download](../../README.md#verify-a-download) before opening it. An unsigned installer may trigger a SmartScreen warning. If verification fails, stop.
 3. Run setup with administrator rights. Read the license and choose the installation folder. A new installation defaults to `C:\Program Files\Fakt-utils`.
 4. Choose whether to create a desktop shortcut. Finish setup and start **Fakt-utils** from the Start menu.
@@ -28,8 +28,8 @@ To uninstall the setup version, select **Fakt-utils** in the Windows list of ins
 
 1. Download the [desktop or CLI JAR](../../README.md#install) and [verify it](../../README.md#verify-a-download).
 2. Open a terminal in the download folder. Run `java -version` and compare the version with the table.
-3. For the desktop, run `java -jar fakt-utils-2.4.5.jar`. To open a file at startup, append its path, for example `java -jar fakt-utils-2.4.5.jar "invoice 42.xml"`.
-4. For the [command line](cli.md), run `java -jar fakt-utils-cli-2.4.5.jar --help`.
+3. For the desktop, run `java -jar fakt-utils-2.4.7.jar`. To open a file at startup, append its path, for example `java -jar fakt-utils-2.4.7.jar "invoice 42.xml"`.
+4. For the [command line](cli.md), run `java -jar fakt-utils-cli-2.4.7.jar --help`.
 
 ## Check for updates
 

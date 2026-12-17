@@ -2,7 +2,7 @@
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-Once signing is in place, the Windows files `Fakt-utils.exe` and `Fakt-utils-<version>-windows-x64-setup.exe` are signed. GitHub Actions builds them from the release tag of this repository ([release workflow](../.github/workflows/release.yml)), and a maintainer approves each signing request. Releases up to 2.4.5 are not signed. [Verify a download](../README.md#verify-a-download) with its SHA-256 file and build provenance attestation either way.
+Once signing is in place, the Windows files `Fakt-utils.exe` and `Fakt-utils-<version>-windows-x64-setup.exe` are signed. GitHub Actions builds them from the release tag of this repository ([release workflow](../.github/workflows/release.yml)), and a maintainer approves each signing request. Releases up to 2.4.7 are not signed. [Verify a download](../README.md#verify-a-download) with its SHA-256 file and build provenance attestation either way.
 
 ## Team roles
 

@@ -13,7 +13,6 @@ import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ObservableValue;
-import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Side;
@@ -39,7 +38,6 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.HeaderBar;
 import javafx.scene.layout.HeaderDragType;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -78,7 +76,7 @@ final class TopBar {
     private Stage headerStage;
     /** The bar's surface: the falling snow and the lying snow of the Christmas appearance under the controls. */
     private final StackPane root;
-    /** Wide enough for the Christmas pines and bells beside the search field. */
+    /** Wide enough for the Christmas frost beside the search field. */
     private final SimpleBooleanProperty roomForDecor = new SimpleBooleanProperty(true);
     private final MenuBar menuBar = new MenuBar();
     private final MenuItem openItem = new MenuItem("Open");
@@ -211,18 +209,18 @@ final class TopBar {
         HBox.setHgrow(rightSpacer, Priority.ALWAYS);
         leftSpacer.setMinWidth(0);
         rightSpacer.setMinWidth(0);
-        // Christmas: two frosted pines and two gold bells frame the search field. They take no input and
-        // give way when the bar is narrow or the field is hidden (the lookup panel is open).
-        Node trees = ChristmasDecor.barTrees();
-        Node bells = ChristmasDecor.barBells();
-        for (Node decor : List.of(trees, bells)) {
+        // Christmas: frost (two snow-white pines and a gold glint) at each side of the search field. It takes no
+        // input and gives way when the bar is narrow or the field is hidden (the lookup panel is open).
+        Node frostLeft = ChristmasDecor.barFrost(false);
+        Node frostRight = ChristmasDecor.barFrost(true);
+        for (Node decor : List.of(frostLeft, frostRight)) {
             decor.visibleProperty().unbind();
             decor.managedProperty().unbind();
             var shown = ChristmasDecor.active().and(roomForDecor).and(lookupBox.visibleProperty());
             decor.visibleProperty().bind(shown);
             decor.managedProperty().bind(shown);
         }
-        bar = new HBox(8, menuBar, leftSpacer, trees, lookupBox, lookupButton, bells, rightSpacer, themeBox) {
+        bar = new HBox(8, menuBar, leftSpacer, frostLeft, lookupBox, lookupButton, frostRight, rightSpacer, themeBox) {
             @Override
             protected void layoutChildren() {
                 centreSearch();
@@ -233,34 +231,9 @@ final class TopBar {
         // The first menu label starts 12px in, like the file name below it and the edge of the cards; the
         // menu's own 8px of padding is taken off the left gutter.
         bar.setPadding(new Insets(4, 12, 4, 4));
-        Node sleigh = ChristmasDecor.sleigh();
         Region snow = ChristmasDecor.snow(26, Color.WHITE, 1.7, 1,
-            () -> List.of(menuBar, lookupBox, lookupButton, trees, bells, sleigh, themeBox));
-        // The sleigh stays in the space between the search controls and the theme button.
-        Pane sky = new Pane(sleigh) {
-            @Override
-            protected void layoutChildren() {
-                Bounds art = sleigh.getLayoutBounds();
-                double gap = 24 * DesktopUi.interfaceZoom().get();
-                double left = (bells.isVisible() ? bar.getLayoutX() + bells.getBoundsInParent().getMaxX()
-                    : bar.getLayoutX() + lookupBox.getBoundsInParent().getMaxX()) + gap;
-                double right = bar.getLayoutX() + themeBox.getBoundsInParent().getMinX() - gap;
-                double x = Math.max(left, Math.min(right - art.getWidth(), left + (right - left) * 0.55 - art.getWidth() / 2));
-                boolean fits = lookupBox.isVisible() && right - left >= art.getWidth();
-                sleigh.setVisible(fits);
-                sleigh.relocate(x - art.getMinX(), (getHeight() - art.getHeight()) / 2 - art.getMinY());
-            }
-        };
-        sky.setMouseTransparent(true);
-        sky.setFocusTraversable(false);
-        sky.setMinSize(0, 0);
-        sky.setPrefSize(0, 0);
-        ChristmasDecor.onlyWhenActive(sky);
-        root = new StackPane(snow, sky, bar);
-        bar.widthProperty().addListener(obs -> sky.requestLayout());
-        bells.boundsInParentProperty().addListener(obs -> sky.requestLayout());
-        themeBox.boundsInParentProperty().addListener(obs -> sky.requestLayout());
-        lookupBox.visibleProperty().addListener(obs -> sky.requestLayout());
+            () -> List.of(menuBar, lookupBox, lookupButton, frostLeft, frostRight, themeBox));
+        root = new StackPane(snow, bar);
         root.getStyleClass().add("top-bar");
         root.widthProperty().addListener((obs, was, width) ->
             roomForDecor.set(width.doubleValue() >= 1050 * DesktopUi.interfaceZoom().get()));

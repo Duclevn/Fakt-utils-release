@@ -2,6 +2,24 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.4.7
+
+The libraries move to their latest stable releases. Patch releases: phive-rules 5.1.3 with phive 13.0.3, ph-schematron 11.2.2 and phoxtrot 0.6.1 (kept in step; phive-rules 5.1.3 is built against the previous patch level of the other three), ph-commons 12.9.3, ph-diver-api 4.6.0, ph-pdf-layout 8.5.0, Mustang 2.27.0, Jackson 2.23.1, JAXB 4.0.10 with istack 4.2.1, httpclient5 5.7 with httpcore5 5.5.1, Rhino 1.9.3 and xmlresolver 6.2.1. Larger steps: phlox 0.7.0 (tabs render as spaces; the Visualize PDF links supporting-document references only for `http`, `https` and `mailto`), DDD 1.0.0 (all 668 profile observations of the test corpus unchanged) and ph-redact 2.0.0 (its two stylesheets are byte-identical to 1.1.0; a new test checks that a party name surviving as an item name is refused without being disclosed). ph-cii stays at 4.1.4: upstream published 10.1.0 by mistake and without the D25A edition that phlox and both EN 16931 converters need. Pre-releases (slf4j 2.1 alpha, JUnit 6.2 milestone, JAXB API 4.1 milestone, JavaFX 28 early access) are not taken. The worker and desktop native metadata were regenerated; the native worker matches the JVM worker (`NativeWorkerEquivalenceTest`).
+
+On Windows, `WindowsWindowFrame` takes over two things JavaFX cannot set. JavaFX hands Windows one 32-pixel window icon at every display scale, so the taskbar stretched it and the logo blurred at 150% and 200%; the window now gets the icon sizes Windows asks for at its DPI from the PNG frames of `peppol-utils.ico`, again when it moves to a display with another scale. It also sets `DWMWA_BORDER_COLOR` to none, which removes the 1px border Windows 11 draws around every window (a grey line with a gap at the rounded corners); Windows High Contrast keeps its border. Both go through the Foreign Function API with the window handle taken on the JavaFX thread when the main window first has focus; any failure leaves the window as JavaFX drew it. The native desktop image enables `-H:+ForeignAPISupport` and registers the downcalls in its manual metadata.
+
+Both native images now build with `-H:DisableIntrinsics=Math.cbrt`. GraalVM 25 compiles the `Math.cbrt` intrinsic as a call that never reaches a safepoint, yet its target can stop for one; a garbage collection that arrived while JavaFX's Marlin renderer was inside `Math.cbrt` (stroking a curve) ended the process with "No reference map information found". A small reproducer crashed 10 times out of 10 within seconds without the option and ran clean 10 times out of 10 with it. The upstream fix (oracle/graal 234da76e95) is in no GraalVM release yet.
+
+The Christmas start screen no longer centres its header, the "With an invoice open" heading and the feature line; it uses the layout of the other themes, top-aligned above the street.
+
+## Version 2.4.6
+
+The Christmas start screen is a market square on Christmas Eve instead of the snowy village. `ChristmasStreet` draws it from `christmas-street.txt`: about 1,400 flat shapes with their gradients, made as an HTML mockup and flattened into paths. Shops in peach, cream and sage stand around a decorated tree, with lamps, strings of lights, a parent and child carrying a present, a dog, a car with a tree on its roof and Santa's sleigh over the roofs. Gold snowflakes stand at both sides of a warm sky. The street spans the bottom of the window and scales with its width. One bulb in three twinkles while snow falls. The start content has no card any more: it stands at the top of the sky, laid out as in the other themes, and keeps clear of the gables (`ChristmasStreet.clearance`). The pine bough on the card's corner is gone; the logo keeps its Santa hat.
+
+The Christmas title bar matches the street: frost with two snow-white pines and a gold glint stands at each side of the search field (`ChristmasDecor.barFrost`), and the theme button shows a snowflake (`DesktopUi.SNOWFLAKE_ICON`) so that the bar does not carry five pines. The bells and the title bar's sleigh are gone; Santa flies over the start screen instead.
+
+`Ctrl+L` (`Cmd+L`) now closes Peppol lookup when the focus is on the panel, as `Esc` does (`toggleLookupPage`). With the focus elsewhere in the window it returns the focus to the panel's field, like VS Code's terminal shortcut. The status line that opens the panel names both keys. The New test invoice tooltip counts eight countries, Austria included.
+
 ## Version 2.4.5
 
 Fakt-utils is now open source under the [Apache License 2.0](../LICENSE). GitHub Actions builds public downloads from the release tag in [Duclevn/Fakt-utils-release](https://github.com/Duclevn/Fakt-utils-release). Each download comes with a SHA-256 file and a build provenance attestation.

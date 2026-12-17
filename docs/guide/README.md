@@ -1,4 +1,4 @@
-# Fakt-utils 2.4.5 user guide
+# Fakt-utils 2.4.7 user guide
 
 Use this guide to work with invoices on the desktop or command line and understand what happens to your data.
 

@@ -1,3 +1,23 @@
+# Fakt-utils 2.4.7 release notes
+
+- **Updated validation and invoice libraries.** Validation uses phive-rules 5.1.3 with phive 13.0.3 and ph-schematron 11.2.2. Factur-X export uses Mustang 2.27.0, profile detection DDD 1.0.0, Save anonymized copy ph-redact 2.0.0, and Visualize from XML phlox 0.7.0. ph-commons, Jackson, JAXB, Apache HttpClient, Rhino and other supporting libraries take their latest patch releases.
+- **Visualize from XML.** Tabs in invoice values show as spaces. In a PDF saved from the rendering, only `http://`, `https://` and `mailto:` references to supporting documents become links; other references stay readable as text.
+- **Christmas start screen.** The start commands follow the same layout as in the other themes.
+- **Fix for a rare crash of the Windows app.** The installed app could close while drawing a page, because of a bug in the GraalVM compiler; the build now avoids it.
+- **Sharper on Windows.** The taskbar icon stays sharp at every display scale, and Windows 11 no longer draws its thin grey border around the window.
+
+---
+
+# Fakt-utils 2.4.6 release notes
+
+- **A Christmas Eve start screen.** In the Christmas theme the app opens on a small market square: shops around a lit tree, a family carrying a present home, a dog, a car with a tree on its roof and Santa's sleigh over the roofs. The start commands stand in the warm sky above it, without a card.
+- **A calmer Christmas title bar.** Snowy pines frame the search field and the theme button shows a snowflake. The bells and the sleigh are gone from the bar.
+- **Close Peppol lookup with the same shortcut.** Press `Ctrl+L` (`Cmd+L` on macOS) again to close the panel, as `Esc` does. If you are working elsewhere in the window, the shortcut takes you back to the panel's search field.
+- **Full user guide.** Each README section links to a detailed page in the [user guide](docs/guide/README.md).
+- About names the tools used to develop Fakt-utils. The New test invoice tooltip counts eight countries.
+
+---
+
 # Fakt-utils 2.4.5 release notes
 
 - **Open source.** Fakt-utils is now available under the [Apache License 2.0](LICENSE). About and the Windows installer show the new license. Third-party components keep their [own terms](legal/THIRD-PARTY-NOTICES.txt).

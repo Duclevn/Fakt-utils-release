@@ -788,6 +788,7 @@ public class FacturxDesktopApp extends Application {
             }
         });
         primaryStage.show();
+        WindowsWindowFrame.install(primaryStage);
         whenShown.run();
         new AnimationTimer() {
             @Override
@@ -837,7 +838,7 @@ public class FacturxDesktopApp extends Application {
         target.getAccelerators().put(NEW_TEST_INVOICE_SHORTCUT, this::showTestInvoicePage);
         target.getAccelerators().put(SAVE_SHORTCUT, leavingAbout(() -> fireIfEnabled(saveButton)));
         target.getAccelerators().put(TopBar.SAVE_AS_SHORTCUT, leavingAbout(() -> fireIfEnabled(saveAsButton)));
-        target.getAccelerators().put(TopBar.LOOKUP_SHORTCUT, leavingAbout(this::showLookupPage));
+        target.getAccelerators().put(TopBar.LOOKUP_SHORTCUT, leavingAbout(this::toggleLookupPage));
         target.getAccelerators().put(VALIDATE_SHORTCUT, leavingAbout(this::validateFromShortcut));
         target.getAccelerators().put(VALIDATE_ALTERNATE_SHORTCUT, leavingAbout(this::validateFromShortcut));
         target.getAccelerators().put(NEXT_TAB_SHORTCUT, leavingAbout(() -> selectAdjacentTab(1)));
@@ -1350,7 +1351,7 @@ public class FacturxDesktopApp extends Application {
             leavingAbout(() -> fireIfEnabled(saveButton)),
             leavingAbout(() -> fireIfEnabled(saveAsButton)),
             leavingAbout(this::closeInvoice),
-            leavingAbout(this::showLookupPage),
+            leavingAbout(this::toggleLookupPage),
             leavingAbout(this::saveAnonymizedCopy),
             this::showCodeLists,
             this::toggleCommandPalette,
@@ -1784,11 +1785,26 @@ public class FacturxDesktopApp extends Application {
             placeLookupPage();
             Motion.enter(lookupPageNode, 12, 0);
             topBar.foldLookup();
+            String close = "Esc or " + TopBar.LOOKUP_SHORTCUT.getDisplayText() + " closes it.";
             lookupStatus(lookupInInvoiceCard()
-                ? "Peppol lookup is open in place of the Document card. Esc closes it."
-                : "Peppol lookup is open beside the invoice. Esc closes it.");
+                ? "Peppol lookup is open in place of the Document card. " + close
+                : "Peppol lookup is open beside the invoice. " + close);
         }
         lookupPage.focusField();
+    }
+
+    /**
+     * Ctrl+L (Cmd+L) and Tools > Peppol lookup. A second press closes the panel, as Esc does, when the focus is on
+     * it; with the focus elsewhere in the window, the top bar's search field included, the press brings it back to
+     * the panel's field. VS Code's terminal shortcut works the same way.
+     */
+    private void toggleLookupPage() {
+        Node focus = scene.getFocusOwner();
+        if (lookupOpen && !busy && isInside(focus, lookupPageNode)) {
+            closeLookupPage();
+        } else {
+            showLookupPage();
+        }
     }
 
     /**

@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.function.Consumer;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.InvalidationListener;
+import javafx.beans.WeakInvalidationListener;
+import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
@@ -51,6 +53,7 @@ final class StartScreen extends StackPane {
     private final Button clear = new Button("Clear");
     private final Button openButton;
     private final BooleanBinding wide;
+    private final InvalidationListener placeOverStreet;
 
     StartScreen(Image logo, RecentInvoices recent, Consumer<Path> openRecent, Runnable open, Runnable newTestInvoice,
                 Runnable lookup, Runnable codeLists, Runnable palette) {
@@ -60,7 +63,7 @@ final class StartScreen extends StackPane {
         List<Command> commands = List.of(
             new Command("Open invoice", "Open a Factur-X PDF or a CII or UBL XML file.", DesktopUi.INVOICE_ICON,
                 FacturxDesktopApp.OPEN_SHORTCUT.getDisplayText(), open),
-            new Command("New test invoice (beta)", "Make a basic sample for one of seven countries.", DesktopUi.PLUS_ICON,
+            new Command("New test invoice (beta)", "Make a basic sample for one of eight countries.", DesktopUi.PLUS_ICON,
                 FacturxDesktopApp.NEW_TEST_INVOICE_SHORTCUT.getDisplayText(), newTestInvoice),
             new Command("Peppol lookup", "Find a participant by ID or company name.", DesktopUi.SEARCH_ICON,
                 TopBar.LOOKUP_SHORTCUT.getDisplayText(), lookup),
@@ -139,15 +142,7 @@ final class StartScreen extends StackPane {
         VBox content = new VBox(header, columns, withInvoice);
         content.getStyleClass().add("start-content");
         content.setMaxHeight(Region.USE_PREF_SIZE);
-        // Christmas lays a pine bough with two baubles along the card's top right corner.
-        Node bough = ChristmasDecor.cornerBough();
-        bough.translateXProperty().bind(DesktopUi.interfaceZoom().multiply(-30));
-        bough.translateYProperty().bind(DesktopUi.interfaceZoom().multiply(-1));
-        StackPane sheet = new StackPane(content, bough);
-        StackPane.setAlignment(bough, Pos.TOP_RIGHT);
-        sheet.maxWidthProperty().bind(content.maxWidthProperty());
-        sheet.setMaxHeight(Region.USE_PREF_SIZE);
-        StackPane paper = new StackPane(sheet);
+        StackPane paper = new StackPane(content);
         paper.setMinHeight(Region.USE_PREF_SIZE);
         ScrollPane scroll = new ScrollPane(paper);
         scroll.setFitToWidth(true);
@@ -164,7 +159,23 @@ final class StartScreen extends StackPane {
             GridPane.setConstraints(history, sideBySide ? 1 : 0, sideBySide ? 0 : 1);
         });
 
-        Region snow = ChristmasDecor.snow(70, Color.web("#b9c6d6"), 2.4, 1.2, () -> List.of(content));
+        // Christmas stands the content in the sky above its street: from the top, and clear of the gables and the
+        // strings of lights, which rise higher as the window grows wider.
+        placeOverStreet = ignored -> {
+            boolean street = ChristmasDecor.active().get();
+            double zoom = DesktopUi.interfaceZoom().get();
+            double top = Math.clamp(0.2 * getHeight() - 97 * zoom, 44 * zoom, 92 * zoom);
+            StackPane.setAlignment(content, street ? Pos.TOP_CENTER : Pos.CENTER);
+            paper.setPadding(street ? new Insets(top, 0, ChristmasStreet.clearance(scroll.getWidth()), 0) : Insets.EMPTY);
+        };
+        ChristmasDecor.active().addListener(new WeakInvalidationListener(placeOverStreet));
+        DesktopUi.interfaceZoom().addListener(new WeakInvalidationListener(placeOverStreet));
+        heightProperty().addListener(placeOverStreet);
+        scroll.widthProperty().addListener(placeOverStreet);
+        placeOverStreet.invalidated(null);
+
+        // Warm flakes: white ones would vanish in the cream sky.
+        Region snow = ChristmasDecor.snow(70, Color.web("#d9c2a2"), 2.4, 1.2, () -> List.of(content));
         getChildren().addAll(ChristmasDecor.startScene(), snow, scroll);
         getStyleClass().addAll("start-screen", "start-card");
         setMinSize(0, 0);

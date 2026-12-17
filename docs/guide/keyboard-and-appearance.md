@@ -30,7 +30,7 @@ Use `Cmd` in place of `Ctrl` on macOS except for the two tab navigation shortcut
 | Validate with the selected rules | `F5` or `Ctrl+Enter` |
 | Next / previous view across the source and results | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
 | Close the selected result tab | `Ctrl+W` |
-| Open **Peppol lookup** | `Ctrl+L` |
+| Open or close **Peppol lookup** | `Ctrl+L` |
 | Find / replace in XML | `Ctrl+F` / `Ctrl+H` |
 | Next / previous match in the search field | `Enter` / `Shift+Enter` |
 | Collapse / expand the XML element at the caret | `Ctrl+Shift+[` / `Ctrl+Shift+]` |

@@ -14,7 +14,7 @@ Saving can overwrite the opened invoice and does not create a backup. PDF change
 - The Maven wrapper included in this repository.
 - Only for the native desktop, the native worker, and the Windows installer: GraalVM Community 25.0.5.0.3 (`GRAALVM_HOME`) and, on Windows, the Visual Studio C++ build tools with the Windows SDK.
 
-On macOS and Linux, replace `.\mvnw.cmd` with `./mvnw` in the commands below.
+On macOS and Linux, replace `.\mvnw.cmd` with `./mvnw` in the commands below. On Windows, run the PowerShell scripts under `tools\` as `powershell -ExecutionPolicy Bypass -File <script>`, as shown below: the default execution policy of Windows refuses `.\script.ps1`.
 
 ## Desktop application
 
@@ -22,7 +22,7 @@ Build the platform-specific runnable JAR:
 
 ```powershell
 .\mvnw.cmd -pl facturx-desktop -am package
-java -jar facturx-desktop\target\fakt-utils-2.4.5.jar
+java -jar facturx-desktop\target\fakt-utils-2.4.7.jar
 ```
 
 The shaded JAR contains the application and its runtime libraries. JavaFX native files are platform-specific, so distribute it to users on the same operating-system/CPU family used for the build.
@@ -31,7 +31,7 @@ Build a universal JAR for Windows x64, Linux x64/ARM64, and macOS on Apple Silic
 
 ```powershell
 .\mvnw.cmd -pl facturx-desktop -am package -Puniversal
-java -jar facturx-desktop\target\fakt-utils-2.4.5-universal.jar
+java -jar facturx-desktop\target\fakt-utils-2.4.7-universal.jar
 ```
 
 Run the desktop directly from source during development:
@@ -59,7 +59,7 @@ $env:NO_PAUSE = "1"
 .\build-native-desktop.cmd   # -> facturx-desktop\target\native-desktop\Fakt-utils.exe
 ```
 
-`NATIVE_DESKTOP_OUT` (and `NATIVE_WORKER_OUT` for the worker) may name another output folder; the script deletes it before a build only when it is the default folder, empty, or holds an earlier build. See [facturx-desktop/native-desktop/README.md](../facturx-desktop/native-desktop/README.md) for the layout, the window's reachability metadata and `tools\native-desktop\regenerate-ui-metadata.cmd`, and the UI flow script that smoke-tests the executable. GluonFX is not used because it does not support JavaFX 25.
+`NATIVE_DESKTOP_OUT` (and `NATIVE_WORKER_OUT` for the worker) may name another output folder; the script deletes it before a build only when it is the default folder, empty, or holds an earlier build. See [facturx-desktop/native-desktop/README.md](../facturx-desktop/native-desktop/README.md) for the layout, the window's reachability metadata and `tools\native-desktop\regenerate-ui-metadata.cmd`, and the UI flow script that smoke-tests the executable. GluonFX is not used because it does not support JavaFX 25 or 27.
 
 ### Native worker
 
@@ -77,7 +77,7 @@ The worker is compiled from the original shaded JAR, never from the ProGuard out
 
 Java archives use the repository's fixed Maven output timestamp so repeated
 builds from the same source revision are reproducible. Verify this locally with
-`powershell -File tools\verify-reproducible-jars.ps1`; the check performs two
+`powershell -ExecutionPolicy Bypass -File tools\verify-reproducible-jars.ps1`; the check performs two
 clean JDK 25 reactor packages and compares SHA-256 hashes for every produced
 Maven JAR.
 
@@ -89,7 +89,7 @@ Build and smoke-test the shaded CLI JAR:
 
 ```powershell
 .\mvnw.cmd -pl facturx-cli -am package
-java -jar facturx-cli\target\fakt-utils-cli-2.4.5.jar --help
+java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar --help
 ```
 
 Commands write JSON results to standard output and JSON errors to standard error; a missing or extra argument is refused the same way, with exit code 2. `--help`
@@ -99,11 +99,11 @@ arrive as `don` or `?`); the CLI finds such a path again and refuses, with an `A
 name more than one existing file.
 
 ```powershell
-java -jar facturx-cli\target\fakt-utils-cli-2.4.5.jar inspect invoice.pdf
-java -jar facturx-cli\target\fakt-utils-cli-2.4.5.jar extract invoice.pdf factur-x.xml
-java -jar facturx-cli\target\fakt-utils-cli-2.4.5.jar validate invoice.xml
-java -jar facturx-cli\target\fakt-utils-cli-2.4.5.jar validate invoice.xml --rule-set-version <a version from "ruleSet.versions">
-java -jar facturx-cli\target\fakt-utils-cli-2.4.5.jar save invoice.pdf edited.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar inspect invoice.pdf
+java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar extract invoice.pdf factur-x.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar validate invoice.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar validate invoice.xml --rule-set-version <a version from "ruleSet.versions">
+java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar save invoice.pdf edited.xml
 ```
 
 ## Project structure
@@ -161,7 +161,7 @@ Use `...\target\native-worker\peppol-utils-worker.exe` for the standalone worker
 
 GitHub Actions runs Java 25 tests on Windows and Linux, performs Windows CLI,
 desktop, protected-artifact, and embedded-adapter smoke checks, builds the
-native worker and runs its equivalence test on Windows and Linux (macOS on
+native worker and runs its equivalence test on Windows (Linux and macOS on
 manual dispatch), and runs the
 scheduled dependency-review workflow. The dependency workflow publishes a
 pinned-plugin dependency tree, CycloneDX SBOM, license inventory, and OWASP
@@ -179,6 +179,6 @@ that a particular CVE is present or absent. For a public release the tagged work
 - `en16931-cii2ubl` for CII-to-UBL conversion.
 - `en16931-ubl2cii` for UBL Invoice/CreditNote-to-CII conversion.
 - `peppol-smp-client` for Peppol SML/SMP discovery.
-- ph-redact 1.1.0 (Apache-2.0) for `Tools` > `Save anonymized copy`: only its two XSLT 1.0 stylesheets are used (the Maven dependency excludes all its transitive dependencies), imported by the app's `anonymize-cii.xslt`/`anonymize-ubl.xslt` (which keep the VAT country prefix) and run on Saxon. `XmlAnonymizationSupport` parses with the hardened parser first and refuses a result that still holds an original identity value.
+- ph-redact 2.0.0 (Apache-2.0) for `Tools` > `Save anonymized copy`: only its two XSLT 1.0 stylesheets are used (the Maven dependency excludes all its transitive dependencies), imported by the app's `anonymize-cii.xslt`/`anonymize-ubl.xslt` (which keep the VAT country prefix) and run on Saxon. `XmlAnonymizationSupport` parses with the hardened parser first and refuses a result that still holds an original identity value.
 - The OpenPeppol eDEC Code Lists v9.8 (`docs.peppol.eu/edelivery/codelists`), bundled as JSON under `com/facturxutils/desktop/codelists/` for `Tools` > `Peppol code lists`; `CodeListCatalog` reads them offline and checks their version.
 - JavaFX and RichTextFX for the desktop interface and XML editor.

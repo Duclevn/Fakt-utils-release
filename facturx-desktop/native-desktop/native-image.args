@@ -4,5 +4,6 @@
 # JavaFX's DLLs are loaded at run time from the "javafx" folder beside the exe (NativeDesktopMain
 # sets java.library.path); the metadata deliberately carries no *.dll resources, so JavaFX never
 # extracts DLLs to ~/.openjfx/cache.
-# No extra flags beyond the worker's were needed: the traced metadata in metadata/generated and
-# metadata/manual is enough.
+# WindowsWindowFrame calls user32 and dwmapi through the Foreign Function API for the taskbar icon
+# and the Windows 11 border; its downcalls are registered in metadata/manual.
+-H:+ForeignAPISupport

@@ -13,6 +13,18 @@
       ]
     },
     {
+      "type" : "com.facturxutils.desktop.NativeDesktopMain",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "main",
+          "parameterTypes" : [
+            "java.lang.String[]"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "com.fasterxml.jackson.databind.ext.Java7SupportImpl",
       "methods" : [
         {
@@ -1608,6 +1620,19 @@
       ]
     },
     {
+      "type" : "com.sun.prism.shader.FillCircle_RadialGradient_PAD_Loader",
+      "methods" : [
+        {
+          "name" : "loadShader",
+          "parameterTypes" : [
+            "com.sun.prism.ps.ShaderFactory",
+            "java.lang.String",
+            "java.io.InputStream"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "com.sun.prism.shader.FillEllipse_Color_Loader",
       "methods" : [
         {
@@ -1634,7 +1659,46 @@
       ]
     },
     {
+      "type" : "com.sun.prism.shader.FillPgram_LinearGradient_PAD_Loader",
+      "methods" : [
+        {
+          "name" : "loadShader",
+          "parameterTypes" : [
+            "com.sun.prism.ps.ShaderFactory",
+            "java.lang.String",
+            "java.io.InputStream"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "com.sun.prism.shader.FillRoundRect_Color_Loader",
+      "methods" : [
+        {
+          "name" : "loadShader",
+          "parameterTypes" : [
+            "com.sun.prism.ps.ShaderFactory",
+            "java.lang.String",
+            "java.io.InputStream"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "com.sun.prism.shader.FillRoundRect_LinearGradient_PAD_Loader",
+      "methods" : [
+        {
+          "name" : "loadShader",
+          "parameterTypes" : [
+            "com.sun.prism.ps.ShaderFactory",
+            "java.lang.String",
+            "java.io.InputStream"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "com.sun.prism.shader.Mask_TextureSuper_Loader",
       "methods" : [
         {
           "name" : "loadShader",
@@ -1712,6 +1776,32 @@
       ]
     },
     {
+      "type" : "com.sun.prism.shader.Texture_LinearGradient_PAD_Loader",
+      "methods" : [
+        {
+          "name" : "loadShader",
+          "parameterTypes" : [
+            "com.sun.prism.ps.ShaderFactory",
+            "java.lang.String",
+            "java.io.InputStream"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "com.sun.prism.shader.Texture_RadialGradient_PAD_Loader",
+      "methods" : [
+        {
+          "name" : "loadShader",
+          "parameterTypes" : [
+            "com.sun.prism.ps.ShaderFactory",
+            "java.lang.String",
+            "java.io.InputStream"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "com.sun.scenario.effect.impl.hw.d3d.D3DShaderSource",
       "methods" : [
         {
@@ -1769,10 +1859,40 @@
       ]
     },
     {
+      "type" : "jakarta.xml.bind.annotation.XmlAccessorType",
+      "methods" : [
+        {
+          "name" : "value",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
       "type" : "jakarta.xml.bind.annotation.XmlElementDecl",
       "methods" : [
         {
           "name" : "scope",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "jakarta.xml.bind.annotation.XmlElementWrapper",
+      "methods" : [
+        {
+          "name" : "name",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "namespace",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "nillable",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "required",
           "parameterTypes" : [ ]
         }
       ]
@@ -1785,6 +1905,9 @@
           "parameterTypes" : [ ]
         }
       ]
+    },
+    {
+      "type" : "jakarta.xml.bind.annotation.XmlRegistry"
     },
     {
       "type" : "jakarta.xml.bind.annotation.XmlType",
@@ -1917,6 +2040,18 @@
         {
           "name" : "isEnabledImpl",
           "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "java.awt.Dimension",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "height"
+        },
+        {
+          "name" : "width"
         }
       ]
     },
@@ -2298,6 +2433,24 @@
       ]
     },
     {
+      "type" : "java.lang.Boolean",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "FALSE"
+        },
+        {
+          "name" : "TRUE"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "booleanValue",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
       "type" : "java.lang.Byte"
     },
     {
@@ -2333,6 +2486,24 @@
         },
         {
           "name" : "isRecord",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.Class",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "forName",
+          "parameterTypes" : [
+            "java.lang.String",
+            "boolean",
+            "java.lang.ClassLoader"
+          ]
+        },
+        {
+          "name" : "getModule",
           "parameterTypes" : [ ]
         }
       ]
@@ -2391,6 +2562,9 @@
       ]
     },
     {
+      "type" : "java.lang.Record"
+    },
+    {
       "type" : "java.lang.Runnable",
       "jniAccessible" : true,
       "methods" : [
@@ -2442,6 +2616,19 @@
       "methods" : [
         {
           "name" : "annotationType",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.reflect.RecordComponent",
+      "methods" : [
+        {
+          "name" : "getName",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getType",
           "parameterTypes" : [ ]
         }
       ]
@@ -2773,6 +2960,88 @@
         {
           "name" : "PRODUCER"
         }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "org.apache.xmpbox.schema.AdobePDFSchema",
+      "fields" : [
+        {
+          "name" : "KEYWORDS"
+        },
+        {
+          "name" : "PDF_VERSION"
+        },
+        {
+          "name" : "PRODUCER"
+        }
+      ]
+    },
+    {
+      "type" : "org.apache.xmpbox.schema.DublinCoreSchema",
+      "fields" : [
+        {
+          "name" : "CONTRIBUTOR"
+        },
+        {
+          "name" : "COVERAGE"
+        },
+        {
+          "name" : "CREATOR"
+        },
+        {
+          "name" : "DATE"
+        },
+        {
+          "name" : "DESCRIPTION"
+        },
+        {
+          "name" : "FORMAT"
+        },
+        {
+          "name" : "IDENTIFIER"
+        },
+        {
+          "name" : "LANGUAGE"
+        },
+        {
+          "name" : "PUBLISHER"
+        },
+        {
+          "name" : "RELATION"
+        },
+        {
+          "name" : "RIGHTS"
+        },
+        {
+          "name" : "SOURCE"
+        },
+        {
+          "name" : "SUBJECT"
+        },
+        {
+          "name" : "TITLE"
+        },
+        {
+          "name" : "TYPE"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String"
+          ]
+        }
       ]
     },
     {
@@ -3073,6 +3342,49 @@
         {
           "name" : "SCHEMAS"
         }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "org.apache.xmpbox.schema.PDFAExtensionSchema",
+      "fields" : [
+        {
+          "name" : "SCHEMAS"
+        }
+      ]
+    },
+    {
+      "type" : "org.apache.xmpbox.schema.PDFAIdentificationSchema",
+      "fields" : [
+        {
+          "name" : "AMD"
+        },
+        {
+          "name" : "CONFORMANCE"
+        },
+        {
+          "name" : "PART"
+        },
+        {
+          "name" : "REV"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String"
+          ]
+        }
       ]
     },
     {
@@ -3284,6 +3596,56 @@
         {
           "name" : "THUMBNAILS"
         }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "org.apache.xmpbox.schema.XMPBasicSchema",
+      "fields" : [
+        {
+          "name" : "ADVISORY"
+        },
+        {
+          "name" : "BASEURL"
+        },
+        {
+          "name" : "CREATEDATE"
+        },
+        {
+          "name" : "CREATORTOOL"
+        },
+        {
+          "name" : "IDENTIFIER"
+        },
+        {
+          "name" : "LABEL"
+        },
+        {
+          "name" : "METADATADATE"
+        },
+        {
+          "name" : "MODIFIER_DATE"
+        },
+        {
+          "name" : "MODIFYDATE"
+        },
+        {
+          "name" : "NICKNAME"
+        },
+        {
+          "name" : "RATING"
+        },
+        {
+          "name" : "THUMBNAILS"
+        }
       ]
     },
     {
@@ -3366,6 +3728,19 @@
       ]
     },
     {
+      "type" : "org.apache.xmpbox.schema.XMPSchema",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "org.apache.xmpbox.schema.XMPageTextSchema",
       "fields" : [
         {
@@ -3411,6 +3786,21 @@
         },
         {
           "name" : "VALUES"
+        }
+      ]
+    },
+    {
+      "type" : "org.apache.xmpbox.type.ChoiceType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.Object"
+          ]
         }
       ]
     },
@@ -3591,6 +3981,21 @@
       ]
     },
     {
+      "type" : "org.apache.xmpbox.type.MIMEType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "org.apache.xmpbox.type.OECFType",
       "fields" : [
         {
@@ -3635,6 +4040,59 @@
         },
         {
           "name" : "VALUETYPE"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "org.apache.xmpbox.type.PDFAPropertyType",
+      "fields" : [
+        {
+          "name" : "CATEGORY"
+        },
+        {
+          "name" : "DESCRIPTION"
+        },
+        {
+          "name" : "NAME"
+        },
+        {
+          "name" : "VALUETYPE"
+        }
+      ]
+    },
+    {
+      "type" : "org.apache.xmpbox.type.PDFASchemaType",
+      "fields" : [
+        {
+          "name" : "NAMESPACE_URI"
+        },
+        {
+          "name" : "PREFIX"
+        },
+        {
+          "name" : "PROPERTY"
+        },
+        {
+          "name" : "SCHEMA"
+        },
+        {
+          "name" : "VALUE_TYPE"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata"
+          ]
         }
       ]
     },
@@ -3784,6 +4242,21 @@
       ]
     },
     {
+      "type" : "org.apache.xmpbox.type.URIType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.apache.xmpbox.XMPMetadata",
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.Object"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "org.apache.xmpbox.type.VersionType",
       "fields" : [
         {
@@ -3814,6 +4287,63 @@
     },
     {
       "type" : "org.glassfish.jaxb.runtime.v2.JAXBContextFactory"
+    },
+    {
+      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.ArrayElementLeafProperty",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.glassfish.jaxb.runtime.v2.runtime.JAXBContextImpl",
+            "org.glassfish.jaxb.runtime.v2.model.runtime.RuntimeElementPropertyInfo"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.ArrayElementNodeProperty",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.glassfish.jaxb.runtime.v2.runtime.JAXBContextImpl",
+            "org.glassfish.jaxb.runtime.v2.model.runtime.RuntimeElementPropertyInfo"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.ArrayReferenceNodeProperty"
+    },
+    {
+      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.SingleElementLeafProperty",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.glassfish.jaxb.runtime.v2.runtime.JAXBContextImpl",
+            "org.glassfish.jaxb.runtime.v2.model.runtime.RuntimeElementPropertyInfo"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.SingleElementNodeProperty",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.glassfish.jaxb.runtime.v2.runtime.JAXBContextImpl",
+            "org.glassfish.jaxb.runtime.v2.model.runtime.RuntimeElementPropertyInfo"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.SingleMapNodeProperty"
+    },
+    {
+      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.SingleReferenceNodeProperty"
     },
     {
       "type" : "org.graalvm.nativeimage.RuntimeOptions",
@@ -8200,6 +8730,17 @@
       ]
     },
     {
+      "type" : "org.xmlresolver.loaders.XmlLoader",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "org.xmlresolver.ResolverConfiguration"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "sun.awt.SunHints",
       "jniAccessible" : true,
       "fields" : [
@@ -8942,6 +9483,24 @@
       ]
     },
     {
+      "type" : "sun.launcher.LauncherHelper",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "isStaticMain"
+        },
+        {
+          "name" : "noArgMain"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "getApplicationClass",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
       "type" : "sun.misc.Unsafe",
       "fields" : [
         {
@@ -9044,217 +9603,6 @@
           "org.glassfish.jaxb.core.v2.model.annotation.Locatable"
         ]
       }
-    },
-    {
-      "type" : "com.facturxutils.desktop.NativeDesktopMain",
-      "jniAccessible" : true,
-      "methods" : [
-        {
-          "name" : "main",
-          "parameterTypes" : [
-            "java.lang.String[]"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "com.sun.prism.shader.FillCircle_RadialGradient_PAD_Loader",
-      "methods" : [
-        {
-          "name" : "loadShader",
-          "parameterTypes" : [
-            "com.sun.prism.ps.ShaderFactory",
-            "java.lang.String",
-            "java.io.InputStream"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "com.sun.prism.shader.FillPgram_LinearGradient_PAD_Loader",
-      "methods" : [
-        {
-          "name" : "loadShader",
-          "parameterTypes" : [
-            "com.sun.prism.ps.ShaderFactory",
-            "java.lang.String",
-            "java.io.InputStream"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "com.sun.prism.shader.FillRoundRect_LinearGradient_PAD_Loader",
-      "methods" : [
-        {
-          "name" : "loadShader",
-          "parameterTypes" : [
-            "com.sun.prism.ps.ShaderFactory",
-            "java.lang.String",
-            "java.io.InputStream"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "com.sun.prism.shader.Texture_LinearGradient_PAD_Loader",
-      "methods" : [
-        {
-          "name" : "loadShader",
-          "parameterTypes" : [
-            "com.sun.prism.ps.ShaderFactory",
-            "java.lang.String",
-            "java.io.InputStream"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "jakarta.xml.bind.annotation.XmlAccessorType",
-      "methods" : [
-        {
-          "name" : "value",
-          "parameterTypes" : [ ]
-        }
-      ]
-    },
-    {
-      "type" : "jakarta.xml.bind.annotation.XmlElementWrapper",
-      "methods" : [
-        {
-          "name" : "name",
-          "parameterTypes" : [ ]
-        },
-        {
-          "name" : "namespace",
-          "parameterTypes" : [ ]
-        },
-        {
-          "name" : "nillable",
-          "parameterTypes" : [ ]
-        },
-        {
-          "name" : "required",
-          "parameterTypes" : [ ]
-        }
-      ]
-    },
-    {
-      "type" : "jakarta.xml.bind.annotation.XmlRegistry"
-    },
-    {
-      "type" : "java.awt.Dimension",
-      "jniAccessible" : true,
-      "fields" : [
-        {
-          "name" : "height"
-        },
-        {
-          "name" : "width"
-        }
-      ]
-    },
-    {
-      "type" : "java.lang.Record"
-    },
-    {
-      "type" : "java.lang.reflect.RecordComponent",
-      "methods" : [
-        {
-          "name" : "getName",
-          "parameterTypes" : [ ]
-        },
-        {
-          "name" : "getType",
-          "parameterTypes" : [ ]
-        }
-      ]
-    },
-    {
-      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.ArrayElementLeafProperty",
-      "methods" : [
-        {
-          "name" : "<init>",
-          "parameterTypes" : [
-            "org.glassfish.jaxb.runtime.v2.runtime.JAXBContextImpl",
-            "org.glassfish.jaxb.runtime.v2.model.runtime.RuntimeElementPropertyInfo"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.ArrayElementNodeProperty",
-      "methods" : [
-        {
-          "name" : "<init>",
-          "parameterTypes" : [
-            "org.glassfish.jaxb.runtime.v2.runtime.JAXBContextImpl",
-            "org.glassfish.jaxb.runtime.v2.model.runtime.RuntimeElementPropertyInfo"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.ArrayReferenceNodeProperty"
-    },
-    {
-      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.SingleElementLeafProperty",
-      "methods" : [
-        {
-          "name" : "<init>",
-          "parameterTypes" : [
-            "org.glassfish.jaxb.runtime.v2.runtime.JAXBContextImpl",
-            "org.glassfish.jaxb.runtime.v2.model.runtime.RuntimeElementPropertyInfo"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.SingleElementNodeProperty",
-      "methods" : [
-        {
-          "name" : "<init>",
-          "parameterTypes" : [
-            "org.glassfish.jaxb.runtime.v2.runtime.JAXBContextImpl",
-            "org.glassfish.jaxb.runtime.v2.model.runtime.RuntimeElementPropertyInfo"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.SingleMapNodeProperty"
-    },
-    {
-      "type" : "org.glassfish.jaxb.runtime.v2.runtime.property.SingleReferenceNodeProperty"
-    },
-    {
-      "type" : "org.xmlresolver.loaders.XmlLoader",
-      "methods" : [
-        {
-          "name" : "<init>",
-          "parameterTypes" : [
-            "org.xmlresolver.ResolverConfiguration"
-          ]
-        }
-      ]
-    },
-    {
-      "type" : "sun.launcher.LauncherHelper",
-      "jniAccessible" : true,
-      "fields" : [
-        {
-          "name" : "isStaticMain"
-        },
-        {
-          "name" : "noArgMain"
-        }
-      ],
-      "methods" : [
-        {
-          "name" : "getApplicationClass",
-          "parameterTypes" : [ ]
-        }
-      ]
     },
     {
       "type" : {
@@ -9430,6 +9778,9 @@
       "glob" : "com/facturxutils/core/ves-catalog.tsv"
     },
     {
+      "glob" : "com/facturxutils/desktop/christmas-street.txt"
+    },
+    {
       "glob" : "com/facturxutils/desktop/codelists/document-types-v9.8.json"
     },
     {
@@ -9481,10 +9832,16 @@
       "glob" : "com/facturxutils/desktop/peppol-utils-logo-128.png"
     },
     {
+      "glob" : "com/facturxutils/desktop/peppol-utils-logo-128@2x.png"
+    },
+    {
       "glob" : "com/facturxutils/desktop/peppol-utils.bss"
     },
     {
       "glob" : "com/facturxutils/desktop/peppol-utils.css"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/peppol-utils.ico"
     },
     {
       "glob" : "com/helger/ddd/model/jaxb/syntax1/jaxb.index"
@@ -13741,6 +14098,9 @@
       "glob" : "com/sun/javafx/scene/control/skin/modena/dialog-more-details.png"
     },
     {
+      "glob" : "com/sun/javafx/scene/control/skin/modena/dialog-more-details@2x.png"
+    },
+    {
       "glob" : "com/sun/javafx/scene/control/skin/modena/modena.bss"
     },
     {
@@ -13777,13 +14137,25 @@
       "glob" : "com/sun/prism/d3d/hlsl/FillCircle_Color.obj"
     },
     {
+      "glob" : "com/sun/prism/d3d/hlsl/FillCircle_RadialGradient_PAD.obj"
+    },
+    {
       "glob" : "com/sun/prism/d3d/hlsl/FillEllipse_Color.obj"
     },
     {
       "glob" : "com/sun/prism/d3d/hlsl/FillPgram_Color.obj"
     },
     {
+      "glob" : "com/sun/prism/d3d/hlsl/FillPgram_LinearGradient_PAD.obj"
+    },
+    {
       "glob" : "com/sun/prism/d3d/hlsl/FillRoundRect_Color.obj"
+    },
+    {
+      "glob" : "com/sun/prism/d3d/hlsl/FillRoundRect_LinearGradient_PAD.obj"
+    },
+    {
+      "glob" : "com/sun/prism/d3d/hlsl/Mask_TextureSuper.obj"
     },
     {
       "glob" : "com/sun/prism/d3d/hlsl/Solid_Color.obj"
@@ -13801,7 +14173,19 @@
       "glob" : "com/sun/prism/d3d/hlsl/Texture_Color.obj"
     },
     {
+      "glob" : "com/sun/prism/d3d/hlsl/Texture_LinearGradient_PAD.obj"
+    },
+    {
+      "glob" : "com/sun/prism/d3d/hlsl/Texture_RadialGradient_PAD.obj"
+    },
+    {
       "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/Blend_SRC_IN.obj"
+    },
+    {
+      "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_128.obj"
+    },
+    {
+      "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_20.obj"
     },
     {
       "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_28.obj"
@@ -13810,10 +14194,16 @@
       "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_32.obj"
     },
     {
+      "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_4.obj"
+    },
+    {
       "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_64.obj"
     },
     {
       "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_8.obj"
+    },
+    {
+      "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_96.obj"
     },
     {
       "glob" : "ddd/syntaxes.xml"
@@ -13892,6 +14282,9 @@
     },
     {
       "glob" : "org/fxmisc/richtext/styled-text-area.css"
+    },
+    {
+      "glob" : "org/mustangproject/ZUGFeRD/version.properties"
     },
     {
       "glob" : "org/verapdf/pdfa/validation/-0.xml"
@@ -13997,33 +14390,6 @@
     },
     {
       "bundle" : "sun.util.logging.resources.logging"
-    },
-    {
-      "glob" : "com/facturxutils/desktop/peppol-utils-logo-128@2x.png"
-    },
-    {
-      "glob" : "com/sun/javafx/scene/control/skin/modena/dialog-more-details@2x.png"
-    },
-    {
-      "glob" : "com/sun/prism/d3d/hlsl/FillCircle_RadialGradient_PAD.obj"
-    },
-    {
-      "glob" : "com/sun/prism/d3d/hlsl/FillPgram_LinearGradient_PAD.obj"
-    },
-    {
-      "glob" : "com/sun/prism/d3d/hlsl/FillRoundRect_LinearGradient_PAD.obj"
-    },
-    {
-      "glob" : "com/sun/prism/d3d/hlsl/Texture_LinearGradient_PAD.obj"
-    },
-    {
-      "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_128.obj"
-    },
-    {
-      "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_20.obj"
-    },
-    {
-      "glob" : "com/sun/scenario/effect/impl/hw/d3d/hlsl/LinearConvolveShadow_96.obj"
     }
   ]
 }

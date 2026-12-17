@@ -40,7 +40,9 @@ For a rule selection question, look at **XML syntax**, **Profile** and **Guideli
 | **XML** | The invoice text, including unsaved edits. [Edit the XML](edit-xml.md) here. |
 | **Visualize from XML** | Pages drawn from the selected XML. Use **Render again** to refresh the preview after edits. |
 
-**Save PDF as** writes the rendered preview. To make a hybrid invoice with XML attached, use [Convert](convert.md#make-a-hybrid-pdf).
+**Visualize from XML** displays tabs in invoice values as spaces. **Save PDF as** writes the rendered preview. In that PDF, only absolute `http://`, `https://` and `mailto:` references to supporting documents can become links. Other references remain visible as plain text.
+
+To make a hybrid invoice with XML attached, use [Convert](convert.md#make-a-hybrid-pdf).
 
 ## Navigate pages and adjust the layout
 

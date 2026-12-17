@@ -150,7 +150,7 @@ class DarkThemeSceneTest {
             assertEquals(List.of(base, HighContrastMode.DIMMED_SHEET), scene.getStylesheets());
             chooseTheme(themes.getItems(), "Christmas");
             root.applyCss();
-            assertTheme(bar, "Christmas", DesktopUi.TREE_ICON);
+            assertTheme(bar, "Christmas", DesktopUi.SNOWFLAKE_ICON);
             assertTrue(ChristmasDecor.active().get());
             assertTrue(!appearanceItems(bar).getLast().isDisable());
             assertEquals(List.of(base, HighContrastMode.CHRISTMAS_SHEET), scene.getStylesheets());

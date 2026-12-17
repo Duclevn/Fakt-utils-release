@@ -4,7 +4,7 @@ Check a participant's live registration, search for a company or browse the bund
 
 ## Choose the right search
 
-1. Open **Tools** > **Peppol lookup** or press `Ctrl+L` (`Cmd+L` on macOS). Opening the panel sends nothing. You can work without an invoice.
+1. Open **Tools** > **Peppol lookup** or press `Ctrl+L` (`Cmd+L` on macOS). Opening the panel sends nothing. You can work without an invoice. To close it, press `Esc` or press the shortcut again.
 2. Type in **Name, VAT or participant ID**. Check the button label before submitting. You can also type in **Search Peppol** in the top bar and press `Enter` to submit directly.
 
 | What you enter | Button | What happens when you press `Enter` |

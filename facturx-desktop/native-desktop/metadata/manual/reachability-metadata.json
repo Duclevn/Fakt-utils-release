@@ -437,11 +437,27 @@
       "glob" : "com/facturxutils/desktop/*.png"
     },
     {
+      "glob" : "com/facturxutils/desktop/peppol-utils.ico"
+    },
+    {
       "glob" : "com/facturxutils/desktop/dependencies.txt"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/christmas-street.txt"
     },
     {
       "glob" : "com/facturxutils/desktop/en16931-bt-paths.json" },
     { "glob" : "com/facturxutils/desktop/codelists/*.json"
     }
-  ]
+  ],
+  "foreign" : {
+    "downcalls" : [
+      { "returnType" : "void*", "parameterTypes" : [ ] },
+      { "returnType" : "jint", "parameterTypes" : [ "void*" ] },
+      { "returnType" : "jint", "parameterTypes" : [ "jint", "jint" ] },
+      { "returnType" : "void*", "parameterTypes" : [ "void*", "jint", "jint", "jint", "jint", "jint", "jint" ] },
+      { "returnType" : "jlong", "parameterTypes" : [ "void*", "jint", "jlong", "jlong" ] },
+      { "returnType" : "jint", "parameterTypes" : [ "void*", "jint", "void*", "jint" ] }
+    ]
+  }
 }

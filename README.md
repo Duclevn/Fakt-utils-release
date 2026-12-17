@@ -1,4 +1,4 @@
-# Fakt-utils 2.4.5
+# Fakt-utils 2.4.7
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
@@ -10,10 +10,10 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 
 ## Install
 
-- **Windows x64** — [Download the installer](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.5/Fakt-utils-2.4.5-windows-x64-setup.exe) or [get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). No separate Java installation needed.
-- **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.5/fakt-utils-2.4.5.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.5.jar` in the download folder.
+- **Windows x64** — [Download the installer](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.7/Fakt-utils-2.4.7-windows-x64-setup.exe) or [get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj). No separate Java installation needed.
+- **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.7/fakt-utils-2.4.7.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.7.jar` in the download folder.
 
-For command-line use, [download the CLI JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.5/fakt-utils-cli-2.4.5.jar) and run `java -jar fakt-utils-cli-2.4.5.jar --help`.
+For command-line use, [download the CLI JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.7/fakt-utils-cli-2.4.7.jar) and run `java -jar fakt-utils-cli-2.4.7.jar --help`.
 
 More: [Installation and updates](docs/guide/install.md) · [Command line](docs/guide/cli.md)
 
@@ -46,6 +46,8 @@ More: [Keyboard and appearance](docs/guide/keyboard-and-appearance.md)
 
 ![Selecting BR-06 highlights where the seller’s name belongs in the XML.](docs/images/missing-element-ghost-line.png)
 
+In a PDF saved from **Visualize from XML**, only HTTP, HTTPS and email addresses can become links to supporting documents.
+
 > [!IMPORTANT]
 > Choose **File → Save as** to keep the original. **Save changes** replaces it without a backup.
 
@@ -73,7 +75,7 @@ Choose **Peppol lookup** beside **Buyer** or **Seller** in **Overview**. In **XM
 
 ![The XML context menu adds the 9930 scheme prefix to the selected value for Peppol lookup.](docs/images/xml-peppol-lookup.png)
 
-To search without an invoice, open **Tools → Peppol lookup** (`Ctrl+L` or `Cmd+L` on Mac), type your query and press `Enter`.
+To search without an invoice, open **Tools → Peppol lookup** (`Ctrl+L` or `Cmd+L` on Mac), type your query and press `Enter`. Press `Esc` or the same shortcut again to close it.
 
 | Look up a participant | Search the Directory |
 | --- | --- |
@@ -113,7 +115,7 @@ Read the [contributing guide](CONTRIBUTING.md), the [code signing policy](docs/C
 
 Use the included Maven Wrapper with JDK 25.0.5.1 or a later JDK 25 update. On macOS and Linux, replace `.\mvnw.cmd` with `./mvnw`.
 
-Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with `.\mvnw.cmd -pl facturx-desktop -am package` and `java -jar facturx-desktop\target\fakt-utils-2.4.5.jar`.
+Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with `.\mvnw.cmd -pl facturx-desktop -am package` and `java -jar facturx-desktop\target\fakt-utils-2.4.7.jar`.
 
 - `facturx-core` provides the Java API for invoice processing and Peppol lookup.
 - `facturx-desktop` contains the JavaFX application.

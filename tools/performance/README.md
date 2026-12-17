@@ -1,7 +1,7 @@
 # Fakt-utils performance harness
 
 This directory contains the Windows-first, reproducible performance harness for
-Fakt-utils 2.4.5. It is deliberately a script and test-scope tool, not a
+Fakt-utils 2.4.7. It is deliberately a script and test-scope tool, not a
 production benchmark mode and not a JMH dependency.
 
 ## Quick
@@ -13,7 +13,7 @@ ignored `build/performance/` directory:
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-25.0.5.1'
-.\tools\performance\run-performance.ps1 -Mode Quick
+powershell -ExecutionPolicy Bypass -File tools\performance\run-performance.ps1 -Mode Quick
 ```
 
 The result records the exact artifact size and SHA-256, host/JDK information,
@@ -35,10 +35,10 @@ delta: 150 ms startup, 25 ms operation, 12 MiB working/private set, 8 MiB
 retained heap, or 250 loaded classes.
 
 ```powershell
-.\tools\performance\compare-performance.ps1 `
+powershell -ExecutionPolicy Bypass -File tools\performance\compare-performance.ps1 `
   -BaselinePath build\performance\baseline.json `
   -CandidatePath build\performance\candidate.json
-.\tools\performance\compare-performance.ps1 -SelfTest
+powershell -ExecutionPolicy Bypass -File tools\performance\compare-performance.ps1 -SelfTest
 ```
 
 Capture the baseline and candidate on the same host with the same script and

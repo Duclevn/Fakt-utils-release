@@ -6,7 +6,7 @@
 
   <groupId>com.facturxutils</groupId>
   <artifactId>facturx-utils-parent</artifactId>
-  <version>2.4.5</version>
+  <version>2.4.7</version>
   <packaging>pom</packaging>
 
   <name>Fakt-utils</name>
@@ -34,32 +34,33 @@
     <!-- peppol-commons 13 no longer brings Bouncy Castle; keep the 1.0.0 versions explicitly. -->
     <bc.version>1.87</bc.version>
     <bcprov.version>1.87</bcprov.version>
-    <mustang.version>2.26.0</mustang.version>
+    <mustang.version>2.27.0</mustang.version>
     <kaltblut.version>1.1.0</kaltblut.version>
     <cii2ubl.version>4.0.3</cii2ubl.version>
     <ubl2cii.version>3.0.1</ubl2cii.version>
-    <ddd.version>0.9.4</ddd.version>
+    <ddd.version>1.0.0</ddd.version>
     <!-- ph-redact: only its two anonymization stylesheets are used, run on Saxon (see XmlAnonymizationSupport). -->
-    <ph-redact.version>1.1.0</ph-redact.version>
-    <phive.rules.version>5.1.2</phive.rules.version>
+    <ph-redact.version>2.0.0</ph-redact.version>
+    <phive.rules.version>5.1.3</phive.rules.version>
     <peppol.commons.version>13.4.1</peppol.commons.version>
     <peppol.directory.version>1.0.2</peppol.directory.version>
     <!-- 5.6.4 contains the Apache HttpClient fixes required by the Peppol client. -->
-    <httpclient5.version>5.6.5</httpclient5.version>
-    <httpcore5.version>5.5</httpcore5.version>
+    <httpclient5.version>5.7</httpclient5.version>
+    <httpcore5.version>5.5.1</httpcore5.version>
     <richtextfx.version>0.11.7</richtextfx.version>
-    <jackson.version>2.23.0</jackson.version>
-    <rhino.version>1.9.2</rhino.version>
-    <helger.commons.version>12.9.1</helger.commons.version>
+    <jackson.version>2.23.1</jackson.version>
+    <rhino.version>1.9.3</rhino.version>
+    <helger.commons.version>12.9.3</helger.commons.version>
     <helger.ubl.version>10.3.0</helger.ubl.version>
     <helger.cii.version>4.1.4</helger.cii.version>
-    <jaxb.version>4.0.9</jaxb.version>
+    <jaxb.version>4.0.10</jaxb.version>
     <!-- phlox renders the Visualize PDF; FOP and ph-commons 11 left with Mustang's visualizer. -->
-    <phlox.version>0.6.1</phlox.version>
-    <helger.schematron.version>11.2.0</helger.schematron.version>
-    <!-- phive-rules 5.1.1 is built against phive 13.0.2, ph-schematron 11.2.0 and phoxtrot 0.6.0; keep the four in step. -->
-    <phive.version>13.0.2</phive.version>
-    <phoxtrot.version>0.6.0</phoxtrot.version>
+    <phlox.version>0.7.0</phlox.version>
+    <helger.schematron.version>11.2.2</helger.schematron.version>
+    <!-- phive-rules 5.1.3 is built against phive 13.0.2, ph-schematron 11.2.0 and phoxtrot 0.6.0; 2.4.7 takes their
+         patch releases (13.0.3, 11.2.2, 0.6.1). Keep the four in step. -->
+    <phive.version>13.0.3</phive.version>
+    <phoxtrot.version>0.6.1</phoxtrot.version>
     <saxon.version>13.1</saxon.version>
     <slf4j.version>2.0.20</slf4j.version>
     <junit.version>6.1.3</junit.version>
@@ -113,8 +114,8 @@
         </exclusions>
       </dependency>
       <dependency>
-        <!-- phlox 0.6.1 needs en16931-basics 1.0.4 or newer (code lists with display texts);
-             en16931-cii2ubl 4.0.3 would otherwise mediate 1.0.2. -->
+        <!-- Match phlox 0.7.0's en16931-basics for code list display texts.
+             en16931-cii2ubl 4.0.3 would otherwise select 1.0.2. -->
         <groupId>com.helger</groupId>
         <artifactId>en16931-basics</artifactId>
         <version>1.1.0</version>
@@ -169,8 +170,8 @@
         <artifactId>ph-redact</artifactId>
         <version>${ph-redact.version}</version>
         <exclusions>
-          <!-- Only xslt/cii-anonymize.xslt and xslt/ubl-anonymize.xslt are read; its DDD and ph-xml
-               dependencies are already on the class path at the versions pinned above. -->
+          <!-- Only xslt/cii-anonymize.xslt and xslt/ubl-anonymize.xslt are read.
+               The app runs them on Saxon without calling ph-redact's Java API. -->
           <exclusion>
             <groupId>*</groupId>
             <artifactId>*</artifactId>
@@ -377,8 +378,8 @@
         <version>${junit.version}</version>
         <scope>test</scope>
       </dependency>
-      <!-- Transitive versions that the nearest-wins rule would leave behind. phive-rules 5.1.1 and
-           peppol-commons 13.4.1 are built against these (ph-ubl 10.3.0, ph-cii 4.1.4, jaxb 4.0.9). -->
+      <!-- Transitive versions that the nearest-wins rule would leave behind. phive-rules 5.1.3 and
+           peppol-commons 13.4.1 are built against these (ph-ubl 10.3.0, ph-cii 4.1.4, jaxb 4.0.10). -->
       <dependency>
         <groupId>org.glassfish.jaxb</groupId>
         <artifactId>jaxb-runtime</artifactId>
@@ -397,7 +398,7 @@
       <dependency>
         <groupId>com.sun.istack</groupId>
         <artifactId>istack-commons-runtime</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
       </dependency>
       <dependency>
         <groupId>org.eclipse.angus</groupId>
@@ -414,6 +415,8 @@
         <artifactId>ph-ubl25</artifactId>
         <version>${helger.ubl.version}</version>
       </dependency>
+      <!-- Keep the three CII editions together. Upstream published 10.1.0 by mistake
+           without D25A, which phlox and both EN 16931 converters require. -->
       <dependency>
         <groupId>com.helger.cii</groupId>
         <artifactId>ph-cii-d16b</artifactId>
@@ -442,12 +445,12 @@
       <dependency>
         <groupId>com.helger</groupId>
         <artifactId>ph-pdf-layout</artifactId>
-        <version>8.4.5</version>
+        <version>8.5.0</version>
       </dependency>
       <dependency>
         <groupId>com.helger</groupId>
         <artifactId>ph-pdf-layout-richtext</artifactId>
-        <version>8.4.5</version>
+        <version>8.5.0</version>
       </dependency>
       <dependency>
         <groupId>com.helger.font</groupId>
@@ -477,10 +480,10 @@
       <dependency>
         <groupId>com.helger.diver</groupId>
         <artifactId>ph-diver-api</artifactId>
-        <version>4.5.0</version>
+        <version>4.6.0</version>
       </dependency>
-      <!-- phive-rules 5.1.1 picks Saxon or phoxtrot per rule set and was compared with phoxtrot 0.6.0;
-           ph-schematron 11.2.0 alone brings 0.5.1. -->
+      <!-- phive-rules picks Saxon or phoxtrot per rule set and was compared with phoxtrot 0.6.0;
+           ph-schematron 11.2.2 alone brings an older one. -->
       <dependency>
         <groupId>com.helger.phoxtrot</groupId>
         <artifactId>phoxtrot-xslt</artifactId>
@@ -540,12 +543,12 @@
       <dependency>
         <groupId>org.xmlresolver</groupId>
         <artifactId>xmlresolver</artifactId>
-        <version>6.1.1</version>
+        <version>6.2.1</version>
       </dependency>
       <dependency>
         <groupId>org.xmlresolver</groupId>
         <artifactId>xmlresolver</artifactId>
-        <version>6.1.1</version>
+        <version>6.2.1</version>
         <classifier>data</classifier>
       </dependency>
     </dependencies>

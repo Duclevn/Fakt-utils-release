@@ -73,9 +73,9 @@ if ($script:CheckStderr) { Get-ChildItem -Path "$($script:StderrBase).*" -ErrorA
 function Get-AppProcess {
     foreach ($id in $script:Started) {
         $process = Get-Process -Id $id -ErrorAction SilentlyContinue
-        if (-not $process -or $process.Path -ne $script:Exe) { continue }
-        if ($process.MainWindowHandle -ne 0) { return $process }
-        # A JAR launcher waits for its java.exe child, which owns the window.
+        if ($process -and $process.Path -eq $script:Exe -and $process.MainWindowHandle -ne 0) { return $process }
+        # A JAR launcher starts a java.exe child that owns the window and then exits, so its child
+        # is looked up by parent ID whether or not the launcher still runs.
         if ($script:ExeArgs -match '(?:^|\s)-jar\s') {
             $java = Join-Path (Split-Path $script:Exe) 'java.exe'
             foreach ($child in Get-CimInstance Win32_Process -Filter "ParentProcessId=$id AND Name='java.exe'") {
@@ -748,6 +748,11 @@ try {
     Send-Keys '^l'
     Check 'Ctrl+L opens the lookup panel' (Wait-For '^Close Peppol lookup$' 8) ''
     Check 'Ctrl+L focuses the panel search field' ($script:AE::FocusedElement.Current.Name -eq 'Search Peppol lookup panel') ''
+    Send-Keys '^l'
+    Start-Sleep -Milliseconds 300
+    Check 'a second Ctrl+L closes the lookup panel' (-not (Has '^Close Peppol lookup$')) ''
+    Send-Keys '^l'
+    Check 'Ctrl+L opens the lookup panel again' (Wait-For '^Close Peppol lookup$' 8) ''
     Click-Name 'Search Peppol' 'Edit'
     Send-Keys '^l'
     Check 'repeated Ctrl+L returns focus to the open panel' ($script:AE::FocusedElement.Current.Name -eq 'Search Peppol lookup panel') ''
