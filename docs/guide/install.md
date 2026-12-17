@@ -20,7 +20,13 @@ Both ways install the same Microsoft Store package for your Windows account. Mic
 ### With winget
 
 1. Open Windows Terminal or PowerShell.
-2. Run `winget install Fakt-utils`. Accept the Store agreements when winget asks for them. If winget ever lists more than one match, use the Store ID instead: `winget install --id 9N5H0WNG3QSJ`.
+2. Run this command and accept the Store agreements when winget asks for them:
+
+   ```shell
+   winget install Fakt-utils
+   ```
+
+   If winget ever lists more than one match, use the Store ID instead: `winget install --id 9N5H0WNG3QSJ`.
 3. Start **Fakt-utils** from the Start menu.
 
 To update with winget, run `winget upgrade Fakt-utils`. To remove the app, run `winget uninstall Fakt-utils` or uninstall **Fakt-utils** from the Windows list of installed apps.
@@ -33,7 +39,13 @@ Earlier releases also offered a Windows installer (`Fakt-utils-<version>-windows
 
 1. Download the [universal JAR](../../README.md#install) and [verify it](../../README.md#verify-a-download).
 2. Open a terminal in the download folder. Run `java -version` and compare the version with the table.
-3. Run `java -jar fakt-utils-2.4.7.jar`. To open a file at startup, append its path, for example `java -jar fakt-utils-2.4.7.jar "invoice 42.xml"`.
+3. Start the app:
+
+   ```shell
+   java -jar fakt-utils-2.4.7.jar
+   ```
+
+   To open a file at startup, append its path, for example `java -jar fakt-utils-2.4.7.jar "invoice 42.xml"`.
 
 ## Get the command-line JAR
 
