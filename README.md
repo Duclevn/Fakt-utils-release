@@ -10,7 +10,7 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 
 ## Install
 
-- **Windows x64** — [Get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj) or run `winget install --id 9N5H0WNG3QSJ --source msstore` in a terminal. No separate Java installation needed.
+- **Windows x64** — [Get Fakt-utils from Microsoft Store](https://apps.microsoft.com/detail/9n5h0wng3qsj) or run `winget install Fakt-utils` in a terminal. No separate Java installation needed.
 - **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.7/fakt-utils-2.4.7.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.7.jar` in the download folder.
 
 For command-line use, build the CLI JAR from source as the [development guide](docs/DEVELOPMENT.md#cli) describes.

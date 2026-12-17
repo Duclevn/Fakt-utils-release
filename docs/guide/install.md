@@ -20,10 +20,10 @@ Both ways install the same Microsoft Store package for your Windows account. Mic
 ### With winget
 
 1. Open Windows Terminal or PowerShell.
-2. Run `winget install --id 9N5H0WNG3QSJ --source msstore`. Accept the Store agreements when winget asks for them.
+2. Run `winget install Fakt-utils`. Accept the Store agreements when winget asks for them. If winget ever lists more than one match, use the Store ID instead: `winget install --id 9N5H0WNG3QSJ`.
 3. Start **Fakt-utils** from the Start menu.
 
-To update with winget, run `winget upgrade --id 9N5H0WNG3QSJ --source msstore`. To remove the app, run `winget uninstall --id 9N5H0WNG3QSJ` or uninstall **Fakt-utils** from the Windows list of installed apps.
+To update with winget, run `winget upgrade Fakt-utils`. To remove the app, run `winget uninstall Fakt-utils` or uninstall **Fakt-utils** from the Windows list of installed apps.
 
 ### Move from the Windows installer
 
