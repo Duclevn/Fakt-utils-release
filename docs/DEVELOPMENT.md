@@ -1,6 +1,6 @@
 # Developing Fakt-utils
 
-[Requirements](#requirements) | [Desktop application](#desktop-application) | [CLI](#cli) | [Tests and CI](#tests-and-ci) | [Feature history](FEATURE_HISTORY.md)
+[Requirements](#requirements) | [Desktop application](#desktop-application) | [CLI](#cli) | [Tests and CI](#tests-and-ci) | [Feature history](FEATURE_HISTORY.md) | [Full user guide](guide/README.md)
 
 ## Privacy and save behavior
 

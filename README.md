@@ -2,7 +2,7 @@
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
-[Install](#install) · [Verify a download](#verify-a-download) · [Appearance](#appearance) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy) · [Open source](#open-source) · [For developers](#for-developers) · [Release notes](README-RELEASES.md)
+[Full user guide](docs/guide/README.md) · [Install](#install) · [Verify a download](#verify-a-download) · [Appearance](#appearance) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy) · [Open source](#open-source) · [For developers](#for-developers) · [Release notes](README-RELEASES.md)
 
 ![The command palette lists invoice actions above the preview. Overview highlights the buyer, and Peppol lookup lists the buyer’s supported document types in Test.](docs/images/invoice-tab.png)
 
@@ -14,6 +14,8 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 - **macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.5/fakt-utils-2.4.5.jar). With Java 25.0.5.1 or newer, run `java -jar fakt-utils-2.4.5.jar` in the download folder.
 
 For command-line use, [download the CLI JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.5/fakt-utils-cli-2.4.5.jar) and run `java -jar fakt-utils-cli-2.4.5.jar --help`.
+
+More: [Installation and updates](docs/guide/install.md) · [Command line](docs/guide/cli.md)
 
 ## Verify a download
 
@@ -28,11 +30,13 @@ On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), d
 
    Look for a successful verification from `.github/workflows/release.yml` for the version you chose. The checksum detects a changed download. The attestation ties the file to a build in this repository.
 
-Stop before opening the file if the digest differs or verification fails. Older releases may have no attestation. These instructions apply to GitHub downloads only.
+Stop before opening the file if the digest differs or verification fails. Older releases may have no attestation. These instructions apply to GitHub downloads only. More: [Troubleshooting](docs/guide/troubleshooting.md#smartscreen-warns-about-setup)
 
 ## Appearance
 
 Choose `Tools` > `Appearance` or use the theme button in the title bar. The choices are Light, Dark, Dimmed and Christmas. In Christmas, turn off `Falling snow` to stop the snow and twinkling lights. When you zoom in on a PDF, pause after scrolling to let the preview sharpen.
+
+More: [Keyboard and appearance](docs/guide/keyboard-and-appearance.md)
 
 ## Check an invoice
 
@@ -45,17 +49,23 @@ Choose `Tools` > `Appearance` or use the theme button in the title bar. The choi
 > [!IMPORTANT]
 > Choose **File → Save as** to keep the original. **Save changes** replaces it without a backup.
 
+More: [Open and view](docs/guide/open-and-view.md) · [Validate](docs/guide/validate.md) · [Edit and save XML](docs/guide/edit-xml.md)
+
 ## Convert
 
 Use **Convert** to switch between UBL and CII or create a Factur-X / ZUGFeRD PDF. For German public buyers, **To ZUGFeRD XRECHNUNG PDF** requires an invoice that meets XRechnung 3.0.
 
 Review any missing values and validate the result before sharing it.
 
+More: [Conversion requirements](docs/guide/convert.md)
+
 ## Create a test invoice
 
 Choose **File → New test invoice (beta)**. Pick a country and format. Try adding a discount and watch the totals change. **Create and open** saves and validates the sample. The companies are fictional.
 
 ![A French test invoice with editable lines, fictional companies and a live total.](docs/images/new-test-invoice.png)
+
+More: [Test invoice options](docs/guide/test-invoice.md)
 
 ## Peppol lookup
 
@@ -72,6 +82,8 @@ To search without an invoice, open **Tools → Peppol lookup** (`Ctrl+L` or `Cmd
 
 *The screenshots use fictional companies and simulated Test results.*
 
+More: [Peppol lookup, Directory and code lists](docs/guide/peppol.md)
+
 ## Privacy
 
 Invoices stay on your computer. If you share a sample, use **Tools → Save anonymized copy** and review it first. Amounts, dates and item names stay visible.
@@ -87,13 +99,15 @@ Only these actions use the network, and only when you start them.
 
 </details>
 
+More: [Privacy and local storage](docs/guide/privacy.md) · [Anonymized copies](docs/guide/edit-xml.md#save-an-anonymized-copy)
+
 ## Open source
 
 Fakt-utils is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and the [third-party notices](legal/THIRD-PARTY-NOTICES.txt) for attribution and license details.
 
 GitHub Actions builds the downloads from the public release tag and provides SHA-256 files and build provenance attestations. [Verify a download](#verify-a-download) before opening it.
 
-Read the [contributing guide](CONTRIBUTING.md) or [report a security issue privately](SECURITY.md).
+Read the [contributing guide](CONTRIBUTING.md), the [code signing policy](docs/CODE_SIGNING_POLICY.md) or [report a security issue privately](SECURITY.md).
 
 ## For developers
 

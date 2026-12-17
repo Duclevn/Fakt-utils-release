@@ -91,7 +91,7 @@ final class HelgerPeppolNetworkClient implements PeppolNetworkClient {
             : PeppolTrustStores.Config2025.TRUSTSTORE_SMP_TEST);
         // Revocation checking stays on at the library default (CRL, then OCSP, no soft fail). The CRL
         // download points are named inside the SMP's TLS certificates and are plain HTTP, so a lookup
-        // also contacts the certificate authority's CRL host (privacy note in README.md).
+        // also contacts the certificate authority's CRL host (see README.md and docs/guide/privacy.md).
         client.setVerifySignature(true);
         client.setSecureValidation(true);
         client.setFollowSMPRedirects(true);

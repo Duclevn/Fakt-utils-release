@@ -1,0 +1,55 @@
+# Open and view an invoice
+
+Open a hybrid PDF or standalone XML, compare its views and keep track of the selected document.
+
+## Open a file
+
+1. Choose **Open invoice** on the start screen or **File** > **Open** in the menu.
+2. Select a Factur-X / ZUGFeRD `.pdf` with embedded invoice XML, or a standalone CII or UBL `.xml` file. Both XML syntaxes use the same extension.
+3. Check the filename above the invoice. Hover over it for the full path. A hybrid invoice opens on its PDF pages. A standalone invoice starts with a rendering of its XML.
+
+Fakt-utils accepts up to 100 MiB per source, 10 MiB per XML payload and 1,000 pages per PDF. For a file to practise with, [create a test invoice](test-invoice.md).
+
+## Reopen or forget a file
+
+1. Choose **File** > **Close invoice** to return to the start screen. Handle any unsaved edits before continuing.
+2. Under **Recent files**, choose one of the last three paths. Hover over a filename to check its folder.
+3. Use the remove button beside a file to forget that path, or **Clear** to empty the list. Both leave the invoices on disk. If a recent file has moved, open it from its new location.
+
+## Check the document row
+
+The filename selects the source. [Converting XML](convert.md) adds a result tab beside it. Choose the tab you want before validating, converting or saving.
+
+- The badge shows the selected document's **Profile** when available.
+- **Saved** and **Unsaved** describe the selected document. A dot marks unsaved tabs, including a new conversion that has never been written to disk.
+- Use the close button on a result to keep working on the source. Save any results you need before opening another invoice.
+
+## Read the overview
+
+Use **Overview** to check the invoice number, date, line count and currency. Compare **Amount due** with **Grand total** and **Tax total**.
+
+Check **Seller** and **Buyer** for names, tax identifiers, countries and electronic addresses. Use [Peppol lookup](peppol.md) only when you want an online check.
+
+For a rule selection question, look at **XML syntax**, **Profile** and **Guideline**. **VESID** identifies the validation rule set. [Validate the invoice](validate.md) to see the release actually used.
+
+## Compare the document views
+
+| View in **Document** | What to look for |
+| --- | --- |
+| **Original PDF** | The pages supplied in the opened PDF. Compare these with the XML when checking a hybrid invoice. |
+| **XML** | The invoice text, including unsaved edits. [Edit the XML](edit-xml.md) here. |
+| **Visualize from XML** | Pages drawn from the selected XML. Use **Render again** to refresh the preview after edits. |
+
+**Save PDF as** writes the rendered preview. To make a hybrid invoice with XML attached, use [Convert](convert.md#make-a-hybrid-pdf).
+
+## Navigate pages and adjust the layout
+
+1. Scroll through continuous pages or choose **Previous page** and **Next page**.
+2. Use **Zoom out** and **Zoom in** beside the page controls for 50% to 250% zoom. Scroll sideways if the page is wider than the view. Pause after scrolling to let the page sharpen.
+3. Switch views and return to resume reading at the previous position. Drag the divider between **Overview** and **Document** to redistribute the space.
+
+In a narrow window, **Convert** and **Validate** can move to a second row. Look for **More page controls**, **More document actions** or **More XML tools** for commands that no longer fit.
+
+**Peppol lookup** appears alongside the document when space permits. In a narrow window it takes the place of the document and validation results. Use **Close Peppol lookup** to return. Reopening the panel restores your draft and results.
+
+[Back to the guide](README.md)
