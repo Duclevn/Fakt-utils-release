@@ -1,0 +1,1 @@
+# Reviewed vulnerabilities, one id per line: <CVE or GHSA id>  # reason, owner, review date. See docs/DEPENDENCY_AUDIT.md.

@@ -505,6 +505,15 @@ public class FacturxDesktopApp extends Application {
                 showError(ErrorTitle.of("print.failed"), Messages.text("printer.unavailable"));
                 return;
             }
+            // A headless Java runtime (Ubuntu's openjdk-25-jre-headless) opens no dialog: JavaFX then reports the
+            // choice as confirmed, and the invoice would go straight to the default printer.
+            if (java.awt.GraphicsEnvironment.isHeadless()) {
+                dialog.cancelJob();
+                showError(ErrorTitle.of("print.failed"), new DesktopDialogs.ErrorText(
+                    Messages.text("print.dialog.unavailable"), Messages.text("print.dialog.install"),
+                    "java.awt.GraphicsEnvironment.isHeadless() = true, " + System.getProperty("java.home")));
+                return;
+            }
             try {
                 printDialogOpen = true;
                 appRoot.setDisable(true);

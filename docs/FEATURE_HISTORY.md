@@ -2,6 +2,12 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.4.9
+
+With a headless Java runtime, such as Ubuntu's `openjdk-25-jre-headless`, JavaFX opens no print dialog and reports the choice as confirmed, so 2.4.8 printed on the default printer at once. The desktop now checks `GraphicsEnvironment.isHeadless()` first, prints nothing and names the missing package.
+
+`tools/desktop-check/run.sh` exercises a packaged JAR on macOS and Linux: editing, PDF pages, conversion, findings, themes, printing to a temporary local queue and the restart in another language. The macOS workflow runs it. The dependency audit compiles the modules before it collects their licenses.
+
 ## Version 2.4.8
 
 The desktop now offers English, French, German, Spanish and Dutch through the globe menu and command palette.

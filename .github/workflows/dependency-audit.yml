@@ -24,7 +24,7 @@ jobs:
           check-latest: true
           cache: maven
       - name: Prepare report directories
-        run: mkdir -p build/sbom build/licenses build/dependency-check build/dependency-trees
+        run: mkdir -p build/sbom build/licenses build/vulnerabilities build/dependency-trees
       - name: Generate dependency trees for every Maven module (pinned plugin)
         run: |
           set -euo pipefail
@@ -44,7 +44,8 @@ jobs:
           set -euo pipefail
           for module in facturx-core facturx-cli facturx-desktop; do
             mkdir -p "build/licenses/$module"
-            ./mvnw -B -pl "$module" -am -DskipTests \
+            # Compiling lets Maven find the reactor's own modules, which are in no repository.
+            ./mvnw -B -pl "$module" -am -DskipTests compile \
               org.codehaus.mojo:license-maven-plugin:2.7.1:download-licenses \
               -DlicensesOutputDirectory="$GITHUB_WORKSPACE/build/licenses/$module" \
               -DlicensesOutputFile="$GITHUB_WORKSPACE/build/licenses/$module/licenses.xml" \
@@ -55,8 +56,8 @@ jobs:
             test -d "build/licenses/$module"
             test -s "build/licenses/$module/licenses.xml"
           done
-      - name: Run OWASP dependency-check report (CVSS 7 gate)
-        run: ./mvnw -B -DskipTests org.owasp:dependency-check-maven:12.2.2:aggregate -DskipTestScope=true -Dformat=ALL -DfailBuildOnCVSS=7 -DoutputDirectory=build/dependency-check -DsuppressionFile=.github/dependency-check-suppressions.xml
+      - name: Check the libraries against osv.dev (fails on high and critical)
+        run: python3 .github/scripts/osv-audit.py build/sbom/bom.json .github/osv-accepted.txt build/vulnerabilities/report.txt
       - name: Upload dependency review artifacts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -67,4 +68,4 @@ jobs:
             build/dependency-trees
             build/sbom
             build/licenses
-            build/dependency-check
+            build/vulnerabilities

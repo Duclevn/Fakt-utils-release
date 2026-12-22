@@ -1,3 +1,9 @@
+# Fakt-utils 2.4.9 release notes
+
+- **Printing on Linux.** Without the full Java runtime, Print went to the default printer without asking. Fakt-utils now prints nothing and names the package to install (`openjdk-25-jre` on Ubuntu and Debian).
+
+---
+
 # Fakt-utils 2.4.8 release notes
 
 - **Desktop language.** Choose English, French, German, Spanish or Dutch from the globe menu. Confirm the restart to reopen your invoice in the selected language.

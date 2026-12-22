@@ -48,6 +48,8 @@ To make a hybrid invoice with XML attached, use [Convert](convert.md#make-a-hybr
 
 Choose the printer icon beside the page number, **Print** in the overflow menu or command palette, or press Ctrl+P (Command+P on Mac). Choose a printer, paper, orientation and pages in the system dialog. Landscape annexes rotate to fit portrait sheets. Cancel stops the job where possible. Pages already sent to the printer may still print. Pages are centred and reduced to fit the printable area if necessary. Original PDF prints the opened PDF. Visualize from XML prints the generated PDF once ready. Switch away from XML to print.
 
+On Linux, the print dialog needs the full Java runtime. On Ubuntu and Debian, install `openjdk-25-jre`. With `openjdk-25-jre-headless` alone, Fakt-utils prints nothing and tells you which package is missing.
+
 ## Navigate pages and adjust the layout
 
 1. Scroll through continuous pages or choose **Previous page** and **Next page**.

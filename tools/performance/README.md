@@ -1,7 +1,7 @@
 # Fakt-utils performance harness
 
 This directory contains the Windows-first, reproducible performance harness for
-Fakt-utils 2.4.8. It is deliberately a script and test-scope tool, not a
+Fakt-utils 2.4.9. It is deliberately a script and test-scope tool, not a
 production benchmark mode and not a JMH dependency.
 
 ## Quick

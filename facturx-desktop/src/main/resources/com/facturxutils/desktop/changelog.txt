@@ -1,3 +1,6 @@
+2.4.9
+Printing on Linux :: Without the full Java runtime, Print went to the default printer without asking. Fakt-utils now prints nothing and names the package to install.
+
 2.4.8
 Desktop language :: Choose English, French, German, Spanish or Dutch from the globe menu. Confirm the restart to reopen your invoice in the selected language.
 Print :: Press Ctrl+P (Command+P on Mac) in Original PDF or Visualize from XML. The printer centres each page and shrinks it only when needed.

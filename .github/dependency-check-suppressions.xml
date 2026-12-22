@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
-  <!--
-    Keep this file empty unless a finding has been triaged against the exact
-    component/version. Every suppression must include a CVE, a reason, and an
-    expiry/review date in the pull request that adds it. Prefer upgrading the
-    dependency; never suppress a finding only to make CI green.
-  -->
-</suppressions>
