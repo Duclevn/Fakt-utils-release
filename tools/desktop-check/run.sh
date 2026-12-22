@@ -24,10 +24,21 @@ case "$(uname -s)" in
     natives=macos-arm64
     cat > key.swift <<'SWIFT'
 import CoreGraphics
-let code: CGKeyCode = CommandLine.arguments.last == "Escape" ? 53 : 36
-for down in [true, false] { CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: down)?.post(tap: .cghidEventTap) }
+import Foundation
+let code: CGKeyCode = CommandLine.arguments[1] == "Escape" ? 53 : 36
+for down in [true, false] {
+    CGEvent(keyboardEventSource: CGEventSource(stateID: .hidSystemState), virtualKey: code, keyDown: down)?.post(tap: .cghidEventTap)
+    usleep(200_000)  // The event is lost when the process ends at once.
+}
 SWIFT
-    swiftc key.swift -o system-key || exit 1
+    swiftc key.swift -o key-tool || exit 1
+    cat > system-key <<'KEY'
+#!/bin/bash
+if [ "$2" = tool ]; then exec "$(dirname "$0")/key-tool" "$1"; fi
+[ "$1" = Escape ] && code=53 || code=36
+exec osascript -e "tell application \"System Events\" to key code $code"
+KEY
+    chmod +x system-key
     input="$(swift -e 'import CoreGraphics; print(CGPreflightPostEventAccess())' || echo false)" ;;
   Linux)
     case "$(uname -m)" in aarch64) natives=linux-arm64 ;; *) natives=linux-x64 ;; esac
@@ -93,10 +104,11 @@ for scenario in "${scenarios[@]}"; do
       fi
       for _ in $(seq 1 30); do [ -s evidence/printed.ps ] && break; sleep 1; done
       sleep 3
-      if [ "$(head -c 4 evidence/printed.ps 2>/dev/null)" = '%!PS' ] && grep -aq '^%%Pages: 1' evidence/printed.ps; then
+      if grep -aq '^%!PS' evidence/printed.ps 2>/dev/null && [ "$(grep -ac '^%%Page: ' evidence/printed.ps)" = 1 ]; then
         echo "PASS  the printer received one page ($(wc -c < evidence/printed.ps) bytes)"
       else
-        echo "FAIL  the printer received no single PostScript page"; lpstat -o; lpstat -p "$queue"; code=1
+        echo "FAIL  the printer received no single PostScript page"; ls -l evidence/printed.ps; head -c 200 evidence/printed.ps
+        grep -a '^%%Page' evidence/printed.ps; lpstat -o; lpstat -p "$queue"; code=1
       fi ;;
     language)
       # The new process inherits this log. It is a second window, started by the app itself.

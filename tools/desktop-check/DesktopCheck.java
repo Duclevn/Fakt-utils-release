@@ -324,11 +324,34 @@ public class DesktopCheck {
         shot("62-converted-ubl");
     }
 
-    /** The system print dialog is outside the scene and can hold the JavaFX thread, so a system tool presses its keys. */
-    static void systemKey(String name) throws Exception {
-        var p = new ProcessBuilder(System.getProperty("test.systemKey"), name).inheritIO().start();
-        if (!p.waitFor(30, TimeUnit.SECONDS) || p.exitValue() != 0) throw new AssertionError("System key " + name);
-        Thread.sleep(1500);
+    /**
+     * Presses a key in the system print dialog, which is outside the scene, until the app reports the outcome. The
+     * JavaFX robot reaches it on some systems only, so the tools of the system follow.
+     */
+    static void answerPrintDialog(KeyCode code, String name, String outcome) throws Exception {
+        for (String way : List.of("robot", "tool", "script")) {
+            if ("robot".equals(way)) {
+                try {
+                    key(code, false, false);
+                } catch (TimeoutException blocked) {
+                    System.out.println("The dialog holds the JavaFX thread");
+                }
+            } else {
+                new ProcessBuilder(System.getProperty("test.systemKey"), name, way).inheritIO().start().waitFor(30, TimeUnit.SECONDS);
+            }
+            for (int i = 0; i < 24; i++) {
+                Thread.sleep(500);
+                try {
+                    if (fx(() -> outcome.equals(text(".status-message")))) {
+                        System.out.println("PASS " + name + ": " + outcome + " (" + way + ")");
+                        return;
+                    }
+                } catch (TimeoutException blocked) { }
+            }
+            System.out.println("No effect: " + name + " by " + way);
+            shot("72-" + name + "-" + way);
+        }
+        throw new AssertionError(name + ": " + outcome);
     }
 
     static void print() throws Exception {
@@ -343,12 +366,10 @@ public class DesktopCheck {
             System.out.println("NO PRINT DIALOG");
             return;
         }
-        systemKey("Escape");
-        expect("Escape prints nothing", () -> "Printing cancelled.".equals(text(".status-message")));
+        answerPrintDialog(ESCAPE, "Escape", "Printing cancelled.");
         click("Print");
         Thread.sleep(5000);
-        systemKey("Return");
-        expect("Sent to the printer", () -> text(".status-message").equals("Sent to printer."));
+        answerPrintDialog(ENTER, "Return", "Sent to printer.");
         shot("71-printed");
     }
 
