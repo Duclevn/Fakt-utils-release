@@ -108,9 +108,9 @@ final class DesktopUi {
     /** A lookup status as read in a finished check's status message. */
     static String peppolStatusWords(PeppolStatus status) {
         return switch (status) {
-            case REGISTERED -> "registered";
-            case NOT_REGISTERED -> "not registered";
-            case LOOKUP_FAILED -> "lookup failed";
+            case REGISTERED -> Messages.text("registered").toLowerCase(java.util.Locale.ROOT);
+            case NOT_REGISTERED -> Messages.text("not.registered").toLowerCase(java.util.Locale.ROOT);
+            case LOOKUP_FAILED -> Messages.text("lookup.failed").toLowerCase(java.util.Locale.ROOT);
         };
     }
 

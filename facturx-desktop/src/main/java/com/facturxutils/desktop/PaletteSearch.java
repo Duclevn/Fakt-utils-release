@@ -40,7 +40,7 @@ final class PaletteSearch {
         /** The whole line in words, for a screen reader. */
         String spoken() {
             StringBuilder text = new StringBuilder(title);
-            for (String part : List.of(detail, shortcut, available() ? "" : "unavailable: " + reason)) {
+            for (String part : List.of(detail, shortcut, available() ? "" : Messages.text("unavailable.reason", reason))) {
                 if (!part.isEmpty()) {
                     text.append(", ").append(part);
                 }
@@ -105,13 +105,13 @@ final class PaletteSearch {
         }
         // Keep a list of themes in menu order, including the theme in use. Other searches rank by
         // match, availability and recency.
-        if (!matches.stream().allMatch(match -> match.command().id().startsWith("Theme: "))) {
+        if (!matches.stream().allMatch(match -> match.command().id().startsWith("theme."))) {
             matches.sort(Comparator.comparingInt((CommandMatch match) -> -match.score())
                 .thenComparing(match -> !match.row().available())
                 .thenComparingInt(match -> recency(match.command())));
         }
         return new Result(matches.stream().map(CommandMatch::row).toList(),
-            "No command matches. Start with # for a Peppol code, or @ to search Peppol.");
+            Messages.text("no.command.matches.start.with.for.a"));
     }
 
     private Row row(Command command) {
@@ -172,7 +172,7 @@ final class PaletteSearch {
 
     private Result codes(String query) {
         if (query.isEmpty()) {
-            return new Result(List.of(), "Type a code or a name from the Peppol code lists, such as #0225 or #siret.");
+            return new Result(List.of(), Messages.text("type.a.code.or.a.name.from"));
         }
         String lower = query.toLowerCase(Locale.ROOT);
         List<CodeMatch> matches = new ArrayList<>();
@@ -185,13 +185,13 @@ final class PaletteSearch {
                 }
             }
         } catch (RuntimeException failure) {
-            return new Result(List.of(), "The code lists could not be read: " + failure.getMessage());
+            return new Result(List.of(), Messages.text("the.code.lists.could.not.be.read.format", Messages.detailedError(failure)));
         }
         return new Result(matches.stream()
             .sorted(Comparator.comparingInt(CodeMatch::rank))
             .limit(CODE_LIMIT)
             .map(match -> codeRow(match.list(), match.entry()))
-            .toList(), "No code matches in the Peppol code lists.");
+            .toList(), Messages.text("no.code.matches.in.the.peppol.code"));
     }
 
     private static int rank(Entry entry, String query) {
@@ -212,12 +212,12 @@ final class PaletteSearch {
     private Result peppol(String query) {
         if (query.isEmpty()) {
             return new Result(List.of(),
-                "Type a participant ID, a company name or a VAT number. Nothing is sent until you press Enter.");
+                Messages.text("type.a.participant.id.a.company.name"));
         }
         String title = LookupPage.isSearchText(query)
-            ? "Search the Peppol Directory for “" + query + "”"
-            : "Look up " + query + " in Peppol";
-        return new Result(List.of(new Row(title, "Sent when you press Enter", "", null,
+            ? Messages.text("search.the.peppol.directory.for.format", query)
+            : Messages.text("lookup.in.peppol", query);
+        return new Result(List.of(new Row(title, Messages.text("sent.when.you.press.enter"), "", null,
             () -> searchPeppol.accept(query))), "");
     }
 }

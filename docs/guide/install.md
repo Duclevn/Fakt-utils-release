@@ -42,10 +42,10 @@ Earlier releases also offered a Windows installer (`Fakt-utils-<version>-windows
 3. Start the app:
 
    ```shell
-   java -jar fakt-utils-2.4.7.jar
+   java -jar fakt-utils-2.4.8.jar
    ```
 
-   To open a file at startup, append its path, for example `java -jar fakt-utils-2.4.7.jar "invoice 42.xml"`.
+   To open a file at startup, append its path, for example `java -jar fakt-utils-2.4.8.jar "invoice 42.xml"`.
 
 ## Get the command-line JAR
 
@@ -56,6 +56,8 @@ GitHub releases do not include the CLI JAR. Build it from source as the [develop
 1. Choose **About** > **Check for updates**. This contacts GitHub only when you ask. It does not download or install an update.
 2. If a newer version is available, choose **Open the Store page** for the Store version or **Open the download page** for the JAR. The Store may offer the release a few days later.
 3. Choose **Not now** to leave the update for later.
+
+To see what changed in each version, choose **About** > **About Fakt-utils** and open **Change log**. The list is in English and needs no network access.
 
 See [Troubleshooting](troubleshooting.md) if the app or an invoice will not open.
 

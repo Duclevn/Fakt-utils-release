@@ -32,8 +32,8 @@ import javafx.util.Duration;
 
 /**
  * About as a page under the top bar, in place of the old dialog. In a window of about 1100px or
- * more it is two cards side by side (the app and its libraries); narrower, the same two cards
- * are the tabs About and Libraries. Close or Esc returns to the invoice, which was only hidden.
+ * more the app's card stands beside the tabs Change log and Libraries; narrower, all three cards
+ * are tabs. Close or Esc returns to the invoice, which was only hidden.
  * Nothing here touches the network: a link opens the browser only when clicked.
  */
 final class AboutPage {
@@ -42,12 +42,14 @@ final class AboutPage {
 
     private final VBox page = new VBox(10);
     private final StackPane body = new StackPane();
-    private final Button closeButton = new Button("Close");
+    private final Button closeButton = new Button(Messages.text("close"));
     private final Node aboutCard;
+    private final Node changeLogCard;
     private final Node librariesCard;
     private final TabPane tabs = new TabPane();
-    private final Tab aboutTab = new Tab("About");
-    private final Tab librariesTab = new Tab("Libraries");
+    private final Tab aboutTab = new Tab(Messages.text("about"));
+    private final Tab changeLogTab = new Tab(Messages.text("change.log"));
+    private final Tab librariesTab = new Tab(Messages.text("libraries"));
     private final GridPane columns = new GridPane();
     private boolean twoColumns;
 
@@ -56,17 +58,17 @@ final class AboutPage {
         page.getStyleClass().add("about-page");
         page.setMinSize(0, 0);
 
-        Label title = new Label("About " + appName);
+        Label title = new Label(Messages.text("about.application", appName));
         title.getStyleClass().add("about-page-title");
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        Label escHint = new Label("Esc");
+        Label escHint = new Label(Messages.shortcut("@esc@"));
         escHint.getStyleClass().add("about-text");
         closeButton.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.CLOSE_ICON, DesktopUi.ICON_INLINE, "about-close-glyph")), 14, 14));
         closeButton.setContentDisplay(ContentDisplay.LEFT);
-        closeButton.setAccessibleText("Close About");
-        closeButton.setTooltip(new Tooltip("Close About (Esc)"));
+        closeButton.setAccessibleText(Messages.text("close.about"));
+        closeButton.setTooltip(new Tooltip(Messages.text("close.about.esc")));
         closeButton.setOnAction(event -> close.run());
         closeButton.setMinWidth(Region.USE_PREF_SIZE);
         closeButton.getStyleClass().add("page-close-button");
@@ -74,6 +76,7 @@ final class AboutPage {
         header.setAlignment(Pos.CENTER_LEFT);
 
         aboutCard = card(aboutContent(appName, appIcon, version, runtime, openLink));
+        changeLogCard = card(changeLogContent(ChangeLog.load()));
         librariesCard = card(librariesContent(version, appName));
 
         columns.setHgap(16);
@@ -84,8 +87,11 @@ final class AboutPage {
             columns.getColumnConstraints().add(share);
         }
         aboutTab.setClosable(false);
+        changeLogTab.setClosable(false);
         librariesTab.setClosable(false);
-        tabs.getTabs().setAll(aboutTab, librariesTab);
+        changeLogTab.setContent(changeLogCard);
+        librariesTab.setContent(librariesCard);
+        tabs.getTabs().setAll(changeLogTab, librariesTab);
         tabs.getStyleClass().addAll("workbench-tabs", "about-tabs");
 
         VBox.setVgrow(body, Priority.ALWAYS);
@@ -112,7 +118,7 @@ final class AboutPage {
     static String runtimeLine(boolean nativeImage, String javaVersion, String javafxVersion) {
         String javafx = javafxVersion == null || javafxVersion.isBlank() ? "" : ", JavaFX " + javafxVersion;
         if (nativeImage) {
-            return "Native executable" + javafx;
+            return Messages.text("native.executable.format", javafx);
         }
         String java = javaVersion == null || javaVersion.isBlank() ? "Java" : "Java " + javaVersion;
         return java + javafx;
@@ -136,18 +142,20 @@ final class AboutPage {
             return;
         }
         twoColumns = wide;
-        aboutTab.setContent(null);
-        librariesTab.setContent(null);
+        body.getChildren().clear();
         columns.getChildren().clear();
         if (wide) {
+            tabs.getTabs().remove(aboutTab);
+            aboutTab.setContent(null);
             columns.add(aboutCard, 0, 0);
-            columns.add(librariesCard, 1, 0);
+            columns.add(tabs, 1, 0);
             GridPane.setVgrow(aboutCard, Priority.ALWAYS);
-            GridPane.setVgrow(librariesCard, Priority.ALWAYS);
+            GridPane.setVgrow(tabs, Priority.ALWAYS);
             body.getChildren().setAll(columns);
         } else {
             aboutTab.setContent(aboutCard);
-            librariesTab.setContent(librariesCard);
+            tabs.getTabs().addFirst(aboutTab);
+            tabs.getSelectionModel().select(aboutTab);
             body.getChildren().setAll(tabs);
         }
     }
@@ -176,78 +184,70 @@ final class AboutPage {
         identity.getChildren().add(name);
 
         Hyperlink author = link("Duc Le", "https://ducle.uk/", openLink);
-        HBox authorLine = new HBox(4, new Label("Created by"), author);
+        HBox authorLine = new HBox(4, new Label(Messages.text("created.by")), author);
         authorLine.setAlignment(Pos.CENTER_LEFT);
         authorLine.getStyleClass().add("about-text");
 
         VBox content = new VBox(16,
-            new VBox(6, identity, keyValue("Version", version), keyValue("Runtime", runtime)),
-            section("What this app does",
-                text("A local-first desktop app for Factur-X PDFs and standalone CII or UBL XML "
-                    + "invoices: open, inspect and edit them, validate them against the EN 16931, Factur-X, "
-                    + "Peppol and France CTC rule sets, convert between UBL and CII, visualize the invoice, "
-                    + "look up the Seller or Buyer on the Peppol network, search the Peppol Directory, and save, "
-                    + "also as an anonymized copy.")),
-            section("Author", authorLine),
-            section("License",
-                text("Fakt-utils is distributed under the Apache License, Version 2.0. "
-                    + "Find LICENSE, NOTICE and THIRD-PARTY-NOTICES.txt beside Fakt-utils.exe "
-                    + "or under META-INF/legal/ in the JAR.")),
-            section("How it was made",
-                text("Development used OpenAI Codex and Claude Code. "
-                    + "The author reviews changes and publishes releases.")),
-            section("Quick start",
-                text("1. Open a Factur-X PDF or standalone XML invoice.\n"
-                    + "2. The Overview card sits beside the Document card, which has its own tabs: Original PDF "
-                    + "(Factur-X only), XML to edit the XML, and Visualize from XML. Each generated output "
-                    + "is a tab in the row above, after your file.\n"
-                    + "3. Choose a rule set with the Validate arrow, or click Validate.\n"
-                    + "4. Use the Peppol lookup button of the Seller or Buyer section, or the Search Peppol "
-                    + "field, only when you need participant information.\n"
-                    + "5. Use Convert for UBL to CII, CII to UBL, or a Factur-X PDF.\n"
-                    + "6. Save changes to the source file, or save generated XML to a new file.\n"
-                    + "7. Tools has the Peppol code lists and Save anonymized copy, for sharing an invoice "
-                    + "without its identities."),
-                text("Release notes, downloads and issue reports:"),
+            new VBox(6, identity, keyValue(Messages.text("version"), version), keyValue(Messages.text("runtime"), runtime)),
+            section(Messages.text("what.this.app.does"),
+                text(Messages.text("a.local.first.desktop.app.for.factur"))),
+            section(Messages.text("author"), authorLine),
+            section(Messages.text("license"),
+                text(Messages.text("fakt.utils.is.distributed.under.the.apache"))),
+            section(Messages.text("how.it.was.made"),
+                text(Messages.text("development.used.openai.codex.and.claude.code"))),
+            section(Messages.text("quick.start"),
+                text(Messages.text("1.open.a.factur.x.pdf.or")),
+                text(Messages.text("release.notes.downloads.and.issue.reports")),
                 link("github.com/Duclevn/Fakt-utils-release",
                     "https://github.com/Duclevn/Fakt-utils-release", openLink)),
-            section("Privacy and network use",
-                text("Invoice processing and validation run locally. Network access occurs only "
-                    + "when you start a Peppol lookup, a Peppol Directory search or Check for updates. A lookup asks the Peppol SML, "
-                    + "through DNS, for a name made from a hash of the participant ID, sends the ID to the "
-                    + "participant's SMP and, to check the SMP certificates, downloads revocation lists over plain "
-                    + "HTTP. A Directory search sends the text you typed and its filters to the "
-                    + "Peppol Directory (directory.peppol.eu and test-directory.peppol.eu). Check for updates asks "
-                    + "github.com for the number of the newest release and sends nothing else. This page makes no "
-                    + "network request; a link opens your browser only when you click it.")),
-            section("Built with",
-                link("Kaltblut — hybrid Factur-X/ZUGFeRD extraction and validation",
+            section(Messages.text("privacy.and.network.use"),
+                text(Messages.text("invoice.processing.and.validation.run.locally.network"))),
+            section(Messages.text("built.with"),
+                link(Messages.text("kaltblut.hybrid.factur.x.zugferd.extraction.and"),
                     "https://github.com/phax/kaltblut", openLink),
-                link("Mustangproject — Factur-X export",
+                link(Messages.text("mustangproject.factur.x.export"),
                     "https://www.mustangproject.org/", openLink),
-                link("phlox — EN 16931 invoice visualization",
+                link(Messages.text("phlox.en.16931.invoice.visualization"),
                     "https://github.com/phax/phlox", openLink),
-                link("veraPDF — PDF/A validation",
+                link(Messages.text("pdf.validation"),
                     "https://verapdf.org/", openLink),
-                link("phax en16931-ubl2cii and en16931-cii2ubl — UBL and CII conversion",
+                link(Messages.text("phax.en16931.ubl2cii.and.en16931.cii2ubl.ubl"),
                     "https://github.com/phax/en16931-ubl2cii", openLink),
-                link("phax ph-redact — invoice anonymization stylesheets",
+                link(Messages.text("phax.ph.redact.invoice.anonymization.stylesheets"),
                     "https://github.com/phax/ph-redact", openLink),
-                link("phax peppol-directory-client — Peppol Directory search",
+                link(Messages.text("phax.peppol.directory.client.peppol.directory.search"),
                     "https://github.com/phax/peppol-directory-client", openLink),
-                link("Helger ecosystem — DDD, phive and Peppol support",
+                link(Messages.text("helger.ecosystem.ddd.phive.and.peppol.support"),
                     "https://github.com/phax", openLink),
-                link("Apache PDFBox — PDF handling and rendering",
+                link(Messages.text("apache.pdfbox.pdf.handling.and.rendering"),
                     "https://pdfbox.apache.org/", openLink),
-                link("Saxon HE — Schematron and XSLT processing",
+                link(Messages.text("saxon.he.schematron.and.xslt.processing"),
                     "https://www.saxonica.com/", openLink),
-                link("OpenJFX and RichTextFX — desktop interface and XML editor",
+                link(Messages.text("openjfx.and.richtextfx.desktop.interface.and.xml"),
                     "https://openjfx.io/", openLink),
-                text("France CTC Flux 1, Flux 2, Flux 10 and CDAR validation rules are supplied "
-                    + "by Helger phive-rules-france. The Peppol code lists are the OpenPeppol eDEC code "
-                    + "lists v9.8.")));
+                text(Messages.text("france.ctc.flux.1.flux.2.flux"))));
         content.getStyleClass().add("about-content");
         return scroll(content);
+    }
+
+    /** What changed in each version, newest first. The text is English in every UI language. */
+    private static ScrollPane changeLogContent(List<ChangeLog.Release> releases) {
+        VBox content = new VBox(20);
+        content.getStyleClass().add("about-content");
+        for (ChangeLog.Release release : releases) {
+            VBox changes = new VBox(10);
+            for (ChangeLog.Change change : release.changes()) {
+                Label title = text(change.title());
+                title.getStyleClass().setAll("label", "about-change-title");
+                changes.getChildren().add(new VBox(2, title, text(change.description())));
+            }
+            content.getChildren().add(section(release.version(), changes));
+        }
+        ScrollPane scroll = scroll(content);
+        scroll.setAccessibleText(Messages.text("change.log"));
+        return scroll;
     }
 
     /** The libraries bundled in this build (read from the list the build wrote), a filter, a count and Copy list. */
@@ -255,10 +255,10 @@ final class AboutPage {
         List<DependencyList.Entry> all = DependencyList.load();
         VBox pane = new VBox(8);
         pane.getStyleClass().add("about-content");
-        Label heading = new Label("Libraries");
+        Label heading = new Label(Messages.text("libraries"));
         heading.getStyleClass().add("about-section-title");
         if (all.isEmpty()) {
-            pane.getChildren().addAll(heading, text("Dependency list not available in this build."));
+            pane.getChildren().addAll(heading, text(Messages.text("dependency.list.not.available.in.this.build")));
             return pane;
         }
         Label count = new Label();
@@ -266,33 +266,32 @@ final class AboutPage {
         count.setMinWidth(Region.USE_PREF_SIZE);
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        Button copy = new Button("Copy list");
+        Button copy = new Button(Messages.text("copy.list"));
         copy.getStyleClass().add(DesktopUi.QUIET_BUTTON);
         copy.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.COPY_ICON, DesktopUi.ICON_INLINE, "about-copy-glyph")), 14, 14));
         copy.setContentDisplay(ContentDisplay.LEFT);
-        copy.setTooltip(new Tooltip("Copy every library as group:artifact:version lines"));
+        copy.setTooltip(new Tooltip(Messages.text("copy.every.library.as.group.artifact.version")));
         copy.setMinWidth(Region.USE_PREF_SIZE);
         PauseTransition copied = new PauseTransition(Duration.millis(1500));
-        copied.setOnFinished(event -> copy.setText("Copy list"));
+        copied.setOnFinished(event -> copy.setText(Messages.text("copy.list")));
         copy.setOnAction(event -> {
             DesktopUi.copyToClipboard(DependencyList.copyText(all));
-            copy.setText("Copied");
+            copy.setText(Messages.text("copied"));
             copied.playFromStart();
         });
         HBox top = new HBox(10, heading, count, spacer, copy);
         top.setAlignment(Pos.CENTER_LEFT);
 
-        Label note = text("The libraries bundled in " + appName + " " + version
-            + ", listed when this version was built.");
+        Label note = text(Messages.text("the.libraries.bundled.in.format", appName, version));
         TextField filter = new TextField();
-        filter.setPromptText("Filter libraries");
-        filter.setAccessibleText("Filter libraries");
+        filter.setPromptText(Messages.text("filter.libraries"));
+        filter.setAccessibleText(Messages.text("filter.libraries"));
         filter.getStyleClass().add("tonal-search-field");
 
         ListView<DependencyList.Entry> rows = BoundedAccessibleListSkin.listView();
         rows.setCellFactory(view -> new DependencyCell());
-        rows.setAccessibleText("Libraries");
+        rows.setAccessibleText(Messages.text("libraries"));
         rows.setMinHeight(0);
         rows.getStyleClass().add("about-dependency-list");
         VBox.setVgrow(rows, Priority.ALWAYS);

@@ -16,6 +16,14 @@ import org.junit.jupiter.api.Test;
 
 class PeppolDocumentPresentationTest {
     @Test
+    void genericDocumentNamesUseTheUiLanguageAndPreserveTheProfile() {
+        assertEquals(Messages.text("document.other"), PeppolDocumentPresentation.localizedName("Other document"));
+        assertEquals(Messages.text("document.ubl.invoice") + " — Example",
+            PeppolDocumentPresentation.localizedName("UBL Invoice — Example"));
+        assertEquals("XRechnung UBL Invoice V3.0", PeppolDocumentPresentation.localizedName("XRechnung UBL Invoice V3.0"));
+    }
+
+    @Test
     void groupsExactDocumentTypesInPublishedOrderAndRetainsAllEndpoints() {
         String first = "busdox-docid-qns::urn:example:invoice";
         String second = "busdox-docid-qns::urn:example:credit-note";
@@ -77,9 +85,9 @@ class PeppolDocumentPresentationTest {
             List.of(laterFuture, earliestFuture, expired, active), checkedAt));
         assertSame(earliestFuture, PeppolDocumentPresentation.selectEndpoint(
             List.of(laterFuture, earliestFuture, expired), checkedAt));
-        assertEquals("Not yet active",
+        assertEquals(Messages.text("not.yet.active"),
             PeppolDocumentPresentation.lifecycleStatus(earliestFuture, checkedAt));
-        assertEquals("Expired", PeppolDocumentPresentation.lifecycleStatus(expired, checkedAt));
+        assertEquals(Messages.text("expired"), PeppolDocumentPresentation.lifecycleStatus(expired, checkedAt));
     }
 
     @Test
@@ -97,9 +105,9 @@ class PeppolDocumentPresentationTest {
     @Test
     void wordsTheProcessCount() {
         assertEquals("", PeppolDocumentPresentation.processCountText(0));
-        assertEquals("1 process", PeppolDocumentPresentation.processCountText(1));
-        assertEquals("2 processes", PeppolDocumentPresentation.processCountText(2));
-        assertEquals("12 processes", PeppolDocumentPresentation.processCountText(12));
+        assertEquals(Messages.text("count.process", 1), PeppolDocumentPresentation.processCountText(1));
+        assertEquals(Messages.text("count.process", 2), PeppolDocumentPresentation.processCountText(2));
+        assertEquals(Messages.text("count.process", 12), PeppolDocumentPresentation.processCountText(12));
     }
 
     @Test
@@ -113,13 +121,13 @@ class PeppolDocumentPresentationTest {
         PeppolEndpointDetails expired = endpointWithDates(
             "expired", checkedAt.minusSeconds(86_400L * 3), checkedAt.minusSeconds(1), false);
 
-        assertEquals("Active",
+        assertEquals(Messages.text("active"),
             PeppolDocumentPresentation.bestStatus(List.of(expired, future, active), checkedAt));
-        assertEquals("Not yet active",
+        assertEquals(Messages.text("not.yet.active"),
             PeppolDocumentPresentation.bestStatus(List.of(expired, future, inactive), checkedAt));
-        assertEquals("Inactive",
+        assertEquals(Messages.text("inactive"),
             PeppolDocumentPresentation.bestStatus(List.of(expired, inactive), checkedAt));
-        assertEquals("Expired", PeppolDocumentPresentation.bestStatus(List.of(expired), checkedAt));
+        assertEquals(Messages.text("expired"), PeppolDocumentPresentation.bestStatus(List.of(expired), checkedAt));
         assertEquals("", PeppolDocumentPresentation.bestStatus(List.of(), checkedAt));
     }
 
@@ -159,13 +167,13 @@ class PeppolDocumentPresentationTest {
 
     @Test
     void buildsTheAccessibleNameOfARow() {
-        assertEquals("UBL Invoice document type",
+        assertEquals("UBL Invoice" + Messages.text("document.type"),
             PeppolDocumentPresentation.rowAccessibleText("UBL Invoice", 0, "", false));
-        assertEquals("UBL Invoice document type, 1 process, Active",
-            PeppolDocumentPresentation.rowAccessibleText("UBL Invoice", 1, "Active", false));
-        assertEquals("UBL Invoice document type, 2 processes, Not yet active, this invoice",
-            PeppolDocumentPresentation.rowAccessibleText("UBL Invoice", 2, "Not yet active", true));
-        assertEquals("UBL Invoice document type, this invoice",
+        assertEquals("UBL Invoice" + Messages.text("document.type") + ", " + Messages.text("count.process", 1) + ", " + Messages.text("active"),
+            PeppolDocumentPresentation.rowAccessibleText("UBL Invoice", 1, Messages.text("active"), false));
+        assertEquals("UBL Invoice" + Messages.text("document.type") + ", " + Messages.text("count.process", 2) + ", " + Messages.text("not.yet.active") + Messages.text("this.invoice.suffix"),
+            PeppolDocumentPresentation.rowAccessibleText("UBL Invoice", 2, Messages.text("not.yet.active"), true));
+        assertEquals("UBL Invoice" + Messages.text("document.type") + Messages.text("this.invoice.suffix"),
             PeppolDocumentPresentation.rowAccessibleText("UBL Invoice", 0, "", true));
     }
 
@@ -178,8 +186,8 @@ class PeppolDocumentPresentationTest {
 
         assertEquals("2025-03-01 00:00 – 2027-02-19 23:59",
             PeppolDocumentPresentation.periodText(from, until, format));
-        assertEquals("from 2025-03-01 00:00", PeppolDocumentPresentation.periodText(from, null, format));
-        assertEquals("until 2027-02-19 23:59", PeppolDocumentPresentation.periodText(null, until, format));
+        assertEquals(Messages.text("date.from", "2025-03-01 00:00"), PeppolDocumentPresentation.periodText(from, null, format));
+        assertEquals(Messages.text("date.until", "2027-02-19 23:59"), PeppolDocumentPresentation.periodText(null, until, format));
         assertEquals("", PeppolDocumentPresentation.periodText(null, null, format));
     }
 
@@ -191,7 +199,7 @@ class PeppolDocumentPresentationTest {
         PeppolSmpCertificate unknown = new PeppolSmpCertificate("CN=b", "CN=ca", "2", null,
             null, "RSA", 2048, "SHA256withRSA");
 
-        assertEquals("valid until 2027-06-30",
+        assertEquals(Messages.text("valid.until.format", "2027-06-30"),
             PeppolDocumentPresentation.signingCertificateHint(List.of(known, unknown), format));
         assertEquals("", PeppolDocumentPresentation.signingCertificateHint(List.of(unknown, known), format));
         assertEquals("", PeppolDocumentPresentation.signingCertificateHint(List.of(), format));

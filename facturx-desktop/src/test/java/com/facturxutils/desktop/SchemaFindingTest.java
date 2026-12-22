@@ -34,14 +34,14 @@ class SchemaFindingTest {
         assertEquals(ValidationLocations.lineAt(xml, xml.indexOf("<cbc:Unknown>")),
             new ValidationLocations(xml).line(shown.getFirst()));
         assertTrue(FindingCard.rulesNotRunNote(report, shown.getFirst())
-            .startsWith("The business rules were not run because the XML does not match the schema."));
+            .startsWith(Messages.text("rules.not.run.business")));
         String summary = ValidationUiPresentation.runSummary(ValidationProfile.DEFAULT, report);
-        assertTrue(summary.contains("Invoice profile rules: failed (1 error, rules not run)"), summary);
+        assertTrue(summary.contains(Messages.text("label.value", Messages.text("invoice.profile.rules"), Messages.text("result.failed.skipped", Messages.text("count.errors", 1)))), summary);
     }
 
     @Test
     void aSetWhoseRulesDidNotRunIsNotCalledPassed() {
-        assertEquals("rules not run", new ValidationUiPresentation.SetOutcome(
+        assertEquals(Messages.text("rules.skipped"), new ValidationUiPresentation.SetOutcome(
             ValidationUiPresentation.ValidationSet.FRANCE_CTC, 0, 0, true).statusLabel());
     }
 }

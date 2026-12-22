@@ -54,15 +54,15 @@ class PeppolLookupRunnerTest {
         List<PeppolLookupRunner.Lookup> lookups = lookups();
 
         assertFailures(PeppolLookupRunner.results(lookups, new WorkerResult("id", WorkerStatus.TIMEOUT,
-            null, null, "TIMEOUT", "")), "Lookup timed out after 90 seconds.");
+            null, null, "TIMEOUT", "")), Messages.text("lookup.timed.out.after.format", 90));
         assertFailures(PeppolLookupRunner.results(lookups, new WorkerResult("id", WorkerStatus.CANCELLED,
-            null, null, "CANCELLED", "")), "Peppol lookup was cancelled.");
+            null, null, "CANCELLED", "")), Messages.text("peppol.lookup.was.cancelled"));
         assertFailures(PeppolLookupRunner.results(lookups,
             WorkerResult.failed("id", "WORKER_START_FAILED", "no runtime")),
-            "Peppol lookup could not run: no runtime");
+            Messages.text("lookup.failure", "no runtime"));
         assertFailures(PeppolLookupRunner.results(lookups, new WorkerResult("id", WorkerStatus.SUCCESS,
             null, List.of(new WorkerOutput("x.pdf", "pdf", new byte[] {1}, new ValidationReport())), "", "")),
-            "Peppol lookup failed: the worker returned no results.");
+            Messages.text("peppol.lookup.failed.the.worker.returned.no"));
         List<PeppolLookupResult> corrupt = PeppolLookupRunner.results(lookups, new WorkerResult("id",
             WorkerStatus.SUCCESS, null, List.of(new WorkerOutput("peppol-results.bin", "peppol-results",
                 "garbage".getBytes(StandardCharsets.UTF_8), new ValidationReport())), "", ""));
@@ -81,7 +81,7 @@ class PeppolLookupRunnerTest {
         assertEquals(WorkerStatus.FAILED, rejected.status());
         List<PeppolLookupResult> results = PeppolLookupRunner.results(lookups(), rejected);
         assertEquals(PeppolStatus.LOOKUP_FAILED, results.getFirst().status());
-        assertTrue(results.getFirst().message().startsWith("Peppol lookup could not run: "),
+        assertTrue(results.getFirst().message().startsWith(Messages.text("lookup.failure", "")),
             results.getFirst().message());
     }
 
@@ -93,7 +93,7 @@ class PeppolLookupRunnerTest {
             });
             runner.close();
 
-            assertFailures(runner.run(lookups()), "Peppol lookup was cancelled.");
+            assertFailures(runner.run(lookups()), Messages.text("peppol.lookup.was.cancelled"));
         }
     }
 

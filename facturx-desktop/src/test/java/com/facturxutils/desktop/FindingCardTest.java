@@ -41,9 +41,8 @@ class FindingCardTest {
         List<String> labels = FindingCard.technicalRows(report, first(report)).stream()
             .map(TechnicalRow::label).toList();
 
-        assertFalse(labels.contains("Validator test"), labels.toString());
-        assertTrue(labels.containsAll(List.of("Layer / engine", "Rule artefact", "Context", "Source document",
-            "Validator flag / role")), labels.toString());
+        assertFalse(labels.contains(Messages.text("validator.test")), labels.toString());
+        assertTrue(labels.containsAll(List.of(Messages.text("layer.engine"), Messages.text("rule.artefact"), Messages.text("context"), Messages.text("source.document"), Messages.text("validator.flag.role"))), labels.toString());
     }
 
     @Test
@@ -53,10 +52,10 @@ class FindingCardTest {
 
         List<TechnicalRow> rows = FindingCard.technicalRows(report, first(report));
 
-        TechnicalRow test = rows.stream().filter(row -> row.label().equals("Validator test")).findFirst().orElseThrow();
+        TechnicalRow test = rows.stream().filter(row -> row.label().equals(Messages.text("validator.test"))).findFirst().orElseThrow();
         assertEquals("string-length(normalize-space(cbc:Name)) > 0", test.value());
         assertTrue(test.mono());
-        TechnicalRow role = rows.stream().filter(row -> row.label().startsWith("Validator flag")).findFirst()
+        TechnicalRow role = rows.stream().filter(row -> row.label().equals(Messages.text("validator.flag.role"))).findFirst()
             .orElseThrow();
         assertFalse(role.value().toLowerCase().contains("fatal"), role.value());
     }
@@ -80,18 +79,18 @@ class FindingCardTest {
         String summary = FindingCard.technicalSummary(report, first(report));
 
         assertTrue(summary.startsWith("EN16931 UBL · "), summary);
-        assertTrue(summary.contains("Invoice rules (phive)"), summary);
-        assertTrue(summary.endsWith("Error"), summary);
+        assertTrue(summary.contains(Messages.text("invoice.rules.phive")), summary);
+        assertTrue(summary.endsWith(Messages.text("error")), summary);
         assertFalse(summary.contains("PHIVE"), summary);
     }
 
     @Test
     void theLayerAndTheFlagAreReadableWhileTheCoreValuesStayAsTheyAre() {
-        assertEquals("Invoice rules (phive)", FindingCard.engineLabel(ValidationLayer.PHIVE));
+        assertEquals(Messages.text("invoice.rules.phive"), FindingCard.engineLabel(ValidationLayer.PHIVE));
         assertEquals("France CTC (phive)", FindingCard.engineLabel(ValidationLayer.FR_CTC));
-        assertEquals("Error", FindingCard.roleText("ERROR"));
-        assertEquals("Error", FindingCard.roleText("fatal"));
-        assertEquals("Warning", FindingCard.roleText("WARNING"));
+        assertEquals(Messages.text("error"), FindingCard.roleText("ERROR"));
+        assertEquals(Messages.text("error"), FindingCard.roleText("fatal"));
+        assertEquals(Messages.text("warning"), FindingCard.roleText("WARNING"));
         assertEquals("", FindingCard.roleText(""));
         // The text a finding is copied with keeps the engine's own label.
         assertEquals("PHIVE", ValidationLayer.PHIVE.displayLabel());
@@ -112,8 +111,8 @@ class FindingCardTest {
         ValidationIssue issue = first(report);
         ValidationSet set = ValidationUiPresentation.validationSet(issue);
 
-        assertEquals("Error · " + set.label(), FindingCard.subtitle(issue, set, false));
-        assertTrue(FindingCard.subtitle(issue, set, true).endsWith("out of date, the element may have moved"));
+        assertEquals(Messages.text("error") + " · " + set.label(), FindingCard.subtitle(issue, set, false));
+        assertTrue(FindingCard.subtitle(issue, set, true).endsWith(Messages.text("out.of.date.the.element.may.have.format", "")));
     }
 
     @Test
@@ -124,10 +123,11 @@ class FindingCardTest {
         ValidationIssue absent = new ValidationIssue(Severity.ERROR, ValidationLayer.PHIVE, "BR-Y", "m",
             "/Invoice/cbc:Nothing");
 
-        assertTrue(FindingCard.noPlaceNote(pdf).startsWith("No place in the XML:"));
-        assertTrue(FindingCard.noPlaceNote(pdf).contains("PDF"), FindingCard.noPlaceNote(pdf));
-        assertTrue(FindingCard.noPlaceNote(noLocation).contains("no element"), FindingCard.noPlaceNote(noLocation));
-        assertTrue(FindingCard.noPlaceNote(absent).contains("not found"), FindingCard.noPlaceNote(absent));
+        assertTrue(FindingCard.noPlaceNote(pdf).startsWith(Messages.text("no.place.in.the.xml.format", "")));
+        assertEquals(Messages.text("no.place.in.the.xml.format", Messages.text("this.finding.is.about.the.pdf")),
+            FindingCard.noPlaceNote(pdf));
+        assertTrue(FindingCard.noPlaceNote(noLocation).contains(Messages.text("the.validator.reported.no.element.for.this")), FindingCard.noPlaceNote(noLocation));
+        assertTrue(FindingCard.noPlaceNote(absent).contains(Messages.text("the.element.was.not.found.in.the")), FindingCard.noPlaceNote(absent));
     }
 
     @Test
@@ -140,9 +140,9 @@ class FindingCardTest {
             "Invoice header");
 
         assertEquals("Validation rule", sax.displayLocation());
-        assertEquals("No place in the XML: the validator reported no element for this finding.",
+        assertEquals(Messages.text("no.place.in.the.xml.format", Messages.text("the.validator.reported.no.element.for.this")),
             FindingCard.noPlaceNote(sax));
-        assertTrue(FindingCard.noPlaceNote(named).contains("“Invoice header”"), FindingCard.noPlaceNote(named));
+        assertTrue(FindingCard.noPlaceNote(named).contains(Messages.text("the.validator.reported.format", "Invoice header")), FindingCard.noPlaceNote(named));
     }
 
     @Test
@@ -176,8 +176,8 @@ class FindingCardTest {
 
         String text = FindingCard.accessibleText(view(report, false));
 
-        assertTrue(text.startsWith("Error BR-06"), text);
-        assertTrue(text.contains("finding 2 of 5"), text);
+        assertTrue(text.startsWith(Messages.text("error") + " BR-06"), text);
+        assertTrue(text.contains(Messages.text("finding.accessible", "", "", "", 2, 5, "").split(",")[2].strip()), text);
         assertTrue(text.contains("Seller name"), text);
     }
 }

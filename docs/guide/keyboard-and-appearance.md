@@ -18,12 +18,14 @@ To open the search panel without sending a request, run the plain **Peppol looku
 
 ## Use the menus and keyboard
 
-On macOS, **File**, **Tools** and **About** appear in the system menu bar. Use the application menu to quit. On Windows and Linux use **File** > **Exit**.
+On macOS, **File**, **Tools**, **About** and the language menu appear in the system menu bar. Use the application menu to quit. On Windows and Linux use **File** > **Exit**.
 
 Use `Cmd` in place of `Ctrl` on macOS except for the two tab navigation shortcuts, which use `Ctrl` on every platform.
 
 | Action | Shortcut |
 | --- | --- |
+| Choose a language | `Alt+L` |
+| Print Original PDF or Visualize from XML | `Ctrl+P` |
 | Open an invoice | `Ctrl+O` |
 | **New test invoice (beta)** | `Ctrl+N` |
 | **Save changes** / **Save as** | `Ctrl+S` / `Ctrl+Shift+S` |
@@ -54,5 +56,9 @@ The app respects reduced motion. For example, turning off animation effects in W
 | The interface | Use the keyboard shortcuts above or the palette commands **Zoom in**, **Zoom out** and **Reset zoom**. The range is 80% to 160% in ten percentage point steps. |
 | XML text | Use the minus and plus controls next to the percentage in **XML**. This 75% to 200% setting applies on top of interface zoom. |
 | PDF pages | Use the [page controls](open-and-view.md#navigate-pages-and-adjust-the-layout) in the PDF or rendered view. |
+
+## Language
+
+Open the globe menu after About (Alt+L on Windows and Linux) or search the command palette for Language. English is the default. Choose English, Français, Deutsch, Español or Nederlands. The confirmation stays in your current language. Esc cancels. Restart now uses the normal close prompts, remembers your choice and reopens the invoice. Cancelling the close keeps the previous language. Save continues the switch after a successful write. If the replacement process cannot start, the app restores the previous choice. A crash after launch leaves the new choice in place. Invoice data, rule messages and code list entries keep their original text.
 
 [Back to the guide](README.md)

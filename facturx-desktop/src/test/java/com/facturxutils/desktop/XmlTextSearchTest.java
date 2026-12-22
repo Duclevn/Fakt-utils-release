@@ -70,11 +70,11 @@ class XmlTextSearchTest {
     @Test
     void describesAnOffsetAsLineAndColumn() {
         String text = "<a>\n  <b/>\n</a>";
-        assertEquals("Line 1, column 1", XmlTextSearch.position(text, 0));
-        assertEquals("Line 2, column 3", XmlTextSearch.position(text, 6));
-        assertEquals("Line 3, column 1", XmlTextSearch.position(text, 11));
-        assertEquals("Line 3, column 5", XmlTextSearch.position(text, 999));
-        assertEquals("Line 1, column 1", XmlTextSearch.position("", -4));
+        assertEquals(Messages.text("xml.position", 1, 1), XmlTextSearch.position(text, 0));
+        assertEquals(Messages.text("xml.position", 2, 3), XmlTextSearch.position(text, 6));
+        assertEquals(Messages.text("xml.position", 3, 1), XmlTextSearch.position(text, 11));
+        assertEquals(Messages.text("xml.position", 3, 5), XmlTextSearch.position(text, 999));
+        assertEquals(Messages.text("xml.position", 1, 1), XmlTextSearch.position("", -4));
     }
 
     @Test

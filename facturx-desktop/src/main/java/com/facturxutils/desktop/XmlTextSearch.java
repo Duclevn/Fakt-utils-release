@@ -108,6 +108,6 @@ final class XmlTextSearch {
                 lineStart = index + 1;
             }
         }
-        return "Line " + line + ", column " + (end - lineStart + 1);
+        return Messages.text("xml.position", line, end - lineStart + 1);
     }
 }

@@ -60,7 +60,7 @@ final class XmlFolding {
     /** More lines than an editor shows at once. */
     private static final int NEAR = 100;
     static final String TOO_MANY =
-        "Too many lines are already collapsed here. Expand an element nearby first.";
+        Messages.text("too.many.lines.are.already.collapsed.here");
     /** RichTextFX's own class for a hidden paragraph (styled-text-area.css). */
     private static final String HIDDEN = "collapse";
     private static final String INSTANCE_KEY = "peppol-utils.xml-folding";
@@ -155,7 +155,7 @@ final class XmlFolding {
 
     private void makeToggle(Node node, int paragraph, boolean collapsed) {
         node.getStyleClass().add("xml-fold-toggle");
-        Tooltip.install(node, new Tooltip(collapsed ? "Click to expand the range." : "Click to collapse the range."));
+        Tooltip.install(node, new Tooltip(collapsed ? Messages.text("click.to.expand.the.range") : Messages.text("click.to.collapse.the.range")));
         // The editor would move its caret on the press.
         node.addEventHandler(MouseEvent.MOUSE_PRESSED, MouseEvent::consume);
         node.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
@@ -334,6 +334,7 @@ final class XmlFolding {
         if (!linesChanged) {
             return;
         }
+        TreeMap<Integer, Integer> drawn = new TreeMap<>(ranges);
         if (changes.size() > 1) {
             // Replace all with line breaks: the places of the single changes no longer exist.
             ranges.clear();
@@ -348,6 +349,9 @@ final class XmlFolding {
         }
         if (!hidden.isEmpty()) {
             apply();
+        } else if (!ranges.equals(drawn)) {
+            // The editor drew the arrows of the moved lines from the ranges before the edit.
+            refreshGutter();
         }
     }
 

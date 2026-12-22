@@ -3,8 +3,11 @@ package com.facturxutils.desktop;
 import com.facturxutils.core.Severity;
 import com.facturxutils.core.ValidationIssue;
 import com.facturxutils.core.ValidationIssueDetails;
+import com.facturxutils.core.ValidationLayer;
 import com.facturxutils.core.ValidationProfile;
 import com.facturxutils.core.ValidationReport;
+import static com.facturxutils.desktop.worker.WorkerResultAdapter.TRIM_NOTICE_CODE;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
@@ -49,14 +52,14 @@ final class ValidationUiPresentation {
      */
     static String displayLabel(ValidationProfile profile) {
         ValidationProfile shown = profile == null ? ValidationProfile.DEFAULT : profile;
-        return shown == ValidationProfile.DEFAULT ? "Auto" : shown.label();
+        return shown == ValidationProfile.DEFAULT ? Messages.text("auto") : shown.label();
     }
 
     static String severityLabel(Severity severity) {
         return switch (severity) {
-            case ERROR, FATAL -> "Error";
-            case WARNING -> "Warning";
-            case OK, INFO -> "Info";
+            case ERROR, FATAL -> Messages.text("error");
+            case WARNING -> Messages.text("warning");
+            case OK, INFO -> Messages.text("info");
         };
     }
 
@@ -76,12 +79,12 @@ final class ValidationUiPresentation {
     }
 
     enum ValidationSet {
-        INPUT_XML("Input & XML structure"),
-        PROFILE("Invoice profile detection"),
-        INVOICE_RULES("Invoice profile rules"),
+        INPUT_XML(Messages.text("input.xml.structure")),
+        PROFILE(Messages.text("invoice.profile.detection")),
+        INVOICE_RULES(Messages.text("invoice.profile.rules")),
         FRANCE_CTC("FR CTC"),
-        PDF_CONTAINER("Factur-X PDF container"),
-        SAVE("Save operation");
+        PDF_CONTAINER(Messages.text("factur.x.pdf.container")),
+        SAVE(Messages.text("save.operation"));
 
         private final String label;
 
@@ -142,17 +145,16 @@ final class ValidationUiPresentation {
     record SetOutcome(ValidationSet set, long errors, long warnings, boolean rulesNotRun) {
         String statusLabel() {
             if (errors > 0) {
-                return "failed (" + countLabel(errors, "error")
-                    + (warnings > 0 ? ", " + countLabel(warnings, "warning") : "")
-                    + (rulesNotRun ? ", rules not run" : "") + ")";
+                return Messages.text(rulesNotRun ? "result.failed.skipped" : "result.failed", countLabel(errors, "error")
+                    + (warnings > 0 ? ", " + countLabel(warnings, "warning") : ""));
             }
             if (rulesNotRun) {
-                return "rules not run";
+                return Messages.text("rules.skipped");
             }
             if (warnings > 0) {
-                return "passed with " + countLabel(warnings, "warning");
+                return Messages.text("passed.with.format", countLabel(warnings, "warning"));
             }
-            return "passed";
+            return Messages.text("result.pass");
         }
     }
 
@@ -184,7 +186,8 @@ final class ValidationUiPresentation {
     static String rulesNotRunNote(ValidationReport report) {
         return report == null ? "" : report.issues().stream()
             .filter(issue -> ValidationIssue.RULES_NOT_RUN_CODE.equals(issue.code()))
-            .map(ValidationIssue::message)
+            // The app's own notice, not a validator's: worded here in the UI language.
+            .map(issue -> Messages.text(issue.layer() == ValidationLayer.FR_CTC ? "rules.not.run.ctc" : "rules.not.run.business"))
             .findFirst()
             .orElse("");
     }
@@ -194,15 +197,15 @@ final class ValidationUiPresentation {
         String profileLabel = displayLabel(profile);
         List<SetOutcome> outcomes = setOutcomes(report);
         if (outcomes.isEmpty()) {
-            return "Rule set: " + profileLabel + ". No validation set reported findings";
+            return Messages.text("rule.set.clean", profileLabel);
         }
-        StringBuilder line = new StringBuilder("Rule set: ").append(profileLabel).append(". Ran ");
+        StringBuilder line = new StringBuilder();
         for (int index = 0; index < outcomes.size(); index++) {
             SetOutcome outcome = outcomes.get(index);
             line.append(index == 0 ? "" : "; ")
-                .append(outcome.set().label()).append(": ").append(outcome.statusLabel());
+                .append(Messages.text("label.value", outcome.set().label(), outcome.statusLabel()));
         }
-        return line.toString();
+        return Messages.text("run.sets", profileLabel, line);
     }
 
     /** Error and warning counts per validation set, one set per line, for confirmation dialogs. */
@@ -216,7 +219,7 @@ final class ValidationUiPresentation {
                 ? countLabel(outcome.errors(), "error")
                     + (outcome.warnings() > 0 ? ", " + countLabel(outcome.warnings(), "warning") : "")
                 : countLabel(outcome.warnings(), "warning");
-            parts.add(outcome.set().label() + ": " + counts);
+            parts.add(Messages.text("label.value", outcome.set().label(), counts));
         }
         return String.join(System.lineSeparator(), parts);
     }
@@ -230,7 +233,11 @@ final class ValidationUiPresentation {
     }
 
     static String countLabel(long count, String singular) {
-        return count + " " + singular + (count == 1 ? "" : "s");
+        return switch (singular) {
+            case "error" -> Messages.text("count.errors", count);
+            case "warning" -> Messages.text("count.warnings", count);
+            default -> count + " " + singular + (count == 1 ? "" : "s");
+        };
     }
 
     /**
@@ -240,7 +247,7 @@ final class ValidationUiPresentation {
      * as the validator wrote it.
      */
     static String displayMessage(ValidationIssue issue) {
-        String message = issue.message() == null ? "" : issue.message();
+        String message = localizedMessage(issue);
         String code = issue.code();
         if (code == null || code.isBlank()) {
             return message;
@@ -371,10 +378,10 @@ final class ValidationUiPresentation {
         StringBuilder text = new StringBuilder(severityLabel(issue.severity()))
             .append(", ").append(issue.code()).append(". ").append(cleanMessage(issue));
         if (element != null && !element.isBlank()) {
-            text.append(". Element: ").append(element).append(missing ? " (missing)" : "");
+            text.append(Messages.text("finding.element", element)).append(missing ? Messages.text("finding.missing") : "");
         }
         if (line > 0) {
-            text.append(". Line ").append(line);
+            text.append(Messages.text("finding.line", line));
         }
         return text.toString();
     }
@@ -391,10 +398,10 @@ final class ValidationUiPresentation {
      */
     static String formatValidationDetails(ValidationReport report) {
         if (report == null) {
-            return "No validation report was supplied.";
+            return Messages.text("no.validation.report.was.supplied");
         }
 
-        StringBuilder details = new StringBuilder("Summary: ").append(report.summary());
+        StringBuilder details = new StringBuilder(Messages.text("summary")).append(Messages.LANGUAGE.equals("en") ? report.summary() : summary(report));
         for (ValidationIssue issue : report.issues()) {
             if (issue.severity() == Severity.OK) {
                 continue;
@@ -415,24 +422,41 @@ final class ValidationUiPresentation {
     private static void appendIssue(StringBuilder details, ValidationReport report, ValidationIssue issue) {
         details.append('[').append(severityLabel(issue.severity())).append("] ")
             .append(issue.validationLibLabel()).append(" / ").append(issue.code());
-        appendValidationDetail(details, "Validation set", validationSet(issue).label());
-        appendValidationDetail(details, "Description", issue.message());
-        appendValidationDetail(details, "Element / context", issue.displayLocation());
-        appendValidationDetail(details, "Raw location", issue.location());
-        appendValidationDetail(details, "Rule artefact", issue.artefact());
+        appendValidationDetail(details, Messages.text("validation.set"), validationSet(issue).label());
+        appendValidationDetail(details, Messages.text("description"), localizedMessage(issue));
+        appendValidationDetail(details, Messages.text("element.context"), issue.displayLocation());
+        appendValidationDetail(details, Messages.text("raw.location"), issue.location());
+        appendValidationDetail(details, Messages.text("rule.artefact"), issue.artefact());
         ValidationIssueDetails issueDetails = report.detailsFor(issue);
-        appendValidationDetail(details, "Validator test", issueDetails.test());
-        appendValidationDetail(details, "Source document", issueDetails.sourceLocation());
+        appendValidationDetail(details, Messages.text("validator.test"), issueDetails.test());
+        appendValidationDetail(details, Messages.text("source.document"), issueDetails.sourceLocation());
         appendValidationDetail(
             details,
-            "Validator flag / role",
+            Messages.text("validator.flag.role"),
             roleLabel(issueDetails.role()));
-        appendValidationDetail(details, "Expected / allowed values", report.guidanceFor(issue));
+        appendValidationDetail(details, Messages.text("expected.allowed.values"), guidance(report, issue));
+    }
+
+    static String guidance(ValidationReport report, ValidationIssue issue) {
+        return TRIM_NOTICE_CODE.equals(issue.code()) ? Messages.text("report.trimmed.help") : report.guidanceFor(issue);
+    }
+
+    private static String localizedMessage(ValidationIssue issue) {
+        String raw = issue.message() == null ? "" : issue.message();
+        if (TRIM_NOTICE_CODE.equals(issue.code())) {
+            // The language-independent wire notice lists shown, total and four omitted counts in order.
+            Object[] counts = java.util.regex.Pattern.compile("[0-9]+").matcher(raw).results()
+                .limit(7).map(java.util.regex.MatchResult::group).toArray();
+            if (counts.length == 6) {
+                return Messages.text("report.trimmed", counts);
+            }
+        }
+        return raw;
     }
 
     private static void appendValidationDetail(StringBuilder details, String label, String value) {
         if (value != null && !value.isBlank()) {
-            details.append(System.lineSeparator()).append(label).append(": ").append(value);
+            details.append(System.lineSeparator()).append(Messages.text("label.value", label, value));
         }
     }
 }

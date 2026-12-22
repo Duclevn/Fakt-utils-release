@@ -1,3 +1,14 @@
+# Fakt-utils 2.4.8 release notes
+
+- **Desktop language.** Choose English, French, German, Spanish or Dutch from the globe menu. Confirm the restart to reopen your invoice in the selected language.
+- **Print.** Press Ctrl+P (Command+P on Mac) in Original PDF or Visualize from XML. The printer centres each page and shrinks it only when needed.
+- **Change log.** About lists what changed in each version, starting with 2.4.5.
+- **Page numbers.** The footer of Visualize from XML and of a new Factur-X PDF shows the page number again. Version 2.4.7 printed a placeholder there.
+- **Folding arrows.** In the XML editor, the arrows stay beside their elements when you add or remove lines.
+- **Updated libraries.** Validation uses phive-rules 5.1.4. RichTextFX 0.11.8 lays out folded XML faster and removes stray null characters from pasted text. ph-commons is at 12.9.4.
+
+---
+
 # Fakt-utils 2.4.7 release notes
 
 - **Downloads.** The GitHub release offers the universal JAR for every system. On Windows, install Fakt-utils from Microsoft Store or with `winget install Fakt-utils`. The Windows installer and the CLI JAR are no longer published; build the CLI from source.

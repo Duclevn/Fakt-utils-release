@@ -45,9 +45,9 @@ import javafx.stage.Window;
 final class DesktopDialogs {
     private static final int SUMMARY_LIMIT = 200;
     private static final String DEFAULT_NEXT_STEP =
-        "Review the technical details if you need them, then try again.";
+        Messages.text("review.the.technical.details.if.you.need");
     private static final String INTERNAL_ERROR_SUMMARY =
-        "Fakt-utils ran into an internal error and could not finish.";
+        Messages.text("fakt.utils.ran.into.an.internal.error");
 
     /** The risky buttons built by {@link #riskyButton}; the template gives them their own look. */
     private static final Set<ButtonType> RISKY =
@@ -229,14 +229,6 @@ final class DesktopDialogs {
         }
     }
 
-    /** "Closing Fakt-utils" becomes "Save changes before closing Fakt-utils?". */
-    static String unsavedChangesTitle(String action) {
-        String text = action == null ? "" : action.strip();
-        if (text.isEmpty()) {
-            return "Save changes first?";
-        }
-        return "Save changes before " + Character.toLowerCase(text.charAt(0)) + text.substring(1) + "?";
-    }
 
     /**
      * One short sentence naming the unsaved documents, and that discarding them cannot be undone.
@@ -244,22 +236,16 @@ final class DesktopDialogs {
      */
     static String unsavedChangesBody(List<String> documents) {
         if (documents.isEmpty()) {
-            return "Discarding unsaved changes cannot be undone.";
+            return Messages.text("discarding.unsaved.changes.cannot.be.undone");
         }
         String names;
         if (documents.size() == 1) {
             names = documents.getFirst();
         } else {
-            names = String.join(", ", documents.subList(0, documents.size() - 1))
-                + " and " + documents.getLast();
+            names = Messages.text("and.names", String.join(", ", documents.subList(0, documents.size() - 1)), documents.getLast());
         }
         String subject = Character.toUpperCase(names.charAt(0)) + names.substring(1);
-        String body = subject + (documents.size() == 1 ? " has" : " have")
-            + " unsaved changes. Discarding them cannot be undone.";
-        if (documents.size() > 1) {
-            body += " Saving covers one document at a time: save one now, then repeat this action for the rest.";
-        }
-        return body;
+        return Messages.text(documents.size() == 1 ? "unsaved.single" : "unsaved.multiple", subject);
     }
 
     /** Gives each button its role: constructive is filled, risky is outlined in red, Cancel and Close stay plain. */
@@ -311,15 +297,18 @@ final class DesktopDialogs {
         pane.getStyleClass().add("expandable-error-dialog");
     }
 
-    static ErrorText describe(String title, Throwable failure) {
+    static ErrorText describe(String titleKey, Throwable failure) {
         StringBuilder technical = new StringBuilder();
         Throwable current = failure;
         int depth = 0;
         while (current != null && depth++ < 6) {
             if (technical.length() > 0) {
-                technical.append(System.lineSeparator()).append("Caused by: ");
+                technical.append(System.lineSeparator()).append(Messages.text("cause", ""));
             }
             technical.append(current.getClass().getName());
+            if (current instanceof com.facturxutils.core.FacturxException core) {
+                technical.append(" [CORE_").append(core.getCode()).append("]");
+            }
             String message = current.getMessage();
             if (message != null && !message.isBlank()) {
                 technical.append(": ").append(message);
@@ -328,8 +317,8 @@ final class DesktopDialogs {
         }
         String summary = isInternalError(failure)
             ? INTERNAL_ERROR_SUMMARY
-            : summaryOf(failure == null ? null : failure.getMessage());
-        return new ErrorText(summary, nextStepFor(title), technical.toString());
+            : summaryOf(failure == null ? null : Messages.error(failure));
+        return new ErrorText(summary, nextStepFor(titleKey), technical.toString());
     }
 
     /**
@@ -345,14 +334,14 @@ final class DesktopDialogs {
             || failure instanceof UnsupportedOperationException;
     }
 
-    static ErrorText describe(String title, String message) {
-        return new ErrorText(summaryOf(message), nextStepFor(title), message == null ? "" : message);
+    static ErrorText describe(String titleKey, String message) {
+        return new ErrorText(summaryOf(message), nextStepFor(titleKey), message == null ? "" : message);
     }
 
     /** First sentence or line of the raw message, bounded; never blank. */
     static String summaryOf(String message) {
         if (message == null || message.isBlank()) {
-            return "The operation did not complete.";
+            return Messages.text("the.operation.did.not.complete");
         }
         String text = message.strip();
         int newline = text.indexOf('\n');
@@ -369,25 +358,18 @@ final class DesktopDialogs {
         return text;
     }
 
-    static String nextStepFor(String title) {
-        String normalized = title == null ? "" : title.toLowerCase(java.util.Locale.ROOT);
-        if (normalized.contains("open")) {
-            return "Check that the file is a readable Factur-X PDF or CII/UBL XML invoice, then open it again.";
-        }
-        if (normalized.contains("save") || normalized.contains("repair")) {
-            return "Check that the target folder is writable and the file is not open in another program, "
-                + "then save again or choose another location.";
-        }
-        if (normalized.contains("validation") || normalized.contains("validate")) {
-            return "Try validating again. If it keeps failing, the technical details explain why.";
-        }
-        if (normalized.contains("visualize")) {
-            return "Try again. If it keeps failing, keep working in the XML tab or review the Validation "
-                + "results, and report the technical details.";
-        }
-        if (normalized.contains("link")) {
-            return "Open the address from your browser instead.";
-        }
-        return DEFAULT_NEXT_STEP;
+    static String nextStepFor(String titleKey) {
+        return switch (titleKey) {
+            case "open.failed" -> Messages.text("check.that.the.file.is.a.readable");
+            case "save.failed", "save.signed.invoice.failed", "save.visualization.failed",
+                "save.anonymized.copy", "save.anonymized.copy.failed", "save.output.failed",
+                "unsigned.test.copy.failed", "repair.unavailable", "choose.a.new.output.file" ->
+                Messages.text("check.that.the.target.folder.is.writable");
+            case "validation", "validation.failed", "save.validation.failed" ->
+                Messages.text("try.validating.again.if.it.keeps.failing");
+            case "visualize.failed" -> Messages.text("try.again.if.it.keeps.failing.keep");
+            case "open.link.failed" -> Messages.text("open.the.address.from.your.browser.instead");
+            case null, default -> DEFAULT_NEXT_STEP;
+        };
     }
 }

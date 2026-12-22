@@ -72,8 +72,8 @@ class StartScreenTest {
             StartScreen screen = new StartScreen(null, recent, ran::add, () -> ran.add("open"), () -> ran.add("test"), () -> ran.add("lookup"),
                 () -> ran.add("codes"), () -> ran.add("palette"));
             layout(screen, DesktopTheme.LIGHT, 1120, 640, 1, false);
-            assertEquals("Open invoice", screen.openButton().queryAccessibleAttribute(AccessibleAttribute.TEXT));
-            for (String name : List.of("Open invoice", "New test invoice (beta)", "Peppol lookup", "Peppol code lists", "All commands")) {
+            assertEquals(Messages.text("open.invoice"), screen.openButton().queryAccessibleAttribute(AccessibleAttribute.TEXT));
+            for (String name : List.of(Messages.text("open.invoice"), Messages.text("new.test.invoice.beta"), Messages.text("peppol.lookup"), Messages.text("peppol.code.lists"), Messages.text("all.commands"))) {
                 Button command = button(screen, name);
                 assertTrue(command.isFocusTraversable());
                 command.fire();
@@ -82,13 +82,13 @@ class StartScreenTest {
             recent.remember(path);
             recent.remember(path.resolveSibling("Invoice 15.pdf"));
             screen.applyCss();
-            Button file = button(screen, "Open Invoice 14.xml");
+            Button file = button(screen, Messages.text("open.format", "Invoice 14.xml"));
             assertEquals(path.toString(), file.getTooltip().getText());
             file.fire();
             assertEquals(List.of("open", "test", "lookup", "codes", "palette", path), ran);
-            button(screen, "Remove Invoice 14.xml from recent files").fire();
+            button(screen, Messages.text("remove.format", "Invoice 14.xml")).fire();
             assertEquals(1, recent.paths().size());
-            button(screen, "Clear recent files").fire();
+            button(screen, Messages.text("clear.recent.files")).fire();
             assertTrue(recent.paths().isEmpty());
             return null;
         });
@@ -220,7 +220,7 @@ class StartScreenTest {
             assertFalse(label.isTextTruncated(), label.getText() + " at zoom " + zoom);
         }
         assertTrue(screen.lookupAll(".label").stream()
-            .anyMatch(n -> n instanceof Label l && "With an invoice open".equals(l.getText())));
+            .anyMatch(n -> n instanceof Label l && Messages.text("with.an.invoice.open").equals(l.getText())));
     }
 
     private static Button button(StartScreen screen, String name) {

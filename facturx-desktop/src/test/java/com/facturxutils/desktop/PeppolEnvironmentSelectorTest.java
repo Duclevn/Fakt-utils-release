@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import com.facturxutils.core.PeppolBillingCapability;
+import com.facturxutils.core.PeppolDirectorySearchResult;
+import com.facturxutils.core.PeppolDirectoryStatus;
 import com.facturxutils.core.PeppolEnvironment;
 import com.facturxutils.core.PeppolLookupResult;
 import com.facturxutils.core.PeppolService;
@@ -51,10 +53,10 @@ class PeppolEnvironmentSelectorTest {
 
         String state = PeppolEnvironmentSelector.stateLabel(failed, false);
 
-        assertEquals("Lookup failed", state);
+        assertEquals(Messages.text("lookup.failed"), state);
         assertFalse(state.contains("SMP"));
         // The full reason stays available to the result body and the tooltip.
-        assertEquals("Lookup failed — " + REASON,
+        assertEquals(Messages.text("lookup.failed") + " — " + REASON,
             PeppolDetailsView.formatPeppolRegistration(failed, false));
     }
 
@@ -65,10 +67,10 @@ class PeppolEnvironmentSelectorTest {
         PeppolLookupResult unregistered = new PeppolLookupResult(PeppolEnvironment.PRODUCTION,
             PeppolStatus.NOT_REGISTERED, PeppolBillingCapability.UNKNOWN, Instant.EPOCH, "");
 
-        assertEquals("Registered", PeppolEnvironmentSelector.stateLabel(registered, false));
-        assertEquals("Not registered", PeppolEnvironmentSelector.stateLabel(unregistered, false));
-        assertEquals("Checking", PeppolEnvironmentSelector.stateLabel(null, true));
-        assertEquals("Not checked", PeppolEnvironmentSelector.stateLabel(null, false));
+        assertEquals(Messages.text("registered"), PeppolEnvironmentSelector.stateLabel(registered, false));
+        assertEquals(Messages.text("not.registered"), PeppolEnvironmentSelector.stateLabel(unregistered, false));
+        assertEquals(Messages.text("checking"), PeppolEnvironmentSelector.stateLabel(null, true));
+        assertEquals(Messages.text("not.checked"), PeppolEnvironmentSelector.stateLabel(null, false));
     }
 
     @Test
@@ -78,12 +80,12 @@ class PeppolEnvironmentSelectorTest {
         List<String> roomy = onFxThread(() -> shownTexts(LOOKUP_COLUMN + 120));
 
         // 1.8.2 cut these to "Pro..." and "Tes..." because the radio capped its text at prefWidth.
-        assertTrue(shown.contains("Production"), shown.toString());
-        assertTrue(shown.contains("Test"), shown.toString());
+        assertTrue(shown.contains(Messages.text("production")), shown.toString());
+        assertTrue(shown.contains(Messages.text("test")), shown.toString());
         assertFalse(shown.stream().anyMatch(text -> text.contains("…")), shown.toString());
         // With room, the short state reads beside the mark.
-        assertTrue(roomy.contains("Not registered"), roomy.toString());
-        assertTrue(roomy.contains("Registered"), roomy.toString());
+        assertTrue(roomy.contains(Messages.text("not.registered")), roomy.toString());
+        assertTrue(roomy.contains(Messages.text("registered")), roomy.toString());
         assertFalse(roomy.stream().anyMatch(text -> text.contains("…")), roomy.toString());
     }
 
@@ -133,7 +135,7 @@ class PeppolEnvironmentSelectorTest {
 
         // 1.9.4 hid the state text of a card too narrow for one line, and the Test card could
         // lose it while Production kept it. Now both cards show it at every width.
-        List<String> both = List.of("Not registered", "Registered");
+        List<String> both = List.of(Messages.text("not.registered"), Messages.text("registered"));
         assertEquals(both, wide);
         assertEquals(both, column);
         assertEquals(both, narrow);
@@ -165,17 +167,37 @@ class PeppolEnvironmentSelectorTest {
     void theResultLineNamesTheIdentifierAndWhenBothNetworksWereChecked() throws Exception {
         assumeTrue(toolkit, "JavaFX toolkit unavailable");
         Node line = onFxThread(() ->
-            ParticipantLookupScreen.resultLine("0225:123456789", "checked 15:25 in Production and Test"));
-        assertEquals("Results for 0225:123456789, checked 15:25 in Production and Test", line.getAccessibleText());
+            ParticipantLookupScreen.resultLine("0225:123456789", Messages.text("status.checked", "15:25")));
+        assertEquals(Messages.text("results.for.format", "0225:123456789", Messages.text("status.checked", "15:25")), line.getAccessibleText());
         List<String> texts = new ArrayList<>();
         for (Node label : ((Pane) line).getChildren()) {
             texts.add(((Label) label).getText());
         }
-        assertEquals(List.of("0225:123456789", "· checked 15:25 in Production and Test"), texts);
+        assertEquals(List.of("0225:123456789", "· " + Messages.text("status.checked", "15:25")), texts);
         // The pending text occupies the time slot from the first frame.
         Node running = onFxThread(() -> ParticipantLookupScreen.resultLine("0225:123456789", ""));
         assertEquals(2, ((Pane) running).getChildren().size());
-        assertEquals("Results for 0225:123456789, checking Production and Test…", running.getAccessibleText());
+        assertEquals(Messages.text("results.for.format", "0225:123456789", Messages.text("checking.production.and.test")), running.getAccessibleText());
+    }
+
+    @Test
+    void aHeadingPartOnItsOwnLineStartsWithoutTheSeparator() throws Exception {
+        assumeTrue(toolkit, "JavaFX toolkit unavailable");
+        onFxThread(() -> {
+            String checked = Messages.text("status.checked", "15:25");
+            var line = (Pane) ParticipantLookupScreen.resultLine("0225:123456789", checked);
+            var scene = new Scene(new javafx.scene.layout.VBox(line), 600, 200);
+            scene.getStylesheets().add(getClass().getResource("peppol-utils.css").toExternalForm());
+            var status = (Label) line.getChildren().get(1);
+            for (var expected : java.util.List.of(java.util.Map.entry(600.0, "· " + checked),
+                java.util.Map.entry(150.0, checked), java.util.Map.entry(600.0, "· " + checked))) {
+                line.setMaxWidth(expected.getKey());
+                scene.getRoot().applyCss();
+                scene.getRoot().layout();
+                assertEquals(expected.getValue(), status.getText(), "width " + expected.getKey());
+            }
+            return null;
+        });
     }
 
     @Test
@@ -200,7 +222,7 @@ class PeppolEnvironmentSelectorTest {
                             PeppolBillingCapability.UNKNOWN, Instant.EPOCH, ""));
                     }
                     Node title = ParticipantLookupScreen.resultLine("9930:de551109944",
-                        count == 2 ? "checked 11:59 in Production and Test" : "");
+                        count == 2 ? Messages.text("status.checked", "11:59") : "");
                     var cards = selector.render(results, PeppolEnvironment.PRODUCTION, unused -> {}, count < 2);
                     panel.getChildren().setAll(title, cards, tabs);
                     for (int pass = 0; pass < 3; pass++) {
@@ -221,12 +243,40 @@ class PeppolEnvironmentSelectorTest {
     }
 
     @Test
+    void directoryResultStatesFitTheNarrowPanel() throws Exception {
+        assumeTrue(toolkit, "JavaFX toolkit unavailable");
+        onFxThread(() -> {
+            var production = PeppolEnvironment.PRODUCTION;
+            var test = PeppolEnvironment.TEST;
+            var answers = new EnumMap<PeppolEnvironment, PeppolDirectorySearchResult>(PeppolEnvironment.class);
+            answers.put(production, new PeppolDirectorySearchResult(production,
+                PeppolDirectoryStatus.FOUND, Instant.EPOCH, 45, 0, List.of(), -1, ""));
+            answers.put(test, PeppolDirectorySearchResult.rateLimited(test, Instant.EPOCH, 30));
+            var cards = DirectoryResults.tiles(answers, production, false, unused -> {});
+            var panel = new javafx.scene.layout.VBox(cards);
+            panel.getStyleClass().add("lookup-page");
+            var scene = new Scene(panel, 298, 200);
+            scene.getStylesheets().add(getClass().getResource("peppol-utils.css").toExternalForm());
+            panel.applyCss();
+            panel.resize(298 + panel.getInsets().getLeft() + panel.getInsets().getRight(), 200);
+            panel.layout();
+            var labels = cards.lookupAll(".peppol-environment-state-text");
+            assertEquals(2, labels.size());
+            for (Node node : labels) {
+                Label label = (Label) node;
+                assertEquals(label.getText(), ((Text) label.lookup(".text")).getText());
+            }
+            return null;
+        });
+    }
+
+    @Test
     void directorySearchAndItsTimestampUseTheSameSpace() throws Exception {
         assumeTrue(toolkit, "JavaFX toolkit unavailable");
         onFxThread(() -> {
             var query = new com.facturxutils.core.PeppolDirectoryQuery("Example", "BE", true, 0);
             var running = (Pane) ParticipantLookupScreen.searchLine(query, "");
-            var finished = (Pane) ParticipantLookupScreen.searchLine(query, "searched 10:15");
+            var finished = (Pane) ParticipantLookupScreen.searchLine(query, Messages.text("status.searched", "10:15"));
             var panel = new javafx.scene.layout.VBox(running, finished);
             var scene = new Scene(panel, 600, 300);
             scene.getStylesheets().add(getClass().getResource("peppol-utils.css").toExternalForm());
@@ -234,8 +284,8 @@ class PeppolEnvironmentSelectorTest {
             for (int width = 280; width < 600; width += 5) {
                 assertEquals(running.prefHeight(width), finished.prefHeight(width), 0.5);
             }
-            assertTrue(running.getAccessibleText().endsWith("searching…"));
-            assertTrue(finished.getAccessibleText().endsWith("searched 10:15"));
+            assertTrue(running.getAccessibleText().endsWith(Messages.text("status.checking")));
+            assertTrue(finished.getAccessibleText().endsWith(Messages.text("status.searched", "10:15")));
             return null;
         });
     }

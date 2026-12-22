@@ -78,22 +78,31 @@ final class TopBar {
     private final StackPane root;
     /** Wide enough for the Christmas frost beside the search field. */
     private final SimpleBooleanProperty roomForDecor = new SimpleBooleanProperty(true);
-    private final MenuBar menuBar = new MenuBar();
-    private final MenuItem openItem = new MenuItem("Open");
-    private final MenuItem newTestInvoiceItem = new MenuItem("New test invoice (beta)");
-    private final MenuItem saveItem = new MenuItem("Save changes");
-    private final MenuItem saveAsItem = new MenuItem("Save as");
-    private final MenuItem closeItem = new MenuItem("Close invoice");
-    private final MenuItem lookupItem = new MenuItem("Peppol lookup");
-    private final MenuItem anonymizeItem = new MenuItem("Save anonymized copy");
-    private final MenuItem codeListsItem = new MenuItem("Peppol code lists");
-    private final MenuItem paletteItem = new MenuItem("Command palette");
+    private Menu language;
+    private final MenuBar menuBar = new MenuBar() {
+        @Override
+        protected void layoutChildren() {
+            super.layoutChildren();
+            if (language != null && language.getStyleableNode() != null) {
+                language.getStyleableNode().setAccessibleText(Messages.text("language"));
+            }
+        }
+    };
+    private final MenuItem openItem = new MenuItem(Messages.text("open.action"));
+    private final MenuItem newTestInvoiceItem = new MenuItem(Messages.text("new.test.invoice.beta"));
+    private final MenuItem saveItem = new MenuItem(Messages.text("save.changes"));
+    private final MenuItem saveAsItem = new MenuItem(Messages.text("save.as"));
+    private final MenuItem closeItem = new MenuItem(Messages.text("close.invoice"));
+    private final MenuItem lookupItem = new MenuItem(Messages.text("peppol.lookup"));
+    private final MenuItem anonymizeItem = new MenuItem(Messages.text("save.anonymized.copy"));
+    private final MenuItem codeListsItem = new MenuItem(Messages.text("peppol.code.lists"));
+    private final MenuItem paletteItem = new MenuItem(Messages.text("command.palette"));
     private final TextField lookupField = new TextField();
-    private final Button lookupButton = new Button("Peppol lookup");
+    private final Button lookupButton = new Button(Messages.text("peppol.lookup"));
     private final MenuButton themeButton = new MenuButton();
     /** Holds the theme button and, under High Contrast, its tooltip: a disabled control shows none of its own. */
     private final StackPane themeBox = new StackPane(themeButton);
-    private final Tooltip highContrastTip = new Tooltip("High Contrast is on in Windows");
+    private final Tooltip highContrastTip = new Tooltip(Messages.text("high.contrast.is.on.in.windows"));
     private final StackPane lookupBox;
     private boolean compact;
     private boolean expanded;
@@ -109,12 +118,12 @@ final class TopBar {
         Runnable save, Runnable saveAs, Runnable closeInvoice, Runnable showLookup, Runnable anonymize,
         Runnable codeLists, Runnable commandPalette, Runnable checkForUpdates, Runnable about, Runnable exit, Consumer<String> submitLookup) {
         this.mac = mac;
-        openItem.setAccelerator(new KeyCodeCombination(KeyCode.O, KeyCombination.SHORTCUT_DOWN));
-        newTestInvoiceItem.setAccelerator(FacturxDesktopApp.NEW_TEST_INVOICE_SHORTCUT);
-        saveItem.setAccelerator(new KeyCodeCombination(KeyCode.S, KeyCombination.SHORTCUT_DOWN));
-        saveAsItem.setAccelerator(SAVE_AS_SHORTCUT);
-        lookupItem.setAccelerator(LOOKUP_SHORTCUT);
-        paletteItem.setAccelerator(CommandPalette.SHORTCUT);
+        openItem.setAccelerator(Messages.accelerator(new KeyCodeCombination(KeyCode.O, KeyCombination.SHORTCUT_DOWN)));
+        newTestInvoiceItem.setAccelerator(Messages.accelerator(FacturxDesktopApp.NEW_TEST_INVOICE_SHORTCUT));
+        saveItem.setAccelerator(Messages.accelerator(new KeyCodeCombination(KeyCode.S, KeyCombination.SHORTCUT_DOWN)));
+        saveAsItem.setAccelerator(Messages.accelerator(SAVE_AS_SHORTCUT));
+        lookupItem.setAccelerator(Messages.accelerator(LOOKUP_SHORTCUT));
+        paletteItem.setAccelerator(Messages.accelerator(CommandPalette.SHORTCUT));
         openItem.setOnAction(event -> runFromMenu(open));
         newTestInvoiceItem.setOnAction(event -> runFromMenu(newTestInvoice));
         saveItem.setOnAction(event -> runFromMenu(save));
@@ -124,15 +133,15 @@ final class TopBar {
         anonymizeItem.setOnAction(event -> runFromMenu(anonymize));
         codeListsItem.setOnAction(event -> runFromMenu(codeLists));
         paletteItem.setOnAction(event -> runFromMenu(commandPalette));
-        MenuItem updatesItem = new MenuItem("Check for updates");
+        MenuItem updatesItem = new MenuItem(Messages.text("check.for.updates"));
         updatesItem.setOnAction(event -> runFromMenu(checkForUpdates));
-        MenuItem aboutItem = new MenuItem("About Fakt-utils");
+        MenuItem aboutItem = new MenuItem(Messages.text("about.fakt.utils"));
         aboutItem.setOnAction(event -> runFromMenu(about));
-        MenuItem exitItem = new MenuItem("Exit");
+        MenuItem exitItem = new MenuItem(Messages.text("exit"));
         exitItem.setOnAction(event -> runFromMenu(exit));
         // Plain text menus (File, Tools, About) with Alt+F, Alt+T and Alt+A; while one is open,
         // moving over a neighbour opens that one, which the MenuBar does by itself.
-        Menu fileMenu = new Menu("_File");
+        Menu fileMenu = new Menu(Messages.text("file"));
         fileMenu.getItems().setAll(
             openItem, newTestInvoiceItem, saveItem, saveAsItem,
             new SeparatorMenuItem(),
@@ -141,11 +150,11 @@ final class TopBar {
         if (!mac) {
             fileMenu.getItems().addAll(new SeparatorMenuItem(), exitItem);
         }
-        Menu toolsMenu = new Menu("_Tools");
+        Menu toolsMenu = new Menu(Messages.text("tools"));
         toolsMenu.getItems().setAll(paletteItem, new SeparatorMenuItem(), lookupItem, codeListsItem,
             new SeparatorMenuItem(), anonymizeItem,
             new SeparatorMenuItem(), appearanceMenu(theme, fallingSnow));
-        Menu aboutMenu = new Menu("_About");
+        Menu aboutMenu = new Menu(Messages.text("about.menu"));
         aboutMenu.getItems().setAll(updatesItem, aboutItem);
         menuBar.getMenus().setAll(fileMenu, toolsMenu, aboutMenu);
         menuBar.setUseSystemMenuBar(mac);
@@ -155,10 +164,10 @@ final class TopBar {
         menuBar.setMaxWidth(Region.USE_PREF_SIZE);
         menuBar.getStyleClass().add("top-bar-menu-bar");
 
-        lookupField.setPromptText("Search Peppol: name, VAT or participant ID…");
-        lookupField.setAccessibleText("Search Peppol");
+        lookupField.setPromptText(Messages.text("search.peppol.name.vat.or.participant.id"));
+        lookupField.setAccessibleText(Messages.text("search.peppol"));
         lookupField.setAccessibleHelp(LookupPage.FIELD_HELP);
-        lookupField.setTooltip(new Tooltip("Search Peppol: a name, a VAT number or a participant ID (Ctrl+L)"));
+        lookupField.setTooltip(new Tooltip(Messages.text("search.peppol.a.name.a.vat.number")));
         lookupField.getStyleClass().add("top-bar-lookup-field");
         lookupField.setOnAction(event -> submitLookup.accept(lookupField.getText()));
         lookupField.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
@@ -172,7 +181,7 @@ final class TopBar {
             new StackPane(zoomedIcon(SEARCH_ICON, DesktopUi.ICON_DEFAULT, "top-bar-lookup-glyph")), 16, 16));
         magnifier.setMouseTransparent(true);
         // A text field takes its accessible name only from a label linked to it.
-        Label lookupName = new Label("Search Peppol");
+        Label lookupName = new Label(Messages.text("search.peppol"));
         lookupName.setLabelFor(lookupField);
         lookupName.setVisible(false);
         lookupName.setManaged(false);
@@ -185,9 +194,9 @@ final class TopBar {
         lookupButton.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(SEARCH_ICON, DesktopUi.ICON_DEFAULT, "top-bar-lookup-glyph")), 18, 18));
         lookupButton.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
-        lookupButton.setAccessibleText("Peppol lookup");
-        lookupButton.setAccessibleHelp("Shows the Peppol search field");
-        lookupButton.setTooltip(new Tooltip("Search Peppol (Ctrl+L)"));
+        lookupButton.setAccessibleText(Messages.text("peppol.lookup"));
+        lookupButton.setAccessibleHelp(Messages.text("shows.the.peppol.search.field"));
+        lookupButton.setTooltip(new Tooltip(Messages.text("search.peppol.ctrl.l")));
         lookupButton.getStyleClass().add("top-bar-lookup-button");
         lookupButton.setOnAction(event -> focusLookup());
 
@@ -241,6 +250,46 @@ final class TopBar {
     }
 
     /** A Mac keeps the menus usable while a dialog of the app is open; they do nothing until it is closed. */
+    static javafx.scene.shape.SVGPath globe() {
+        return DesktopUi.zoomedIcon(
+            "M8 1.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13Z M1.5 8h13 "
+                + "M8 1.5C4.6 4 4.6 12 8 14.5C11.4 12 11.4 4 8 1.5Z",
+            0.92, "language-globe");
+    }
+
+    Menu installLanguageMenu(Consumer<String> choose) {
+        String code = Messages.LANGUAGE.toUpperCase(java.util.Locale.ROOT);
+        language = new Menu(mac ? "🌐 " + code : code);
+        if (!mac) {
+            var globe = globe();
+            globe.setAccessibleText(Messages.text("language"));
+            language.setGraphic(globe);
+        }
+        ToggleGroup group = new ToggleGroup();
+        for (String id : Messages.LANGUAGES) {
+            var item = new RadioMenuItem(id.toUpperCase(java.util.Locale.ROOT) + "  " + Messages.name(id));
+            item.setToggleGroup(group);
+            item.setSelected(id.equals(Messages.LANGUAGE));
+            item.setOnAction(event -> {
+                group.selectToggle(group.getToggles().get(Messages.LANGUAGES.indexOf(Messages.LANGUAGE)));
+                runFromMenu(() -> choose.accept(id));
+            });
+            language.getItems().add(item);
+        }
+        menuBar.getMenus().add(language);
+        return language;
+    }
+
+    boolean usesSystemMenu() {
+        return mac;
+    }
+
+    void openLanguageMenu() {
+        if (!language.isDisable()) {
+            language.show();
+        }
+    }
+
     private void runFromMenu(Runnable command) {
         Scene scene = menuBar.getScene();
         if (!mac || scene == null || scene.getWindow() == null || scene.getWindow().isFocused()) {
@@ -269,10 +318,10 @@ final class TopBar {
     /** Tools > Appearance: the theme button's choices, and Falling snow, which applies to Christmas. */
     private static Menu appearanceMenu(ObjectProperty<DesktopTheme> theme,
         BooleanProperty fallingSnow) {
-        CheckMenuItem snow = new CheckMenuItem("Falling snow");
+        CheckMenuItem snow = new CheckMenuItem(Messages.text("falling.snow"));
         snow.selectedProperty().bindBidirectional(fallingSnow);
         snow.disableProperty().bind(theme.isNotEqualTo(DesktopTheme.CHRISTMAS));
-        Menu menu = new Menu("Appearance");
+        Menu menu = new Menu(Messages.text("appearance"));
         menu.getItems().setAll(themeItems(theme));
         menu.getItems().addAll(new SeparatorMenuItem(), snow);
         return menu;
@@ -306,16 +355,15 @@ final class TopBar {
         themeButton.setDisable(highContrast);
         Tooltip.uninstall(themeBox, highContrastTip);
         if (highContrast) {
-            themeButton.setAccessibleText("High Contrast theme");
-            themeButton.setAccessibleHelp("High Contrast is on in Windows. The " + name
-                + " theme returns when you turn it off.");
+            themeButton.setAccessibleText(Messages.text("high.contrast.theme"));
+            themeButton.setAccessibleHelp(Messages.text("high.contrast.is.on.in.windows.the.format", name));
             themeButton.setTooltip(null);
             Tooltip.install(themeBox, highContrastTip);
             return;
         }
-        themeButton.setAccessibleText(name + " theme");
-        themeButton.setAccessibleHelp("Opens the list of themes: Light, Dark, Dimmed and Christmas");
-        themeButton.setTooltip(new Tooltip("Theme: " + name));
+        themeButton.setAccessibleText(Messages.text("theme.name", name));
+        themeButton.setAccessibleHelp(Messages.text("opens.the.list.of.themes.light.dark"));
+        themeButton.setTooltip(new Tooltip(Messages.text("theme.format", name)));
     }
 
     StackPane node() {

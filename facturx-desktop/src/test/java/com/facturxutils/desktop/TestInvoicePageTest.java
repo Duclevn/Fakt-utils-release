@@ -53,16 +53,16 @@ class TestInvoicePageTest {
     void startsWithTwoSampleLinesAndNothingElse() throws Exception {
         onFx(() -> {
             open(DesktopTheme.LIGHT, 1180, 680, 1, false);
-            assertEquals(Country.FRANCE, box("Country").getValue());
-            assertEquals(Format.FACTURX_EN16931, box("Format").getValue());
-            assertEquals(Process.S1, box("Process (BT-23)").getValue());
-            assertEquals("Consulting day", field("Line 1 description").getText());
-            assertEquals("Training manual", field("Line 2 description").getText());
-            assertNull(named("Discount 1 amount"));
+            assertEquals(Country.FRANCE, box(Messages.text("country")).getValue());
+            assertEquals(Format.FACTURX_EN16931, box(Messages.text("format")).getValue());
+            assertEquals(Process.S1, box(Messages.text("process.bt.23")).getValue());
+            assertEquals("Consulting day", field(Messages.text("field.description.format", Messages.text("line", 1))).getText());
+            assertEquals("Training manual", field(Messages.text("field.description.format", Messages.text("line", 2))).getText());
+            assertNull(named(Messages.text("field.amount.format", Messages.text("discount", 1))));
             assertTrue(shows("1,211.35 EUR"));
             assertTrue(shows("Test Seller SARL"));
 
-            button("Create and open").fire();
+            button(Messages.text("create.and.open")).fire();
             assertEquals(Country.FRANCE.sampleLines(), created.getFirst().lines());
             assertEquals(List.of(), created.getFirst().adjustments());
             return null;
@@ -73,21 +73,21 @@ class TestInvoicePageTest {
     void countrySetsCompaniesCurrencyRatesAndFormats() throws Exception {
         onFx(() -> {
             open(DesktopTheme.LIGHT, 1180, 680, 1, false);
-            button("Add discount").fire();
+            button(Messages.text("add.discount")).fire();
             for (Country country : Country.values()) {
-                this.<Country>box("Country").setValue(country);
-                assertEquals(country.formats(), box("Format").getItems());
-                assertEquals(country.vatRates(), box("Line 1 VAT rate").getItems());
-                assertEquals(country.vatRates().getFirst(), box("Line 1 VAT rate").getValue());
-                assertEquals(country.vatRates().getFirst(), box("Discount 1 VAT rate").getValue());
+                this.<Country>box(Messages.text("country")).setValue(country);
+                assertEquals(country.formats(), box(Messages.text("format")).getItems());
+                assertEquals(country.vatRates(), box(Messages.text("vat.rate.format", Messages.text("line", 1))).getItems());
+                assertEquals(country.vatRates().getFirst(), box(Messages.text("vat.rate.format", Messages.text("line", 1))).getValue());
+                assertEquals(country.vatRates().getFirst(), box(Messages.text("vat.rate.format", Messages.text("discount", 1))).getValue());
                 assertTrue(shows(country.seller().name()) && shows(country.buyer().address(country)), country.label());
-                assertTrue(shows("Net price (" + country.currency() + ")"));
+                assertTrue(shows(Messages.text("net.price.format", country.currency())));
                 for (Format format : country.formats()) {
-                    this.<Format>box("Format").setValue(format);
+                    this.<Format>box(Messages.text("format")).setValue(format);
                     for (boolean creditNote : List.of(false, true)) {
-                        radio(creditNote ? "Credit note" : "Invoice").setSelected(true);
-                        assertEquals(TestInvoice.processes(country, format, creditNote), box("Process (BT-23)").getItems());
-                        button("Create and open").fire();
+                        radio(creditNote ? Messages.text("credit.note") : Messages.text("invoice")).setSelected(true);
+                        assertEquals(TestInvoice.processes(country, format, creditNote), box(Messages.text("process.bt.23")).getItems());
+                        button(Messages.text("create.and.open")).fire();
                         assertEquals(format, created.getLast().format());
                         assertEquals(creditNote, created.getLast().creditNote());
                     }
@@ -102,37 +102,37 @@ class TestInvoicePageTest {
     void discountsAndChargesFollowTheirLine() throws Exception {
         onFx(() -> {
             open(DesktopTheme.LIGHT, 1180, 680, 1, false);
-            button("Add discount").fire();
-            this.<Integer>box("Discount 1 applies to").setValue(1);
-            assertTrue(box("Discount 1 VAT rate").isDisabled());
-            assertEquals(new BigDecimal("5.5"), box("Discount 1 VAT rate").getValue());
-            this.<BigDecimal>box("Line 2 VAT rate").setValue(new BigDecimal("10"));
-            assertEquals(new BigDecimal("10"), box("Discount 1 VAT rate").getValue());
-            button("Add charge").fire();
-            this.<Integer>box("Freight charge 2 applies to").setValue(0);
+            button(Messages.text("add.discount")).fire();
+            this.<Integer>box(Messages.text("applies.to.format", Messages.text("discount", 1))).setValue(1);
+            assertTrue(box(Messages.text("vat.rate.format", Messages.text("discount", 1))).isDisabled());
+            assertEquals(new BigDecimal("5.5"), box(Messages.text("vat.rate.format", Messages.text("discount", 1))).getValue());
+            this.<BigDecimal>box(Messages.text("vat.rate.format", Messages.text("line", 2))).setValue(new BigDecimal("10"));
+            assertEquals(new BigDecimal("10"), box(Messages.text("vat.rate.format", Messages.text("discount", 1))).getValue());
+            button(Messages.text("add.charge")).fire();
+            this.<Integer>box(Messages.text("applies.to.format", Messages.text("freight.charge", 2))).setValue(0);
 
             // Without line 1 its charge is gone, and the discount of line 2 is on what is now line 1.
-            button("Remove Line 1").fire();
-            assertNull(named("Freight charge 2 amount"));
-            assertEquals(0, box("Discount 1 applies to").getValue());
-            assertFalse(named("Line 1 description") == null);
-            button("Create and open").fire();
+            button(Messages.text("remove.row", Messages.text("line", 1))).fire();
+            assertNull(named(Messages.text("field.amount.format", Messages.text("freight.charge", 2))));
+            assertEquals(0, box(Messages.text("applies.to.format", Messages.text("discount", 1))).getValue());
+            assertFalse(named(Messages.text("field.description.format", Messages.text("line", 1))) == null);
+            button(Messages.text("create.and.open")).fire();
             assertEquals(List.of(new Adjustment(false, 0, new BigDecimal("50.00"), null)), created.getLast().adjustments());
 
-            field("Discount 1 amount").setText("999");
-            assertTrue(shows("A discount is larger than its line"));
-            assertTrue(button("Create and open").isDisabled());
-            this.<Integer>box("Discount 1 applies to").setValue(Adjustment.WHOLE_INVOICE);
-            assertFalse(box("Discount 1 VAT rate").isDisabled());
-            assertTrue(shows("The discount is larger than the lines at 20 % VAT"));
-            button("Remove Discount 1").fire();
-            assertFalse(button("Create and open").isDisabled());
+            field(Messages.text("field.amount.format", Messages.text("discount", 1))).setText("999");
+            assertTrue(shows(Messages.text("test.invoice.discount.line")));
+            assertTrue(button(Messages.text("create.and.open")).isDisabled());
+            this.<Integer>box(Messages.text("applies.to.format", Messages.text("discount", 1))).setValue(Adjustment.WHOLE_INVOICE);
+            assertFalse(box(Messages.text("vat.rate.format", Messages.text("discount", 1))).isDisabled());
+            assertTrue(shows(Messages.text("test.invoice.discount.rate", "20")));
+            button(Messages.text("remove.row", Messages.text("discount", 1))).fire();
+            assertFalse(button(Messages.text("create.and.open")).isDisabled());
             for (int i = 0; i < 4; i++) {
-                button("Add line").fire();
-                button("Add charge").fire();
+                button(Messages.text("add.line")).fire();
+                button(Messages.text("add.charge")).fire();
             }
-            button("Add charge").fire();
-            assertTrue(button("Add line").isDisabled() && button("Add discount").isDisabled());
+            button(Messages.text("add.charge")).fire();
+            assertTrue(button(Messages.text("add.line")).isDisabled() && button(Messages.text("add.discount")).isDisabled());
             return null;
         });
     }
@@ -141,17 +141,17 @@ class TestInvoicePageTest {
     void marksEveryFieldThatCannotBeUsed() throws Exception {
         onFx(() -> {
             open(DesktopTheme.LIGHT, 1180, 680, 1, false);
-            radio("Credit note").setSelected(true);
-            for (String name : List.of("Invoice number", "Issue date", "Preceding invoice", "Its date",
-                "Line 1 description", "Line 1 quantity", "Line 2 net price")) {
+            radio(Messages.text("credit.note")).setSelected(true);
+            for (String name : List.of(Messages.text("invoice.number"), Messages.text("issue.date"), Messages.text("preceding.invoice"), Messages.text("its.date"),
+                Messages.text("field.description.format", Messages.text("line", 1)), Messages.text("field.quantity.format", Messages.text("line", 1)), Messages.text("row.net.price", Messages.text("line", 2)))) {
                 TextField field = field(name);
                 String text = field.getText();
-                field.setText("Line 1 description".equals(name) ? " " : "1,5 x");
+                field.setText(Messages.text("field.description.format", Messages.text("line", 1)).equals(name) ? " " : "1,5 x");
                 assertTrue(field.getPseudoClassStates().contains(PseudoClass.getPseudoClass("invalid")), name);
-                assertTrue(button("Create and open").isDisabled(), name);
+                assertTrue(button(Messages.text("create.and.open")).isDisabled(), name);
                 field.setText(text);
                 assertFalse(field.getPseudoClassStates().contains(PseudoClass.getPseudoClass("invalid")), name);
-                assertFalse(button("Create and open").isDisabled(), name);
+                assertFalse(button(Messages.text("create.and.open")).isDisabled(), name);
             }
             return null;
         });
@@ -163,35 +163,64 @@ class TestInvoicePageTest {
         onFx(() -> {
             for (int width : List.of(700, 1000, 1180)) {
                 open(DesktopTheme.LIGHT, width, 900, 1, false);
-                List<Node> watched = List.of(field("Invoice number"), field("Issue date"), field("Line 1 description"),
-                    button("Add line"));
+                List<Node> watched = List.of(field(Messages.text("invoice.number")), field(Messages.text("issue.date")), field(Messages.text("field.description.format", Messages.text("line", 1))),
+                    button(Messages.text("add.line")));
                 List<Double> places = places(watched);
-                double createTop = top(button("Create and open"));
-                radio("Credit note").setSelected(true);
-                assertTrue(field("Preceding invoice").getParent().isVisible());
-                assertTrue(field("Preceding invoice").getWidth() >= 70, width + ": " + field("Preceding invoice").getWidth());
+                assertNothingCut("width " + width);
+                assertNoGapUnderType("width " + width);
+                double createTop = top(button(Messages.text("create.and.open")));
+                radio(Messages.text("credit.note")).setSelected(true);
+                assertTrue(field(Messages.text("preceding.invoice")).getParent().isVisible());
+                assertTrue(field(Messages.text("preceding.invoice")).getWidth() >= 70, width + ": " + field(Messages.text("preceding.invoice")).getWidth());
                 assertEquals(places, places(watched), "credit note at " + width);
-                assertEquals(createTop, top(button("Create and open")), "credit note at " + width);
-                radio("Invoice").setSelected(true);
-                assertFalse(field("Preceding invoice").getParent().isVisible());
+                assertEquals(createTop, top(button(Messages.text("create.and.open"))), "credit note at " + width);
+                radio(Messages.text("invoice")).setSelected(true);
+                assertFalse(field(Messages.text("preceding.invoice")).getParent().isVisible());
                 assertEquals(places, places(watched), "invoice at " + width);
-                field("Line 1 quantity").setText("x");
+                field(Messages.text("field.quantity.format", Messages.text("line", 1))).setText("x");
                 assertEquals(places, places(watched), "wrong quantity at " + width);
-                assertEquals(createTop, top(button("Create and open")), "wrong quantity at " + width);
-                assertTrue(shows("VAT 20 % on —"), "no amount of the last valid entry stays");
-                field("Line 1 quantity").setText("2");
+                assertEquals(createTop, top(button(Messages.text("create.and.open"))), "wrong quantity at " + width);
+                assertTrue(shows(Messages.text("vat.total", "20", "—")), "no amount of the last valid entry stays");
+                field(Messages.text("field.quantity.format", Messages.text("line", 1))).setText("2");
                 for (Country country : Country.values()) {
-                    this.<Country>box("Country").setValue(country);
+                    this.<Country>box(Messages.text("country")).setValue(country);
                     assertEquals(places.get(2), places(watched).get(2), country + " at " + width);
                     if (width != 1000) {
                         // In the narrowest second column a long address takes two lines.
-                        assertEquals(createTop, top(button("Create and open")), country + " at " + width);
+                        assertEquals(createTop, top(button(Messages.text("create.and.open"))), country + " at " + width);
                     }
-                    assertEquals(country.note().isEmpty(), !shows(country.note()), country.label());
+                    assertEquals(country.note().isEmpty(), !shows(shownNote(country)), country.label());
                 }
             }
             return null;
         });
+    }
+
+    /** Below 630 the fields stack in one column, where the hidden preceding invoice must leave no gap. */
+    @Test
+    void noGapIsLeftUnderTheTypeRowAtAnyWidth() throws Exception {
+        onFx(() -> {
+            for (int width : List.of(500, 640, 700, 800, 1000, 1180, 1400)) {
+                open(DesktopTheme.LIGHT, width, 900, 1, false);
+                assertNoGapUnderType("width " + width);
+                radio(Messages.text("credit.note")).setSelected(true);
+                radio(Messages.text("invoice")).setSelected(true);
+                assertNoGapUnderType("after a credit note at " + width);
+                assertNothingCut("width " + width);
+            }
+            return null;
+        });
+    }
+
+    /** The invoice number row follows the Type row after the grid's own row gap. */
+    private void assertNoGapUnderType(String where) {
+        Region type = (Region) radio(Messages.text("invoice")).getParent();
+        GridPane fields = (GridPane) type.getParent();
+        double typeBottom = type.getBoundsInParent().getMaxY();
+        double next = fields.getChildren().stream()
+            .filter(node -> node.isManaged() && node.getBoundsInParent().getMinY() >= typeBottom)
+            .mapToDouble(node -> node.getBoundsInParent().getMinY()).min().orElseThrow();
+        assertEquals(fields.getVgap(), next - typeBottom, 1.5, where);
     }
 
     private List<Double> places(List<Node> nodes) {
@@ -211,11 +240,11 @@ class TestInvoicePageTest {
                 for (DesktopTheme theme : DesktopTheme.values()) {
                     for (int width : List.of(640, 1180)) {
                         open(theme, width, width == 640 ? 1000 : 680, 1, false);
-                        this.<Process>box("Process (BT-23)").setValue(Process.S2);
-                        button("Add discount").fire();
-                        button("Add charge").fire();
-                        assertTrue(shows("Amount due") && shows("0.00 EUR"));
-                        ComboBox<?> country = box("Country");
+                        this.<Process>box(Messages.text("process.bt.23")).setValue(Process.S2);
+                        button(Messages.text("add.discount")).fire();
+                        button(Messages.text("add.charge")).fire();
+                        assertTrue(shows(Messages.text("amount.due")) && shows("0.00 EUR"));
+                        ComboBox<?> country = box(Messages.text("country"));
                         country.pseudoClassStateChanged(PseudoClass.getPseudoClass("focused"), true);
                         country.pseudoClassStateChanged(PseudoClass.getPseudoClass("showing"), true);
                         layOut();
@@ -227,7 +256,7 @@ class TestInvoicePageTest {
                 }
                 for (double zoom : List.of(0.8, 1.6)) {
                     open(DesktopTheme.LIGHT, 1180, 900, zoom, zoom > 1);
-                    this.<Country>box("Country").setValue(Country.POLAND);
+                    this.<Country>box(Messages.text("country")).setValue(Country.POLAND);
                     layOut();
                     assertNothingCut("zoom " + zoom);
                     snapshot("zoom-" + zoom);
@@ -245,26 +274,26 @@ class TestInvoicePageTest {
         onFx(() -> {
             try {
                 open(DesktopTheme.LIGHT, 680, 500, 1.6, false);
-                field("Issue date").setText("12/12/2026");
-                field("Line 1 description").setText("Updated work");
-                button("Add discount").fire();
-                button("Add charge").fire();
+                field(Messages.text("issue.date")).setText("12/12/2026");
+                field(Messages.text("field.description.format", Messages.text("line", 1))).setText("Updated work");
+                button(Messages.text("add.discount")).fire();
+                button(Messages.text("add.charge")).fire();
                 layOut();
-                assertTrue(field("Issue date").getWidth() > 180);
-                assertTrue(field("Line 1 description").getWidth() > 240);
-                assertTrue(field("Issue date").getAccessibleHelp().contains("YYYY-MM-DD"));
-                assertTrue(shows("Use YYYY-MM-DD (2000–2099)"));
-                assertTrue(button("Create and open").isDisabled());
-                assertTrue(button("Go to field").isVisible());
-                button("Go to field").fire();
-                assertEquals(field("Issue date"), scene.getFocusOwner());
+                assertTrue(field(Messages.text("issue.date")).getWidth() > 180);
+                assertTrue(field(Messages.text("field.description.format", Messages.text("line", 1))).getWidth() > 240);
+                assertTrue(field(Messages.text("issue.date")).getAccessibleHelp().contains(Messages.LANGUAGE.equals("en") ? "YYYY-MM-DD" : Messages.text("date.hint")));
+                assertTrue(shows(Messages.text("date.hint")));
+                assertTrue(button(Messages.text("create.and.open")).isDisabled());
+                assertTrue(button(Messages.text("go.to.field")).isVisible());
+                button(Messages.text("go.to.field")).fire();
+                assertEquals(field(Messages.text("issue.date")), scene.getFocusOwner());
                 assertNothingCut("narrow at 160%");
                 root.resize(1800, 1000);
                 layOut();
-                assertEquals("Updated work", field("Line 1 description").getText());
-                field("Issue date").setText("2026-12-12");
-                assertFalse(button("Create and open").isDisabled());
-                assertFalse(shows("Use YYYY-MM-DD (2000–2099)"));
+                assertEquals("Updated work", field(Messages.text("field.description.format", Messages.text("line", 1))).getText());
+                field(Messages.text("issue.date")).setText("2026-12-12");
+                assertFalse(button(Messages.text("create.and.open")).isDisabled());
+                assertFalse(shows(Messages.text("date.hint")));
             } finally {
                 DesktopUi.setInterfaceZoom(1);
             }
@@ -294,6 +323,53 @@ class TestInvoicePageTest {
             Thread.sleep(10);
         }
         assertNull(probe.get());
+    }
+
+    @Test
+    void anUnusableRowIsExplainedInTheUiLanguage() throws Exception {
+        onFx(() -> {
+            open(DesktopTheme.LIGHT, 1180, 680, 1, false);
+            String line = Messages.text("line", 1);
+            var fields = List.of("field.description.format", "field.quantity.format", "row.net.price");
+            var problems = List.of("test.invoice.description.range", "test.invoice.quantity.range",
+                "test.invoice.price.range");
+            for (int index = 0; index < fields.size(); index++) {
+                TextField field = field(Messages.text(fields.get(index), line));
+                String text = field.getText();
+                field.setText("");
+                assertTrue(shows(Messages.text(problems.get(index))), problems.get(index));
+                field.setText(text);
+            }
+            button(Messages.text("add.charge")).fire();
+            field(Messages.text("field.amount.format", Messages.text("freight.charge", 1))).setText("0");
+            assertTrue(shows(Messages.text("test.invoice.adjustment.range")));
+            return null;
+        });
+    }
+
+    @Test
+    void translatedFormAt1100() throws Exception {
+        onFx(() -> {
+            open(DesktopTheme.LIGHT, 1100, 900, 1, false);
+            var fields = List.<Node>of(field(Messages.text("invoice.number")), field(Messages.text("issue.date")));
+            var before = places(fields);
+            radio(Messages.text("credit.note")).setSelected(true);
+            layOut();
+            assertEquals(before, places(fields));
+            assertNothingCut(Messages.LANGUAGE);
+            field(Messages.text("field.quantity.format", Messages.text("line", 1))).setText("x");
+            assertTrue(shows(Messages.text("vat.total", "20", "—")), Messages.LANGUAGE);
+            return null;
+        });
+    }
+
+    private static String shownNote(Country country) {
+        return Messages.LANGUAGE.equals("en") || country.note().isEmpty() ? country.note()
+            : Messages.text("domestic", switch (country.code()) {
+                case "IT" -> "FatturaPA";
+                case "PL" -> "KSeF FA(3)";
+                default -> "AEAT";
+            });
     }
 
     private void assertNothingCut(String where) {

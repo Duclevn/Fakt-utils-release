@@ -1555,6 +1555,15 @@
       ]
     },
     {
+      "type" : "com.sun.prism.j2d.PrismPrintPipeline",
+      "methods" : [
+        {
+          "name" : "getInstance",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
       "type" : "com.sun.prism.shader.DrawCircle_Color_Loader",
       "methods" : [
         {
@@ -1877,6 +1886,15 @@
       ]
     },
     {
+      "type" : "jakarta.xml.bind.annotation.XmlElement",
+      "methods" : [
+        {
+          "name" : "type",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
       "type" : "jakarta.xml.bind.annotation.XmlElementWrapper",
       "methods" : [
         {
@@ -1893,15 +1911,6 @@
         },
         {
           "name" : "required",
-          "parameterTypes" : [ ]
-        }
-      ]
-    },
-    {
-      "type" : "jakarta.xml.bind.annotation.XmlElement",
-      "methods" : [
-        {
-          "name" : "type",
           "parameterTypes" : [ ]
         }
       ]
@@ -2044,6 +2053,47 @@
       ]
     },
     {
+      "type" : "java.awt.Container",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "layoutMgr"
+        }
+      ]
+    },
+    {
+      "type" : "java.awt.Cursor",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "pData"
+        },
+        {
+          "name" : "type"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "setPData",
+          "parameterTypes" : [
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "java.awt.Dialog",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "title"
+        },
+        {
+          "name" : "undecorated"
+        }
+      ]
+    },
+    {
       "type" : "java.awt.Dimension",
       "jniAccessible" : true,
       "fields" : [
@@ -2118,6 +2168,33 @@
       ]
     },
     {
+      "type" : "java.awt.Point",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "x"
+        },
+        {
+          "name" : "y"
+        }
+      ]
+    },
+    {
+      "type" : "java.awt.Rectangle",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "int",
+            "int",
+            "int",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "java.awt.Toolkit",
       "jniAccessible" : true,
       "methods" : [
@@ -2130,6 +2207,22 @@
           "parameterTypes" : [
             "java.awt.Font"
           ]
+        }
+      ]
+    },
+    {
+      "type" : "java.awt.Window$Type",
+      "jniAccessible" : true
+    },
+    {
+      "type" : "java.awt.Window",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "autoRequestFocus"
+        },
+        {
+          "name" : "locationByPlatform"
         }
       ]
     },
@@ -2191,6 +2284,26 @@
       ]
     },
     {
+      "type" : "java.awt.geom.GeneralPath",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "int",
+            "byte[]",
+            "int",
+            "float[]",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "java.awt.geom.Path2D$Float",
       "jniAccessible" : true,
       "fields" : [
@@ -2211,6 +2324,60 @@
         },
         {
           "name" : "windingRule"
+        }
+      ]
+    },
+    {
+      "type" : "java.awt.geom.Point2D$Float",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "x"
+        },
+        {
+          "name" : "y"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "float",
+            "float"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "java.awt.geom.Rectangle2D$Float",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "height"
+        },
+        {
+          "name" : "width"
+        },
+        {
+          "name" : "x"
+        },
+        {
+          "name" : "y"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "float",
+            "float",
+            "float",
+            "float"
+          ]
         }
       ]
     },
@@ -2300,6 +2467,9 @@
         },
         {
           "name" : "colorData"
+        },
+        {
+          "name" : "lookupcache"
         },
         {
           "name" : "map_size"
@@ -2403,34 +2573,66 @@
       ]
     },
     {
+      "type" : "java.awt.print.PageFormat",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "getPaper",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "java.awt.print.Paper",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "getHeight",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getImageableHeight",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getImageableWidth",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getImageableX",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getImageableY",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getWidth",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "setImageableArea",
+          "parameterTypes" : [
+            "double",
+            "double",
+            "double",
+            "double"
+          ]
+        },
+        {
+          "name" : "setSize",
+          "parameterTypes" : [
+            "double",
+            "double"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "java.io.ObjectInputStream"
     },
     {
       "type" : "java.io.ObjectOutputStream"
-    },
-    {
-      "type" : "java.lang.Boolean",
-      "jniAccessible" : true,
-      "fields" : [
-        {
-          "name" : "FALSE"
-        },
-        {
-          "name" : "TRUE"
-        }
-      ],
-      "methods" : [
-        {
-          "name" : "booleanValue",
-          "parameterTypes" : [ ]
-        },
-        {
-          "name" : "getBoolean",
-          "parameterTypes" : [
-            "java.lang.String"
-          ]
-        }
-      ]
     },
     {
       "type" : "java.lang.Boolean",
@@ -2479,32 +2681,6 @@
         {
           "name" : "getModule",
           "parameterTypes" : [ ]
-        },
-        {
-          "name" : "getRecordComponents",
-          "parameterTypes" : [ ]
-        },
-        {
-          "name" : "isRecord",
-          "parameterTypes" : [ ]
-        }
-      ]
-    },
-    {
-      "type" : "java.lang.Class",
-      "jniAccessible" : true,
-      "methods" : [
-        {
-          "name" : "forName",
-          "parameterTypes" : [
-            "java.lang.String",
-            "boolean",
-            "java.lang.ClassLoader"
-          ]
-        },
-        {
-          "name" : "getModule",
-          "parameterTypes" : [ ]
         }
       ]
     },
@@ -2513,6 +2689,16 @@
       "methods" : [
         {
           "name" : "doubleValue",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "java.lang.Enum",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "name",
           "parameterTypes" : [ ]
         }
       ]
@@ -2717,6 +2903,21 @@
       ]
     },
     {
+      "type" : "java.util.Locale[]"
+    },
+    {
+      "type" : "java.util.Locale",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "forLanguageTag",
+          "parameterTypes" : [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "java.util.Map",
       "jniAccessible" : true,
       "methods" : [
@@ -2764,6 +2965,9 @@
     },
     {
       "type" : "javafx.css.StyleableStringProperty"
+    },
+    {
+      "type" : "javafx.print.Printer"
     },
     {
       "type" : "javafx.scene.Camera"
@@ -2925,6 +3129,18 @@
       "type" : "javax.imageio.spi.ImageWriterSpi"
     },
     {
+      "type" : "javax.print.attribute.standard.DialogOwner",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "long"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "net.sf.saxon.Configuration",
       "methods" : [
         {
@@ -2972,20 +3188,6 @@
       ]
     },
     {
-      "type" : "org.apache.xmpbox.schema.AdobePDFSchema",
-      "fields" : [
-        {
-          "name" : "KEYWORDS"
-        },
-        {
-          "name" : "PDF_VERSION"
-        },
-        {
-          "name" : "PRODUCER"
-        }
-      ]
-    },
-    {
       "type" : "org.apache.xmpbox.schema.DublinCoreSchema",
       "fields" : [
         {
@@ -3041,56 +3243,6 @@
             "org.apache.xmpbox.XMPMetadata",
             "java.lang.String"
           ]
-        }
-      ]
-    },
-    {
-      "type" : "org.apache.xmpbox.schema.DublinCoreSchema",
-      "fields" : [
-        {
-          "name" : "CONTRIBUTOR"
-        },
-        {
-          "name" : "COVERAGE"
-        },
-        {
-          "name" : "CREATOR"
-        },
-        {
-          "name" : "DATE"
-        },
-        {
-          "name" : "DESCRIPTION"
-        },
-        {
-          "name" : "FORMAT"
-        },
-        {
-          "name" : "IDENTIFIER"
-        },
-        {
-          "name" : "LANGUAGE"
-        },
-        {
-          "name" : "PUBLISHER"
-        },
-        {
-          "name" : "RELATION"
-        },
-        {
-          "name" : "RIGHTS"
-        },
-        {
-          "name" : "SOURCE"
-        },
-        {
-          "name" : "SUBJECT"
-        },
-        {
-          "name" : "TITLE"
-        },
-        {
-          "name" : "TYPE"
         }
       ]
     },
@@ -3354,14 +3506,6 @@
       ]
     },
     {
-      "type" : "org.apache.xmpbox.schema.PDFAExtensionSchema",
-      "fields" : [
-        {
-          "name" : "SCHEMAS"
-        }
-      ]
-    },
-    {
       "type" : "org.apache.xmpbox.schema.PDFAIdentificationSchema",
       "fields" : [
         {
@@ -3384,23 +3528,6 @@
             "org.apache.xmpbox.XMPMetadata",
             "java.lang.String"
           ]
-        }
-      ]
-    },
-    {
-      "type" : "org.apache.xmpbox.schema.PDFAIdentificationSchema",
-      "fields" : [
-        {
-          "name" : "AMD"
-        },
-        {
-          "name" : "CONFORMANCE"
-        },
-        {
-          "name" : "PART"
-        },
-        {
-          "name" : "REV"
         }
       ]
     },
@@ -3604,47 +3731,6 @@
             "org.apache.xmpbox.XMPMetadata",
             "java.lang.String"
           ]
-        }
-      ]
-    },
-    {
-      "type" : "org.apache.xmpbox.schema.XMPBasicSchema",
-      "fields" : [
-        {
-          "name" : "ADVISORY"
-        },
-        {
-          "name" : "BASEURL"
-        },
-        {
-          "name" : "CREATEDATE"
-        },
-        {
-          "name" : "CREATORTOOL"
-        },
-        {
-          "name" : "IDENTIFIER"
-        },
-        {
-          "name" : "LABEL"
-        },
-        {
-          "name" : "METADATADATE"
-        },
-        {
-          "name" : "MODIFIER_DATE"
-        },
-        {
-          "name" : "MODIFYDATE"
-        },
-        {
-          "name" : "NICKNAME"
-        },
-        {
-          "name" : "RATING"
-        },
-        {
-          "name" : "THUMBNAILS"
         }
       ]
     },
@@ -4052,23 +4138,6 @@
       ]
     },
     {
-      "type" : "org.apache.xmpbox.type.PDFAPropertyType",
-      "fields" : [
-        {
-          "name" : "CATEGORY"
-        },
-        {
-          "name" : "DESCRIPTION"
-        },
-        {
-          "name" : "NAME"
-        },
-        {
-          "name" : "VALUETYPE"
-        }
-      ]
-    },
-    {
       "type" : "org.apache.xmpbox.type.PDFASchemaType",
       "fields" : [
         {
@@ -4093,26 +4162,6 @@
           "parameterTypes" : [
             "org.apache.xmpbox.XMPMetadata"
           ]
-        }
-      ]
-    },
-    {
-      "type" : "org.apache.xmpbox.type.PDFASchemaType",
-      "fields" : [
-        {
-          "name" : "NAMESPACE_URI"
-        },
-        {
-          "name" : "PREFIX"
-        },
-        {
-          "name" : "PROPERTY"
-        },
-        {
-          "name" : "SCHEMA"
-        },
-        {
-          "name" : "VALUE_TYPE"
         }
       ]
     },
@@ -8741,11 +8790,53 @@
       ]
     },
     {
+      "type" : "sun.awt.AWTAutoShutdown",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "notifyToolkitThreadBusy",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "notifyToolkitThreadFree",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
       "type" : "sun.awt.SunHints",
       "jniAccessible" : true,
       "fields" : [
         {
           "name" : "INTVAL_STROKE_PURE"
+        }
+      ]
+    },
+    {
+      "type" : "sun.awt.SunToolkit",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "isTouchKeyboardAutoShowEnabled",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.awt.Win32GraphicsConfig",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "visual"
+        }
+      ]
+    },
+    {
+      "type" : "sun.awt.Win32GraphicsDevice",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "dynamicColorModel"
         }
       ]
     },
@@ -8910,6 +9001,244 @@
       ]
     },
     {
+      "type" : "sun.awt.windows.WPanelPeer",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "insets_"
+        }
+      ]
+    },
+    {
+      "type" : "sun.awt.windows.WPrintDialogPeer",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "parent"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "setHWnd",
+          "parameterTypes" : [
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.awt.windows.WPrintDialog",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "pjob"
+        }
+      ]
+    },
+    {
+      "type" : "sun.awt.windows.WPrinterJob",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "dialogOwnerPeer"
+        },
+        {
+          "name" : "driverDoesCollation"
+        },
+        {
+          "name" : "driverDoesMultipleCopies"
+        },
+        {
+          "name" : "mAttChromaticity"
+        },
+        {
+          "name" : "mAttCollate"
+        },
+        {
+          "name" : "mAttCopies"
+        },
+        {
+          "name" : "mAttMediaSizeName"
+        },
+        {
+          "name" : "mAttMediaTray"
+        },
+        {
+          "name" : "mAttQuality"
+        },
+        {
+          "name" : "mAttSides"
+        },
+        {
+          "name" : "mAttXRes"
+        },
+        {
+          "name" : "mAttYRes"
+        },
+        {
+          "name" : "mPageHeight"
+        },
+        {
+          "name" : "mPageWidth"
+        },
+        {
+          "name" : "mPrintHeight"
+        },
+        {
+          "name" : "mPrintPaperSize"
+        },
+        {
+          "name" : "mPrintPhysX"
+        },
+        {
+          "name" : "mPrintPhysY"
+        },
+        {
+          "name" : "mPrintWidth"
+        },
+        {
+          "name" : "mPrintXRes"
+        },
+        {
+          "name" : "mPrintYRes"
+        },
+        {
+          "name" : "pjob"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "getCollateAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getColorAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getCopiesAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getDestAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getDevMode",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getDevNames",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getMediaTrayAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getOrientAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getPrintDC",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getPrinterAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getQualityAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getSidesAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getWin32MediaAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "setDevMode",
+          "parameterTypes" : [
+            "long"
+          ]
+        },
+        {
+          "name" : "setDevNames",
+          "parameterTypes" : [
+            "long"
+          ]
+        },
+        {
+          "name" : "setJobAttributes",
+          "parameterTypes" : [
+            "javax.print.attribute.PrintRequestAttributeSet",
+            "int",
+            "int",
+            "short",
+            "short",
+            "short",
+            "short",
+            "short",
+            "short",
+            "short"
+          ]
+        },
+        {
+          "name" : "setMediaTrayAttrib",
+          "parameterTypes" : [
+            "int"
+          ]
+        },
+        {
+          "name" : "setNativeAttributes",
+          "parameterTypes" : [
+            "int",
+            "int",
+            "int"
+          ]
+        },
+        {
+          "name" : "setPrintDC",
+          "parameterTypes" : [
+            "long"
+          ]
+        },
+        {
+          "name" : "setPrinterNameAttrib",
+          "parameterTypes" : [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name" : "setRangeCopiesAttribute",
+          "parameterTypes" : [
+            "int",
+            "int",
+            "boolean",
+            "int"
+          ]
+        },
+        {
+          "name" : "setResolutionDPI",
+          "parameterTypes" : [
+            "int",
+            "int"
+          ]
+        },
+        {
+          "name" : "setWin32MediaAttrib",
+          "parameterTypes" : [
+            "int",
+            "int",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
       "type" : "sun.awt.windows.WToolkit",
       "jniAccessible" : true,
       "methods" : [
@@ -8918,8 +9247,203 @@
           "parameterTypes" : [ ]
         },
         {
+          "name" : "paletteChanged",
+          "parameterTypes" : [ ]
+        },
+        {
           "name" : "windowsSettingChange",
           "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.awt.windows.WWindowPeer",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "windowType"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "getActiveWindowHandles",
+          "parameterTypes" : [
+            "java.awt.Component"
+          ]
+        },
+        {
+          "name" : "notifyWindowStateChanged",
+          "parameterTypes" : [
+            "int",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.font.CharToGlyphMapper",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "charToGlyph",
+          "parameterTypes" : [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.font.Font2D",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "canDisplay",
+          "parameterTypes" : [
+            "char"
+          ]
+        },
+        {
+          "name" : "charToGlyphRaw",
+          "parameterTypes" : [
+            "int"
+          ]
+        },
+        {
+          "name" : "charToVariationGlyphRaw",
+          "parameterTypes" : [
+            "int",
+            "int"
+          ]
+        },
+        {
+          "name" : "getMapper",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getTableBytes",
+          "parameterTypes" : [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.font.FontStrike",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "getGlyphMetrics",
+          "parameterTypes" : [
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.font.GlyphList",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "gposx"
+        },
+        {
+          "name" : "gposy"
+        },
+        {
+          "name" : "images"
+        },
+        {
+          "name" : "lcdRGBOrder"
+        },
+        {
+          "name" : "lcdSubPixPos"
+        },
+        {
+          "name" : "len"
+        },
+        {
+          "name" : "positions"
+        },
+        {
+          "name" : "usePositions"
+        }
+      ]
+    },
+    {
+      "type" : "sun.font.PhysicalStrike",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "pScalerContext"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "adjustPoint",
+          "parameterTypes" : [
+            "java.awt.geom.Point2D$Float"
+          ]
+        },
+        {
+          "name" : "getGlyphPoint",
+          "parameterTypes" : [
+            "int",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.font.StrikeMetrics",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [
+            "float",
+            "float",
+            "float",
+            "float",
+            "float",
+            "float",
+            "float",
+            "float",
+            "float",
+            "float"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.font.TrueTypeFont",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "readBlock",
+          "parameterTypes" : [
+            "java.nio.ByteBuffer",
+            "int",
+            "int"
+          ]
+        },
+        {
+          "name" : "readBytes",
+          "parameterTypes" : [
+            "int",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.font.Type1Font",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "readFile",
+          "parameterTypes" : [
+            "java.nio.ByteBuffer"
+          ]
         }
       ]
     },
@@ -8978,6 +9502,26 @@
         },
         {
           "name" : "valid"
+        }
+      ]
+    },
+    {
+      "type" : "sun.java2d.d3d.D3DGraphicsDevice$1",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "run",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.java2d.d3d.D3DRenderQueue$1",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "run",
+          "parameterTypes" : [ ]
         }
       ]
     },
@@ -9526,6 +10070,51 @@
       ]
     },
     {
+      "type" : "sun.print.PrintServiceLookupProvider",
+      "jniAccessible" : true,
+      "methods" : [
+        {
+          "name" : "refreshServices",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
+      "type" : "sun.print.RasterPrinterJob",
+      "jniAccessible" : true,
+      "fields" : [
+        {
+          "name" : "landscapeRotates270"
+        }
+      ],
+      "methods" : [
+        {
+          "name" : "getFromPageAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getMaxPageAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getMinPageAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getParentWindowID",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getSelectAttrib",
+          "parameterTypes" : [ ]
+        },
+        {
+          "name" : "getToPageAttrib",
+          "parameterTypes" : [ ]
+        }
+      ]
+    },
+    {
       "type" : "sun.security.provider.DRBG",
       "methods" : [
         {
@@ -9567,13 +10156,13 @@
       "type" : "sun.text.resources.BreakIteratorInfo"
     },
     {
-      "type" : "sun.text.resources.BreakIteratorResources_en_US"
-    },
-    {
       "type" : "sun.text.resources.BreakIteratorResources_en"
     },
     {
       "type" : "sun.text.resources.BreakIteratorResources"
+    },
+    {
+      "type" : "sun.text.resources.BreakIteratorResources_en_US"
     },
     {
       "type" : "sun.text.resources.cldr.FormatData_en_US"
@@ -9656,6 +10245,18 @@
     },
     {
       "module" : "java.desktop",
+      "glob" : "sun/awt/resources/awt_es.properties"
+    },
+    {
+      "module" : "java.desktop",
+      "glob" : "sun/awt/resources/awt_fr.properties"
+    },
+    {
+      "module" : "java.desktop",
+      "glob" : "sun/awt/resources/awt_nl.properties"
+    },
+    {
+      "module" : "java.desktop",
       "glob" : "sun/java2d/cmm/profiles/sRGB.pf"
     },
     {
@@ -9665,6 +10266,18 @@
     {
       "module" : "java.logging",
       "glob" : "sun/util/logging/resources/logging_en_US.properties"
+    },
+    {
+      "module" : "java.logging",
+      "glob" : "sun/util/logging/resources/logging_es.properties"
+    },
+    {
+      "module" : "java.logging",
+      "glob" : "sun/util/logging/resources/logging_fr.properties"
+    },
+    {
+      "module" : "java.logging",
+      "glob" : "sun/util/logging/resources/logging_nl.properties"
     },
     {
       "module" : "java.xml",
@@ -9696,11 +10309,27 @@
     },
     {
       "module" : "java.xml",
+      "glob" : "com/sun/org/apache/xerces/internal/impl/xpath/regex/message_de.properties"
+    },
+    {
+      "module" : "java.xml",
       "glob" : "com/sun/org/apache/xerces/internal/impl/xpath/regex/message_en.properties"
     },
     {
       "module" : "java.xml",
       "glob" : "com/sun/org/apache/xerces/internal/impl/xpath/regex/message_en_US.properties"
+    },
+    {
+      "module" : "java.xml",
+      "glob" : "com/sun/org/apache/xerces/internal/impl/xpath/regex/message_es.properties"
+    },
+    {
+      "module" : "java.xml",
+      "glob" : "com/sun/org/apache/xerces/internal/impl/xpath/regex/message_fr.properties"
+    },
+    {
+      "module" : "java.xml",
+      "glob" : "com/sun/org/apache/xerces/internal/impl/xpath/regex/message_nl.properties"
     },
     {
       "glob" : "META-INF/fonts.mf"
@@ -9716,6 +10345,9 @@
     },
     {
       "glob" : "META-INF/services/jakarta.xml.bind.JAXBContextFactory"
+    },
+    {
+      "glob" : "META-INF/services/java.awt.im.spi.InputMethodDescriptor"
     },
     {
       "glob" : "META-INF/services/java.time.zone.ZoneRulesProvider"
@@ -9740,6 +10372,9 @@
     },
     {
       "glob" : "META-INF/services/javax.imageio.spi.ImageWriterSpi"
+    },
+    {
+      "glob" : "META-INF/services/javax.print.PrintServiceLookup"
     },
     {
       "glob" : "META-INF/services/javax.xml.datatype.DatatypeFactory"
@@ -9778,6 +10413,9 @@
       "glob" : "com/facturxutils/core/ves-catalog.tsv"
     },
     {
+      "glob" : "com/facturxutils/desktop/changelog.txt"
+    },
+    {
       "glob" : "com/facturxutils/desktop/christmas-street.txt"
     },
     {
@@ -9800,6 +10438,24 @@
     },
     {
       "glob" : "com/facturxutils/desktop/en16931-bt-paths.json"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/messages.properties"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/messages_de.properties"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/messages_en.properties"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/messages_es.properties"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/messages_fr.properties"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/messages_nl.properties"
     },
     {
       "glob" : "com/facturxutils/desktop/peppol-utils-christmas.bss"
@@ -14107,19 +14763,43 @@
       "glob" : "com/sun/javafx/scene/control/skin/resources/controls.properties"
     },
     {
+      "glob" : "com/sun/javafx/scene/control/skin/resources/controls_de.properties"
+    },
+    {
       "glob" : "com/sun/javafx/scene/control/skin/resources/controls_en.properties"
     },
     {
       "glob" : "com/sun/javafx/scene/control/skin/resources/controls_en_US.properties"
     },
     {
+      "glob" : "com/sun/javafx/scene/control/skin/resources/controls_es.properties"
+    },
+    {
+      "glob" : "com/sun/javafx/scene/control/skin/resources/controls_fr.properties"
+    },
+    {
+      "glob" : "com/sun/javafx/scene/control/skin/resources/controls_nl.properties"
+    },
+    {
       "glob" : "com/sun/javafx/tk/quantum/QuantumMessagesBundle.properties"
+    },
+    {
+      "glob" : "com/sun/javafx/tk/quantum/QuantumMessagesBundle_de.properties"
     },
     {
       "glob" : "com/sun/javafx/tk/quantum/QuantumMessagesBundle_en.properties"
     },
     {
       "glob" : "com/sun/javafx/tk/quantum/QuantumMessagesBundle_en_US.properties"
+    },
+    {
+      "glob" : "com/sun/javafx/tk/quantum/QuantumMessagesBundle_es.properties"
+    },
+    {
+      "glob" : "com/sun/javafx/tk/quantum/QuantumMessagesBundle_fr.properties"
+    },
+    {
+      "glob" : "com/sun/javafx/tk/quantum/QuantumMessagesBundle_nl.properties"
     },
     {
       "glob" : "com/sun/prism/d3d/hlsl/DrawCircle_Color.obj"
@@ -14366,6 +15046,9 @@
     },
     {
       "glob" : "xmlresolver.properties"
+    },
+    {
+      "bundle" : "com.facturxutils.desktop.messages"
     },
     {
       "bundle" : "com.sun.javafx.tk.quantum.QuantumMessagesBundle"

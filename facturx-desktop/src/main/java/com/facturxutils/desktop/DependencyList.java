@@ -96,7 +96,7 @@ final class DependencyList {
 
     /** "146 libraries", "1 library", or "12 of 146 libraries" while a filter narrows the list. */
     static String countText(int shown, int total) {
-        String noun = total == 1 ? "library" : "libraries";
-        return shown == total ? total + " " + noun : shown + " of " + total + " " + noun;
+        String count = Messages.text("count.libraries", total);
+        return shown == total ? count : Messages.text("libraries.filtered", shown, count);
     }
 }

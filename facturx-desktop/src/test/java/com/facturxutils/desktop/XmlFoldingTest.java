@@ -14,6 +14,7 @@ import java.util.stream.IntStream;
 import javafx.application.Platform;
 import javafx.event.Event;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
@@ -224,6 +225,30 @@ class XmlFoldingTest {
             assertEquals("0 1 2 3 4 5 6 7 8", shown());
             return null;
         });
+    }
+
+    @Test
+    void theArrowsFollowTheirLinesWhenLinesComeAndGo() throws Exception {
+        onFx(() -> {
+            open(XML);
+            assertEquals("1 2 4", arrows());
+            editor.insertText(editor.getAbsolutePosition(2, 0), "    <!-- new -->\n");
+            assertEquals("1 2 5", arrows());
+            editor.undo();
+            assertEquals("1 2 4", arrows());
+            editor.redo();
+            folding.setRanges(XmlFoldRanges.of(editor.getText()));
+            assertEquals("1 2 5", arrows());
+            return null;
+        });
+    }
+
+    /** The line numbers beside an arrow, as drawn. */
+    private String arrows() {
+        layout();
+        return editor.lookupAll(".xml-gutter").stream().filter(row -> row.lookup(".xml-fold-glyph") != null)
+            .map(row -> Integer.valueOf(((Label) row.lookup(".lineno")).getText().strip())).sorted()
+            .map(String::valueOf).collect(Collectors.joining(" "));
     }
 
     @Test

@@ -52,6 +52,7 @@ import javafx.scene.layout.VBox;
  * of the opened invoice; state is confined to the JavaFX application thread.
  */
 final class ParticipantLookupScreen {
+    private static final String SEPARATOR = "· ";
     private static final DateTimeFormatter PEPPOL_TIME_FORMAT = DateTimeFormatter
         .ofPattern("HH:mm")
         .withZone(ZoneId.systemDefault());
@@ -228,7 +229,7 @@ final class ParticipantLookupScreen {
         try {
             participantId = peppolService.parseParticipantId(text);
         } catch (FacturxException | IllegalArgumentException e) {
-            showProblem(e.getMessage());
+            showProblem(Messages.detailedError(e));
             return false;
         }
         problem = null;
@@ -297,10 +298,10 @@ final class ParticipantLookupScreen {
         }
         searchRunning = false;
         updateRunning();
-        searchChecked = "searched " + PEPPOL_TIME_FORMAT.format(results.stream()
+        searchChecked = Messages.text("status.searched", PEPPOL_TIME_FORMAT.format(results.stream()
             .map(PeppolDirectorySearchResult::checkedAt)
             .max(Instant::compareTo)
-            .orElse(Instant.now()));
+            .orElse(Instant.now())));
         // Production first, unless only Test found something.
         if (foundCount(PeppolEnvironment.PRODUCTION) == 0 && foundCount(PeppolEnvironment.TEST) > 0) {
             selectedSearchEnvironment = PeppolEnvironment.TEST;
@@ -332,9 +333,8 @@ final class ParticipantLookupScreen {
         moreProblems.remove(environment);
         if (shownEnvironment == environment && shownMore != null) {
             // In place: the button keeps the focus while it says the page is loading.
-            shownMore.setText("Loading…");
-            shownMore.setAccessibleHelp("Loading the next results from the " + environment.label()
-                + " Peppol Directory");
+            shownMore.setText(Messages.text("loading.status"));
+            shownMore.setAccessibleHelp(Messages.text("environment.loading", Messages.environment(environment)));
             shownFooter.getChildren().removeIf(node -> node.getStyleClass().contains("directory-more-problem"));
         } else {
             renderParticipantLookupResults();
@@ -365,9 +365,8 @@ final class ParticipantLookupScreen {
             }
         } else {
             problemText = result.status() == PeppolDirectoryStatus.RATE_LIMITED
-                ? "The Peppol Directory asks to wait before it sends more results. Try again "
-                    + DirectoryResults.waitAdvice(result.retryAfterSeconds()) + "."
-                : "More results could not be loaded. " + result.message();
+                ? Messages.text("the.peppol.directory.asks.to.wait.before.format", DirectoryResults.waitAdvice(result.retryAfterSeconds()))
+                : Messages.text("more.results.could.not.be.loaded.format", result.message());
             moreProblems.put(environment, problemText);
         }
         boolean totalChanged = before != null && searchResults.get(environment).totalCount() != before.totalCount();
@@ -400,9 +399,8 @@ final class ParticipantLookupScreen {
             }
         }
         announcer.accept(problemText != null ? problemText
-            : "Showing " + DirectoryResults.count(shown.size()) + " of "
-                + DirectoryResults.results(searchResults.get(environment).totalCount())
-                + " in the " + environment.label() + " Peppol Directory.", onMore);
+            : Messages.text("search.showing", DirectoryResults.count(shown.size()),
+                DirectoryResults.results(searchResults.get(environment).totalCount()), Messages.environment(environment)), onMore);
     }
 
     /** True when the keyboard focus is in the panel around the results, the field included. */
@@ -467,12 +465,10 @@ final class ParticipantLookupScreen {
             participantLookupRunning = false;
             updateRunning();
             // Replace the pending text beside the identifier without inserting or removing a row.
-            participantLookupChecked = "checked "
-                + PEPPOL_TIME_FORMAT.format(participantLookupEnvironmentResults.values().stream()
+            participantLookupChecked = Messages.text("status.checked", PEPPOL_TIME_FORMAT.format(participantLookupEnvironmentResults.values().stream()
                     .map(PeppolLookupResult::checkedAt)
                     .max(Instant::compareTo)
-                    .orElse(Instant.now()))
-                + " in Production and Test";
+                    .orElse(Instant.now())));
         }
         if (!showingSearch) {
             renderParticipantLookupResults();
@@ -486,13 +482,12 @@ final class ParticipantLookupScreen {
     /** The outcome of a finished lookup, per environment, for the status bar. */
     static String lookupOutcome(PeppolParticipantId participantId,
         Map<PeppolEnvironment, PeppolLookupResult> results) {
-        StringBuilder outcome = new StringBuilder("Peppol lookup of ")
-            .append(participantId.displayValue()).append(" finished:");
+        StringBuilder outcome = new StringBuilder(Messages.text("search.finished", participantId.displayValue()));
         String separator = " ";
         for (PeppolEnvironment environment : PeppolEnvironment.values()) {
             PeppolLookupResult result = results.get(environment);
             if (result != null) {
-                outcome.append(separator).append(environment.label()).append(' ')
+                outcome.append(separator).append(Messages.environment(environment)).append(' ')
                     .append(peppolStatusWords(result.status()));
                 separator = ", ";
             }
@@ -508,22 +503,43 @@ final class ParticipantLookupScreen {
         Label participant = new Label(identifier);
         participant.setMinWidth(0);
         participant.getStyleClass().add("utility-results-title");
-        FlowPane line = new FlowPane(6, 2, participant);
+        FlowPane line = headingLine(participant);
         line.setAlignment(Pos.CENTER_LEFT);
-        String status = checked == null || checked.isBlank() ? "checking Production and Test…" : checked;
-        line.getChildren().add(statusLabel(status, "checked 00:00 in Production and Test"));
+        String status = checked == null || checked.isBlank() ? Messages.text("checking.production.and.test") : checked;
+        line.getChildren().add(statusLabel(status, Messages.text("status.checked", "00:00")));
         line.getStyleClass().add("lookup-result-heading");
         line.setAccessibleRole(javafx.scene.AccessibleRole.TEXT);
-        line.setAccessibleText("Results for " + identifier + ", " + status);
+        line.setAccessibleText(Messages.text("results.for.format", identifier, status));
         return line;
+    }
+
+    /**
+     * The heading wraps its parts after the identifier or title. A part that starts a line of its own drops the
+     * separator in front of it; its width stays reserved, so the wrap point does not depend on it.
+     */
+    private static FlowPane headingLine(Label first) {
+        return new FlowPane(6, 2, first) {
+            @Override
+            protected void layoutChildren() {
+                super.layoutChildren();
+                double lineStart = first.getLayoutX() + 0.5;
+                for (Node child : getManagedChildren()) {
+                    if (child != first && child instanceof Label part) {
+                        String words = (String) part.getUserData();
+                        part.setText(part.getLayoutX() <= lineStart ? words : SEPARATOR + words);
+                    }
+                }
+            }
+        };
     }
 
     /** Use the same wrap point before and after the two environments answer. */
     private static Label statusLabel(String status, String completed) {
-        Label label = new Label("· " + status);
+        Label label = new Label(SEPARATOR + status);
+        label.setUserData(status);
         label.getStyleClass().add("lookup-result-checked");
         label.setMinWidth(0);
-        var measure = new javafx.scene.text.Text("· " + completed);
+        var measure = new javafx.scene.text.Text(SEPARATOR + completed);
         measure.fontProperty().bind(label.fontProperty());
         label.prefWidthProperty().bind(javafx.beans.binding.Bindings.createDoubleBinding(
             () -> Math.ceil(measure.getLayoutBounds().getWidth()) + 2, measure.layoutBoundsProperty()));
@@ -557,9 +573,8 @@ final class ParticipantLookupScreen {
 
         if (participantLookupId == null) {
             Label empty = new Label(problem == null
-                ? "Type a company name, a VAT number or a participant ID, such as 0208:0105477107. A participant "
-                    + "ID is looked up live on the Peppol networks; other text searches the Peppol Directory."
-                : "Nothing was looked up. Correct the text and press Enter.");
+                ? Messages.text("type.a.company.name.a.vat.number")
+                : Messages.text("nothing.was.looked.up.correct.the.text"));
             empty.setWrapText(true);
             empty.getStyleClass().add("utility-empty-state");
             participantLookupResults.getChildren().add(empty);
@@ -625,13 +640,12 @@ final class ParticipantLookupScreen {
      */
     private Node directorySuggestion(PeppolParticipantId participantId) {
         String value = participantId.value().strip();
-        Hyperlink link = new Hyperlink("Search the Peppol Directory for " + value);
+        Hyperlink link = new Hyperlink(Messages.text("directory.query", value));
         link.getStyleClass().add("directory-suggestion-link");
-        link.setAccessibleHelp("The participant may be registered under another identifier scheme. "
-            + "Sends " + value + " to the Peppol Directory.");
+        link.setAccessibleHelp(Messages.text("the.participant.may.be.registered.under.another.format", value));
         FocusKeeper.tag(link, "directory-suggestion");
         link.setOnAction(event -> searchText.accept(value));
-        Label note = new Label("Registered in neither network under this identifier.");
+        Label note = new Label(Messages.text("registered.in.neither.network.under.this.identifier"));
         note.setWrapText(true);
         note.setMinWidth(0);
         note.getStyleClass().add("utility-message");
@@ -642,11 +656,11 @@ final class ParticipantLookupScreen {
     }
 
     private Node backLink() {
-        Hyperlink link = new Hyperlink("Directory results for " + DirectoryResults.quoted(searchQuery));
+        Hyperlink link = new Hyperlink(Messages.text("directory.results.for.format", DirectoryResults.quoted(searchQuery)));
         link.setGraphic(DesktopUi.zoomedSize(new StackPane(DesktopUi.zoomedIcon(DesktopUi.PREVIOUS_ICON,
             DesktopUi.ICON_INLINE, "directory-back-glyph")), 14, 14));
         link.getStyleClass().add("directory-back-link");
-        link.setAccessibleText("Back to the Directory results for " + searchQuery.text());
+        link.setAccessibleText(Messages.text("back.to.the.directory.results.for.format", searchQuery.text()));
         FocusKeeper.tag(link, "directory-back");
         link.setOnAction(event -> backToSearch());
         return link;
@@ -665,17 +679,15 @@ final class ParticipantLookupScreen {
         PeppolDirectorySearchResult result = searchResults.get(environment);
         if (result == null) {
             children.add(stateBox(searchRunning
-                ? "Searching the " + environment.label() + " Peppol Directory…"
-                : "The " + environment.label() + " Peppol Directory was not searched.", null));
+                ? Messages.text("environment.searching", Messages.environment(environment))
+                : Messages.text("environment.idle", Messages.environment(environment)), null));
             return;
         }
         switch (result.status()) {
-            case FAILED -> children.add(stateBox("Could not search the " + environment.label()
-                + " Peppol Directory. This says nothing about whether a participant is registered."
+            case FAILED -> children.add(stateBox(Messages.text("environment.failed", Messages.environment(environment))
                 + (result.message().isBlank() ? "" : "\n" + result.message()), "directory-state-failed"));
-            case RATE_LIMITED -> children.add(stateBox("The " + environment.label()
-                + " Peppol Directory asks to wait before searching again. "
-                + "Search again " + DirectoryResults.waitAdvice(result.retryAfterSeconds()) + ".",
+            case RATE_LIMITED -> children.add(stateBox(Messages.text("environment.retry", Messages.environment(environment),
+                DirectoryResults.waitAdvice(result.retryAfterSeconds())),
                 "directory-state-wait"));
             case FOUND -> renderMatches(environment);
         }
@@ -686,16 +698,15 @@ final class ParticipantLookupScreen {
         List<PeppolDirectoryMatch> matches = searchMatches.getOrDefault(environment, List.of());
         if (matches.isEmpty()) {
             String where = searchQuery.countryCode().isEmpty() ? ""
-                : " in " + java.util.Objects.requireNonNullElse(CountryNames.name(searchQuery.countryCode()),
-                    searchQuery.countryCode());
+                : Messages.text("country.filter", java.util.Objects.requireNonNullElse(
+                    CountryNames.name(searchQuery.countryCode()), searchQuery.countryCode()));
             VBox box = new VBox(8);
-            Label none = new Label("No participant in the " + environment.label() + " Peppol Directory matches "
-                + DirectoryResults.quoted(searchQuery) + where
-                + (searchQuery.billingInvoicesOnly() ? " and receives Billing invoices." : "."));
+            Label none = new Label(Messages.text("environment.none", Messages.environment(environment),
+                DirectoryResults.quoted(searchQuery), where, searchQuery.billingInvoicesOnly()
+                    ? Messages.text("and.receives.billing.invoices") : "."));
             none.setWrapText(true);
             none.getStyleClass().add("directory-state-title");
-            Label hint = new Label("Not every Peppol participant publishes its details to the Directory. "
-                + "If you know the participant ID, look it up directly.");
+            Label hint = new Label(Messages.text("not.every.peppol.participant.publishes.its.details"));
             hint.setWrapText(true);
             hint.getStyleClass().add("utility-message");
             box.getChildren().addAll(none, hint);
@@ -705,9 +716,9 @@ final class ParticipantLookupScreen {
                 boolean country = !searchQuery.countryCode().isEmpty();
                 PeppolDirectoryQuery wider = new PeppolDirectoryQuery(searchQuery.text(), "",
                     country && searchQuery.billingInvoicesOnly(), 0);
-                Button widen = new Button(country ? "Search all countries" : "Search without the invoice filter");
-                widen.setAccessibleHelp("Searches the Peppol Directory again for " + searchQuery.text()
-                    + (country ? " in every country" : " without the invoice filter"));
+                Button widen = new Button(country ? Messages.text("search.all.countries") : Messages.text("search.without.the.invoice.filter"));
+                widen.setAccessibleHelp(Messages.text("searches.the.peppol.directory.again.for.format", searchQuery.text())
+                    + (country ? Messages.text("in.every.country") : Messages.text("without.the.invoice.filter")));
                 FocusKeeper.tag(widen, "directory-widen");
                 widen.setOnAction(event -> widenSearch.accept(wider));
                 box.getChildren().add(widen);
@@ -739,8 +750,7 @@ final class ParticipantLookupScreen {
         List<Node> children = shownFooter.getChildren();
         children.clear();
         shownMore = null;
-        Label count = new Label("Showing " + DirectoryResults.count(shown) + " of "
-            + DirectoryResults.results(result.totalCount()));
+        Label count = new Label(Messages.text("showing.format", DirectoryResults.count(shown), DirectoryResults.results(result.totalCount())));
         count.setMinWidth(0);
         count.getStyleClass().add("directory-count");
         Region spacer = new Region();
@@ -752,11 +762,11 @@ final class ParticipantLookupScreen {
         if (more) {
             int next = DirectoryResults.nextPageSize(result, pages);
             boolean loading = loadingMore.contains(environment);
-            Button button = new Button(loading ? "Loading…" : "Show " + next + " more");
+            Button button = new Button(loading ? Messages.text("loading.status") : Messages.text("show.format", next));
             button.setMinWidth(Region.USE_PREF_SIZE);
             button.setAccessibleHelp(loading
-                ? "Loading the next results from the " + environment.label() + " Peppol Directory"
-                : "Loads the next " + next + " results from the " + environment.label() + " Peppol Directory");
+                ? Messages.text("environment.loading", Messages.environment(environment))
+                : Messages.text("environment.next", next, Messages.environment(environment)));
             FocusKeeper.tag(button, "directory-more");
             button.setOnAction(event -> loadMore(environment));
             footer.getChildren().add(button);
@@ -772,9 +782,7 @@ final class ParticipantLookupScreen {
         }
         if (!more && pages > PeppolDirectoryQuery.MAX_PAGE_INDEX
             && result.totalCount() > PeppolDirectoryQuery.MAX_RESULTS) {
-            Label limit = new Label("The Peppol Directory serves the first "
-                + DirectoryResults.count(PeppolDirectoryQuery.MAX_RESULTS)
-                + " results only. Add words or a country to narrow the search.");
+            Label limit = new Label(Messages.text("the.peppol.directory.serves.the.first.format", DirectoryResults.count(PeppolDirectoryQuery.MAX_RESULTS)));
             limit.setWrapText(true);
             limit.getStyleClass().add("utility-message");
             children.add(limit);
@@ -796,22 +804,19 @@ final class ParticipantLookupScreen {
 
     /** The title line of a Directory search: the text, its filters, and when it was searched. */
     static Node searchLine(PeppolDirectoryQuery query, String checked) {
-        Label title = new Label("Directory results for " + DirectoryResults.quoted(query));
+        Label title = new Label(Messages.text("directory.results.for.format", DirectoryResults.quoted(query)));
         title.setMinWidth(0);
         title.getStyleClass().add("utility-results-title");
-        FlowPane line = new FlowPane(6, 2, title);
+        FlowPane line = headingLine(title);
         line.setAlignment(Pos.CENTER_LEFT);
-        StringBuilder accessible = new StringBuilder("Peppol Directory results for ").append(query.text());
+        StringBuilder accessible = new StringBuilder(Messages.text("peppol.directory.results.for")).append(query.text());
         String filters = DirectoryResults.filters(query);
         if (!filters.isBlank()) {
-            Label extra = new Label("· " + filters);
-            extra.setMinWidth(0);
-            extra.getStyleClass().add("lookup-result-checked");
-            line.getChildren().add(extra);
+            line.getChildren().add(statusLabel(filters, filters));
             accessible.append(", ").append(filters);
         }
-        String status = checked == null || checked.isBlank() ? "searching…" : checked;
-        line.getChildren().add(statusLabel(status, "searched 00:00"));
+        String status = checked == null || checked.isBlank() ? Messages.text("status.checking") : checked;
+        line.getChildren().add(statusLabel(status, Messages.text("status.searched", "00:00")));
         accessible.append(", ").append(status);
         line.getStyleClass().add("lookup-result-heading");
         line.setAccessibleRole(javafx.scene.AccessibleRole.TEXT);

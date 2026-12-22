@@ -97,6 +97,7 @@ class ValidationScreenTest {
                     DesktopUi.setInterfaceZoom(zoom);
                     InvoiceOverview overview = new InvoiceOverview(endpoint -> {});
                     overview.setCardWidth(320 * zoom);
+                    overview.update(null, "Factur-X", List.of(), List.of());
                     ValidationScreen screen = new ValidationScreen(new Button(), new Button(),
                         () -> {}, () -> {}, text -> {});
                     var drawer = new ValidationDrawer(screen::pane, screen::toolbar, () -> {}, new Button().disableProperty());
@@ -113,7 +114,7 @@ class ValidationScreenTest {
                     lookup.setMinWidth(348 * zoom);
                     var split = new javafx.scene.control.SplitPane(main, lookup);
                     split.getStyleClass().add("work-area-split");
-                    Scene scene = new Scene(split, 1400 * zoom, 620);
+                    Scene scene = new Scene(split, 1100 * zoom, 620);
                     for (String theme : List.of("light", "dark", "dimmed", "christmas")) {
                         scene.getStylesheets().setAll(FacturxDesktopApp.class.getResource("peppol-utils.css").toExternalForm(),
                             FacturxDesktopApp.class.getResource("peppol-utils-" + theme + ".css").toExternalForm());
@@ -156,11 +157,12 @@ class ValidationScreenTest {
             screen.setReport(report, ValidationProfile.FRANCE_CTC);
             drawer.show(screen.verdict(), "12:00", "", true);
             drawer.expand();
-            Scene scene = new Scene(root, 1200, 600);
+            int wide = Messages.LANGUAGE.equals("en") ? 1200 : 1400;
+            Scene scene = new Scene(root, wide, 600);
             scene.getStylesheets().add(getClass().getResource("peppol-utils.css").toExternalForm());
             var stages = new java.util.LinkedHashSet<Integer>();
             double wideWidth = 0;
-            for (int width = 1200; width >= 440; width -= 2) {
+            for (int width = wide; width >= 440; width -= 2) {
                 root.resize(width, 600);
                 root.applyCss();
                 root.layout();
@@ -169,22 +171,24 @@ class ValidationScreenTest {
                 var box = (javafx.scene.control.ComboBox<?>) header.lookup(".drawer-version-box");
                 var more = (javafx.scene.control.MenuButton) header.lookup(".drawer-more");
                 assertTrue(box.isVisible() && box.getParent().isManaged());
-                assertEquals("Rule set (newer)", box.getAccessibleText());
+                assertEquals(Messages.LANGUAGE.equals("en") ? "Rule set (newer)" : Messages.text("rule.set.newer"), box.getAccessibleText());
                 var label = (javafx.scene.control.Label) header.lookup(".drawer-version-label");
                 assertTrue(label.isVisible() && label.isManaged());
-                assertEquals("Rule set (newer)", label.getText());
+                assertEquals(Messages.LANGUAGE.equals("en") ? "Rule set (newer)" : Messages.text("rule.set.newer"), label.getText());
                 assertEquals(box, label.getLabelFor());
-                assertEquals("Choose which version of the validation rules to check against\n" + longRule + " (latest)", box.getTooltip().getText());
+                assertEquals(Messages.LANGUAGE.equals("en") ? "Choose which version of the validation rules to check against\n" + longRule + " (latest)"
+                    : Messages.text("choose.which.version.of.the.validation.rules.format", longRule + Messages.text("latest")), box.getTooltip().getText());
                 assertEquals(longRule, box.getButtonCell().getText());
                 assertTrue(header.lookupAll(".toggle-button").isEmpty());
                 assertEquals(header.stage() > 0, more.getItems().stream()
-                    .anyMatch(item -> "Copy report".equals(item.getText())));
+                    .anyMatch(item -> Messages.text("copy.report").equals(item.getText())));
                 assertEquals(header.stage() == 2, more.getItems().stream()
-                    .anyMatch(item -> "Filter validation results by validation set".equals(item.getText())));
+                    .anyMatch(item -> Messages.text("filter.validation.results.by.validation.set").equals(item.getText())));
                 var rule = box.localToScene(box.getLayoutBounds());
                 var actions = more.localToScene(more.getLayoutBounds());
                 var result = (javafx.scene.control.Label) header.lookup(".drawer-result");
-                assertEquals("Validation results: passed with 2 warnings", result.getText());
+                assertEquals(Messages.LANGUAGE.equals("en") ? "Validation results: passed with 2 warnings"
+                    : screen.verdict().resultText(), result.getText());
                 assertEquals(result.getText(), result.getAccessibleText());
                 assertFalse(result.isFocusTraversable());
                 assertTrue(result.isMouseTransparent());
@@ -195,7 +199,7 @@ class ValidationScreenTest {
                 assertTrue(labelBounds.getMinX() >= resultBounds.getMaxX() + 5
                     || rule.getMinY() >= resultBounds.getMaxY(), "overlap at " + width);
                 assertTrue(box.getButtonCell().isWrapText());
-                if (width == 1200) {
+                if (width == wide) {
                     wideWidth = box.getWidth();
                     assertTrue(labelBounds.getMinX() > resultBounds.getMaxX() + 100);
                 } else if (width == 440) {
@@ -210,7 +214,7 @@ class ValidationScreenTest {
                     sets.getItems().getLast().fire();
                     assertTrue(rule.getWidth() >= box.minWidth(-1));
                     assertTrue(rule.getMaxY() <= header.localToScene(header.getLayoutBounds()).getMaxY());
-                } else if (width == 1200) {
+                } else if (width == wide) {
                     assertTrue(rule.getMinY() < actions.getMaxY(), "single row when wide");
                 }
             }
@@ -336,7 +340,7 @@ class ValidationScreenTest {
                     root.layout();
                     assertEquals(before + 80, panel.getHeight(), 1);
                     var maximize = (Button) panel.lookupAll(".button").stream()
-                        .filter(node -> "Maximize".equals(node.getAccessibleText())).findFirst().orElseThrow();
+                        .filter(node -> Messages.text("maximize").equals(node.getAccessibleText())).findFirst().orElseThrow();
                     maximize.fire();
                     root.layout();
                     assertFalse(body.isVisible());
@@ -380,13 +384,13 @@ class ValidationScreenTest {
             var box = (javafx.scene.control.ComboBox<?>) root.lookup(".drawer-version-box");
             assertEquals(name, box.getButtonCell().getText());
             assertTrue(box.getButtonCell().isWrapText());
-            assertEquals("Choose which version of the validation rules to check against\n" + name + " (latest)", box.getTooltip().getText());
+            assertEquals(Messages.text("choose.which.version.of.the.validation.rules.format", name + Messages.text("latest")), box.getTooltip().getText());
             var verdict = (javafx.scene.control.Label) root.lookup(".drawer-result");
             String completed = verdict.getAccessibleText();
             drawer.setValidating(true);
-            assertEquals("Validating…", verdict.getAccessibleText());
+            assertEquals(Messages.text("validation.progress"), verdict.getAccessibleText());
             drawer.collapse();
-            assertEquals("Validating…", verdict.getAccessibleText());
+            assertEquals(Messages.text("validation.progress"), verdict.getAccessibleText());
             drawer.setValidating(false);
             assertEquals(completed, verdict.getAccessibleText());
             return null;
@@ -659,7 +663,7 @@ class ValidationScreenTest {
 
             assertEquals("Summary", screen.forClipboard("Summary"));
             screen.markOutdated("the XML was edited");
-            assertEquals("Out of date: the XML was edited since validation." + System.lineSeparator() + "Summary",
+            assertEquals(Messages.text("out.of.date.format", "the XML was edited", System.lineSeparator(), "Summary"),
                 screen.forClipboard("Summary"));
 
             assertTrue(calls.shown.getLast().outdated(), "the card is refreshed with the out-of-date note");
@@ -682,7 +686,7 @@ class ValidationScreenTest {
 
             boolean found = table.lookupAll(".list-cell").stream()
                 .map(node -> node.getAccessibleText())
-                .anyMatch(text -> text != null && text.startsWith("Error, BR-E. An error") && text.endsWith("Line 4"));
+                .anyMatch(text -> text != null && text.startsWith(Messages.text("error") + ", BR-E. An error") && text.endsWith(Messages.text("finding.line", 4).substring(2)));
             assertTrue(found, "a row reads severity, code, message and line");
             return null;
         });
@@ -724,7 +728,7 @@ class ValidationScreenTest {
             ValidationScreen.Snapshot source = screen.snapshot();
             screen.setReport(severalSetsReport(), ValidationProfile.FRANCE_CTC);
             screen.restore(source, ValidationProfile.FRANCE_CTC);
-            assertEquals("validation profile changed", screen.snapshot().outdatedReason());
+            assertEquals(Messages.text("validation.profile.changed"), screen.snapshot().outdatedReason());
             assertEquals(3, screen.reportedIssues().size());
             screen.setReport(severalSetsReport(), ValidationProfile.FRANCE_CTC);
             assertFalse(screen.isOutdated());

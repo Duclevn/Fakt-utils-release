@@ -22,7 +22,7 @@ final class ExternalLinks {
     static void open(String url) throws IOException {
         URI uri = URI.create(url);
         if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null) {
-            throw new IllegalArgumentException("Only https links can be opened.");
+            throw new IllegalArgumentException(Messages.text("only.https.links.can.be.opened"));
         }
         new ProcessBuilder(command(System.getProperty("os.name", ""), System.getenv("SystemRoot"), uri))
             .redirectErrorStream(true)

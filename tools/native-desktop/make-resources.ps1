@@ -2,7 +2,7 @@
 # icon, the VERSIONINFO block and the application manifest. build-native-desktop.cmd links the
 # resulting .res into the executable. rc.exe must be on PATH (a Visual Studio developer prompt).
 #
-#   make-resources.ps1 -Version 2.4.7 -OutDirectory <dir>
+#   make-resources.ps1 -Version 2.4.8 -OutDirectory <dir>
 param(
     [Parameter(Mandatory = $true)][string]$Version,
     [Parameter(Mandatory = $true)][string]$OutDirectory

@@ -244,7 +244,8 @@ class MissingElementFinderTest {
         List<XmlGutterMarks.Ghost> ghosts = XmlGutterMarks.ghostLines(locations, List.of(current, profile));
 
         assertEquals(1, ghosts.size());
-        assertEquals("Missing: BT-34 Seller electronic address · BR-FR-13_BT-34 · FR CTC, Invoice profile rules",
+        assertEquals(Messages.text("xml.missing", "BT-34 Seller electronic address", "BR-FR-13_BT-34",
+                "FR CTC, " + Messages.text("invoice.profile.rules")),
             ghosts.getFirst().reason());
         assertEquals(10, ghosts.getFirst().lineBefore());
         assertEquals(5, ghosts.getFirst().scopeFirstLine());

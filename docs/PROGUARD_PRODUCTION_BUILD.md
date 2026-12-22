@@ -15,19 +15,19 @@ Run from the repository root. Start with a clean test run. For the ordinary shad
 ```powershell
 .\mvnw.cmd clean test
 .\mvnw.cmd -pl facturx-cli -am package -Pproguard
-java -jar facturx-cli\target\fakt-utils-cli-2.4.7-obfuscated.jar --help
+java -jar facturx-cli\target\fakt-utils-cli-2.4.8-obfuscated.jar --help
 .\mvnw.cmd -pl facturx-desktop -am package -Pproguard
-java -jar facturx-desktop\target\fakt-utils-2.4.7-obfuscated.jar
+java -jar facturx-desktop\target\fakt-utils-2.4.8-obfuscated.jar
 ```
 
 Build the universal desktop JAR and run the smoke checks before cleaning Maven output.
 
 ```powershell
 .\mvnw.cmd -pl facturx-desktop -am package -Puniversal,proguard
-powershell -ExecutionPolicy Bypass -File tools\protected-artifact-smoke.ps1 -JarPath facturx-desktop\target\fakt-utils-2.4.7-universal-obfuscated.jar
+powershell -ExecutionPolicy Bypass -File tools\protected-artifact-smoke.ps1 -JarPath facturx-desktop\target\fakt-utils-2.4.8-universal-obfuscated.jar
 ```
 
-On Windows, `.\build-desktop-proguard.cmd` automates the universal build, moves the JAR to `build\fakt-utils-2.4.7.jar`, writes SHA-256 and local `.build.json` sidecars, archives seeds, runs the smoke checks and cleans Maven output. It resolves the version from Maven. Set `REQUIRE_CLEAN_RELEASE=1` to reject a dirty checkout. The [Windows installer](../installer/windows/README.md) builds the native image from the default shaded desktop JAR.
+On Windows, `.\build-desktop-proguard.cmd` automates the universal build, moves the JAR to `build\fakt-utils-2.4.8.jar`, writes SHA-256 and local `.build.json` sidecars, archives seeds, runs the smoke checks and cleans Maven output. It resolves the version from Maven. Set `REQUIRE_CLEAN_RELEASE=1` to reject a dirty checkout. The [Windows installer](../installer/windows/README.md) builds the native image from the default shaded desktop JAR.
 
 ## What shrinking retains
 

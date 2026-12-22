@@ -40,17 +40,17 @@ final class StartScreen extends StackPane {
     private record Feature(String name, String description) { }
 
     private static final List<Feature> FEATURES = List.of(
-        new Feature("Validate", "Peppol BIS, XRechnung, Factur-X and France CTC rules. Each finding points to its line."),
-        new Feature("Edit", "Find, replace, collapse and format the XML, then save it in the XML or PDF file."),
-        new Feature("Convert", "UBL to CII, CII to UBL, or either to a Factur-X PDF."),
-        new Feature("Visualize", "Read any CII or UBL invoice as drawn pages."),
-        new Feature("Check parties", "See if the seller and the buyer are registered on Peppol."),
-        new Feature("Anonymize", "Replace names, addresses and numbers before you share a file."));
+        new Feature(Messages.text("validate.action"), Messages.text("peppol.bis.xrechnung.factur.x.and.france")),
+        new Feature(Messages.text("edit"), Messages.text("find.replace.collapse.and.format.the.xml")),
+        new Feature(Messages.text("convert"), Messages.text("ubl.to.cii.cii.to.ubl.or")),
+        new Feature(Messages.text("visualize"), Messages.text("read.any.cii.or.ubl.invoice.as")),
+        new Feature(Messages.text("check.parties"), Messages.text("see.if.the.seller.and.the.buyer")),
+        new Feature(Messages.text("anonymize"), Messages.text("replace.names.addresses.and.numbers.before.you")));
 
     private final RecentInvoices recent;
     private final Consumer<Path> openRecent;
     private final VBox files = new VBox();
-    private final Button clear = new Button("Clear");
+    private final Button clear = new Button(Messages.text("clear"));
     private final Button openButton;
     private final BooleanBinding wide;
     private final InvalidationListener placeOverStreet;
@@ -61,17 +61,17 @@ final class StartScreen extends StackPane {
         this.openRecent = openRecent;
 
         List<Command> commands = List.of(
-            new Command("Open invoice", "Open a Factur-X PDF or a CII or UBL XML file.", DesktopUi.INVOICE_ICON,
-                FacturxDesktopApp.OPEN_SHORTCUT.getDisplayText(), open),
-            new Command("New test invoice (beta)", "Make a basic sample for one of eight countries.", DesktopUi.PLUS_ICON,
-                FacturxDesktopApp.NEW_TEST_INVOICE_SHORTCUT.getDisplayText(), newTestInvoice),
-            new Command("Peppol lookup", "Find a participant by ID or company name.", DesktopUi.SEARCH_ICON,
-                TopBar.LOOKUP_SHORTCUT.getDisplayText(), lookup),
-            new Command("Peppol code lists", "Browse document types, processes and schemes.", DesktopUi.FORMAT_ICON,
+            new Command(Messages.text("open.invoice"), Messages.text("open.a.factur.x.pdf.or.a"), DesktopUi.INVOICE_ICON,
+                Messages.shortcut(FacturxDesktopApp.OPEN_SHORTCUT), open),
+            new Command(Messages.text("new.test.invoice.beta"), Messages.text("make.a.basic.sample.for.one.of"), DesktopUi.PLUS_ICON,
+                Messages.shortcut(FacturxDesktopApp.NEW_TEST_INVOICE_SHORTCUT), newTestInvoice),
+            new Command(Messages.text("peppol.lookup"), Messages.text("find.a.participant.by.id.or.company"), DesktopUi.SEARCH_ICON,
+                Messages.shortcut(TopBar.LOOKUP_SHORTCUT), lookup),
+            new Command(Messages.text("peppol.code.lists"), Messages.text("browse.document.types.processes.and.schemes"), DesktopUi.FORMAT_ICON,
                 "", codeLists),
-            new Command("All commands", "Find and run any command by its name.", DesktopUi.MORE_ICON,
-                CommandPalette.SHORTCUT.getDisplayText(), palette));
-        VBox actions = new VBox(label("Start", "start-section-title"));
+            new Command(Messages.text("all.commands"), Messages.text("find.and.run.any.command.by.its"), DesktopUi.MORE_ICON,
+                Messages.shortcut(CommandPalette.SHORTCUT), palette));
+        VBox actions = new VBox(label(Messages.text("start"), "start-section-title"));
         actions.getStyleClass().add("start-actions");
         openButton = commandButton(commands.getFirst(), true);
         actions.getChildren().add(openButton);
@@ -79,14 +79,14 @@ final class StartScreen extends StackPane {
             actions.getChildren().add(commandButton(command, false));
         }
         clear.getStyleClass().add("link-button");
-        clear.setAccessibleText("Clear recent files");
+        clear.setAccessibleText(Messages.text("clear.recent.files"));
         clear.setOnAction(event -> {
             recent.clear();
             openButton.requestFocus();
         });
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox heading = new HBox(label("Recent files", "start-section-title"), spacer, clear);
+        HBox heading = new HBox(label(Messages.text("recent.files"), "start-section-title"), spacer, clear);
         heading.setAlignment(Pos.CENTER_LEFT);
         VBox history = new VBox(heading, files);
         history.getStyleClass().add("start-history");
@@ -117,11 +117,11 @@ final class StartScreen extends StackPane {
             name.setTooltip(new Tooltip(feature.description()));
             features.getChildren().add(name);
         }
-        VBox withInvoice = new VBox(label("With an invoice open", "start-section-title"), features);
+        VBox withInvoice = new VBox(label(Messages.text("with.an.invoice.open"), "start-section-title"), features);
         withInvoice.getStyleClass().add("start-with-invoice");
 
         HBox header = new HBox(new VBox(label("Fakt-utils", "start-title"),
-            label("Check, edit and convert e-invoices on this computer.", "summary-empty-copy")));
+            label(Messages.text("check.edit.and.convert.e.invoices.on"), "summary-empty-copy")));
         header.setAlignment(Pos.CENTER_LEFT);
         header.getStyleClass().add("start-header");
         if (logo != null) {
@@ -148,7 +148,7 @@ final class StartScreen extends StackPane {
         scroll.setFitToWidth(true);
         scroll.setFitToHeight(true);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        scroll.setAccessibleText("Start screen");
+        scroll.setAccessibleText(Messages.text("start.screen"));
         scroll.getStyleClass().add("start-scroll");
         // A field: a binding that nothing holds is garbage-collected and stops following the width.
         wide = scroll.widthProperty().greaterThanOrEqualTo(DesktopUi.interfaceZoom().multiply(820));
@@ -222,7 +222,7 @@ final class StartScreen extends StackPane {
         clear.setVisible(!empty);
         clear.setManaged(!empty);
         if (empty) {
-            files.getChildren().add(label("Invoices you open or save appear here.", "start-no-files"));
+            files.getChildren().add(label(Messages.text("invoices.you.open.or.save.appear.here"), "start-no-files"));
         }
         for (Path path : recent.paths()) {
             String name = path.getFileName().toString();
@@ -240,14 +240,14 @@ final class StartScreen extends StackPane {
             HBox words = new HBox(file, folder);
             words.getStyleClass().add("start-file-line");
             words.setAlignment(Pos.BASELINE_LEFT);
-            Button open = graphicButton("Open " + name, words);
+            Button open = graphicButton(Messages.text("open.format", name), words);
             open.getStyleClass().add("start-secondary");
             open.setAccessibleHelp(path.toString());
             open.setTooltip(new Tooltip(path.toString()));
             open.disableProperty().bind(openButton.disabledProperty());
             open.setOnAction(event -> openRecent.accept(path));
             HBox.setHgrow(open, Priority.ALWAYS);
-            Button remove = DesktopUi.quietIconButton(DesktopUi.CLOSE_ICON, "Remove " + name + " from recent files");
+            Button remove = DesktopUi.quietIconButton(DesktopUi.CLOSE_ICON, Messages.text("remove.format", name));
             remove.setAccessibleHelp(path.toString());
             remove.setOnAction(event -> {
                 int index = recent.paths().indexOf(path);

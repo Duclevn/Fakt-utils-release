@@ -85,15 +85,15 @@ final class FoldingToolbar extends Pane {
         int count = 0;
         for (Node node : controls) {
             if (stage.visible().contains(node)) {
-                width += node.prefWidth(-1);
+                width += snapSizeX(node.prefWidth(-1));
                 count++;
             }
         }
         if (count > 1) {
-            width += right.getSpacing() * (count - 1);
+            width += snapSizeX(right.getSpacing()) * (count - 1);
         }
         // One spare pixel: a row sized to the exact sum can lose its last child after snapping.
-        return count == 0 ? 0 : Math.ceil(width) + 1;
+        return count == 0 ? 0 : snapSizeX(width) + 2;
     }
 
     private boolean hasPersistent() {

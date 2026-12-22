@@ -15,6 +15,8 @@ import java.nio.file.Path;
  * returned XML again in the parent process.
  */
 public final class WorkerResultAdapter {
+    public static final String TRIM_NOTICE_CODE = WorkerProtocol.TRIM_NOTICE_CODE;
+
     private WorkerResultAdapter() {
     }
 
@@ -114,6 +116,14 @@ public final class WorkerResultAdapter {
         if (result.status() != WorkerStatus.SUCCESS) {
             String code = result.errorCode().isBlank() ? result.status().name() : result.errorCode();
             String message = result.message().isBlank() ? "Worker operation failed." : result.message();
+            if (code.startsWith("CORE_")) {
+                try {
+                    var reason = com.facturxutils.core.FacturxException.Code.valueOf(code.substring(5));
+                    throw new com.facturxutils.core.FacturxException(reason, message);
+                } catch (IllegalArgumentException unknownCode) {
+                    // A newer worker can supply a code this client does not know.
+                }
+            }
             throw new IllegalStateException(code + ": " + message);
         }
     }

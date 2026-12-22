@@ -59,12 +59,12 @@ class XmlEditorMenuTest {
 
     @Test
     void theItemSaysWhatItWillDo() {
-        assertEquals("Peppol lookup", XmlEditorMenu.itemText(null, false));
-        assertEquals("Peppol lookup (select one line, up to 200 characters)", XmlEditorMenu.itemText(null, true));
-        assertEquals("Peppol lookup 0225:152857363", XmlEditorMenu.itemText("0225:152857363", true));
-        assertEquals("Search Peppol Directory for \u201cAcme GmbH\u201d", XmlEditorMenu.itemText("Acme GmbH", true));
+        assertEquals(Messages.text("peppol.lookup"), XmlEditorMenu.itemText(null, false));
+        assertEquals(Messages.text("peppol.lookup.select.one.line.up.to.format", 200), XmlEditorMenu.itemText(null, true));
+        assertEquals(Messages.text("lookup.selection", "0225:152857363"), XmlEditorMenu.itemText("0225:152857363", true));
+        assertEquals(Messages.text("search.peppol.directory.for.format", "Acme GmbH"), XmlEditorMenu.itemText("Acme GmbH", true));
         String longName = "A".repeat(60);
-        assertEquals("Search Peppol Directory for \u201c" + "A".repeat(39) + "\u2026\u201d",
+        assertEquals(Messages.text("search.peppol.directory.for.format", "A".repeat(39) + "\u2026"),
             XmlEditorMenu.itemText(longName, true));
     }
 

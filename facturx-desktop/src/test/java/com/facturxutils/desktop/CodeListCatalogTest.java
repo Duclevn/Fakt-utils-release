@@ -38,7 +38,7 @@ class CodeListCatalogTest {
         Entry siret = lists.get(CodeListCatalog.PARTICIPANT_SCHEMES).entries().stream()
             .filter(entry -> entry.code().equals("0009")).findFirst().orElseThrow();
         assertEquals("FR", siret.cell("country"));
-        assertTrue(siret.details().stream().anyMatch(detail -> detail.label().equals("Validation rules")));
+        assertTrue(siret.details().stream().anyMatch(detail -> detail.label().equals(Messages.text("catalog.validation.rules"))));
         assertTrue(CodeListCatalog.matches(siret, "siret fr"));
         assertFalse(CodeListCatalog.matches(siret, "siret belgium"));
     }
@@ -47,7 +47,7 @@ class CodeListCatalogTest {
     void countryFilterNamesEveryCountryCode() {
         CodeList schemes = lists.get(CodeListCatalog.PARTICIPANT_SCHEMES);
         CodeListCatalog.Facet country = schemes.facets().getFirst();
-        assertEquals("DE - Germany", CodeListCatalog.facetDisplay(country, "DE"));
+        assertEquals("DE - " + CountryNames.name("DE"), CodeListCatalog.facetDisplay(country, "DE"));
         assertEquals("international", CodeListCatalog.facetDisplay(country, "international"));
         for (String code : schemes.facetValues(country)) {
             assertTrue(code.equals("international") || CountryNames.name(code) != null, "no name for " + code);
@@ -58,12 +58,12 @@ class CodeListCatalogTest {
         // The details name the country too, so a search by name finds the scheme.
         Entry geba = schemes.entries().stream().filter(entry -> entry.code().equals("0246")).findFirst().orElseThrow();
         assertEquals("DE", geba.cell("country"));
-        assertTrue(CodeListCatalog.matches(geba, "germany geba"));
+        assertTrue(CodeListCatalog.matches(geba, CountryNames.name("DE") + " geba"));
     }
 
     @Test
     void countryNamesCoverTheIsoList() {
-        assertEquals("DE - Germany", CountryNames.label("DE"));
+        assertEquals("DE - " + CountryNames.name("DE"), CountryNames.label("DE"));
         assertEquals("ZZ", CountryNames.label("ZZ"));
         assertNull(CountryNames.label(null));
         assertTrue(CountryNames.size() >= 249);
@@ -77,7 +77,7 @@ class CodeListCatalogTest {
         Entry billing = lists.get(CodeListCatalog.PROCESSES).entries().stream()
             .filter(entry -> entry.code().equals(BILLING)).findFirst().orElseThrow();
         Detail usedBy = billing.details().stream()
-            .filter(detail -> detail.label().startsWith("Used by")).findFirst().orElseThrow();
+            .filter(detail -> detail.label().startsWith(Messages.text("catalog.used.by", "").strip())).findFirst().orElseThrow();
         assertFalse(usedBy.links().isEmpty());
         assertEquals(Integer.toString(usedBy.links().size()), billing.cell("used"));
         String documentValue = usedBy.links().getFirst().query();

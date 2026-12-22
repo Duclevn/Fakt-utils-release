@@ -558,6 +558,21 @@
     -fx-max-height: 3em;
 }
 
+.language-globe {
+    -fx-fill: transparent;
+    -fx-stroke: -app-text;
+    -fx-stroke-width: 1.3px;
+}
+
+.top-bar-menu-bar .language-globe {
+    -fx-stroke: -bar-menu-text;
+}
+
+.language-question {
+    -fx-font-size: 1.25em;
+    -fx-font-weight: bold;
+}
+
 /* Plain text menus, VS Code style: no icon, no border, a light wash on hover or while open. */
 .top-bar-menu-bar {
     -fx-background-color: transparent;
@@ -1146,18 +1161,6 @@
     -fx-text-fill: -app-text-secondary;
 }
 
-.overview-label-cell {
-    -fx-min-width: 7.5em;
-    -fx-pref-width: 7.5em;
-    -fx-max-width: 7.5em;
-}
-
-/* A Seller or Buyer title may give up the label column's spare width when the Overview is at its narrowest
-   (a laptop at 150%), so the header with its Peppol lookup button never pushes the section past the
-   card's edge, where its ring was cut off. */
-.overview-section-header > .overview-label-cell {
-    -fx-min-width: -1;
-}
 
 .overview-value {
     -fx-text-fill: -app-text;
@@ -2136,6 +2139,10 @@
     -fx-padding: 6px 2px;
     -fx-border-color: transparent transparent -app-border transparent;
     -fx-border-width: 0 0 1px 0;
+}
+
+.about-change-title {
+    -fx-text-fill: -app-text;
 }
 
 .about-dependency-name {

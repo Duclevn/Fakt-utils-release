@@ -59,15 +59,15 @@ class PeppolDirectoryRunnerTest {
     @Test
     void everyPageFailsTogetherWhenTheWorkerDoesNotAnswer() {
         assertFailures(PeppolDirectoryRunner.results(searches(), new WorkerResult("id", WorkerStatus.TIMEOUT,
-            null, null, "TIMEOUT", "")), "Peppol Directory search timed out after 70 seconds.");
+            null, null, "TIMEOUT", "")), Messages.text("peppol.directory.search.timed.out.after.format", 70));
         assertFailures(PeppolDirectoryRunner.results(searches(), new WorkerResult("id", WorkerStatus.CANCELLED,
-            null, null, "CANCELLED", "")), "Peppol Directory search was cancelled.");
+            null, null, "CANCELLED", "")), Messages.text("peppol.directory.search.was.cancelled"));
         assertFailures(PeppolDirectoryRunner.results(searches(),
             WorkerResult.failed("id", "WORKER_START_FAILED", "no runtime")),
-            "Peppol Directory search could not run: no runtime");
+            Messages.text("directory.failure", "no runtime"));
         assertFailures(PeppolDirectoryRunner.results(searches(), new WorkerResult("id", WorkerStatus.SUCCESS,
             null, List.of(new WorkerOutput("x.pdf", "pdf", new byte[] {1}, new ValidationReport())), "", "")),
-            "Peppol Directory search failed: the worker returned no results.");
+            Messages.text("peppol.directory.search.failed.the.worker.returned"));
         List<PeppolDirectorySearchResult> corrupt = PeppolDirectoryRunner.results(searches(), new WorkerResult("id",
             WorkerStatus.SUCCESS, null, List.of(new WorkerOutput("peppol-directory-results.bin",
                 "peppol-directory-results", "garbage".getBytes(StandardCharsets.UTF_8), new ValidationReport())),
@@ -84,7 +84,7 @@ class PeppolDirectoryRunnerTest {
             WorkerStatus.SUCCESS, null, List.of(new WorkerOutput("peppol-directory-results.bin",
                 "peppol-directory-results", swapped, new ValidationReport())), "", ""));
         assertEquals(PeppolEnvironment.PRODUCTION, results.getFirst().environment());
-        assertTrue(results.getFirst().message().contains("do not match"), results.getFirst().message());
+        assertTrue(results.getFirst().message().contains(Messages.text("peppol.directory.results.do.not.match.the")), results.getFirst().message());
     }
 
     @Test
@@ -99,7 +99,7 @@ class PeppolDirectoryRunnerTest {
         assertEquals(WorkerStatus.FAILED, rejected.status());
         List<PeppolDirectorySearchResult> results = PeppolDirectoryRunner.results(searches(), rejected);
         assertEquals(PeppolDirectoryStatus.FAILED, results.getFirst().status());
-        assertTrue(results.getFirst().message().startsWith("Peppol Directory search could not run: "),
+        assertTrue(results.getFirst().message().startsWith(Messages.text("directory.failure", "")),
             results.getFirst().message());
     }
 
@@ -109,7 +109,7 @@ class PeppolDirectoryRunnerTest {
             throw new AssertionError("no worker may start");
         });
         runner.close();
-        assertFailures(runner.run(searches()), "Peppol Directory search was cancelled.");
+        assertFailures(runner.run(searches()), Messages.text("peppol.directory.search.was.cancelled"));
     }
 
     private static void assertFailures(List<PeppolDirectorySearchResult> results, String message) {

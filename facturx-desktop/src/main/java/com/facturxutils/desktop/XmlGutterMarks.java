@@ -87,8 +87,7 @@ final class XmlGutterMarks {
         }
         List<Ghost> ghosts = new ArrayList<>();
         places.forEach((key, missing) -> ghosts.add(new Ghost(missing.lineBefore(), missing.indent(), missing.tag(),
-            "Missing: " + missing.termLabel() + " · " + String.join(", ", rules.get(key))
-                + " · " + String.join(", ", sets.get(key)),
+            Messages.text("xml.missing", missing.termLabel(), String.join(", ", rules.get(key)), String.join(", ", sets.get(key))),
             missing.hasScope() ? missing.scopeFirstLine() : 0, missing.hasScope() ? missing.scopeLastLine() : 0,
             !errors.contains(key))));
         return ghosts;
@@ -328,12 +327,12 @@ final class XmlGutterMarks {
     private static String describe(int line, List<ValidationIssue> issues, boolean dimmed) {
         List<String> parts = new ArrayList<>();
         for (ValidationIssue issue : issues.subList(0, Math.min(MAX_TOOLTIP_ISSUES, issues.size()))) {
-            parts.add(issue.code() + ": " + ValidationUiPresentation.displayMessage(issue));
+            parts.add(Messages.text("label.value", issue.code(), ValidationUiPresentation.displayMessage(issue)));
         }
         if (issues.size() > MAX_TOOLTIP_ISSUES) {
-            parts.add("and " + (issues.size() - MAX_TOOLTIP_ISSUES) + " more");
+            parts.add(Messages.text("and.more", issues.size() - MAX_TOOLTIP_ISSUES));
         }
-        return "Line " + line + (dimmed ? " (out of date: the XML changed after the last validation)" : "")
+        return Messages.text(dimmed ? "line.stale" : "line.format", line)
             + "\n" + String.join("\n", parts);
     }
 }

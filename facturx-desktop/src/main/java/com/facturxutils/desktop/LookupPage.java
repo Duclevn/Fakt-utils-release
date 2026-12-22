@@ -51,23 +51,17 @@ import javafx.util.StringConverter;
  */
 final class LookupPage {
     private static final PseudoClass INVALID = PseudoClass.getPseudoClass("invalid");
-    private static final String FIELD_NAME = "Search Peppol lookup panel";
-    static final String FIELD_HELP = "Press Enter: a participant ID is looked up live on Production and Test; "
-        + "other text searches the Peppol Directory";
+    private static final String FIELD_NAME = Messages.text("search.peppol.lookup.panel");
+    static final String FIELD_HELP = Messages.text("press.enter.a.participant.id.is.looked");
     /** Keep this notice in step with the Privacy section of README.md and docs/guide/privacy.md. */
-    static final String PRIVACY_TEXT = "A name, a VAT number or other text: that text, the country and the "
-        + "Billing invoice filter are sent to the Peppol Directory (directory.peppol.eu and "
-        + "test-directory.peppol.eu). A participant ID, or a result you open, is looked up live on the Production "
-        + "and Test networks instead: the SML is asked through DNS for a name made from a hash of the ID, the "
-        + "participant's SMP receives the ID, and checking the SMP certificates downloads revocation lists (CRLs) "
-        + "over plain HTTP. Nothing else from the open invoice leaves your computer.";
-    static final String PRIVACY_NAME = "Privacy: only what you type and the filters are sent";
+    static final String PRIVACY_TEXT = Messages.text("a.name.a.vat.number.or.other");
+    static final String PRIVACY_NAME = Messages.text("privacy.only.what.you.type.and.the");
     private static final String ALL_COUNTRIES = "";
 
     private final VBox page;
-    private final Button closeButton = new Button("Close");
+    private final Button closeButton = new Button(Messages.text("close"));
     private final TextField field = new TextField();
-    private final Button lookUpButton = new Button("Look up");
+    private final Button lookUpButton = new Button(Messages.text("lookup.action"));
     private final Button privacyButton = new Button();
     private final Tooltip privacyTooltip = new Tooltip(PRIVACY_TEXT);
     private final Tooltip lookUpTooltip = new Tooltip();
@@ -87,7 +81,7 @@ final class LookupPage {
                 + cell.snappedRightInset() + snapSizeX(arrow.prefWidth(-1)) + snappedRightInset();
         }
     };
-    private final CheckBox billingFilter = new CheckBox("Billing invoice");
+    private final CheckBox billingFilter = new CheckBox(Messages.text("billing.invoice"));
     private final HBox filterRow;
     private final Label copiedValue = new Label();
     private final HBox copiedNote;
@@ -99,7 +93,7 @@ final class LookupPage {
     private boolean searchRunning;
 
     LookupPage(Node results, Consumer<String> submit, Runnable filtersChanged, Runnable close) {
-        Label title = new Label("Peppol lookup");
+        Label title = new Label(Messages.text("peppol.lookup"));
         title.getStyleClass().add("lookup-page-title");
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -107,8 +101,8 @@ final class LookupPage {
         // Only this panel's Close is the X alone: the head is narrow. ui-flows.ps1 finds it by its accessible text.
         closeButton.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.CLOSE_ICON, DesktopUi.ICON_BUTTON, "lookup-close-glyph")), 18, 18));
-        closeButton.setAccessibleText("Close Peppol lookup");
-        closeButton.setTooltip(new Tooltip("Close Peppol lookup (Esc)"));
+        closeButton.setAccessibleText(Messages.text("close.peppol.lookup"));
+        closeButton.setTooltip(new Tooltip(Messages.text("close.peppol.lookup.esc")));
         closeButton.setOnAction(event -> close.run());
         closeButton.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         closeButton.getStyleClass().add("lookup-close-button");
@@ -117,10 +111,10 @@ final class LookupPage {
         HBox titleRow = new HBox(8, title, spacer, closeButton);
         titleRow.setAlignment(Pos.CENTER_LEFT);
 
-        field.setPromptText("Name, VAT or participant ID");
+        field.setPromptText(Messages.text("name.vat.or.participant.id"));
         field.setAccessibleText(FIELD_NAME);
         field.setAccessibleHelp(FIELD_HELP);
-        field.setTooltip(new Tooltip("Search Peppol: a name, a VAT number or a participant ID (Ctrl+L)"));
+        field.setTooltip(new Tooltip(Messages.text("search.peppol.a.name.a.vat.number")));
         field.getStyleClass().add("lookup-page-field");
         field.setMaxWidth(Double.MAX_VALUE);
         field.setOnAction(event -> submit.accept(field.getText()));
@@ -183,7 +177,7 @@ final class LookupPage {
         countryFilter.setConverter(new StringConverter<>() {
             @Override
             public String toString(String code) {
-                return code == null || code.isEmpty() ? "All countries" : CountryNames.label(code);
+                return code == null || code.isEmpty() ? Messages.text("all.countries") : CountryNames.label(code);
             }
 
             @Override
@@ -192,15 +186,15 @@ final class LookupPage {
             }
         });
         countryFilter.setVisibleRowCount(12);
-        countryFilter.setAccessibleText("Country");
-        countryFilter.setAccessibleHelp("Searches the Peppol Directory for participants in this country only");
-        countryFilter.setTooltip(new Tooltip("Only participants in this country"));
+        countryFilter.setAccessibleText(Messages.text("country"));
+        countryFilter.setAccessibleHelp(Messages.text("searches.the.peppol.directory.for.participants.in"));
+        countryFilter.setTooltip(new Tooltip(Messages.text("only.participants.in.this.country")));
         countryFilter.getStyleClass().add("lookup-filter-country");
         countryFilter.setMinWidth(0);
         countryFilter.setMaxWidth(260);
-        billingFilter.setAccessibleHelp("Only participants that list the Peppol BIS Billing 3.0 UBL invoice");
+        billingFilter.setAccessibleHelp(Messages.text("only.participants.that.list.the.peppol.bis"));
         billingFilter.setTooltip(new Tooltip(
-            "Only participants that list the Peppol BIS Billing 3.0 UBL invoice in the Directory"));
+            Messages.text("directory.billing.filter")));
         billingFilter.getStyleClass().add("lookup-filter-billing");
         billingFilter.setMinWidth(Region.USE_PREF_SIZE);
         countryFilter.valueProperty().addListener((observable, was, now) -> {
@@ -215,7 +209,7 @@ final class LookupPage {
             }
         });
         // Like a text field, a combo box takes its accessible name only from a label linked to it.
-        Label countryName = new Label("Country");
+        Label countryName = new Label(Messages.text("country"));
         countryName.setLabelFor(countryFilter);
         countryName.setVisible(false);
         countryName.setManaged(false);
@@ -230,7 +224,7 @@ final class LookupPage {
         // What a copy button in the panel copied: a short note at the foot of the panel, over the results.
         StackPane copiedGlyph = zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.DONE_ICON, DesktopUi.ICON_INLINE, "lookup-copied-glyph")), 14, 14);
-        Label copiedTitle = new Label("Copied");
+        Label copiedTitle = new Label(Messages.text("copied"));
         copiedTitle.setMinWidth(Region.USE_PREF_SIZE);
         copiedTitle.getStyleClass().add("lookup-copied-text");
         copiedValue.setMinWidth(0);
@@ -288,10 +282,10 @@ final class LookupPage {
     /** The button says what Enter will do, and the filters show only for search text. */
     private void updateMode() {
         boolean search = isSearchText(field.getText());
-        lookUpButton.setText(search ? "Search" : "Look up");
+        lookUpButton.setText(search ? Messages.text("search.action") : Messages.text("lookup.action"));
         lookUpTooltip.setText(search
-            ? "Search the Production and Test Peppol Directories. Directory data can lag behind the SMP."
-            : "Query the Production and Test networks. Results are never cached; every Look up queries again.");
+            ? Messages.text("search.the.production.and.test.peppol.directories")
+            : Messages.text("query.the.production.and.test.networks.results"));
         filterRow.setVisible(search);
         filterRow.setManaged(search);
         // Enter and the button agree: a lookup runs beside a search, and only the running kind waits.
@@ -331,7 +325,7 @@ final class LookupPage {
     /** Shows what a copy button in the panel copied, for a moment, at the foot of the panel. */
     void showCopied(String value) {
         copiedValue.setText(value);
-        copiedNote.setAccessibleText("Copied " + value);
+        copiedNote.setAccessibleText(Messages.text("copied.value", value));
         copiedFade.stop();
         copiedNote.setOpacity(1);
         copiedNote.setVisible(true);

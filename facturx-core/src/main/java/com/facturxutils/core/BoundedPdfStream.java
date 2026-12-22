@@ -66,7 +66,7 @@ final class BoundedPdfStream {
                     if (!sink.exceeded()) {
                         throw e;
                     }
-                    throw new FacturxException(description + " exceeds the " + maxBytes / (1024 * 1024)
+                    throw new FacturxException(FacturxException.Code.PDF_LIMIT, description + " exceeds the " + maxBytes / (1024 * 1024)
                         + " MiB limit.");
                 }
                 return sink.bytes();
@@ -86,7 +86,7 @@ final class BoundedPdfStream {
                 // PDFBox's Flate filter keeps what it decoded when its output fails, so the flag, not
                 // the exception, says the limit was passed.
                 if (sink.exceeded()) {
-                    throw new FacturxException(description + " exceeds the " + maxBytes / (1024 * 1024)
+                    throw new FacturxException(FacturxException.Code.PDF_LIMIT, description + " exceeds the " + maxBytes / (1024 * 1024)
                         + " MiB limit.");
                 }
                 last = sink.bytes();

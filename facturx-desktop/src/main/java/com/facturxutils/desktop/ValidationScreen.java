@@ -116,7 +116,7 @@ final class ValidationScreen {
     private static final String NO_VALUE = "—";
     private static final KeyCodeCombination COPY_SHORTCUT =
         new KeyCodeCombination(KeyCode.C, KeyCombination.SHORTCUT_DOWN);
-    private static final SetOption ALL_SETS = new SetOption(null, "All sets");
+    private static final SetOption ALL_SETS = new SetOption(null, Messages.text("all.sets"));
     private static final DoubleExpression ZOOM = DesktopUi.interfaceZoom();
 
     private final Button validationEmptyStateButton;
@@ -125,14 +125,14 @@ final class ValidationScreen {
     private final Runnable repairAction;
     private final Consumer<String> statusAction;
     private ListView<Row> table;
-    private final Button copyReportButton = quietIconButton(COPY_ICON, "Copy report");
+    private final Button copyReportButton = quietIconButton(COPY_ICON, Messages.text("copy.report"));
     private final MenuButton moreMenu = new MenuButton();
-    private final MenuItem copyReportItem = new MenuItem("Copy report");
-    private final MenuItem copyFindingItem = new MenuItem("Copy finding (Ctrl+C)");
+    private final MenuItem copyReportItem = new MenuItem(Messages.text("copy.report"));
+    private final MenuItem copyFindingItem = new MenuItem(Messages.text("copy.finding.ctrl.c"));
     private final SeparatorMenuItem repairSeparator = new SeparatorMenuItem();
-    private final MenuItem repairItem = new MenuItem("Repair PDF container");
+    private final MenuItem repairItem = new MenuItem(Messages.text("repair.pdf.container"));
     private final ComboBox<SetOption> setFilterBox = new ComboBox<>();
-    private final Label versionLabel = new Label("Rule set");
+    private final Label versionLabel = new Label(Messages.text("rule.set"));
     private final ComboBox<String> versionBox = new ComboBox<>();
     private final HBox versionGroup = new HBox(5, versionLabel, versionBox) {
         @Override
@@ -216,7 +216,7 @@ final class ValidationScreen {
             model.isOutdated() ? model.outdatedReason() : "",
             model.hasReport() && ruleSetVersions != null
                 ? ruleSetVersions.usedName() + (ruleSetVersions.defaultUsed() ? ""
-                    : ruleSetVersions.olderThanDefault() ? " (older)" : " (newer)") : "",
+                    : ruleSetVersions.olderThanDefault() ? Messages.text("older") : Messages.text("newer")) : "",
             model.hasReport() && !ValidationUiPresentation.rulesNotRunNote(displayedValidationReport).isEmpty());
     }
 
@@ -312,7 +312,7 @@ final class ValidationScreen {
     /** Marks the displayed report stale because the selected profile no longer matches it. */
     void profileSelected(ValidationProfile selected) {
         if (model.staleForProfile(selected)) {
-            markOutdated("validation profile changed");
+            markOutdated(Messages.text("validation.profile.changed"));
         }
     }
 
@@ -551,8 +551,7 @@ final class ValidationScreen {
         table.setCellFactory(list -> new RowCell());
         table.getStyleClass().add("validation-list");
         table.setMinHeight(0);
-        table.setAccessibleText("Validation findings. Up and Down select a finding and show it; "
-            + "Enter moves into its card; F8 and Shift+F8 step through the findings; Escape closes the card.");
+        table.setAccessibleText(Messages.text("validation.findings.up.and.down.select.a"));
         table.addEventFilter(InputEvent.ANY, event -> {
             if (event.getEventType() == ScrollEvent.SCROLL || event.getEventType() == KeyEvent.KEY_PRESSED
                 || event.getEventType() == MouseEvent.MOUSE_PRESSED) {
@@ -615,14 +614,14 @@ final class ValidationScreen {
     private HBox headerRow() {
         Region icon = new Region();
         fixedWidth(icon, ICON_COLUMN);
-        Label code = headerLabel("Code");
+        Label code = headerLabel(Messages.text("code"));
         responsiveWidth(code, 88, CODE_COLUMN, 0.16);
-        Label message = headerLabel("Message");
+        Label message = headerLabel(Messages.text("message"));
         message.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(message, Priority.ALWAYS);
-        Label element = headerLabel("Element");
+        Label element = headerLabel(Messages.text("element"));
         elementColumn(element);
-        Label line = headerLabel("Line");
+        Label line = headerLabel(Messages.text("line.column"));
         responsiveWidth(line, 38, LINE_COLUMN, 0.08);
         line.setAlignment(Pos.CENTER_RIGHT);
         HBox row = new HBox(6, icon, code, message, element, line);
@@ -742,7 +741,7 @@ final class ValidationScreen {
         setFilterName.setVisible(false);
         setFilterName.setManaged(false);
         StackPane set = new StackPane(setFilterName, setFilterBox);
-        Menu sets = new Menu("Filter validation results by validation set");
+        Menu sets = new Menu(Messages.text("filter.validation.results.by.validation.set"));
         sets.visibleProperty().bind(setFilterBox.visibleProperty());
         moreMenu.setOnShowing(event -> choices(sets, setFilterBox));
         List<MenuItem> permanent = List.of(copyFindingItem, repairSeparator, repairItem);
@@ -774,19 +773,19 @@ final class ValidationScreen {
 
     private void configureSetFilter() {
         rebuildSetFilter();
-        setFilterBox.setAccessibleText("Filter validation results by validation set");
-        setFilterBox.setTooltip(new Tooltip("Filter by validation set"));
+        setFilterBox.setAccessibleText(Messages.text("filter.validation.results.by.validation.set"));
+        setFilterBox.setTooltip(new Tooltip(Messages.text("filter.by.validation.set")));
         setFilterBox.getStyleClass().add("drawer-set-filter");
         setFilterBox.valueProperty().addListener((obs, old, value) -> refreshList());
     }
 
     private void configureActions() {
-        copyReportButton.setTooltip(new Tooltip("Copy every finding of this report to the clipboard"));
+        copyReportButton.setTooltip(new Tooltip(Messages.text("copy.every.finding.of.this.report.to")));
         copyReportButton.setOnAction(event -> copyReport());
 
         moreMenu.setGraphic(zoomedSize(new StackPane(zoomedIcon(MORE_ICON, DesktopUi.ICON_DEFAULT, "quiet-icon")), 16, 16));
-        moreMenu.setAccessibleText("More validation actions");
-        moreMenu.setTooltip(new Tooltip("More validation actions"));
+        moreMenu.setAccessibleText(Messages.text("more.validation.actions"));
+        moreMenu.setTooltip(new Tooltip(Messages.text("more.validation.actions")));
         moreMenu.getStyleClass().addAll("quiet-icon-button", "drawer-more");
         copyReportItem.setOnAction(event -> copyReport());
         copyFindingItem.setOnAction(event -> copyActive());
@@ -810,7 +809,7 @@ final class ValidationScreen {
         versionLabel.setMinWidth(Region.USE_PREF_SIZE);
         versionLabel.setLabelFor(versionBox);
         versionBox.getStyleClass().add("drawer-version-box");
-        versionBox.setAccessibleText("Rule set");
+        versionBox.setAccessibleText(Messages.text("rule.set"));
         versionBox.setConverter(new javafx.util.StringConverter<>() {
             @Override
             public String toString(String version) {
@@ -822,7 +821,7 @@ final class ValidationScreen {
                 }
                 boolean latest = version.equals(ruleSetVersions.latestVersion());
                 boolean standard = version.equals(ruleSetVersions.defaultVersion());
-                return ruleSetVersions.nameOf(version) + (latest ? " (latest)" : standard ? " (default)" : "");
+                return ruleSetVersions.nameOf(version) + (latest ? Messages.text("latest") : standard ? Messages.text("default") : "");
             }
 
             @Override
@@ -891,7 +890,7 @@ final class ValidationScreen {
             if (shown) {
                 versionBox.getItems().setAll(ruleSetVersions.versions());
                 versionBox.setValue(ruleSetVersions.usedVersion());
-                versionBox.setTooltip(new Tooltip("Choose which version of the validation rules to check against\n" + versionBox.getConverter().toString(versionBox.getValue())));
+                versionBox.setTooltip(new Tooltip(Messages.text("choose.which.version.of.the.validation.rules.format", versionBox.getConverter().toString(versionBox.getValue()))));
             } else {
                 versionBox.getItems().clear();
                 versionBox.setValue(null);
@@ -900,8 +899,8 @@ final class ValidationScreen {
             updatingVersions = false;
         }
         boolean different = shown && !ruleSetVersions.defaultUsed();
-        versionLabel.setText(!different ? "Rule set" : ruleSetVersions.olderThanDefault()
-            ? "Rule set (older)" : "Rule set (newer)");
+        versionLabel.setText(!different ? Messages.text("rule.set") : ruleSetVersions.olderThanDefault()
+            ? Messages.text("rule.set.older") : Messages.text("rule.set.newer"));
         versionBox.setAccessibleText(versionLabel.getText());
         versionBox.pseudoClassStateChanged(OLDER_RULES, different);
         versionGroup.setVisible(shown);
@@ -909,13 +908,12 @@ final class ValidationScreen {
     }
 
     String forClipboard(String text) {
-        return isOutdated() ? "Out of date: " + model.outdatedReason() + " since validation."
-            + System.lineSeparator() + text : text;
+        return isOutdated() ? Messages.text("out.of.date.format", model.outdatedReason(), System.lineSeparator(), text) : text;
     }
 
     private void copyFinding(ValidationIssue issue) {
         copyToClipboard(forClipboard(ValidationUiPresentation.formatIssue(displayedValidationReport, issue)));
-        statusAction.accept("Copied the " + issue.code() + " finding to the clipboard.");
+        statusAction.accept(Messages.text("copied.the.format", issue.code()));
     }
 
     private void copyReport() {
@@ -923,8 +921,8 @@ final class ValidationScreen {
             return;
         }
         copyToClipboard(forClipboard(ValidationUiPresentation.formatValidationDetails(displayedValidationReport)));
-        statusAction.accept(isOutdated() ? "Copied the previous validation report (out of date)."
-            : "Copied the validation report to the clipboard.");
+        statusAction.accept(isOutdated() ? Messages.text("copied.the.previous.validation.report.out.of")
+            : Messages.text("copied.the.validation.report.to.the.clipboard"));
     }
 
     /** Shows a fresh report produced with {@code profile}. */
@@ -1051,18 +1049,18 @@ final class ValidationScreen {
         boolean stale = isOutdated();
         switch (model.state()) {
             case NOT_RUN -> runSummary = "";
-            case COULD_NOT_RUN -> runSummary = "No verdict was produced for this invoice. " + model.couldNotRunSummary();
+            case COULD_NOT_RUN -> runSummary = Messages.text("no.verdict.was.produced.for.this.invoice.format", model.couldNotRunSummary());
             case RESULT -> {
                 String ran = ValidationUiPresentation.runSummary(model.reportProfile(), displayedValidationReport);
-                runSummary = stale ? "Out of date: " + model.outdatedReason() + ". " + ran : ran;
+                runSummary = stale ? Messages.text("stale.summary", model.outdatedReason(), ran) : ran;
             }
         }
         setStyleClass(pane, "validation-stale", stale);
         boolean hasReport = model.hasReport();
-        String copyName = stale ? "Copy previous report" : "Copy report";
+        String copyName = stale ? Messages.text("copy.previous.report") : Messages.text("copy.report");
         copyReportButton.setAccessibleText(copyName);
-        copyReportButton.getTooltip().setText(stale ? "Copy previous report (out of date)"
-            : "Copy every finding of this report to the clipboard");
+        copyReportButton.getTooltip().setText(stale ? Messages.text("copy.previous.report.out.of.date")
+            : Messages.text("copy.every.finding.of.this.report.to"));
         copyReportItem.setText(copyName);
         copyReportButton.setDisable(!hasReport);
         copyReportItem.setDisable(!hasReport);
@@ -1154,9 +1152,9 @@ final class ValidationScreen {
                 return couldNotRunPlaceholder();
             default:
                 boolean clean = actionableIssues.isEmpty() && !isOutdated();
-                Label empty = new Label(clean ? "No errors or warnings."
+                Label empty = new Label(clean ? Messages.text("no.errors.or.warnings")
                     : actionableIssues.isEmpty() ? verdict().staleNote() + " · " + model.outdatedReason()
-                        : "No findings match this filter.");
+                        : Messages.text("no.findings.match.this.filter"));
                 if (clean) {
                     empty.setGraphic(DesktopUi.zoomedIcon(DesktopUi.CHECK_ICON, DesktopUi.ICON_DEFAULT, "drawer-passed"));
                     empty.setGraphicTextGap(8);
@@ -1171,13 +1169,13 @@ final class ValidationScreen {
 
     /** "Why validation could not run": the cause, a retry, and the technical text in the same disclosure. */
     private Node couldNotRunPlaceholder() {
-        Label heading = new Label("Why validation could not run");
+        Label heading = new Label(Messages.text("why.validation.could.not.run"));
         heading.getStyleClass().add("finding-code");
         Label message = new Label(model.couldNotRunSummary());
         message.setWrapText(true);
         message.setMinHeight(Region.USE_PREF_SIZE);
         message.getStyleClass().add("finding-message");
-        Button retry = new Button("Retry validation");
+        Button retry = new Button(Messages.text("retry.validation"));
         retry.getStyleClass().addAll("primary-action", "validate-action");
         retry.setOnAction(event -> validateAction.run());
         VBox box = new VBox(10, heading, message, retry);
@@ -1186,7 +1184,7 @@ final class ValidationScreen {
             box.getChildren().add(FindingCard.disclosure("", selectableText(technical), technicalOpen,
                 () -> {
                     copyToClipboard(technical);
-                    statusAction.accept("Copied the technical details to the clipboard.");
+                    statusAction.accept(Messages.text("copied.the.technical.details.to.the.clipboard"));
                 }, null));
         }
         box.setAlignment(Pos.TOP_LEFT);
@@ -1218,13 +1216,13 @@ final class ValidationScreen {
         private final HBox groupBox = new HBox(groupLabel);
 
         private RowCell() {
-            MenuItem copyFinding = new MenuItem("Copy finding (Ctrl+C)");
+            MenuItem copyFinding = new MenuItem(Messages.text("copy.finding.ctrl.c"));
             copyFinding.setOnAction(event -> {
                 if (getItem() instanceof FindingRow row) {
                     copyFinding(row.issue);
                 }
             });
-            MenuItem copyReport = new MenuItem("Copy report");
+            MenuItem copyReport = new MenuItem(Messages.text("copy.report"));
             copyReport.textProperty().bind(copyReportItem.textProperty());
             copyReport.setOnAction(event -> copyReport());
             menu.getItems().setAll(copyFinding, copyReport);
@@ -1325,7 +1323,7 @@ final class ValidationScreen {
             missingTag.setVisible(missing.isPresent());
             missingTag.setManaged(missing.isPresent());
             int lineNumber = lineOf(issue);
-            line.setText(lineNumber > 0 ? "Ln " + lineNumber : NO_VALUE);
+            line.setText(lineNumber > 0 ? Messages.text("ln.format", lineNumber) : NO_VALUE);
             findingBox.getChildren().setAll(lineBox);
             if (finding.expanded) {
                 VBox card = FindingCard.forRow(view(finding),

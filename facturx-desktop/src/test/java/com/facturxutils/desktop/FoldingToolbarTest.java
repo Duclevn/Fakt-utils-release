@@ -25,6 +25,67 @@ import org.junit.jupiter.api.Test;
 class FoldingToolbarTest {
     private static boolean toolkit;
 
+    @Test
+    void printNeedsTheActivePdf() {
+        for (var mode : FacturxDesktopApp.DocumentMode.values()) {
+            assertFalse(FacturxDesktopApp.printReason(mode, false, false) == null);
+            assertEquals(mode == FacturxDesktopApp.DocumentMode.PDF,
+                FacturxDesktopApp.printReason(mode, true, false) == null);
+            assertEquals(mode == FacturxDesktopApp.DocumentMode.RENDERED,
+                FacturxDesktopApp.printReason(mode, false, true) == null);
+        }
+    }
+
+    @Test
+    void printFoldsWithZoomAndLeadsTheMenu() throws Exception {
+        assumeTrue(toolkit);
+        onFxThread(() -> {
+            Button print = new Button();
+            Button zoom = new Button();
+            var paging = FacturxDesktopApp.pagingControls(print, new Label(), new Button(), new Button(),
+                zoom, new Label(), new Button(), new MenuButton(), List.of());
+            for (var stage : paging.stages()) {
+                assertEquals(stage.visible().contains(zoom.getParent()), stage.visible().contains(print));
+                if (!stage.visible().contains(print)) {
+                    assertEquals(Messages.LANGUAGE.equals("en") ? "Print" : Messages.text("print"), stage.menu().getFirst().getText());
+                    assertTrue(stage.menu().get(1) instanceof javafx.scene.control.SeparatorMenuItem);
+                }
+            }
+            return null;
+        });
+    }
+
+    @Test
+    void translatedPagingStagesNeverElideThePage() throws Exception {
+        assumeTrue(toolkit);
+        onFxThread(() -> {
+            var print = DesktopUi.quietIconButton(DesktopUi.PLUS_ICON, Messages.text("print"));
+            var label = new Label(PdfPagePreview.pageText(0, 1));
+            label.getStyleClass().add("toolbar-status");
+            var paging = FacturxDesktopApp.pagingControls(print, label, new Button("<"), new Button(">"),
+                new Button("-"), new Label("100%"), new Button("+"), new MenuButton("…"), List.of(new MenuItem()));
+            var bar = new FoldingToolbar(new Label("XML"));
+            bar.setStages(paging.controls(), paging.more(), paging.stages());
+            var root = new Pane(bar);
+            new Scene(root, 1100, 50).getStylesheets().add(getClass().getResource("peppol-utils.css").toExternalForm());
+            root.applyCss();
+            var seen = new java.util.HashSet<Integer>();
+            for (int width = 1050; width >= 90; width -= 2) {
+                bar.resize(width, 45);
+                bar.layout();
+                seen.add(bar.stage());
+                assertEquals(bar.stage() < 2, print.isVisible());
+                for (Node control : paging.controls()) {
+                    if (control instanceof Label shown && shown.isVisible()) {
+                        assertFalse(shown.isTextTruncated(), shown.getText());
+                    }
+                }
+            }
+            assertEquals(5, seen.size());
+            return null;
+        });
+    }
+
     @BeforeAll
     static void startToolkit() throws InterruptedException {
         toolkit = FxToolkit.start();
@@ -178,7 +239,7 @@ class FoldingToolbarTest {
 
     @Test
     void compactPageLabelDropsTheWordAndTheZoom() {
-        assertEquals("4 / 12", FacturxDesktopApp.compactPageLabel("Page 4 / 12   100%"));
+        assertEquals("4 / 12", FacturxDesktopApp.compactPageLabel(Messages.text("page") + "4 / 12   100%"));
         assertEquals("No PDF", FacturxDesktopApp.compactPageLabel("No PDF"));
         assertEquals("Opening the PDF…", FacturxDesktopApp.compactPageLabel("Opening the PDF…"));
     }

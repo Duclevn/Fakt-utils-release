@@ -80,7 +80,10 @@ final class FindingCard {
     }
 
     /** One line of the technical grid. */
-    record TechnicalRow(String label, String value, boolean mono) {
+    record TechnicalRow(String key, String value, boolean mono) {
+        String label() {
+            return Messages.text(key);
+        }
     }
 
     // ---- Text the card shows, kept apart from the nodes so it can be tested ----
@@ -88,7 +91,7 @@ final class FindingCard {
     /** "Error · Invoice profile rules", with the out-of-date note when the XML has changed since the run. */
     static String subtitle(ValidationIssue issue, ValidationSet set, boolean outdated) {
         String text = ValidationUiPresentation.severityLabel(issue.severity()) + " · " + set.label();
-        return outdated ? text + " · out of date, the element may have moved" : text;
+        return outdated ? Messages.text("out.of.date.the.element.may.have.format", text) : text;
     }
 
     /**
@@ -100,13 +103,13 @@ final class FindingCard {
         ValidationIssueDetails details = report.detailsFor(issue);
         List<TechnicalRow> rows = new ArrayList<>();
         if (!"false".equalsIgnoreCase(details.test().strip())) {
-            addRow(rows, "Validator test", details.test(), true);
+            addRow(rows, "validator.test", details.test(), true);
         }
-        addRow(rows, "Layer / engine", engineLabel(issue.layer()), false);
-        addRow(rows, "Rule artefact", issue.artefact(), true);
-        addRow(rows, "Context", issue.displayLocation(), true);
-        addRow(rows, "Source document", details.sourceLocation(), true);
-        addRow(rows, "Validator flag / role", roleText(details.role()), false);
+        addRow(rows, "layer.engine", engineLabel(issue.layer()), false);
+        addRow(rows, "rule.artefact", issue.artefact(), true);
+        addRow(rows, "context", issue.displayLocation(), true);
+        addRow(rows, "source.document", details.sourceLocation(), true);
+        addRow(rows, "validator.flag.role", roleText(details.role()), false);
         return rows;
     }
 
@@ -119,13 +122,13 @@ final class FindingCard {
             return "";
         }
         return switch (layer) {
-            case INPUT -> "Input checks";
-            case DDD -> "Profile detection (DDD)";
-            case PHIVE -> "Invoice rules (phive)";
-            case KALTBLUT -> "Factur-X container (Kaltblut)";
+            case INPUT -> Messages.text("input.checks");
+            case DDD -> Messages.text("profile.detection.ddd");
+            case PHIVE -> Messages.text("invoice.rules.phive");
+            case KALTBLUT -> Messages.text("factur.x.container.kaltblut");
             case MUSTANG -> "Factur-X (Mustang)";
-            case XML -> "XML structure";
-            case SAVE -> "Save operation";
+            case XML -> Messages.text("xml.structure");
+            case SAVE -> Messages.text("save.operation");
             default -> layer.displayLabel();
         };
     }
@@ -134,16 +137,16 @@ final class FindingCard {
     static String roleText(String role) {
         String text = ValidationUiPresentation.roleLabel(role).strip();
         return switch (text.toUpperCase(java.util.Locale.ROOT)) {
-            case "ERROR" -> "Error";
-            case "WARNING", "WARN" -> "Warning";
-            case "INFO", "INFORMATION" -> "Information";
+            case "ERROR" -> Messages.text("error");
+            case "WARNING", "WARN" -> Messages.text("warning");
+            case "INFO", "INFORMATION" -> Messages.text("finding.info");
             default -> text;
         };
     }
 
-    private static void addRow(List<TechnicalRow> rows, String label, String value, boolean mono) {
+    private static void addRow(List<TechnicalRow> rows, String key, String value, boolean mono) {
         if (value != null && !value.isBlank()) {
-            rows.add(new TechnicalRow(label, value.strip(), mono));
+            rows.add(new TechnicalRow(key, value.strip(), mono));
         }
     }
 
@@ -162,7 +165,7 @@ final class FindingCard {
 
     /** "Expected / allowed values" from the validator, or an empty string when it returned none. */
     static String guidance(ValidationReport report, ValidationIssue issue) {
-        String text = report.guidanceFor(issue);
+        String text = ValidationUiPresentation.guidance(report, issue);
         return text == null ? "" : text.strip();
     }
 
@@ -175,18 +178,18 @@ final class FindingCard {
     static String noPlaceNote(ValidationIssue issue) {
         String reason;
         if (ValidationUiPresentation.validationSet(issue) == ValidationSet.PDF_CONTAINER) {
-            reason = "this finding is about the PDF.";
+            reason = Messages.text("this.finding.is.about.the.pdf");
         } else if (issue.location() == null || issue.location().isBlank()
             || !issue.location().strip().equals(issue.displayLocation())) {
             // No location, or only the source document's name: the label shown ("Validation rule") is
             // the app's own wording for the finding's kind, not something the validator reported.
-            reason = "the validator reported no element for this finding.";
+            reason = Messages.text("the.validator.reported.no.element.for.this");
         } else if (XmlLocationFinder.isXPath(issue.location())) {
-            reason = "the element was not found in the validated XML.";
+            reason = Messages.text("the.element.was.not.found.in.the");
         } else {
-            reason = "the validator reported “" + issue.displayLocation() + "”, which is not an XML element.";
+            reason = Messages.text("the.validator.reported.format", issue.displayLocation());
         }
-        return "No place in the XML: " + reason;
+        return Messages.text("no.place.in.the.xml.format", reason);
     }
 
     /** The element's path as a breadcrumb: {@code cac:Party › cbc:EndpointID › @schemeID}. */
@@ -210,9 +213,8 @@ final class FindingCard {
 
     /** What a screen reader says for the card. */
     static String accessibleText(View view) {
-        return ValidationUiPresentation.severityLabel(view.issue().severity()) + " " + view.issue().code()
-            + ", " + view.set().label() + ", finding " + view.index() + " of " + view.total()
-            + ". " + cleanMessage(view.issue());
+        return Messages.text("finding.accessible", ValidationUiPresentation.severityLabel(view.issue().severity()),
+            view.issue().code(), view.set().label(), view.index(), view.total(), cleanMessage(view.issue()));
     }
 
     // ---- Nodes ----
@@ -248,12 +250,12 @@ final class FindingCard {
         subtitle.setTextOverrun(OverrunStyle.ELLIPSIS);
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        Button previous = navButton(UP_ICON, "Previous finding", "Previous finding (Shift+F8)", actions.previous());
+        Button previous = navButton(UP_ICON, Messages.text("previous.finding"), Messages.text("previous.finding.shift.f8"), actions.previous());
         Label position = new Label(view.index() + " / " + view.total());
         position.getStyleClass().add("finding-position");
-        position.setAccessibleText("Finding " + view.index() + " of " + view.total());
-        Button next = navButton(DOWN_ICON, "Next finding", "Next finding (F8)", actions.next());
-        Button close = navButton(CLOSE_ICON, "Close finding", "Close (Esc)", actions.close());
+        position.setAccessibleText(Messages.text("finding.format", view.index(), view.total()));
+        Button next = navButton(DOWN_ICON, Messages.text("next.finding"), Messages.text("next.finding.f8"), actions.next());
+        Button close = navButton(CLOSE_ICON, Messages.text("close.finding"), Messages.text("close.esc"), actions.close());
         HBox header = new HBox(8, severityIcon(view.issue().severity()), code, subtitle, spacer,
             previous, position, next, close);
         header.setAlignment(Pos.CENTER_LEFT);
@@ -326,7 +328,7 @@ final class FindingCard {
         }
         String guidance = guidance(view.report(), view.issue());
         if (!guidance.isEmpty()) {
-            Label label = new Label("Expected / allowed values");
+            Label label = new Label(Messages.text("expected.allowed.values"));
             label.getStyleClass().add("finding-label");
             label.setMinWidth(Region.USE_PREF_SIZE);
             Label value = new Label(guidance);
@@ -345,7 +347,7 @@ final class FindingCard {
     private static HBox elementLine(View view) {
         HBox line = new HBox(8);
         line.setAlignment(Pos.BASELINE_LEFT);
-        Label label = new Label("Element");
+        Label label = new Label(Messages.text("element"));
         label.getStyleClass().add("finding-label");
         label.setMinWidth(Region.USE_PREF_SIZE);
         line.getChildren().add(label);
@@ -360,7 +362,7 @@ final class FindingCard {
         }
         List<String> steps = breadcrumb(view);
         if (steps.isEmpty() && view.term().isEmpty()) {
-            Label none = new Label("No element reported");
+            Label none = new Label(Messages.text("no.element.reported"));
             none.getStyleClass().add("finding-label");
             line.getChildren().add(none);
         } else if (!steps.isEmpty()) {
@@ -371,7 +373,7 @@ final class FindingCard {
             crumb.setTooltip(new Tooltip(view.issue().displayLocation()));
             HBox.setHgrow(crumb, Priority.SOMETIMES);
             line.getChildren().add(crumb);
-            crumb.setAccessibleText((view.missing().isPresent() ? "Missing element, " : "Element, ")
+            crumb.setAccessibleText((view.missing().isPresent() ? Messages.text("missing.element") : Messages.text("element.prefix"))
                 + String.join(", ", steps));
         }
         return line;
@@ -389,7 +391,7 @@ final class FindingCard {
             () -> lines * probe.getLayoutBounds().getHeight(), probe.layoutBoundsProperty());
         label.minHeightProperty().bind(Bindings.when(clamp).then(limit).otherwise(Region.USE_PREF_SIZE));
         label.maxHeightProperty().bind(Bindings.when(clamp).then(limit).otherwise(Double.MAX_VALUE));
-        Button more = new Button("Show all");
+        Button more = new Button(Messages.text("show.all"));
         more.getStyleClass().add("finding-tech-toggle");
         more.setMinWidth(Region.USE_PREF_SIZE);
         Runnable decide = () -> {
@@ -403,7 +405,7 @@ final class FindingCard {
         label.fontProperty().addListener(observable -> decide.run());
         more.setOnAction(event -> {
             clamp.set(!clamp.get());
-            more.setText(clamp.get() ? "Show all" : "Show less");
+            more.setText(clamp.get() ? Messages.text("show.all") : Messages.text("show.less"));
             if (layoutChanged != null) {
                 layoutChanged.run();
             }
@@ -424,7 +426,7 @@ final class FindingCard {
     }
 
     static Label missingTag(boolean warning) {
-        Label tag = new Label("Missing");
+        Label tag = new Label(Messages.text("missing"));
         tag.getStyleClass().add("finding-missing-tag");
         setMissingTagSeverity(tag, warning);
         tag.setMinWidth(Region.USE_PREF_SIZE);
@@ -468,7 +470,7 @@ final class FindingCard {
             GridPane.setValignment(name, javafx.geometry.VPos.TOP);
             grid.add(name, 0, row);
             // The validator's test can be a long block of codes: three lines, then "Show all".
-            grid.add("Validator test".equals(entry.label()) ? clamped(value, TEST_LINES, layoutChanged) : value,
+            grid.add("validator.test".equals(entry.key()) ? clamped(value, TEST_LINES, layoutChanged) : value,
                 1, row);
             row++;
         }
@@ -487,7 +489,7 @@ final class FindingCard {
         SVGPath arrow = zoomedIcon(NEXT_ICON, DesktopUi.ICON_INLINE, "quiet-icon");
         StackPane arrowBox = zoomedSize(new StackPane(arrow), 14, 14);
         arrowBox.setMouseTransparent(true);
-        Button toggle = new Button("Technical details", arrowBox);
+        Button toggle = new Button(Messages.text("technical.details"), arrowBox);
         toggle.setContentDisplay(ContentDisplay.LEFT);
         toggle.setGraphicTextGap(4);
         toggle.getStyleClass().addAll("finding-tech-toggle");
@@ -499,11 +501,11 @@ final class FindingCard {
         summary.setMaxWidth(Region.USE_PREF_SIZE);
         StackPane copyIcon = zoomedSize(new StackPane(zoomedIcon(COPY_ICON, DesktopUi.ICON_INLINE, "quiet-icon")), 14, 14);
         copyIcon.setMouseTransparent(true);
-        Button copyButton = new Button("Copy", copyIcon);
+        Button copyButton = new Button(Messages.text("copy.action"), copyIcon);
         copyButton.setContentDisplay(ContentDisplay.LEFT);
         copyButton.setGraphicTextGap(4);
-        copyButton.setAccessibleText("Copy finding");
-        copyButton.setTooltip(new Tooltip("Copy this finding with its technical context (Ctrl+C)"));
+        copyButton.setAccessibleText(Messages.text("copy.finding"));
+        copyButton.setTooltip(new Tooltip(Messages.text("copy.this.finding.with.its.technical.context")));
         copyButton.getStyleClass().add("finding-tech-toggle");
         // Only the summary may shrink: the toggle and Copy keep their whole text, and Copy stays at the right.
         for (Button button : List.of(toggle, copyButton)) {
@@ -521,7 +523,7 @@ final class FindingCard {
         Runnable apply = () -> {
             boolean expanded = open.get();
             arrow.setContent(expanded ? DOWN_ICON : NEXT_ICON);
-            toggle.setAccessibleText("Technical details, " + (expanded ? "expanded" : "collapsed"));
+            toggle.setAccessibleText(Messages.text(expanded ? "details.open" : "details.closed"));
             details.setVisible(expanded);
             details.setManaged(expanded);
             summary.setVisible(!expanded && !summaryText.isEmpty());

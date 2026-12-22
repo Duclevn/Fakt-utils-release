@@ -55,14 +55,14 @@ final class FacturxConversionSupport {
             AtomicFileSupport.writeNew(output, staged -> Files.write(staged, result.xml()));
             return output;
         } catch (Exception e) {
-            throw new FacturxException("Could not save converted CII: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.SAVE_CII, "Could not save converted CII: " + e.getMessage(), e);
         }
     }
 
     static UblToCiiResult convertUblToCiiContent(Path sourceInvoice, byte[] ublXml) {
         FacturxService.requireXmlWithinLimit(ublXml);
         if (!FacturxXmlSupport.isUblSyntaxDocument(ublXml)) {
-            throw new FacturxException("Cannot convert: XML is not UBL Invoice or CreditNote syntax.");
+            throw new FacturxException(FacturxException.Code.NOT_UBL, "Cannot convert: XML is not UBL Invoice or CreditNote syntax.");
         }
 
         Path source = sourceInvoice.toAbsolutePath();
@@ -73,7 +73,7 @@ final class FacturxConversionSupport {
                 new ByteArrayInputStream(ublXml), occurred);
             if (cii == null || occurred.containsAtLeastOneError()) {
                 String details = occurred.isEmpty() ? "" : " " + occurred;
-                throw new FacturxException("The UBL-to-CII converter rejected this invoice." + details);
+                throw new FacturxException(FacturxException.Code.UBL_REJECTED, "The UBL-to-CII converter rejected this invoice." + details);
             }
 
             restoreZeroTaxTotal(ublXml, cii);
@@ -81,14 +81,14 @@ final class FacturxConversionSupport {
                 .setFormattedOutput(true)
                 .getAsBytes(cii);
             if (convertedXml == null || convertedXml.length == 0) {
-                throw new FacturxException("The UBL-to-CII converter did not produce a CII XML document.");
+                throw new FacturxException(FacturxException.Code.CII_MISSING, "The UBL-to-CII converter did not produce a CII XML document.");
             }
             FacturxService.requireXmlWithinLimit(convertedXml);
             return new UblToCiiResult(convertedXml, suggestedOutput);
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not convert UBL to CII: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.TO_CII, "Could not convert UBL to CII: " + e.getMessage(), e);
         }
     }
 
@@ -115,7 +115,7 @@ final class FacturxConversionSupport {
             // XRechnung is a Factur-X profile of its own.
             return XRECHNUNG.matcher(key).matches() ? value : EN_16931;
         }
-        throw new FacturxException(value.isEmpty()
+        throw new FacturxException(FacturxException.Code.FACTURX_PROFILE, value.isEmpty()
             ? "A Factur-X PDF needs an invoice that names its specification (BT-24)."
             : "A Factur-X PDF needs an invoice that follows EN 16931. This one names " + value + " (BT-24).");
     }
@@ -129,7 +129,7 @@ final class FacturxConversionSupport {
         for (String[] lost : new String[][] {{"SubInvoiceLine", "sub-lines"}, {"SubCreditNoteLine", "sub-lines"},
             {"BillingReferenceLine", "references to other lines"}, {"PrepaidPayment", "payment details"}}) {
             if (document.getElementsByTagNameNS(CAC_NS, lost[0]).getLength() > 0) {
-                throw new FacturxException("This invoice has " + lost[1] + " (cac:" + lost[0]
+                throw new FacturxException(FacturxException.Code.CONVERSION_LOSS, "This invoice has " + lost[1] + " (cac:" + lost[0]
                     + "), which the conversion to CII cannot keep. No Factur-X PDF was made.");
             }
         }
@@ -137,13 +137,13 @@ final class FacturxConversionSupport {
         Set<String> different = new HashSet<>();
         for (int index = 0, count = earlier.getLength(); index < count && different.size() < 2; index++) {
             if (earlier.item(index).getParentNode() != document.getDocumentElement()) {
-                throw new FacturxException("This invoice has a line that refers to an earlier invoice"
+                throw new FacturxException(FacturxException.Code.LINE_REFERENCE, "This invoice has a line that refers to an earlier invoice"
                     + " (cac:BillingReference), which the conversion to CII cannot keep. No Factur-X PDF was made.");
             }
             different.add(ConversionLoss.text((Element) earlier.item(index)));
         }
         if (different.size() > 1) {
-            throw new FacturxException("This invoice refers to several earlier invoices (cac:BillingReference), and the"
+            throw new FacturxException(FacturxException.Code.MULTIPLE_REFERENCES, "This invoice refers to several earlier invoices (cac:BillingReference), and the"
                 + " conversion to CII keeps only one. No Factur-X PDF was made.");
         }
     }
@@ -167,7 +167,7 @@ final class FacturxConversionSupport {
         if (restriction) {
             return XRECHNUNG_3_0;
         }
-        throw new FacturxException(value.isEmpty()
+        throw new FacturxException(FacturxException.Code.XRECHNUNG_PROFILE, value.isEmpty()
             ? "A ZUGFeRD XRECHNUNG PDF needs an invoice that names its specification (BT-24)."
             : "XRechnung takes an invoice that follows EN 16931 without extensions. This one names " + value
                 + " (BT-24). No ZUGFeRD XRECHNUNG PDF was made.");
@@ -212,7 +212,7 @@ final class FacturxConversionSupport {
         } else if (FacturxXmlSupport.isCiiSyntax(xml)) {
             cii = xml;
         } else {
-            throw new FacturxException("A Factur-X PDF can be made from a CII invoice or a UBL invoice or credit note.");
+            throw new FacturxException(FacturxException.Code.NOT_INVOICE, "A Factur-X PDF can be made from a CII invoice or a UBL invoice or credit note.");
         }
         Document document = XmlSupport.parse(cii);
         NodeList contexts = document.getElementsByTagNameNS("*", "GuidelineSpecifiedDocumentContextParameter");
@@ -296,14 +296,14 @@ final class FacturxConversionSupport {
             AtomicFileSupport.writeNew(output, staged -> Files.write(staged, result.xml()));
             return output;
         } catch (Exception e) {
-            throw new FacturxException("Could not save converted UBL: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.SAVE_UBL, "Could not save converted UBL: " + e.getMessage(), e);
         }
     }
 
     static CiiToUblResult convertCiiToUblContent(Path sourceInvoice, byte[] ciiXml) {
         FacturxService.requireXmlWithinLimit(ciiXml);
         if (!FacturxXmlSupport.isCiiSyntaxDocument(ciiXml)) {
-            throw new FacturxException("Cannot convert: XML is not CII syntax.");
+            throw new FacturxException(FacturxException.Code.NOT_CII, "Cannot convert: XML is not CII syntax.");
         }
 
         Path source = sourceInvoice.toAbsolutePath();
@@ -319,17 +319,17 @@ final class FacturxConversionSupport {
 
             writeConvertedUbl(tempInput, tempOutput, isFranceCtcSource(ciiXml));
             if (!Files.exists(tempOutput) || Files.size(tempOutput) == 0) {
-                throw new FacturxException("The CII-to-UBL converter did not produce a UBL XML file.");
+                throw new FacturxException(FacturxException.Code.UBL_MISSING, "The CII-to-UBL converter did not produce a UBL XML file.");
             }
 
             if (Files.size(tempOutput) > FacturxService.MAX_XML_BYTES) {
-                throw new FacturxException("Converted UBL exceeds the " + FacturxService.MAX_XML_BYTES / (1024 * 1024) + " MiB limit.");
+                throw new FacturxException(FacturxException.Code.XML_LIMIT, "Converted UBL exceeds the " + FacturxService.MAX_XML_BYTES / (1024 * 1024) + " MiB limit.");
             }
             return new CiiToUblResult(Files.readAllBytes(tempOutput), suggestedOutput);
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not convert CII to UBL: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.TO_UBL, "Could not convert CII to UBL: " + e.getMessage(), e);
         } finally {
             deleteQuietly(tempInput);
             deleteQuietly(tempOutput);
@@ -373,7 +373,7 @@ final class FacturxConversionSupport {
         Serializable ubl = new CIID16BToUBL21Converter().convertCIItoUBL(input.toFile(), occurred);
         if (occurred.containsAtLeastOneError()) {
             String details = occurred.isEmpty() ? "" : " " + occurred;
-            throw new FacturxException("The CII-to-UBL converter reported errors." + details);
+            throw new FacturxException(FacturxException.Code.UBL_ERRORS, "The CII-to-UBL converter reported errors." + details);
         }
         if (ubl instanceof oasis.names.specification.ubl.schema.xsd.invoice_21.InvoiceType invoice) {
             requireWritten(UBL21Marshaller.invoice()
@@ -394,17 +394,17 @@ final class FacturxConversionSupport {
             return;
         }
         String details = occurred.isEmpty() ? "" : " " + occurred;
-        throw new FacturxException("The CII-to-UBL converter did not produce a supported UBL invoice or credit note." + details);
+        throw new FacturxException(FacturxException.Code.UNSUPPORTED_UBL, "The CII-to-UBL converter did not produce a supported UBL invoice or credit note." + details);
     }
 
     /** A UBL that breaks its schema is written only in part; Factur-X MINIMUM and BASIC WL have no lines at all. */
     private static void requireWritten(ESuccess written, int lines) {
         if (lines == 0) {
-            throw new FacturxException("UBL needs at least one invoice line, and this CII has none (as in Factur-X MINIMUM"
+            throw new FacturxException(FacturxException.Code.NO_LINES, "UBL needs at least one invoice line, and this CII has none (as in Factur-X MINIMUM"
                 + " and BASIC WL). No UBL was made.");
         }
         if (written.isFailure()) {
-            throw new FacturxException("The converted invoice does not fit the UBL schema. No UBL was made.");
+            throw new FacturxException(FacturxException.Code.UBL_SCHEMA, "The converted invoice does not fit the UBL schema. No UBL was made.");
         }
     }
 
@@ -417,7 +417,7 @@ final class FacturxConversionSupport {
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not clean converted UBL for France CTC compatibility: "
+            throw new FacturxException(FacturxException.Code.CTC_CLEANUP, "Could not clean converted UBL for France CTC compatibility: "
                 + e.getMessage(), e);
         }
     }
@@ -584,7 +584,7 @@ final class FacturxConversionSupport {
                 return candidate;
             }
         }
-        throw new FacturxException("Could not create a unique converted XML output filename.");
+        throw new FacturxException(FacturxException.Code.OUTPUT_NAME, "Could not create a unique converted XML output filename.");
     }
 
     private static Path createSiblingTempFile(Path parent, String prefix, String suffix) throws IOException {

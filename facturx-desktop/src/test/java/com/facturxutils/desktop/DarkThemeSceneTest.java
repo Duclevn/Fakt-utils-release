@@ -115,7 +115,7 @@ class DarkThemeSceneTest {
             assertEquals(Color.BLACK, bar.node().getBackground().getFills().getFirst().getFill());
             assertEquals(Color.WHITE, ((Label) bar.node().lookup(".menu .label")).getTextFill());
             assertTrue(bar.themeButton().isDisabled());
-            assertEquals("High Contrast theme", bar.themeButton().getAccessibleText());
+            assertEquals(Messages.text("high.contrast.theme"), bar.themeButton().getAccessibleText());
             root.setStyle("-fx-base: #ececec;");
             root.applyCss();
             assertEquals(List.of(base, HighContrastMode.DARK_SHEET), scene.getStylesheets());
@@ -125,12 +125,12 @@ class DarkThemeSceneTest {
 
             // The title bar's theme button lists the four themes and shares them with Tools > Appearance.
             MenuButton themes = bar.themeButton();
-            assertEquals(List.of("Light", "Dark", "Dimmed", "Christmas"), themes.getItems().stream().map(MenuItem::getText).toList());
-            assertTheme(bar, "Dark", DesktopUi.MOON_ICON);
+            assertEquals(List.of(Messages.text("light"), Messages.text("dark"), Messages.text("dimmed"), Messages.text("christmas")), themes.getItems().stream().map(MenuItem::getText).toList());
+            assertTheme(bar, Messages.text("dark"), DesktopUi.MOON_ICON);
             assertEquals(Color.web("#f6c44d"), themeGlyph(bar).getFill());
-            chooseTheme(appearanceItems(bar), "Dimmed");
+            chooseTheme(appearanceItems(bar), Messages.text("dimmed"));
             root.applyCss();
-            assertTheme(bar, "Dimmed", DesktopUi.DIMMED_ICON);
+            assertTheme(bar, Messages.text("dimmed"), DesktopUi.DIMMED_ICON);
             assertEquals(List.of(base, HighContrastMode.DIMMED_SHEET), scene.getStylesheets());
             assertEquals(Color.web("#505050"), bar.node().getBackground().getFills().getFirst().getFill());
             assertEquals(Color.web("#505050"), scene.getFill());
@@ -138,30 +138,30 @@ class DarkThemeSceneTest {
             assertEquals(Color.WHITE, paper.getBackground().getFills().getLast().getFill());
             assertTrue(appearanceItems(bar).getLast().isDisable());
             assertTrue(!ChristmasDecor.active().get());
-            assertTrue(themes.getAccessibleHelp().contains("Light, Dark, Dimmed and Christmas"));
+            assertTrue(themes.getAccessibleHelp().contains(Messages.LANGUAGE.equals("en") ? "Light, Dark, Dimmed and Christmas" : Messages.text("opens.the.list.of.themes.light.dark")));
             root.setStyle("-fx-base: black; -fx-box-border: white;");
             root.applyCss();
             assertEquals(List.of(base, HighContrastMode.PLATFORM_SHEET), scene.getStylesheets());
-            assertEquals("High Contrast theme", themes.getAccessibleText());
+            assertEquals(Messages.text("high.contrast.theme"), themes.getAccessibleText());
             root.setStyle("-fx-base: #ececec;");
             root.applyCss();
             root.applyCss();
-            assertTheme(bar, "Dimmed", DesktopUi.DIMMED_ICON);
+            assertTheme(bar, Messages.text("dimmed"), DesktopUi.DIMMED_ICON);
             assertEquals(List.of(base, HighContrastMode.DIMMED_SHEET), scene.getStylesheets());
-            chooseTheme(themes.getItems(), "Christmas");
+            chooseTheme(themes.getItems(), Messages.text("christmas"));
             root.applyCss();
-            assertTheme(bar, "Christmas", DesktopUi.SNOWFLAKE_ICON);
+            assertTheme(bar, Messages.text("christmas"), DesktopUi.SNOWFLAKE_ICON);
             assertTrue(ChristmasDecor.active().get());
             assertTrue(!appearanceItems(bar).getLast().isDisable());
             assertEquals(List.of(base, HighContrastMode.CHRISTMAS_SHEET), scene.getStylesheets());
-            chooseTheme(themes.getItems(), "Light");
+            chooseTheme(themes.getItems(), Messages.text("light"));
             root.applyCss();
-            assertTheme(bar, "Light", DesktopUi.SUN_ICON);
+            assertTheme(bar, Messages.text("light"), DesktopUi.SUN_ICON);
             assertEquals(List.of(base, HighContrastMode.LIGHT_SHEET), scene.getStylesheets());
-            chooseTheme(appearanceItems(bar), "Dark");
+            chooseTheme(appearanceItems(bar), Messages.text("dark"));
             root.applyCss();
             assertEquals(DesktopTheme.DARK, theme.get());
-            assertTheme(bar, "Dark", DesktopUi.MOON_ICON);
+            assertTheme(bar, Messages.text("dark"), DesktopUi.MOON_ICON);
 
             // The search field stays in the bar beside the open lookup panel, and both hold the same text.
             var panel = new LookupPage(new VBox(), value -> { }, noop, noop);
@@ -200,7 +200,7 @@ class DarkThemeSceneTest {
     private static List<MenuItem> appearanceItems(TopBar bar) {
         MenuBar menus = (MenuBar) bar.node().lookup(".top-bar-menu-bar");
         return menus.getMenus().stream().flatMap(menu -> menu.getItems().stream())
-            .filter(item -> "Appearance".equals(item.getText()))
+            .filter(item -> Messages.text("appearance").equals(item.getText()))
             .map(item -> (List<MenuItem>) ((Menu) item).getItems()).findFirst().orElseThrow();
     }
 
@@ -211,8 +211,8 @@ class DarkThemeSceneTest {
 
     /** The button's name, tooltip and glyph, and the one checked item of both menus, agree on the theme. */
     private static void assertTheme(TopBar bar, String name, String icon) {
-        assertEquals(name + " theme", bar.themeButton().getAccessibleText());
-        assertEquals("Theme: " + name, bar.themeButton().getTooltip().getText());
+        assertEquals(Messages.text("theme.name", name), bar.themeButton().getAccessibleText());
+        assertEquals(Messages.text("theme.format", name), bar.themeButton().getTooltip().getText());
         assertEquals(icon, themeGlyph(bar).getContent());
         for (List<MenuItem> items : List.of(bar.themeButton().getItems(), appearanceItems(bar))) {
             assertEquals(List.of(name), items.stream()

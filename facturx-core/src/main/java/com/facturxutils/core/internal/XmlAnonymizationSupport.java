@@ -133,7 +133,7 @@ public final class XmlAnonymizationSupport {
         Document document = XmlSupport.parse(xml);
         Syntax syntax = syntaxOf(document);
         if (syntax == null) {
-            throw new FacturxException("Anonymize needs a CII invoice or a UBL invoice or credit note; "
+            throw new FacturxException(FacturxException.Code.ANONYMIZE_FORMAT, "Anonymize needs a CII invoice or a UBL invoice or credit note; "
                 + "this XML is " + describeRoot(document.getDocumentElement()) + ".");
         }
         Map<String, Boolean> identity = identityValues(document, syntax);
@@ -146,16 +146,16 @@ public final class XmlAnonymizationSupport {
             transformer.transform(new DOMSource(document), new StreamResult(output));
             anonymized = output.toByteArray();
         } catch (TransformerException e) {
-            throw new FacturxException("Could not anonymize the invoice: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.ANONYMIZE, "Could not anonymize the invoice: " + e.getMessage(), e);
         }
         Document result = XmlSupport.parse(anonymized);
         if (syntaxOf(result) != syntax) {
-            throw new FacturxException("Could not anonymize the invoice: the result is not a " + syntax + " invoice.");
+            throw new FacturxException(FacturxException.Code.ANONYMIZE_RESULT, "Could not anonymize the invoice: the result is not a " + syntax + " invoice.");
         }
         List<String> kept = keptValues(result, syntax, identity);
         if (!kept.isEmpty()) {
             // Never name the values: the message can end up in a bug report.
-            throw new FacturxException("Could not anonymize the invoice: " + kept.size()
+            throw new FacturxException(FacturxException.Code.IDENTITY_RETAINED, "Could not anonymize the invoice: " + kept.size()
                 + (kept.size() == 1 ? " name, identifier or address was" : " names, identifiers or addresses were")
                 + " not replaced, so no copy was made.");
         }
@@ -188,7 +188,7 @@ public final class XmlAnonymizationSupport {
     private static Templates compile(String resource) {
         try (InputStream input = XmlAnonymizationSupport.class.getResourceAsStream(resource)) {
             if (input == null) {
-                throw new FacturxException("The anonymization rules are missing from the application ("
+                throw new FacturxException(FacturxException.Code.RULES_MISSING, "The anonymization rules are missing from the application ("
                     + resource + ").");
             }
             net.sf.saxon.TransformerFactoryImpl factory = new net.sf.saxon.TransformerFactoryImpl();
@@ -197,7 +197,7 @@ public final class XmlAnonymizationSupport {
             factory.setURIResolver(XmlAnonymizationSupport::resolveImport);
             return factory.newTemplates(new StreamSource(input, "classpath:/" + resource));
         } catch (IOException | TransformerException e) {
-            throw new FacturxException("Could not load the anonymization rules: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.RULES_LOAD, "Could not load the anonymization rules: " + e.getMessage(), e);
         }
     }
 
@@ -249,7 +249,7 @@ public final class XmlAnonymizationSupport {
                     found.add(nodes.item(index));
                 }
             } catch (Exception e) {
-                throw new FacturxException("Could not read the invoice for anonymization: " + e.getMessage(), e);
+                throw new FacturxException(FacturxException.Code.ANONYMIZE_READ, "Could not read the invoice for anonymization: " + e.getMessage(), e);
             }
         }
         return found;

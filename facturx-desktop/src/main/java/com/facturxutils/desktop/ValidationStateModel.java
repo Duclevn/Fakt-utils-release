@@ -65,7 +65,7 @@ final class ValidationStateModel {
         state = State.COULD_NOT_RUN;
         outdatedReason = null;
         couldNotRunSummary = summary == null || summary.isBlank()
-            ? "The validator stopped unexpectedly." : summary;
+            ? Messages.text("the.validator.stopped.unexpectedly") : summary;
         couldNotRunTechnical = technical == null ? "" : technical;
     }
 
@@ -74,7 +74,7 @@ final class ValidationStateModel {
         if (state != State.RESULT || outdatedReason != null) {
             return false;
         }
-        outdatedReason = reason == null || reason.isBlank() ? "the invoice changed" : reason;
+        outdatedReason = reason == null || reason.isBlank() ? Messages.text("the.invoice.changed") : reason;
         return true;
     }
 

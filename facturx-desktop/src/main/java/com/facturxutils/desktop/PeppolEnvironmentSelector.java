@@ -86,7 +86,7 @@ final class PeppolEnvironmentSelector {
     private HBox optionCard(PeppolEnvironment environment, PeppolLookupResult result,
         ToggleGroup group, boolean selected, Consumer<PeppolEnvironment> onSelected,
         boolean checking, List<EnvironmentCard> row) {
-        RadioButton button = new RadioButton(environment.label());
+        RadioButton button = new RadioButton(Messages.environment(environment));
         button.setToggleGroup(group);
         button.setSelected(selected);
         button.setWrapText(false);
@@ -108,11 +108,11 @@ final class PeppolEnvironmentSelector {
         Node mark = checking && result == null
             ? DesktopUi.zoomedSize(new StackPane(new ProgressIndicator()), 14, 14)
             : registrationCue(result, checking);
-        EnvironmentCard card = new EnvironmentCard(button, mark, state, row);
+        EnvironmentCard card = new EnvironmentCard(button, mark, state, Messages.text("not.registered"), row);
         configureSegment(card, button);
         // The failure reason stays in this tooltip and in the result body, never in the card.
-        Tooltip.install(card, new Tooltip(environment.label() + ": "
-            + PeppolDetailsView.formatPeppolRegistration(result, checking)));
+        Tooltip.install(card, new Tooltip(Messages.text("label.value", Messages.environment(environment),
+            PeppolDetailsView.formatPeppolRegistration(result, checking))));
         return card;
     }
 
@@ -153,29 +153,29 @@ final class PeppolEnvironmentSelector {
         if (result == null) {
             iconPath = checking ? DesktopUi.PENDING_ICON : NOT_CHECKED_ICON;
             styleClass = "peppol-registration-neutral";
-            accessibleText = checking ? "Checking" : "Not checked";
+            accessibleText = checking ? Messages.text("checking") : Messages.text("not.checked");
         } else {
             switch (result.status()) {
                 case REGISTERED -> {
                     iconPath = DesktopUi.CHECK_ICON;
                     styleClass = "peppol-registration-registered";
-                    accessibleText = "Registered";
+                    accessibleText = Messages.text("registered");
                 }
                 case NOT_REGISTERED -> {
                     // Not being registered on a network is an answer, not a warning: a quiet grey mark.
                     iconPath = NOT_REGISTERED_ICON;
                     styleClass = "peppol-registration-neutral";
-                    accessibleText = "Not registered";
+                    accessibleText = Messages.text("not.registered");
                 }
                 case LOOKUP_FAILED -> {
                     iconPath = DesktopUi.ERROR_ICON;
                     styleClass = "peppol-registration-neutral";
-                    accessibleText = "Lookup failed";
+                    accessibleText = Messages.text("lookup.failed");
                 }
                 default -> {
                     iconPath = DesktopUi.INFO_ICON;
                     styleClass = "peppol-registration-neutral";
-                    accessibleText = "Unknown";
+                    accessibleText = Messages.text("unknown");
                 }
             }
         }
@@ -193,27 +193,31 @@ final class PeppolEnvironmentSelector {
      * under the name. Every card of the row takes the same arrangement, so the two cards always
      * agree, and the state text is never hidden, cut or wrapped.
      */
-    private static final class EnvironmentCard extends HBox {
+    static final class EnvironmentCard extends HBox {
         /** Space between the name and the state when they stack, in pixels at 100% zoom. */
         private static final double LINE_GAP = 2;
 
         private final Node name;
         private final Node mark;
-        private final javafx.scene.text.Text longestState = new javafx.scene.text.Text("Not registered");
+        private final javafx.scene.text.Text longestState;
         private final HBox state;
         private final Region spacer = new Region();
 
         private final List<EnvironmentCard> row;
         private Boolean stacked;
 
-        EnvironmentCard(Node name, Node mark, Label stateText, List<EnvironmentCard> row) {
+        EnvironmentCard(Node name, Node mark, Label stateText, String reservedState, List<EnvironmentCard> row) {
             this.row = row;
             row.add(this);
             this.name = name;
             this.mark = mark;
+            longestState = new javafx.scene.text.Text(reservedState);
             longestState.fontProperty().bind(stateText.fontProperty());
             HBox.setHgrow(spacer, Priority.ALWAYS);
-            state = new HBox(mark, stateText);
+            state = new HBox(stateText);
+            if (mark != null) {
+                state.getChildren().addFirst(mark);
+            }
             state.getStyleClass().add("peppol-environment-state");
             state.setMinWidth(Region.USE_PREF_SIZE);
             setAlignment(Pos.CENTER_LEFT);
@@ -223,7 +227,7 @@ final class PeppolEnvironmentSelector {
         /** Decide once per width, even as Checking becomes Registered or Not registered. */
         private double fullWidth() {
             return snappedLeftInset() + snappedRightInset()
-                + name.prefWidth(-1) + 2 * getSpacing() + mark.prefWidth(-1) + state.getSpacing()
+                + name.prefWidth(-1) + 2 * getSpacing() + (mark == null ? 0 : mark.prefWidth(-1) + state.getSpacing())
                 + Math.ceil(longestState.getLayoutBounds().getWidth());
         }
 
@@ -301,8 +305,8 @@ final class PeppolEnvironmentSelector {
                 List.of(), checking)
             : peppolService.compatibility(invoiceDocumentType.get(), invoiceProcess.get(),
                 List.of(result), false);
-        return environment.label() + " environment, " + registration + ", "
-            + "Document type " + PeppolDetailsView.formatPeppolDocumentSupport(compatibility.documentTypeStatus())
-            + ", " + PeppolDetailsView.formatPeppolEndpointSupport(compatibility.processEndpointStatus());
+        return Messages.text("lookup.summary", Messages.environment(environment), registration,
+            PeppolDetailsView.formatPeppolDocumentSupport(compatibility.documentTypeStatus()),
+            PeppolDetailsView.formatPeppolEndpointSupport(compatibility.processEndpointStatus()));
     }
 }

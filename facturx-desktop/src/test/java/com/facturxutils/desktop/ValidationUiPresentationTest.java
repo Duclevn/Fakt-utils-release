@@ -25,7 +25,7 @@ class ValidationUiPresentationTest {
         assertEquals(1, report.fatalCount());
         assertEquals(2, ValidationUiPresentation.blockingCount(report));
         assertEquals(1, ValidationUiPresentation.warningCount(report));
-        assertEquals("2 errors, 1 warning", ValidationUiPresentation.summary(report));
+        assertEquals(Messages.text("count.errors", 2) + ", " + Messages.text("count.warnings", 1), ValidationUiPresentation.summary(report));
     }
 
     @Test
@@ -33,12 +33,12 @@ class ValidationUiPresentationTest {
         ValidationReport warningReport = new ValidationReport();
         warningReport.add(Severity.WARNING, ValidationLayer.DDD, "WARNING", "Warning finding");
         assertEquals(0, ValidationUiPresentation.blockingCount(warningReport));
-        assertEquals("0 errors, 1 warning", ValidationUiPresentation.summary(warningReport));
+        assertEquals(Messages.text("count.errors", 0) + ", " + Messages.text("count.warnings", 1), ValidationUiPresentation.summary(warningReport));
 
         ValidationReport validReport = new ValidationReport();
         validReport.add(Severity.INFO, ValidationLayer.INPUT, "INFO", "Informational finding");
         assertEquals(0, ValidationUiPresentation.blockingCount(validReport));
-        assertEquals("0 errors, 0 warnings", ValidationUiPresentation.summary(validReport));
+        assertEquals(Messages.text("count.errors", 0) + ", " + Messages.text("count.warnings", 0), ValidationUiPresentation.summary(validReport));
     }
 
     @Test
@@ -91,10 +91,10 @@ class ValidationUiPresentationTest {
 
     @Test
     void mapsBothBlockingSeveritiesToErrorLabel() {
-        assertEquals("Error", ValidationUiPresentation.severityLabel(Severity.ERROR));
-        assertEquals("Error", ValidationUiPresentation.severityLabel(Severity.FATAL));
-        assertEquals("Warning", ValidationUiPresentation.severityLabel(Severity.WARNING));
-        assertEquals("Info", ValidationUiPresentation.severityLabel(Severity.INFO));
+        assertEquals(Messages.text("error"), ValidationUiPresentation.severityLabel(Severity.ERROR));
+        assertEquals(Messages.text("error"), ValidationUiPresentation.severityLabel(Severity.FATAL));
+        assertEquals(Messages.text("warning"), ValidationUiPresentation.severityLabel(Severity.WARNING));
+        assertEquals(Messages.text("info"), ValidationUiPresentation.severityLabel(Severity.INFO));
     }
 
     @Test
@@ -193,9 +193,9 @@ class ValidationUiPresentationTest {
         String line = ValidationUiPresentation.runSummary(
             ValidationProfile.FRANCE_CTC, mixedFranceCtcReport());
 
-        assertTrue(line.startsWith("Rule set: France CTC. Ran "), line);
-        assertTrue(line.contains("Invoice profile rules: failed (1 error, 1 warning)"), line);
-        assertTrue(line.contains("FR CTC: failed (1 error, 1 warning)"), line);
+        assertTrue(line.startsWith(Messages.text("run.sets", "France CTC", "")), line);
+        assertTrue(line.contains(Messages.text("label.value", Messages.text("invoice.profile.rules"), Messages.text("result.failed", Messages.text("count.errors", 1) + ", " + Messages.text("count.warnings", 1)))), line);
+        assertTrue(line.contains(Messages.text("label.value", "FR CTC", Messages.text("result.failed", Messages.text("count.errors", 1) + ", " + Messages.text("count.warnings", 1)))), line);
         assertFalse(line.contains("1.3.1"), line);
     }
 
@@ -211,7 +211,7 @@ class ValidationUiPresentationTest {
     @Test
     void doesNotInventSetsThatReportedNothing() {
         assertEquals(
-            "Rule set: Auto. No validation set reported findings",
+            Messages.text("rule.set.clean", Messages.text("auto")),
             ValidationUiPresentation.runSummary(ValidationProfile.DEFAULT, new ValidationReport()));
     }
 
@@ -219,9 +219,9 @@ class ValidationUiPresentationTest {
     void listsErrorAndWarningCountsPerSetForConfirmationDialogs() {
         String counts = ValidationUiPresentation.perSetCounts(mixedFranceCtcReport());
 
-        assertTrue(counts.contains("Invoice profile rules: 1 error, 1 warning"), counts);
-        assertTrue(counts.contains("FR CTC: 1 error"), counts);
-        assertFalse(counts.contains("Info"), counts);
+        assertTrue(counts.contains(Messages.text("label.value", Messages.text("invoice.profile.rules"), Messages.text("count.errors", 1) + ", " + Messages.text("count.warnings", 1))), counts);
+        assertTrue(counts.contains(Messages.text("label.value", "FR CTC", Messages.text("count.errors", 1))), counts);
+        assertFalse(counts.contains(Messages.text("info")), counts);
     }
 
     @Test
@@ -231,8 +231,8 @@ class ValidationUiPresentationTest {
 
         String text = ValidationUiPresentation.formatIssue(report, issue);
 
-        assertTrue(text.startsWith("[Error]"), text);
-        assertTrue(text.contains("Validation set: FR CTC"), text);
+        assertTrue(text.startsWith("[" + Messages.text("error") + "]"), text);
+        assertTrue(text.contains(Messages.text("label.value", Messages.text("validation.set"), "FR CTC")), text);
         assertTrue(text.contains("Current error"), text);
         assertFalse(text.contains("Profile error"), text);
     }
@@ -249,8 +249,8 @@ class ValidationUiPresentationTest {
             groups.stream().map(ValidationUiPresentation.Group::set).toList());
         assertEquals(List.of("BR-CO-15", "BR-W"),
             groups.getFirst().issues().stream().map(ValidationIssue::code).toList());
-        assertEquals("1 error, 1 warning", groups.getFirst().counts());
-        assertEquals("1 error, 1 warning", groups.getLast().counts());
+        assertEquals(Messages.text("count.errors", 1) + ", " + Messages.text("count.warnings", 1), groups.getFirst().counts());
+        assertEquals(Messages.text("count.errors", 1) + ", " + Messages.text("count.warnings", 1), groups.getLast().counts());
     }
 
     @Test
@@ -283,9 +283,9 @@ class ValidationUiPresentationTest {
 
         String text = ValidationUiPresentation.rowAccessibleText(issue, "BT-27 Seller name", true, 55);
 
-        assertEquals("Error, BR-06. An Invoice shall contain the Seller name."
-            + ". Element: BT-27 Seller name (missing). Line 55", text);
-        assertEquals("Error, BR-06. An Invoice shall contain the Seller name.",
+        assertEquals(Messages.text("error") + ", BR-06. An Invoice shall contain the Seller name."
+            + Messages.text("finding.element", "BT-27 Seller name") + Messages.text("finding.missing") + Messages.text("finding.line", 55), text);
+        assertEquals(Messages.text("error") + ", BR-06. An Invoice shall contain the Seller name.",
             ValidationUiPresentation.rowAccessibleText(issue, "", false, 0));
     }
 

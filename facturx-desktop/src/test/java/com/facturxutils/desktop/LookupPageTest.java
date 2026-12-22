@@ -55,7 +55,7 @@ class LookupPageTest {
                     scene.getStylesheets().add(FacturxDesktopApp.class.getResource(theme).toExternalForm());
                 }
                 layout(page);
-                assertEquals("Search Peppol lookup panel", page.node().lookup(".lookup-page-field").getAccessibleText());
+                assertEquals(Messages.LANGUAGE.equals("en") ? "Search Peppol lookup panel" : Messages.text("search.peppol.lookup.panel"), page.node().lookup(".lookup-page-field").getAccessibleText());
 
                 // The country chip is as wide as "All countries", not as the longest country name.
                 Region country = (Region) page.node().lookup(".lookup-filter-country");
@@ -70,7 +70,7 @@ class LookupPageTest {
                 assertTrue(CopyFeedback.announce(inResults, "0208:0506731067"));
                 layout(page);
                 assertTrue(page.copiedNoteShowing());
-                assertEquals("Copied 0208:0506731067", page.copiedNoteText());
+                assertEquals(Messages.LANGUAGE.equals("en") ? "Copied 0208:0506731067" : Messages.text("copied.value", "0208:0506731067"), page.copiedNoteText());
                 // Its box, without the shadow around it.
                 Region note = (Region) page.node().lookup(".lookup-copied-note");
                 double left = note.getLayoutX();

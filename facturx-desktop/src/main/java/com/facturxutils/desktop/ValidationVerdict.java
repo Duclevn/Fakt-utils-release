@@ -54,12 +54,12 @@ record ValidationVerdict(State state, boolean outdated, ValidationProfile profil
      */
     String headline() {
         return switch (state) {
-            case NOT_RUN -> "Not validated yet";
-            case COULD_NOT_RUN -> "Validation could not run";
-            case RESULT -> outdated ? "Out of date"
-                : errors > 0 ? "Failed · " + count(errors, "error") + notRunNote()
-                : warnings > 0 ? "Passed with " + count(warnings, "warning")
-                : "Passed";
+            case NOT_RUN -> Messages.text("not.validated.yet");
+            case COULD_NOT_RUN -> Messages.text("validation.unavailable");
+            case RESULT -> outdated ? Messages.text("outdated.label")
+                : errors > 0 ? Messages.text("failed.format", count(errors, "error"), notRunNote())
+                : warnings > 0 ? Messages.text("validation.passed.with", count(warnings, "warning"))
+                : Messages.text("passed");
         };
     }
 
@@ -70,18 +70,18 @@ record ValidationVerdict(State state, boolean outdated, ValidationProfile profil
             return List.of(new ResultPart(headline(), "plain"));
         }
         var parts = new ArrayList<ResultPart>();
-        parts.add(new ResultPart("Validation results: ", "caption"));
+        parts.add(new ResultPart(Messages.text("validation.results"), "caption"));
         if (errors > 0) {
             parts.add(new ResultPart(count(errors, "error"), "errors"));
         } else if (warnings == 0) {
-            parts.add(new ResultPart("passed", "passed"));
+            parts.add(new ResultPart(Messages.text("result.pass"), "passed"));
         }
         if (warnings > 0) {
-            parts.add(new ResultPart(errors > 0 ? ", " : "passed with ", "plain"));
+            parts.add(new ResultPart(errors > 0 ? ", " : Messages.text("passed.with"), "plain"));
             parts.add(new ResultPart(count(warnings, "warning"), "warnings"));
         }
         if (errors > 0 && rulesNotRun) {
-            parts.add(new ResultPart(" (rules not run)", "plain"));
+            parts.add(new ResultPart(Messages.text("rules.skipped.note"), "plain"));
         }
         return parts;
     }
@@ -106,18 +106,18 @@ record ValidationVerdict(State state, boolean outdated, ValidationProfile profil
 
     /** What an out-of-date result had said ("Was: Failed, 1 error"), or empty: the line beside a list that names the rules. */
     String staleNote() {
-        return state == State.RESULT && outdated ? "Was: " + was() : "";
+        return state == State.RESULT && outdated ? Messages.text("was.format", was()) : "";
     }
 
     /** The result an out-of-date report had: "Failed, 1 error", "Passed with 2 warnings" or "Passed". */
     private String was() {
-        return errors > 0 ? "Failed, " + count(errors, "error")
-            : warnings > 0 ? "Passed with " + count(warnings, "warning")
-            : "Passed";
+        return errors > 0 ? Messages.text("validation.failed.count", count(errors, "error"))
+            : warnings > 0 ? Messages.text("validation.passed.with", count(warnings, "warning"))
+            : Messages.text("passed");
     }
 
     private String notRunNote() {
-        return rulesNotRun ? " · rules not run" : "";
+        return rulesNotRun ? Messages.text("rules.skipped.suffix") : "";
     }
 
     /** Why the displayed result is out of date ("XML changed"), or empty. */
@@ -126,6 +126,6 @@ record ValidationVerdict(State state, boolean outdated, ValidationProfile profil
     }
 
     private static String count(long count, String singular) {
-        return count + " " + singular + (count == 1 ? "" : "s");
+        return Messages.text(singular.equals("error") ? "count.errors" : "count.warnings", count);
     }
 }

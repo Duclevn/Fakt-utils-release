@@ -58,8 +58,8 @@ final class CopyFeedback {
         });
         button.setOnAction(event -> {
             copyToClipboard(value);
-            tooltip.setText("Copied");
-            button.setAccessibleText("Copied " + value);
+            tooltip.setText(Messages.text("copied"));
+            button.setAccessibleText(Messages.text("copied.value", value));
             button.setGraphic(doneIcon);
             button.pseudoClassStateChanged(COPIED, true);
             restore.playFromStart();

@@ -59,7 +59,9 @@ public final class InvoiceWorkerMain {
             return EXIT_USAGE_OR_REQUEST;
         } catch (Exception exception) {
             String message = exception.getMessage() == null ? exception.getClass().getSimpleName() : exception.getMessage();
-            writeFailure(root, request == null ? "" : request.requestId, "OPERATION_FAILED", message);
+            String code = exception instanceof com.facturxutils.core.FacturxException failure
+                ? "CORE_" + failure.getCode().name() : "OPERATION_FAILED";
+            writeFailure(root, request == null ? "" : request.requestId, code, message);
             return EXIT_OPERATION_FAILURE;
         } catch (Error error) {
             // A missing native-image registration, a stack overflow or a linkage

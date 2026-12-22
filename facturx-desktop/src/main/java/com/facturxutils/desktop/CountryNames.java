@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * English names of the ISO 3166-1 alpha-2 country codes, for the Country filter of the Peppol code
+ * English fallback names of the ISO 3166-1 alpha-2 country codes, for the Country filter of the Peppol code
  * lists: a user reads "DE - Germany" where the list publishes only "DE". The codes are those of
  * the ISO 3166 list (the same as iban.com/country-codes) with their common English short names,
  * plus XK for Kosovo, which has no ISO code but is used in practice. A code that is not in the table
@@ -281,9 +281,18 @@ final class CountryNames {
         return Collections.unmodifiableMap(names);
     }
 
-    /** The English name of {@code code}, or {@code null} when the table does not know it. */
+    /** The localized name of {@code code}, or {@code null} when the table does not know it. */
     static String name(String code) {
-        return code == null ? null : NAMES.get(code.strip().toUpperCase(java.util.Locale.ROOT));
+        if (code == null) {
+            return null;
+        }
+        String region = code.strip().toUpperCase(java.util.Locale.ROOT);
+        String english = NAMES.get(region);
+        if (english == null || Messages.LANGUAGE.equals("en") || !region.matches("[A-Z]{2}")) {
+            return english;
+        }
+        String local = java.util.Locale.of("", region).getDisplayCountry(java.util.Locale.forLanguageTag(Messages.LANGUAGE));
+        return local.equals(region) ? english : local;
     }
 
     /** "DE - Germany" for a known code, otherwise {@code code} unchanged. */

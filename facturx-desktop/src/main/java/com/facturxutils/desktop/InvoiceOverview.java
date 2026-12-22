@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import java.util.function.Consumer;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -30,8 +31,10 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -60,7 +63,7 @@ final class InvoiceOverview {
     private static final double ROW_HGAP = 8;
 
     private static final PseudoClass LOOKUP_ACTIVE = PseudoClass.getPseudoClass("lookup-active");
-    private static final String NOT_AVAILABLE = "Not available";
+    private static final String NOT_AVAILABLE = Messages.text("not.available");
 
     /**
      * One label and value line; {@code strong} makes the value bold, {@code mono} sets it in the
@@ -93,6 +96,8 @@ final class InvoiceOverview {
     private final Consumer<PeppolEndpointCandidate> lookupRequested;
     private final Consumer<String> directorySearchRequested;
     /** The card's width in pixels: the window decides it (about 20% to 22%), within the limits above. */
+    private final List<Label> captions = new ArrayList<>();
+    private final List<Region> columnCells = new ArrayList<>();
     private final DoubleProperty cardWidth = new SimpleDoubleProperty(CARD_WIDTH);
     private final VBox card = new VBox();
     private final VBox sheet = new VBox();
@@ -111,7 +116,7 @@ final class InvoiceOverview {
     InvoiceOverview(Consumer<PeppolEndpointCandidate> lookupRequested, Consumer<String> directorySearchRequested) {
         this.lookupRequested = lookupRequested;
         this.directorySearchRequested = directorySearchRequested;
-        Label title = new Label("Overview");
+        Label title = new Label(Messages.text("overview"));
         title.getStyleClass().add("invoice-card-title");
         // Christmas: a holly sprig after the word.
         javafx.scene.Node holly = ChristmasDecor.titleHolly();
@@ -158,20 +163,56 @@ final class InvoiceOverview {
         focusKeeper.beforeRebuild();
         double scrollPosition = scroll.getVvalue();
         sheet.getChildren().clear();
+        captions.clear();
+        columnCells.clear();
         partySections.clear();
         partyButtons.clear();
 
-        sheet.getChildren().add(plainSection("Invoice", DesktopUi.INVOICE_ICON, invoiceRows(shown), true));
-        sheet.getChildren().add(plainSection("Amounts", DesktopUi.AMOUNT_ICON, amountRows(shown), false));
+        sheet.getChildren().add(plainSection(Messages.text("invoice"), DesktopUi.INVOICE_ICON, invoiceRows(shown), true));
+        sheet.getChildren().add(plainSection(Messages.text("amounts"), DesktopUi.AMOUNT_ICON, amountRows(shown), false));
         for (PeppolParty party : PeppolParty.values()) {
             PeppolEndpointCandidate endpoint = endpointOf(endpoints, party);
             sheet.getChildren().add(partySection(party, shown, endpoint, detailsOf(parties, party)));
         }
-        sheet.getChildren().add(plainSection("Format and profile", DesktopUi.FORMAT_ICON,
+        sheet.getChildren().add(plainSection(Messages.text("format.and.profile"), DesktopUi.FORMAT_ICON,
             formatRows(shown, formatName), false));
+        sizeCaptions();
         applyActiveParty();
         scroll.setVvalue(scrollPosition);
         focusKeeper.afterRebuild();
+    }
+
+    private void sizeCaptions() {
+        Label sample = captions.getFirst();
+        var width = javafx.beans.binding.Bindings.createDoubleBinding(() -> {
+            var measure = new javafx.scene.text.Text();
+            measure.setFont(sample.getFont());
+            double em = sample.getFont().getSize();
+            double longest = 7.5 * em;
+            double word = 0;
+            for (Label label : captions) {
+                measure.setText(label.getText());
+                longest = Math.max(longest, measure.getLayoutBounds().getWidth() + 2);
+                for (String part : label.getText().split(" |(?<=-)")) {
+                    measure.setText(part);
+                    word = Math.max(word, measure.getLayoutBounds().getWidth() + 2);
+                }
+            }
+            double cap = cardWidth.get() * 0.43;
+            if (!Messages.LANGUAGE.equals("en")) {
+                // Translated captions reach the cap, also when the lookup panel squeezes the card below the
+                // width asked for: measure the card as it is and leave more of it to the values.
+                cap = (card.getWidth() > 0 ? Math.min(card.getWidth(), cardWidth.get()) : cardWidth.get()) * 0.40;
+            }
+            return Math.ceil(Math.max(word, Math.min(longest, cap)));
+        }, sample.fontProperty(), cardWidth, card.widthProperty());
+        for (Region cell : columnCells) {
+            cell.prefWidthProperty().bind(width);
+            cell.maxWidthProperty().bind(width);
+            if (cell instanceof Label) {
+                cell.minWidthProperty().bind(width);
+            }
+        }
     }
 
     /** Marks the party whose lookup the panel shows; null clears the mark. The nodes are not rebuilt. */
@@ -203,33 +244,49 @@ final class InvoiceOverview {
     /** Invoice number (bold), type code, issue date, line items and currency. */
     static List<Row> invoiceRows(InvoiceSummary summary) {
         List<Row> rows = new ArrayList<>();
-        rows.add(new Row("Invoice number", valueOrDash(summary.invoiceId())));
+        rows.add(new Row(Messages.text("invoice.number"), valueOrDash(summary.invoiceId())));
         String type = InvoiceTypeCodes.display(summary.typeCode());
         if (!type.isEmpty()) {
-            rows.add(new Row("Type code", type));
+            rows.add(new Row(Messages.text("type.code"), type));
         }
-        rows.add(new Row("Issue date", valueOrDash(isoDate(summary.issueDate()))));
-        rows.add(new Row("Line items", Integer.toString(summary.lineCount())));
-        rows.add(new Row("Currency", valueOrDash(summary.currency())));
+        rows.add(new Row(Messages.text("issue.date"), valueOrDash(isoDate(summary.issueDate()))));
+        rows.add(new Row(Messages.text("line.items"), Integer.toString(summary.lineCount())));
+        rows.add(new Row(Messages.text("currency"), valueOrDash(summary.currency())));
         return List.copyOf(rows);
     }
 
     /** Amount due (bold), grand total and tax total, each with the currency. */
     static List<Row> amountRows(InvoiceSummary summary) {
         return List.of(
-            new Row("Amount due", DesktopUi.amountLabel(summary.duePayable(), summary.currency()), true, false),
-            new Row("Grand total", DesktopUi.amountLabel(summary.grandTotal(), summary.currency())),
-            new Row("Tax total", DesktopUi.amountLabel(summary.taxTotal(), summary.currency())));
+            new Row(Messages.text("amount.due"), DesktopUi.amountLabel(summary.duePayable(), summary.currency()), true, false),
+            new Row(Messages.text("grand.total"), DesktopUi.amountLabel(summary.grandTotal(), summary.currency())),
+            new Row(Messages.text("tax.total"), DesktopUi.amountLabel(summary.taxTotal(), summary.currency())));
     }
 
     /** Format, XML syntax, profile, guideline and validation entry (VESID) of the opened document. */
     static List<Row> formatRows(InvoiceSummary summary, String formatName) {
         return List.of(
-            new Row("Format", valueOrDash(formatName)),
-            new Row("XML syntax", DesktopUi.syntaxLabel(summary.syntaxId())),
-            new Row("Profile", valueOrDash(summary.profileName())),
-            new Row("Guideline", valueOrDash(summary.guidelineId())),
+            new Row(Messages.text("format"), valueOrDash(formatDisplay(formatName))),
+            new Row(Messages.text("xml.syntax"), DesktopUi.syntaxLabel(summary.syntaxId())),
+            new Row(Messages.text("profile"), valueOrDash(summary.profileName())),
+            new Row(Messages.text("guideline"), valueOrDash(summary.guidelineId())),
             new Row("VESID", valueOrDash(summary.vesId())));
+    }
+
+    /** The core names formats in English; the card says the same in the UI language. */
+    private static String formatDisplay(String name) {
+        if (name == null) {
+            return null;
+        }
+        if (name.equals("Standalone XML")) {
+            return Messages.text("format.standalone.xml");
+        }
+        if (name.equals("Hybrid PDF invoice")) {
+            return Messages.text("format.hybrid.pdf.invoice");
+        }
+        return name.endsWith(" hybrid PDF")
+            ? Messages.text("format.hybrid.pdf", name.substring(0, name.length() - " hybrid PDF".length()))
+            : name;
     }
 
     /**
@@ -243,27 +300,27 @@ final class InvoiceOverview {
         boolean seller = party == PeppolParty.SELLER;
         InvoicePartyDetails shown = details == null ? InvoicePartyDetails.empty(party) : details;
         List<Row> rows = new ArrayList<>();
-        rows.add(new Row("Company name", blankToUnavailable(seller ? summary.sellerName() : summary.buyerName())));
+        rows.add(new Row(Messages.text("company.name"), blankToUnavailable(seller ? summary.sellerName() : summary.buyerName())));
         if (!shown.vatId().isEmpty()) {
-            rows.add(new Row("VAT ID", shown.vatId(), false, false,
-                seller ? "Seller VAT identifier (BT-31)" : "Buyer VAT identifier (BT-48)"));
+            rows.add(new Row(Messages.text("vat.id"), shown.vatId(), false, false,
+                seller ? Messages.text("seller.vat.identifier.bt.31") : Messages.text("buyer.vat.identifier.bt.48")));
         } else if (!shown.taxRegistrationId().isEmpty()) {
-            rows.add(new Row("Tax number", shown.taxRegistrationId(), false, false,
-                seller ? "Seller tax registration identifier (BT-32)" : "Buyer tax registration identifier"));
+            rows.add(new Row(Messages.text("tax.number"), shown.taxRegistrationId(), false, false,
+                seller ? Messages.text("seller.tax.registration.identifier.bt.32") : Messages.text("buyer.tax.registration.identifier")));
         }
         if (!shown.countryCode().isEmpty()) {
-            rows.add(new Row("Country", countryDisplay(shown.countryCode()), false, false,
-                seller ? "Seller country code (BT-40)" : "Buyer country code (BT-55)"));
+            rows.add(new Row(Messages.text("country"), countryDisplay(shown.countryCode()), false, false,
+                seller ? Messages.text("seller.country.code.bt.40") : Messages.text("buyer.country.code.bt.55")));
         }
-        String address = seller ? "Seller electronic address (BT-34)" : "Buyer electronic address (BT-49)";
+        String address = seller ? Messages.text("seller.electronic.address.bt.34") : Messages.text("buyer.electronic.address.bt.49");
         if (endpoint != null && endpoint.eligible()) {
-            rows.add(new Row("Participant ID", endpoint.participantId().displayValue(), false, false,
+            rows.add(new Row(Messages.text("participant.id"), endpoint.participantId().displayValue(), false, false,
                 schemeDisplay(endpoint) + "\n" + address));
         } else if (endpoint != null && !endpoint.address().isBlank()) {
-            rows.add(new Row("Endpoint ID", endpoint.address().strip(), false, false,
+            rows.add(new Row(Messages.text("endpoint.id"), endpoint.address().strip(), false, false,
                 endpoint.scheme().isBlank() ? address : "schemeID " + schemeDisplay(endpoint) + "\n" + address));
         } else {
-            rows.add(new Row("Participant ID", NOT_AVAILABLE, false, false, address));
+            rows.add(new Row(Messages.text("participant.id"), NOT_AVAILABLE, false, false, address));
         }
         return List.copyOf(rows);
     }
@@ -285,14 +342,17 @@ final class InvoiceOverview {
     /** A usable participant ID enables the party's lookup; otherwise the invoice's own message says why not. */
     static LookupTarget lookupTarget(PeppolEndpointCandidate endpoint) {
         if (endpoint == null) {
-            return LookupTarget.unavailable("No Endpoint ID (electronic address) is declared in the invoice.");
+            return LookupTarget.unavailable(Messages.text("no.endpoint.id.electronic.address.is.declared"));
         }
         if (endpoint.eligible()) {
             return LookupTarget.available(endpoint.participantId().displayValue());
         }
-        return LookupTarget.unavailable(endpoint.message().isBlank()
-            ? "This Endpoint ID is not a Peppol participant identifier."
-            : endpoint.message());
+        String reason = switch (endpoint.state()) {
+            case INVALID_SCHEME -> Messages.text("endpoint.INVALID_SCHEME", endpoint.scheme());
+            case MISSING -> Messages.text(endpoint.scheme().isBlank() ? "endpoint.MISSING" : "endpoint.empty");
+            default -> Messages.text("endpoint." + endpoint.state().name());
+        };
+        return LookupTarget.unavailable(reason);
     }
 
     static String schemeDisplay(PeppolEndpointCandidate endpoint) {
@@ -370,19 +430,19 @@ final class InvoiceOverview {
         if (!searchName.isEmpty()) {
             return partySection(party, summary, endpoint, details, target, searchName);
         }
-        Button lookup = new Button("Peppol lookup");
+        Button lookup = new Button(Messages.text("peppol.lookup"));
         lookup.getStyleClass().add("overview-party-lookup");
         lookup.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.SEARCH_ICON, DesktopUi.ICON_DEFAULT, "peppol-lookup-glyph")), 16, 16));
         lookup.setContentDisplay(ContentDisplay.LEFT);
         lookup.setMinWidth(Region.USE_PREF_SIZE);
         lookup.setDisable(!target.enabled());
-        lookup.setAccessibleText("Peppol lookup, " + party.label());
+        lookup.setAccessibleText(Messages.text("lookup.party.accessible", Messages.text(party == PeppolParty.SELLER ? "seller" : "buyer")));
         lookup.setAccessibleHelp(target.enabled()
-            ? "Looks up " + target.identifier() + " on the Peppol Production and Test networks."
+            ? Messages.text("looks.up.format", target.identifier())
             : target.reason());
         lookup.setTooltip(new Tooltip(target.enabled()
-            ? "Look up " + target.identifier() + " on the Peppol networks"
+            ? Messages.text("lookup.networks", target.identifier())
             : target.reason()));
         FocusKeeper.tag(lookup, "overview-lookup:" + party.name());
         lookup.setOnAction(event -> {
@@ -397,16 +457,15 @@ final class InvoiceOverview {
     /** A party without a usable participant ID but with a name: "Search Directory" puts the name in the field. */
     private VBox partySection(PeppolParty party, InvoiceSummary summary, PeppolEndpointCandidate endpoint,
         InvoicePartyDetails details, LookupTarget target, String searchName) {
-        Button search = new Button("Search Directory");
+        Button search = new Button(Messages.text("search.directory"));
         search.getStyleClass().add("overview-party-lookup");
         search.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.SEARCH_ICON, DesktopUi.ICON_DEFAULT, "peppol-lookup-glyph")), 16, 16));
         search.setContentDisplay(ContentDisplay.LEFT);
         search.setMinWidth(Region.USE_PREF_SIZE);
-        search.setAccessibleText("Search Peppol Directory, " + party.label());
-        search.setAccessibleHelp("Puts " + searchName + " in the Peppol search field. Nothing is sent until you "
-            + "press Search.");
-        search.setTooltip(new Tooltip("Put this name in the Peppol search. Nothing is sent until you press Search."));
+        search.setAccessibleText(Messages.text("search.peppol.directory", Messages.text(party == PeppolParty.SELLER ? "seller" : "buyer")));
+        search.setAccessibleHelp(Messages.text("puts.format", searchName));
+        search.setTooltip(new Tooltip(Messages.text("put.this.name.in.the.peppol.search")));
         FocusKeeper.tag(search, "overview-lookup:" + party.name());
         search.setOnAction(event -> directorySearchRequested.accept(searchName));
         partyButtons.put(party, search);
@@ -415,7 +474,7 @@ final class InvoiceOverview {
 
     private VBox partySection(PeppolParty party, InvoiceSummary summary, PeppolEndpointCandidate endpoint,
         InvoicePartyDetails details, LookupTarget target, Button lookup) {
-        VBox section = new VBox(6, sectionHeader(party.label(),
+        VBox section = new VBox(6, sectionHeader(Messages.text(party == PeppolParty.SELLER ? "seller" : "buyer"),
             party == PeppolParty.SELLER ? SELLER_ICON : BUYER_ICON, lookup),
             rowGrid(partyRows(party, summary, endpoint, details)));
         if (!target.enabled()) {
@@ -439,7 +498,7 @@ final class InvoiceOverview {
         return section;
     }
 
-    private HBox sectionHeader(String title, String iconPath, Node trailing) {
+    private Pane sectionHeader(String title, String iconPath, Node trailing) {
         StackPane icon = zoomedSize(new StackPane(zoomedIcon(iconPath, DesktopUi.ICON_DEFAULT, "overview-section-icon")), 16, 16);
         icon.setMouseTransparent(true);
         Label heading = new Label(title);
@@ -452,22 +511,36 @@ final class InvoiceOverview {
             return titleBox;
         }
         // The title takes the label column's width, so the button starts on the value column.
-        titleBox.getStyleClass().add("overview-label-cell");
-        HBox header = new HBox(ROW_HGAP, titleBox, trailing);
+        columnCells.add(titleBox);
         // The button's own 6px of padding sits left of the value column, so its icon starts level with the values.
-        HBox.setMargin(trailing, new Insets(0, 0, 0, -6));
-        header.setAlignment(Pos.CENTER_LEFT);
+        Pane header;
+        if (Messages.LANGUAGE.equals("en")) {
+            HBox row = new HBox(ROW_HGAP, titleBox, trailing);
+            HBox.setMargin(trailing, new Insets(0, 0, 0, -6));
+            row.setAlignment(Pos.CENTER_LEFT);
+            header = row;
+        } else {
+            // A translated button may not fit beside the title: it then takes a line of its own, never
+            // widening the card's content past the card.
+            FlowPane flow = new FlowPane(ROW_HGAP, 2, titleBox, trailing);
+            FlowPane.setMargin(trailing, new Insets(0, 0, 0, -6));
+            flow.setRowValignment(VPos.CENTER);
+            flow.setMinWidth(0);
+            header = flow;
+        }
         header.getStyleClass().add("overview-section-header");
         return header;
     }
 
     private GridPane rowGrid(List<Row> rows) {
-        GridPane grid = new GridPane();
+        // Translated values are words; in a narrow card they take the line below their caption instead of
+        // breaking. English keeps the plain grid.
+        GridPane grid = Messages.LANGUAGE.equals("en") ? new GridPane() : new WordKeepingRows();
         grid.setHgap(ROW_HGAP);
         grid.setVgap(4);
         grid.setMinWidth(0);
         grid.setMaxWidth(Double.MAX_VALUE);
-        // The label cells share one em width (overview-label-cell), so values line up down the card.
+        // The label cells share one measured width, so values line up down the card.
         ColumnConstraints labels = new ColumnConstraints();
         ColumnConstraints values = new ColumnConstraints();
         values.setMinWidth(0);
@@ -477,7 +550,9 @@ final class InvoiceOverview {
         for (Row row : rows) {
             Label label = new Label(row.label());
             label.setWrapText(true);
-            label.getStyleClass().addAll("overview-label", "overview-label-cell");
+            label.getStyleClass().add("overview-label");
+            captions.add(label);
+            columnCells.add(label);
             TextArea value = selectableText(row.value());
             value.setPrefWidth(0);
             value.getStyleClass().add("overview-value");
@@ -499,5 +574,73 @@ final class InvoiceOverview {
             index++;
         }
         return grid;
+    }
+
+    /**
+     * Caption and value rows that never break a word of a value in the middle: a row whose longest word does not
+     * fit beside its caption puts the value on the line below, across both columns. Identifiers, URNs and other
+     * text with digits or punctuation inside still wrap anywhere.
+     */
+    static final class WordKeepingRows extends GridPane {
+        /** A word of letters, with its hyphen if it can wrap after one, between spaces or brackets. */
+        private static final Pattern WORD = Pattern.compile(
+            "(?<![^\\s\\h(\\[-])\\p{L}[\\p{L}\\p{M}'’]*+-?+(?![^\\s\\h)\\].,;\\p{L}])");
+
+        static double longestWord(TextArea value) {
+            var measure = new javafx.scene.text.Text();
+            measure.setFont(value.getFont());
+            double longest = 0;
+            for (var match = WORD.matcher(value.getText()); match.find();) {
+                measure.setText(match.group());
+                longest = Math.max(longest, measure.getLayoutBounds().getWidth());
+            }
+            return longest;
+        }
+
+        @Override
+        protected double computeMinHeight(double width) {
+            arrange(width);
+            return super.computeMinHeight(width);
+        }
+
+        @Override
+        protected double computePrefHeight(double width) {
+            arrange(width);
+            return super.computePrefHeight(width);
+        }
+
+        @Override
+        protected void layoutChildren() {
+            arrange(getWidth());
+            super.layoutChildren();
+        }
+
+        private void arrange(double width) {
+            if (width <= 0) {
+                return;
+            }
+            int row = 0;
+            Label caption = null;
+            for (Node child : getManagedChildren()) {
+                if (child instanceof Label label) {
+                    caption = label;
+                } else if (child instanceof TextArea value && caption != null) {
+                    double beside = width - snappedLeftInset() - snappedRightInset() - caption.prefWidth(-1) - getHgap();
+                    boolean below = longestWord(value) + 2 > beside;
+                    place(caption, 0, row, 1);
+                    place(value, below ? 0 : 1, below ? row + 1 : row, below ? 2 : 1);
+                    row += below ? 2 : 1;
+                }
+            }
+        }
+
+        private static void place(Node node, int column, int row, int span) {
+            if (!Integer.valueOf(column).equals(GridPane.getColumnIndex(node))
+                || !Integer.valueOf(row).equals(GridPane.getRowIndex(node))
+                || !Integer.valueOf(span).equals(GridPane.getColumnSpan(node))) {
+                GridPane.setConstraints(node, column, row);
+                GridPane.setColumnSpan(node, span);
+            }
+        }
     }
 }

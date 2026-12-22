@@ -53,7 +53,7 @@ final class FacturxPdfInspectionSupport {
             if (kaltblutFailure == null) {
                 throw fallbackFailure;
             }
-            throw new FacturxException(
+            throw new FacturxException(FacturxException.Code.EXTRACT_XML,
                 "Could not extract embedded XML with Kaltblut (" + safe(kaltblutFailure.getMessage())
                     + "); PDFBox fallback also failed: " + fallbackFailure.getMessage(),
                 kaltblutFailure);
@@ -72,11 +72,11 @@ final class FacturxPdfInspectionSupport {
             if (xml != null) {
                 return xml;
             }
-            throw new FacturxException("No embedded Factur-X XML was found in the PDF.");
+            throw new FacturxException(FacturxException.Code.EMBEDDED_MISSING, "No embedded Factur-X XML was found in the PDF.");
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not read embedded PDF attachments: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.READ_ATTACHMENTS, "Could not read embedded PDF attachments: " + e.getMessage(), e);
         }
     }
 
@@ -260,13 +260,13 @@ final class FacturxPdfInspectionSupport {
                 : Files.createTempFile(parent, ".facturx-normalize-", ".pdf");
             document.save(normalizedPdf.toFile());
         } catch (Exception e) {
-            throw new FacturxException("Could not normalize Factur-X PDF attachments: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.NORMALIZE_ATTACHMENTS, "Could not normalize Factur-X PDF attachments: " + e.getMessage(), e);
         }
         try {
             replaceFile(normalizedPdf, pdf.toAbsolutePath());
             normalizedPdf = null;
         } catch (Exception e) {
-            throw new FacturxException("Could not replace normalized Factur-X PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.REPLACE_PDF, "Could not replace normalized Factur-X PDF: " + e.getMessage(), e);
         } finally {
             deleteQuietly(normalizedPdf);
         }
@@ -448,18 +448,18 @@ final class FacturxPdfInspectionSupport {
         try {
             FacturxService.requireSourceFileWithinLimit(pdf.toAbsolutePath());
         } catch (IOException e) {
-            throw new FacturxException("Could not read the PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.READ_PDF, "Could not read the PDF: " + e.getMessage(), e);
         }
         try (PDDocument document = Loader.loadPDF(pdf.toFile())) {
             int pageCount = document.getNumberOfPages();
             if (pageCount > FacturxService.MAX_PDF_PAGES) {
-                throw new FacturxException("PDF exceeds the " + FacturxService.MAX_PDF_PAGES + " page limit.");
+                throw new FacturxException(FacturxException.Code.PAGE_LIMIT, "PDF exceeds the " + FacturxService.MAX_PDF_PAGES + " page limit.");
             }
             return new FacturxService.PdfInspection(pageCount, detectPdfHybridIdentity(document));
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not determine PDF page count: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.PAGE_COUNT, "Could not determine PDF page count: " + e.getMessage(), e);
         }
     }
 

@@ -7,3 +7,5 @@
 # WindowsWindowFrame calls user32 and dwmapi through the Foreign Function API for the taskbar icon
 # and the Windows 11 border; its downcalls are registered in metadata/manual.
 -H:+ForeignAPISupport
+# The desktop languages besides English: their message bundles, JavaFX control texts and formats.
+-H:IncludeLocales=fr,de,es,nl

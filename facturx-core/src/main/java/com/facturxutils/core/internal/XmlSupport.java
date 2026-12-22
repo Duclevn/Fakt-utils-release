@@ -66,7 +66,7 @@ public final class XmlSupport {
             builder.setErrorHandler(new QuietErrorHandler());
             return builder.parse(new ByteArrayInputStream(xml));
         } catch (Exception e) {
-            throw new FacturxException("XML is not well-formed: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.MALFORMED_XML, "XML is not well-formed: " + e.getMessage(), e);
         }
     }
 
@@ -95,7 +95,7 @@ public final class XmlSupport {
             Document document = parse(xml);
             return serialize(document, true);
         } catch (Exception e) {
-            throw new FacturxException("Could not format XML: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.FORMAT_XML, "Could not format XML: " + e.getMessage(), e);
         }
     }
 
@@ -117,7 +117,7 @@ public final class XmlSupport {
             factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
             return factory.newDocumentBuilder().newDocument();
         } catch (ParserConfigurationException e) {
-            throw new FacturxException("Could not create an XML document: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.CREATE_XML, "Could not create an XML document: " + e.getMessage(), e);
         }
     }
 
@@ -134,7 +134,7 @@ public final class XmlSupport {
             transformer.transform(new DOMSource(document), new StreamResult(writer));
             return writer.toString();
         } catch (Exception e) {
-            throw new FacturxException("Could not normalize XML: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.NORMALIZE_XML, "Could not normalize XML: " + e.getMessage(), e);
         }
     }
 

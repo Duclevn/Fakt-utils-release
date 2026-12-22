@@ -61,6 +61,7 @@ $script:GracefulExit = [bool]$Graceful
 # Process ids this script started: Stop-App ends those (and the window process it drives), never every
 # process that shares the executable's path (in regeneration mode that is GraalVM's java.exe).
 $script:Started = New-Object System.Collections.Generic.List[int]
+$script:Language = 'en'
 # Each start writes the application's standard error to a new file. UI_FLOWS_STDERR names it for a
 # diagnostic native build (its missing-registration warnings); otherwise it goes beside the work
 # folder and the run fails on any exception in it: a render pass that throws leaves part of the
@@ -89,10 +90,17 @@ function Start-App {
     if (Get-AppProcess) { return }
     $script:StderrCount++
     $extra = @{ RedirectStandardError = "$($script:StderrBase).$($script:StderrCount)" }
-    if ($script:ExeArgs) {
-        $started = Start-Process $script:Exe -ArgumentList $script:ExeArgs -PassThru @extra
-    } else {
-        $started = Start-Process $script:Exe -PassThru @extra
+    # Keep UI Automation names stable even when a desktop language preference exists.
+    $previousLanguage = $env:PEPPOLUTILS_UI_FLOW_LANGUAGE
+    try {
+        $env:PEPPOLUTILS_UI_FLOW_LANGUAGE = $script:Language
+        if ($script:ExeArgs) {
+            $started = Start-Process $script:Exe -ArgumentList $script:ExeArgs -PassThru @extra
+        } else {
+            $started = Start-Process $script:Exe -PassThru @extra
+        }
+    } finally {
+        $env:PEPPOLUTILS_UI_FLOW_LANGUAGE = $previousLanguage
     }
     if ($started) { $script:Started.Add($started.Id) }
     $deadline = (Get-Date).AddSeconds(90)
@@ -534,7 +542,9 @@ try {
     Check 'About page opens' (Wait-For '^Close About$' 10) (First '^Close About$')
     Check 'About shows the version and the runtime' ((Has '^Runtime$') -and (Has $(if ($script:ExeArgs -and $script:ExeArgs -notmatch '-jar ') { '^\d+\.\d+\.\d+$|^development build$' } else { '^\d+\.\d+\.\d+$' }))) (First '^Runtime$')
     Shot 'about'
-    # Two columns show the libraries beside the app; a narrower window has them in the Libraries tab.
+    if (-not (Has '^2\.4\.5$')) { Click-Name 'Change log' 'TabItem'; Start-Sleep 1 }
+    Check 'About shows the change log back to 2.4.5' (Wait-For '^2\.4\.5$' 10) ''
+    # The libraries are the tab after the change log.
     if (-not (Has '^\d+ libraries$')) { Click-Name 'Libraries' 'TabItem'; Start-Sleep 1 }
     Check 'About lists the bundled libraries' (Wait-For '^\d+ libraries$' 10) (First '^\d+ libraries$')
     Shot 'about-dependencies'
@@ -888,6 +898,85 @@ try {
             Check 'sample invoice has no party with a Peppol participant ID (party lookup skipped)' $true ''
         }
     }
+    # ---- Print the rendering to a PDF file; without that Windows printer only the dialog's Cancel is checked
+    Stop-App; Start-Sleep 1; Start-App
+    Open-File "$work\cii.xml"
+    [void](Wait-For '^Page 1 / \d+$' 40)
+    if (Has '^Print$') {
+        $pdfPrinter = 'Microsoft Print to PDF'
+        function Open-PrintDialog {
+            (Find-Name 'Print' 15 'Button').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+            Find-DialogChild '1' 'Button'
+        }
+        function Press([System.Windows.Automation.AutomationElement]$button) {
+            [Win32Text]::PostMessage([IntPtr]$button.Current.NativeWindowHandle, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+        }
+        [void](Open-PrintDialog)
+        Shot 'print-dialog'
+        Press (Find-DialogChild '2' 'Button')
+        Check 'Cancel in the print dialog prints nothing' (Wait-For '^Printing cancelled\.$' 15) (First '^Print')
+        if (Get-Printer -Name $pdfPrinter -ErrorAction SilentlyContinue) {
+            $printed = Join-Path $WorkRoot "$Tag-printed.pdf"
+            if (Test-Path $printed) { Remove-Item -Force $printed }
+            $ok = Open-PrintDialog
+            # Select the printer by name (CB_SELECTSTRING) and tell the dialog (CBN_SELCHANGE).
+            $combo = [IntPtr](Find-DialogChild '1139' 'ComboBox').Current.NativeWindowHandle
+            [Win32Text]::SendMessage($combo, 0x014D, [IntPtr]::new(-1), $pdfPrinter) | Out-Null
+            [Win32Text]::PostMessage([Mouse]::GetAncestor($combo, 1), 0x0111, [IntPtr]((1 -shl 16) -bor 1139), $combo) | Out-Null
+            Start-Sleep 1
+            Press $ok
+            # The printer driver asks for the file name, in a window that may belong to another process.
+            $nameField = $null
+            $fieldCondition = New-Object System.Windows.Automation.AndCondition(
+                (New-Object System.Windows.Automation.PropertyCondition($script:AE::AutomationIdProperty, '1001')),
+                (New-Object System.Windows.Automation.PropertyCondition($script:AE::ClassNameProperty, 'Edit')))
+            $deadline = (Get-Date).AddSeconds(30)
+            while (-not $nameField -and (Get-Date) -lt $deadline) {
+                Start-Sleep -Milliseconds 500
+                $windows = @(Get-Roots) + @($script:AE::RootElement.FindAll($script:TS::Children, (New-Object System.Windows.Automation.PropertyCondition($script:AE::ClassNameProperty, '#32770'))))
+                foreach ($window in $windows) {
+                    if (-not $nameField) { $nameField = try { $window.FindFirst($script:TS::Subtree, $fieldCondition) } catch { $null } }
+                }
+            }
+            if ($nameField) {
+                [Win32Text]::SendMessage([IntPtr]$nameField.Current.NativeWindowHandle, 0x000C, [IntPtr]::Zero, $printed) | Out-Null
+                Start-Sleep -Milliseconds 300
+                $dialog = $nameField
+                while ($dialog -and $dialog.Current.ClassName -ne '#32770') { $dialog = [System.Windows.Automation.TreeWalker]::RawViewWalker.GetParent($dialog) }
+                Press ($dialog.FindFirst($script:TS::Subtree, (New-Object System.Windows.Automation.AndCondition(
+                    (New-Object System.Windows.Automation.PropertyCondition($script:AE::AutomationIdProperty, '1')),
+                    (New-Object System.Windows.Automation.PropertyCondition($script:AE::ClassNameProperty, 'Button'))))))
+            }
+            $sent = Wait-For '^Sent to printer\.$' 60
+            Start-Sleep 3
+            $size = if (Test-Path $printed) { (Get-Item $printed).Length } else { 0 }
+            Check 'Print writes the rendering to a PDF' ($sent -and $size -gt 2000) "$size bytes; $(First '^(Sent to printer|Print)')"
+        } else {
+            Check "$pdfPrinter is not installed (printing skipped)" $true ''
+        }
+        Shot 'printed'
+    } else {
+        Check 'the rendering offers Print' $false (First '^Page ')
+    }
+    # ---- Every other language: the start screen and an opened invoice show the texts of its bundle
+    $bundles = Join-Path $PSScriptRoot '..\..\facturx-desktop\src\main\resources\com\facturxutils\desktop'
+    foreach ($language in 'fr', 'de', 'es', 'nl') {
+        $texts = @{}
+        Get-Content -Encoding UTF8 -LiteralPath (Join-Path $bundles "messages_$language.properties") |
+            ForEach-Object { $pair = $_ -split '=', 2; if ($pair.Count -eq 2) { $texts[$pair[0]] = $pair[1] } }
+        Stop-App; Start-Sleep 1
+        $script:Language = $language; Start-App
+        $start = Find-Name $texts['new.test.invoice.beta'] 15 'Button'
+        $open = Find-Name $texts['open.invoice'] 5 'Button'
+        if ($open) {
+            Click-Name $texts['open.invoice'] 'Button'
+            Fill-FileDialog "$work\cii.xml"
+        }
+        Check "the window speaks $language" ([bool]$start -and (Wait-For ('^' + [regex]::Escape($texts['overview']) + '$') 30)) $texts['overview']
+        Start-Sleep 5
+        Shot "language-$language"
+    }
+    $script:Language = 'en'
     $workers = Get-WorkerLines
     Check 'worker used' ($workers.Count -gt 0) (($workers | Select-Object -First 1) -join '; ')
 } catch {

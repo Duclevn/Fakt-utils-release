@@ -138,7 +138,7 @@ import static com.facturxutils.desktop.DesktopUi.zoomedSize;
 
 public class FacturxDesktopApp extends Application {
     private static final String APP_NAME = "Fakt-utils";
-    private static final String APP_TAGLINE = "Check, edit and convert e-invoices";
+    private static final String APP_TAGLINE = Messages.text("check.edit.and.convert.e.invoices");
     private static final double INITIAL_WINDOW_WIDTH = 1280.0;
     private static final double INITIAL_WINDOW_HEIGHT = 820.0;
     private static final double MIN_WINDOW_WIDTH = 640.0;
@@ -149,8 +149,7 @@ public class FacturxDesktopApp extends Application {
     /** How long Cancel waits for the work to unwind after the worker is stopped before abandoning it. */
     private static final Duration CANCEL_GRACE_PERIOD = Duration.seconds(3);
     private static final String XML_EDITOR_HELP =
-        "Ctrl+F finds text in the XML and Ctrl+H replaces it. Ctrl+Shift+[ collapses the element at the caret and "
-            + "Ctrl+Shift+] expands it. Copy in the tab row copies the whole document.";
+        Messages.text("ctrl.f.finds.text.in.the.xml");
     private static final KeyCodeCombination FIND_SHORTCUT = new KeyCodeCombination(
         KeyCode.F,
         KeyCombination.SHORTCUT_DOWN);
@@ -166,7 +165,7 @@ public class FacturxDesktopApp extends Application {
     static final KeyCodeCombination NEW_TEST_INVOICE_SHORTCUT = new KeyCodeCombination(
         KeyCode.N,
         KeyCombination.SHORTCUT_DOWN);
-    private static final String NO_INVOICE = "Open an invoice first";
+    private static final String NO_INVOICE = Messages.text("open.an.invoice.first");
     static final KeyCodeCombination VALIDATE_SHORTCUT = new KeyCodeCombination(KeyCode.F5);
     private static final KeyCodeCombination VALIDATE_ALTERNATE_SHORTCUT = new KeyCodeCombination(
         KeyCode.ENTER,
@@ -200,7 +199,7 @@ public class FacturxDesktopApp extends Application {
         T run() throws Exception;
     }
 
-    private record LoadedDocument(
+    record LoadedDocument(
         FacturxDocument document,
         XmlInvoiceAnalysis analysis,
         String peppolDocumentType,
@@ -208,7 +207,7 @@ public class FacturxDesktopApp extends Application {
     ) {
     }
 
-    private record SavedDocument(
+    record SavedDocument(
         SaveResult result,
         LoadedDocument loaded,
         String reloadWarning
@@ -295,7 +294,7 @@ public class FacturxDesktopApp extends Application {
 
         private GeneratedXmlTabState(String title, String xmlText, Path outputPath, String syntaxToken) {
             this.title = title;
-            this.editor = new AccessibleCodeArea(title + " XML");
+            this.editor = new AccessibleCodeArea(Messages.text("xml.title", title));
             this.findBar = new XmlFindBar(editor);
             this.xmlZoom = new SimpleDoubleProperty();
             // One text size for every XML editor. The binding is weak, so a closed output can be collected.
@@ -323,7 +322,7 @@ public class FacturxDesktopApp extends Application {
             if (tabButton != null) {
                 boolean unsaved = hasUnsavedChanges();
                 tabButton.setText(unsaved ? title + " •" : title);
-                tabButton.setAccessibleText(unsaved ? title + ", unsaved" : title);
+                tabButton.setAccessibleText(unsaved ? Messages.text("tab.unsaved", title) : title);
             }
             refreshDocumentState();
         }
@@ -336,7 +335,7 @@ public class FacturxDesktopApp extends Application {
         }
 
         private String documentLabel() {
-            return "converted " + syntaxToken;
+            return title;
         }
     }
 
@@ -392,10 +391,10 @@ public class FacturxDesktopApp extends Application {
     private PdfPageStack pdfStack;
     private Label pageLabel;
     private String validationStatusMessage;
-    private final Label statusLabel = new Label("Open an invoice to start.");
+    private final Label statusLabel = new Label(Messages.text("open.an.invoice.to.start"));
     private final HBox statusMessage = new HBox();
-    private final Label stateLabel = new Label("Idle");
-    private final Label busyLabel = new Label("Processing...");
+    private final Label stateLabel = new Label(Messages.text("idle"));
+    private final Label busyLabel = new Label(Messages.text("processing"));
     private final VBox busyPanel = new VBox(12);
     private final StackPane busyOverlay = new StackPane() {
         @Override
@@ -418,10 +417,10 @@ public class FacturxDesktopApp extends Application {
     private Runnable followUp;
     private StackPane appRoot;
     private CommandPalette commandPalette;
-    private final Button busyCancelButton = new Button("Cancel");
-    private final Button openButton = new Button("Open invoice");
-    private final Button saveButton = new Button("Save changes");
-    private final Button saveAsButton = new Button("Save as");
+    private final Button busyCancelButton = new Button(Messages.text("cancel"));
+    private final Button openButton = new Button(Messages.text("open.invoice"));
+    private final Button saveButton = new Button(Messages.text("save.changes"));
+    private final Button saveAsButton = new Button(Messages.text("save.as"));
     private final SplitMenuButton validateSplit = new SplitMenuButton();
     /**
      * The version of the detected rule set the user chose in the drawer, run instead of the newest
@@ -447,32 +446,111 @@ public class FacturxDesktopApp extends Application {
     private RadioMenuItem defaultRuleSetItem;
     private RadioMenuItem franceCtcRuleSetItem;
     /** As wide as Validate beside it, whose text changes with the rule set. */
-    private final MenuButton convertMenu = new MenuButton("Convert") {
+    private final MenuButton convertMenu = new MenuButton(Messages.text("convert")) {
         @Override
         protected double computePrefWidth(double height) {
             return Math.max(super.computePrefWidth(height), validateSplit.prefWidth(height));
         }
     };
-    private final MenuItem ublToCiiItem = new MenuItem("UBL to CII");
-    private final MenuItem ciiToUblItem = new MenuItem("CII to UBL");
-    private final MenuItem toFacturxItem = new MenuItem("To Factur-X / ZUGFeRD PDF");
-    private final MenuItem toXRechnungPdfItem = new MenuItem("To ZUGFeRD XRECHNUNG PDF");
-    private final Button repairPdfButton = new Button("Repair PDF container");
-    private final Button visualizeEmptyStateButton = new Button("Render the invoice from its XML");
-    private final Button validationEmptyStateButton = new Button("Validate your invoice");
-    private final Button previousPageButton = iconButton(DesktopUi.PREVIOUS_ICON, "Previous page");
-    private final Button nextPageButton = iconButton(DesktopUi.NEXT_ICON, "Next page");
-    private final Button zoomOutButton = iconButton(DesktopUi.MINUS_ICON, "Zoom out");
+    private final MenuItem ublToCiiItem = new MenuItem(Messages.text("ubl.to.cii"));
+    private final MenuItem ciiToUblItem = new MenuItem(Messages.text("cii.to.ubl"));
+    private final MenuItem toFacturxItem = new MenuItem(Messages.text("to.factur.x.zugferd.pdf"));
+    private final MenuItem toXRechnungPdfItem = new MenuItem(Messages.text("to.zugferd.xrechnung.pdf"));
+    private final Button repairPdfButton = new Button(Messages.text("repair.pdf.container"));
+    private final Button visualizeEmptyStateButton = new Button(Messages.text("render.the.invoice.from.its.xml"));
+    private final Button validationEmptyStateButton = new Button(Messages.text("validate.your.invoice"));
+    private static final KeyCodeCombination PRINT_SHORTCUT =
+        new KeyCodeCombination(KeyCode.P, javafx.scene.input.KeyCombination.SHORTCUT_DOWN);
+    private final PdfPrinter printer = PdfPrinter.SYSTEM;
+    private byte[] originalPdfBytes;
+    private final Button printOriginal = printButton();
+    private final Button printVisualization = printButton();
+
+    private Button printButton() {
+        Button button = iconButton("M6 2H18V7H6ZM3 8H21V18H18V13H6V18H3ZM8 15H16V22H8Z", Messages.text("print"));
+        button.setOnAction(event -> printDocument());
+        return button;
+    }
+
+    static String printReason(DocumentMode mode, boolean original, boolean visualization) {
+        return switch (mode) {
+            case PDF -> original ? null : Messages.text("open.a.pdf.first");
+            case XML -> Messages.text("select.original.pdf.or.visualize.from.xml");
+            case RENDERED -> visualization ? null : Messages.text("create.a.visualization.first");
+        };
+    }
+
+    private String printReason() {
+        return busy || documentMode == DocumentMode.PDF && pdfRendering && originalPdfBytes == null
+            ? Messages.text("please.wait") : printReason(documentMode, originalPdfBytes != null, visualizationPdfBytes != null);
+    }
+
+    private boolean printDialogOpen;
+    private PdfPrinter.Cancellation printCancellation;
+
+    private void printDocument() {
+        if (printDialogOpen || printReason() != null) {
+            return;
+        }
+        byte[] bytes = documentMode == DocumentMode.PDF ? originalPdfBytes : visualizationPdfBytes;
+        runCancellableWork(Messages.text("printing"), ErrorTitle.of("print.failed"),
+            javafx.print.PrinterJob::createPrinterJob, dialog -> followWork(() -> showPrintDialog(dialog, bytes)));
+    }
+
+    private void showPrintDialog(javafx.print.PrinterJob dialog, byte[] bytes) {
+        // Let JavaFX own the modal dialog. No busy scrim while the user is choosing a printer.
+        PdfPrinter.Selection selection;
+        try {
+            if (dialog == null) {
+                showError(ErrorTitle.of("print.failed"), Messages.text("printer.unavailable"));
+                return;
+            }
+            try {
+                printDialogOpen = true;
+                appRoot.setDisable(true);
+                if (!dialog.showPrintDialog(stage)) {
+                    announce(Messages.text("printing.cancelled"));
+                    return;
+                }
+                selection = PdfPrinter.Selection.from(dialog.getPrinter().getName(), dialog.getJobSettings());
+            } finally {
+                appRoot.setDisable(false);
+                printDialogOpen = false;
+                dialog.cancelJob();
+            }
+        } catch (RuntimeException failure) {
+            showError(ErrorTitle.of("print.failed"), failure);
+            return;
+        }
+        var cancellation = new PdfPrinter.Cancellation();
+        printCancellation = cancellation;
+        runCancellableWork(Messages.text("printing"), ErrorTitle.of("print.failed"), () -> {
+            printer.print(bytes, selection, cancellation);
+            return true;
+        }, sent -> announce(Messages.text("sent.to.printer")));
+    }
+
+    private static void refreshPrint(Button button, String reason) {
+        button.setDisable(reason != null);
+        String help = reason == null ? Messages.text("print.shortcut", Messages.shortcut(PRINT_SHORTCUT)) : reason;
+        if (!help.equals(button.getAccessibleHelp())) {
+            describeShortcut(button, help);
+        }
+    }
+
+    private final Button previousPageButton = iconButton(DesktopUi.PREVIOUS_ICON, Messages.text("previous.page"));
+    private final Button nextPageButton = iconButton(DesktopUi.NEXT_ICON, Messages.text("next.page"));
+    private final Button zoomOutButton = iconButton(DesktopUi.MINUS_ICON, Messages.text("zoom.out"));
     private final Label pdfZoomLabel = zoomStatusLabel();
-    private final Button zoomInButton = iconButton(DesktopUi.PLUS_ICON, "Zoom in");
+    private final Button zoomInButton = iconButton(DesktopUi.PLUS_ICON, Messages.text("zoom.in"));
     private PdfPageStack visualizationStack;
     private Label visualizationPageLabel;
-    private final Button previousVisualizationPageButton = iconButton(DesktopUi.PREVIOUS_ICON, "Previous page");
-    private final Button nextVisualizationPageButton = iconButton(DesktopUi.NEXT_ICON, "Next page");
-    private final Button visualizationZoomOutButton = iconButton(DesktopUi.MINUS_ICON, "Zoom out");
+    private final Button previousVisualizationPageButton = iconButton(DesktopUi.PREVIOUS_ICON, Messages.text("previous.page"));
+    private final Button nextVisualizationPageButton = iconButton(DesktopUi.NEXT_ICON, Messages.text("next.page"));
+    private final Button visualizationZoomOutButton = iconButton(DesktopUi.MINUS_ICON, Messages.text("zoom.out"));
     private final Label visualizationZoomLabel = zoomStatusLabel();
-    private final Button visualizationZoomInButton = iconButton(DesktopUi.PLUS_ICON, "Zoom in");
-    private final Button saveVisualizationButton = new Button("Save PDF as");
+    private final Button visualizationZoomInButton = iconButton(DesktopUi.PLUS_ICON, Messages.text("zoom.in"));
+    private final Button saveVisualizationButton = new Button(Messages.text("save.pdf.as"));
     private final ValidationScreen validationScreen = new ValidationScreen(
         validationEmptyStateButton,
         repairPdfButton,
@@ -482,7 +560,7 @@ public class FacturxDesktopApp extends Application {
 
     private Stage stage;
     /** The Document card's three tabs: the Factur-X PDF as it is, the XML, and the invoice rendered from it. */
-    private enum DocumentMode { PDF, XML, RENDERED }
+    enum DocumentMode { PDF, XML, RENDERED }
 
     // The selected document: null is the opened invoice, otherwise one of its generated outputs.
     private GeneratedXmlTabState selectedOutput;
@@ -527,7 +605,7 @@ public class FacturxDesktopApp extends Application {
     private HBox documentTabs;
     private final Label profileBadge = new Label();
     private boolean syncingModes;
-    private final Button renderAgainButton = new Button("Render again");
+    private final Button renderAgainButton = new Button(Messages.text("render.again"));
     private ValidationDrawer validationDrawer;
     private FindingCardOverlay findingOverlay;
     private ValidationIssue shownFinding;
@@ -689,6 +767,20 @@ public class FacturxDesktopApp extends Application {
         // The scrim blocks the mouse; this keeps Tab from walking the controls
         // under it.
         root.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (printDialogOpen) {
+                event.consume();
+                return;
+            }
+            if (languageCard != null) {
+                event.consume();
+                switch (event.getCode()) {
+                    case ESCAPE -> cancelLanguage.fire();
+                    case ENTER, SPACE -> (cancelLanguage.isFocused() ? cancelLanguage : restartLanguageButton).fire();
+                    case TAB -> (cancelLanguage.isFocused() ? restartLanguageButton : cancelLanguage).requestFocus();
+                    default -> { }
+                }
+                return;
+            }
             if (CommandPalette.SHORTCUT.match(event)) {
                 event.consume();
                 toggleCommandPalette();
@@ -779,11 +871,22 @@ public class FacturxDesktopApp extends Application {
         primaryStage.setX(bounds.getMinX() + Math.max(0, (bounds.getWidth() - width) / 2));
         primaryStage.setY(bounds.getMinY() + Math.max(0, (bounds.getHeight() - height) / 2));
         primaryStage.setOnCloseRequest(event -> {
+            if (printDialogOpen) {
+                event.consume();
+                return;
+            }
+            if (languageCard != null) {
+                event.consume();
+                cancelLanguage.fire();
+                return;
+            }
             if (busy && !confirmCloseWhileBusy()) {
                 event.consume();
                 return;
             }
-            if (!confirmDiscardUnsavedDocuments("Closing " + APP_NAME)) {
+            if (!confirmDiscardUnsavedDocuments(Messages.text("closing.format", APP_NAME))) {
+                event.consume();
+            } else if (restartLanguage != null && !restart()) {
                 event.consume();
             }
         });
@@ -834,11 +937,16 @@ public class FacturxDesktopApp extends Application {
 
     private void installShortcuts(Scene target) {
         // A shortcut that works on the invoice leaves About first, so the invoice is in view.
-        target.getAccelerators().put(OPEN_SHORTCUT, leavingAbout(() -> fireIfEnabled(openButton)));
-        target.getAccelerators().put(NEW_TEST_INVOICE_SHORTCUT, this::showTestInvoicePage);
-        target.getAccelerators().put(SAVE_SHORTCUT, leavingAbout(() -> fireIfEnabled(saveButton)));
-        target.getAccelerators().put(TopBar.SAVE_AS_SHORTCUT, leavingAbout(() -> fireIfEnabled(saveAsButton)));
-        target.getAccelerators().put(TopBar.LOOKUP_SHORTCUT, leavingAbout(this::toggleLookupPage));
+        if (!topBar.usesSystemMenu()) {
+            target.getAccelerators().put(new KeyCodeCombination(KeyCode.L, javafx.scene.input.KeyCombination.ALT_DOWN),
+                topBar::openLanguageMenu);
+        }
+        target.getAccelerators().put(PRINT_SHORTCUT, leavingAbout(this::printDocument));
+        target.getAccelerators().put(Messages.accelerator(OPEN_SHORTCUT), leavingAbout(() -> fireIfEnabled(openButton)));
+        target.getAccelerators().put(Messages.accelerator(NEW_TEST_INVOICE_SHORTCUT), this::showTestInvoicePage);
+        target.getAccelerators().put(Messages.accelerator(SAVE_SHORTCUT), leavingAbout(() -> fireIfEnabled(saveButton)));
+        target.getAccelerators().put(Messages.accelerator(TopBar.SAVE_AS_SHORTCUT), leavingAbout(() -> fireIfEnabled(saveAsButton)));
+        target.getAccelerators().put(Messages.accelerator(TopBar.LOOKUP_SHORTCUT), leavingAbout(this::toggleLookupPage));
         target.getAccelerators().put(VALIDATE_SHORTCUT, leavingAbout(this::validateFromShortcut));
         target.getAccelerators().put(VALIDATE_ALTERNATE_SHORTCUT, leavingAbout(this::validateFromShortcut));
         target.getAccelerators().put(NEXT_TAB_SHORTCUT, leavingAbout(() -> selectAdjacentTab(1)));
@@ -874,33 +982,34 @@ public class FacturxDesktopApp extends Application {
         List<PaletteSearch.Command> commands = new ArrayList<>();
         Supplier<String> always = () -> null;
         Supplier<String> invoice = this::invoiceCommandReason;
-        addCommand(commands, "Open invoice", "file factur-x pdf xml", OPEN_SHORTCUT,
-            () -> serviceInitializationFailure == null ? null : "The invoice engine is unavailable",
+        addCommand(commands, Messages.text("open.invoice"), "file factur-x pdf xml", OPEN_SHORTCUT,
+            () -> serviceInitializationFailure == null ? null : Messages.text("the.invoice.engine.is.unavailable"),
             leavingAbout(() -> fireIfEnabled(openButton)));
-        addCommand(commands, "New test invoice (beta)", "file create generate sample credit note xrechnung zugferd factur-x peppol",
+        addCommand(commands, Messages.text("new.test.invoice.beta"), "file create generate sample credit note xrechnung zugferd factur-x peppol",
             NEW_TEST_INVOICE_SHORTCUT, always, this::showTestInvoicePage);
-        addCommand(commands, "Save changes", "file write", SAVE_SHORTCUT,
-            () -> firstReason(invoiceCommandReason(), saveButton.isDisabled(), "There are no unsaved changes"),
+        addCommand(commands, Messages.text("save.changes"), "file write", SAVE_SHORTCUT,
+            () -> firstReason(invoiceCommandReason(), saveButton.isDisabled(), Messages.text("there.are.no.unsaved.changes")),
             leavingAbout(() -> fireIfEnabled(saveButton)));
-        addCommand(commands, "Save as", "file write copy", TopBar.SAVE_AS_SHORTCUT, invoice,
+        addCommand(commands, Messages.text("save.as"), "file write copy", TopBar.SAVE_AS_SHORTCUT, invoice,
             leavingAbout(() -> fireIfEnabled(saveAsButton)));
-        addCommand(commands, "Close invoice", "file", null,
+        addCommand(commands, Messages.text("print"), "pdf", PRINT_SHORTCUT, this::printReason, leavingAbout(this::printDocument));
+        addCommand(commands, Messages.text("close.invoice"), "file", null,
             () -> currentDocument == null ? NO_INVOICE : null, leavingAbout(this::closeInvoice));
-        addCommand(commands, "Close result tab", "converted output", CLOSE_TAB_SHORTCUT,
-            () -> selectedOutput == null ? "No result tab is selected" : null, leavingAbout(this::closeSelectedTab));
+        addCommand(commands, Messages.text("close.result.tab"), "converted output", CLOSE_TAB_SHORTCUT,
+            () -> selectedOutput == null ? Messages.text("no.result.tab.is.selected") : null, leavingAbout(this::closeSelectedTab));
         for (ValidationProfile profile : List.of(ValidationProfile.DEFAULT, ValidationProfile.FRANCE_CTC)) {
             boolean auto = profile == ValidationProfile.DEFAULT;
-            String title = "Validate · " + ValidationUiPresentation.displayLabel(profile);
+            String title = Messages.text("validate.format", ValidationUiPresentation.displayLabel(profile));
             // F5 runs the rule set chosen last, so it stands beside that one.
             commands.add(new PaletteSearch.Command(title, title, "check rules errors en16931 peppol bis",
-                () -> selectedValidationProfile() == profile ? VALIDATE_SHORTCUT.getDisplayText() : "",
+                () -> selectedValidationProfile() == profile ? Messages.shortcut(VALIDATE_SHORTCUT) : "",
                 () -> firstReason(invoiceCommandReason(), auto && currentXmlCdar,
-                    "A CDAR message has only France CTC rules"),
+                    Messages.text("a.cdar.message.has.only.france.ctc")),
                 leavingAbout(() -> validateWith(profile))));
         }
-        addCommand(commands, "Rule set", "choose validation version", null,
+        addCommand(commands, Messages.text("rule.set"), "choose validation version", null,
             () -> firstReason(invoiceCommandReason(), !validationScreen.versionListShown(),
-                "Validate an invoice with several rule versions available"),
+                Messages.text("validate.an.invoice.with.several.rule.versions")),
             leavingAbout(() -> {
                 if (lookupCoversDrawer()) {
                     closeLookupPage(true);
@@ -908,86 +1017,91 @@ public class FacturxDesktopApp extends Application {
                 validationDrawer.expand();
                 Platform.runLater(validationScreen::openRulePicker);
             }));
-        addCommand(commands, "Convert UBL to CII", "", null, () -> conversionReason(ublToCiiItem),
+        addCommand(commands, Messages.text("convert.ubl.to.cii"), "", null, () -> conversionReason(ublToCiiItem),
             leavingAbout(this::convertUblToCii));
-        addCommand(commands, "Convert CII to UBL", "", null, () -> conversionReason(ciiToUblItem),
+        addCommand(commands, Messages.text("convert.cii.to.ubl"), "", null, () -> conversionReason(ciiToUblItem),
             leavingAbout(this::convertCiiToUbl));
-        addCommand(commands, "Convert to Factur-X / ZUGFeRD PDF", "cii ubl hybrid france germany", null,
+        addCommand(commands, Messages.text("convert.to.factur.x.zugferd.pdf"), "cii ubl hybrid france germany", null,
             () -> conversionReason(toFacturxItem), leavingAbout(() -> convertToPdf(false)));
-        addCommand(commands, "Convert to ZUGFeRD XRECHNUNG PDF", "cii ubl hybrid germany public leitweg", null,
+        addCommand(commands, Messages.text("convert.to.zugferd.xrechnung.pdf"), "cii ubl hybrid germany public leitweg", null,
             () -> conversionReason(toXRechnungPdfItem), leavingAbout(() -> convertToPdf(true)));
-        addCommand(commands, "Show the original PDF", "view tab page", null,
+        addCommand(commands, Messages.text("show.the.original.pdf"), "view tab page", null,
             () -> firstReason(invoiceCommandReason(), selectedOutput != null || !currentDocumentHasPdf(),
-                "Only a Factur-X file has one"),
+                Messages.text("only.a.factur.x.file.has.one")),
             leavingAbout(() -> showDocumentTab(DocumentMode.PDF)));
-        addCommand(commands, "Show the XML", "view tab editor source", null, invoice,
+        addCommand(commands, Messages.text("show.the.xml"), "view tab editor source", null, invoice,
             leavingAbout(() -> showDocumentTab(DocumentMode.XML)));
-        addCommand(commands, "Visualize from XML", "view tab render preview pdf", null,
+        addCommand(commands, Messages.text("visualize.from.xml"), "view tab render preview pdf", null,
             () -> firstReason(invoiceCommandReason(), selectedOutput == null && currentXmlCdar,
-                "Not available for a CDAR message"),
+                Messages.text("not.available.for.a.cdar.message")),
             leavingAbout(() -> showDocumentTab(DocumentMode.RENDERED)));
-        addCommand(commands, "Next tab", "switch", NEXT_TAB_SHORTCUT, invoice, leavingAbout(() -> selectAdjacentTab(1)));
-        addCommand(commands, "Find in XML", "search", FIND_SHORTCUT, invoice,
+        addCommand(commands, Messages.text("next.tab"), "switch", NEXT_TAB_SHORTCUT, invoice, leavingAbout(() -> selectAdjacentTab(1)));
+        addCommand(commands, Messages.text("find.in.xml"), "search", FIND_SHORTCUT, invoice,
             leavingAbout(() -> showFindBarOfSelectedTab(false)));
-        addCommand(commands, "Replace in XML", "search", REPLACE_SHORTCUT, invoice,
+        addCommand(commands, Messages.text("replace.in.xml"), "search", REPLACE_SHORTCUT, invoice,
             leavingAbout(() -> showFindBarOfSelectedTab(true)));
-        addCommand(commands, "Collapse element", "xml fold close", XmlFolding.COLLAPSE, invoice,
+        addCommand(commands, Messages.text("collapse.element"), "xml fold close", XmlFolding.COLLAPSE, invoice,
             leavingAbout(() -> foldSelectedXml(XmlFolding::collapseAtCaret)));
-        addCommand(commands, "Expand element", "xml unfold open", XmlFolding.EXPAND, invoice,
+        addCommand(commands, Messages.text("expand.element"), "xml unfold open", XmlFolding.EXPAND, invoice,
             leavingAbout(() -> foldSelectedXml(XmlFolding::expandAtCaret)));
-        addCommand(commands, "Collapse all elements", "xml fold close", null, invoice,
+        addCommand(commands, Messages.text("collapse.all.elements"), "xml fold close", null, invoice,
             leavingAbout(() -> foldSelectedXml(XmlFolding::collapseAll)));
-        addCommand(commands, "Expand all elements", "xml unfold open", null, invoice,
+        addCommand(commands, Messages.text("expand.all.elements"), "xml unfold open", null, invoice,
             leavingAbout(() -> foldSelectedXml(XmlFolding::expandAll)));
-        addCommand(commands, "Pretty print XML", "format indent beautify", null, invoice,
+        addCommand(commands, Messages.text("pretty.print.xml"), "format indent beautify", null, invoice,
             leavingAbout(this::prettyPrintSelected));
-        addCommand(commands, "Copy XML", "clipboard", null, invoice, () -> {
+        addCommand(commands, Messages.text("copy.xml"), "clipboard", null, invoice, () -> {
             copyToClipboard(new String(selectedXmlBytes(), StandardCharsets.UTF_8));
-            status("XML copied to the clipboard.");
+            status(Messages.text("xml.copied.to.the.clipboard"));
         });
-        addCommand(commands, "Peppol lookup", "open panel search participant directory smp", TopBar.LOOKUP_SHORTCUT, always,
+        addCommand(commands, Messages.text("peppol.lookup"), "open panel search participant directory smp", TopBar.LOOKUP_SHORTCUT, always,
             leavingAbout(this::showLookupPage));
-        addCommand(commands, "Peppol lookup: selected XML text", "search participant directory smp selection schemeid",
+        addCommand(commands, Messages.text("peppol.lookup.selected.xml.text"), "search participant directory smp selection schemeid",
             null, () -> firstReason(invoiceCommandReason(), selectedXmlLookupText() == null,
-                "Select an identifier or a name in the XML first"),
+                Messages.text("select.an.identifier.or.a.name.in")),
             () -> lookUpXmlText(selectedXmlLookupText()));
         for (PeppolParty party : PeppolParty.values()) {
-            addCommand(commands, "Peppol lookup: " + party.label(), "participant smp endpoint", null,
+            addCommand(commands, Messages.text("lookup.party.command", Messages.text(party == PeppolParty.SELLER ? "seller" : "buyer")), "participant smp endpoint", null,
                 () -> partyLookupReason(party), leavingAbout(() -> lookUpParty(invoiceEndpoint(party))));
         }
-        addCommand(commands, "Peppol code lists", "document types schemes processes", null, always,
+        addCommand(commands, Messages.text("peppol.code.lists"), "document types schemes processes", null, always,
             this::showCodeLists);
-        addCommand(commands, "Save anonymized copy", "redact privacy share", null,
-            () -> firstReason(invoiceCommandReason(), anonymizeDisabled.get(), "Available for a CII or UBL invoice"),
+        addCommand(commands, Messages.text("save.anonymized.copy"), "redact privacy share", null,
+            () -> firstReason(invoiceCommandReason(), anonymizeDisabled.get(), Messages.text("available.for.a.cii.or.ubl.invoice")),
             leavingAbout(this::saveAnonymizedCopy));
         addThemeCommands(commands, theme);
-        addCommand(commands, "Zoom in", "larger interface text size",
+        addCommand(commands, Messages.text("zoom.in"), "larger interface text size",
             new KeyCodeCombination(KeyCode.EQUALS, KeyCombination.SHORTCUT_DOWN), always,
             () -> setAppZoom(appZoom + APP_ZOOM_STEP, true));
-        addCommand(commands, "Zoom out", "smaller interface text size",
+        addCommand(commands, Messages.text("zoom.out"), "smaller interface text size",
             new KeyCodeCombination(KeyCode.MINUS, KeyCombination.SHORTCUT_DOWN), always,
             () -> setAppZoom(appZoom - APP_ZOOM_STEP, true));
-        addCommand(commands, "Reset zoom", "normal interface text size 100",
+        addCommand(commands, Messages.text("reset.zoom"), "normal interface text size 100",
             new KeyCodeCombination(KeyCode.DIGIT0, KeyCombination.SHORTCUT_DOWN), always, () -> setAppZoom(1.0, true));
-        addCommand(commands, "Check for updates", "new version release download store", null, always,
+        addCommand(commands, Messages.text("check.for.updates"), "new version release download store", null, always,
             this::checkForUpdates);
-        addCommand(commands, "About Fakt-utils", "version license libraries", null, always, this::showAbout);
-        addCommand(commands, "Exit", "quit close", null, always, this::exitApplication);
+        addCommand(commands, Messages.text("about.fakt.utils"), "version license libraries change log release notes what is new", null, always, this::showAbout);
+        addCommand(commands, Messages.text("exit"), "quit close", null, always, this::exitApplication);
+        for (String id : Messages.LANGUAGES) {
+            addCommand(commands, Messages.text("language.command", Messages.name(id)), id, null,
+                () -> busy ? Messages.text("please.wait") : id.equals(Messages.LANGUAGE) ? Messages.text("in.use") : null, () -> chooseLanguage(id));
+        }
         return commands;
     }
 
     private static void addCommand(List<PaletteSearch.Command> commands, String title, String keywords,
         KeyCombination shortcut, Supplier<String> unavailable, Runnable run) {
-        String keys = shortcut == null ? "" : shortcut.getDisplayText();
+        String keys = shortcut == null ? "" : Messages.shortcut(shortcut);
         commands.add(new PaletteSearch.Command(title, title, keywords, () -> keys, unavailable, run));
     }
 
     static void addThemeCommands(List<PaletteSearch.Command> commands, ObjectProperty<DesktopTheme> theme) {
         for (DesktopTheme choice : DesktopTheme.values()) {
-            addCommand(commands, "Theme: " + choice.label, "appearance colour color mode", null,
-                () -> HighContrastMode.active().get() ? "High Contrast is on in Windows"
-                    : theme.get() == choice ? "In use" : null,
-                () -> theme.set(choice));
+            commands.add(new PaletteSearch.Command("theme." + choice.name(), Messages.text("theme.format", choice.label),
+                "appearance colour color mode", () -> "",
+                () -> HighContrastMode.active().get() ? Messages.text("high.contrast.is.on.in.windows")
+                    : theme.get() == choice ? Messages.text("in.use") : null,
+                () -> theme.set(choice)));
         }
     }
 
@@ -997,7 +1111,7 @@ public class FacturxDesktopApp extends Application {
     }
 
     private String engineReason() {
-        return serviceReady.get() && service != null ? null : "The invoice engine is still starting";
+        return serviceReady.get() && service != null ? null : Messages.text("the.invoice.engine.is.still.starting");
     }
 
     private String invoiceCommandReason() {
@@ -1024,7 +1138,7 @@ public class FacturxDesktopApp extends Application {
     private String partyLookupReason(PeppolParty party) {
         PeppolEndpointCandidate endpoint = invoiceEndpoint(party);
         return firstReason(currentDocument == null ? NO_INVOICE : null, endpoint == null || !endpoint.eligible(),
-            "The invoice has no Peppol ID for the " + party.label());
+            Messages.text(party == PeppolParty.SELLER ? "no.seller.id" : "no.buyer.id"));
     }
 
     private void validateWith(ValidationProfile profile) {
@@ -1223,7 +1337,7 @@ public class FacturxDesktopApp extends Application {
             } catch (SecurityException ignored) {
                 // The zoom still applies for this session.
             }
-            status("Interface zoom " + Math.round(zoomed * 100) + "%. Ctrl+= / Ctrl+- change it, Ctrl+0 resets.");
+            status(Messages.text("interface.zoom.format", Math.round(zoomed * 100)));
         }
     }
 
@@ -1273,8 +1387,8 @@ public class FacturxDesktopApp extends Application {
         if (!serviceInitializationStarted.compareAndSet(false, true)) {
             return;
         }
-        status("Starting invoice engine…");
-        stateLabel.setText("Starting");
+        status(Messages.text("starting.invoice.engine"));
+        stateLabel.setText(Messages.text("starting"));
         try {
             backgroundExecutor.execute(() -> {
                 InvoiceWorkerClient.sweepStaleJobs();
@@ -1290,8 +1404,8 @@ public class FacturxDesktopApp extends Application {
                         service = initialized;
                         serviceInitializationFailure = null;
                         serviceReady.set(true);
-                        stateLabel.setText("Ready");
-                        status("Invoice engine ready.");
+                        stateLabel.setText(Messages.text("ready"));
+                        status(Messages.text("invoice.engine.ready"));
                         refreshCommandState();
                         Runnable pendingAction = pendingServiceAction.getAndSet(null);
                         if (pendingAction != null && !stopping.get()) {
@@ -1317,8 +1431,8 @@ public class FacturxDesktopApp extends Application {
         serviceInitializationFailure = failure;
         pendingServiceAction.set(null);
         serviceReady.set(false);
-        stateLabel.setText("Unavailable");
-        status("Invoice engine unavailable: " + displayMessage(failure));
+        stateLabel.setText(Messages.text("unavailable"));
+        status(Messages.text("invoice.engine.unavailable.format", displayMessage(failure)));
         statusLabel.getStyleClass().add("status-fatal");
         refreshCommandState();
     }
@@ -1340,9 +1454,8 @@ public class FacturxDesktopApp extends Application {
         openButton.setOnAction(event -> openInvoice());
         saveButton.setOnAction(event -> saveSelectedDocument());
         describeShortcut(saveButton,
-            "Save changes to the current file (" + SAVE_SHORTCUT.getDisplayText() + ")");
-        describeShortcut(openButton, "Open a Factur-X PDF or CII/UBL XML invoice ("
-            + OPEN_SHORTCUT.getDisplayText() + ")");
+            Messages.text("save.changes.to.the.current.file.format", Messages.shortcut(SAVE_SHORTCUT)));
+        describeShortcut(openButton, Messages.text("open.a.factur.x.pdf.or.cii.format", Messages.shortcut(OPEN_SHORTCUT)));
         topBar = new TopBar(
             theme,
             fallingSnow,
@@ -1362,6 +1475,7 @@ public class FacturxDesktopApp extends Application {
                 closeAbout();
                 submitLookup(text);
             });
+        topBar.installLanguageMenu(this::chooseLanguage).disableProperty().bind(busyState);
         topBar.bindDisable(
             openButton.disableProperty().and(busyState.not()),
             saveButton.disableProperty().and(busyState.not()),
@@ -1369,6 +1483,87 @@ public class FacturxDesktopApp extends Application {
             closeInvoiceDisabled);
         topBar.bindAnonymizeDisable(anonymizeDisabled);
         return topBar.node();
+    }
+
+    private StackPane languageCard;
+    private Button cancelLanguage;
+    private Button restartLanguageButton;
+    private String restartLanguage;
+
+    private void chooseLanguage(String id) {
+        if (busy || languageCard != null || id.equals(Messages.LANGUAGE)) {
+            return;
+        }
+        Node previous = scene.getFocusOwner();
+        Label question = new Label(Messages.text("language.confirm", Messages.name(id)), TopBar.globe());
+        question.getStyleClass().add("language-question");
+        question.setWrapText(true);
+        Label detail = DesktopDialogs.paragraph(Messages.text("language.detail"));
+        cancelLanguage = new Button(Messages.text("cancel"));
+        restartLanguageButton = new Button(Messages.text("language.restart"));
+        restartLanguageButton.setDefaultButton(true);
+        restartLanguageButton.getStyleClass().add("primary-action");
+        HBox actions = new HBox(10, cancelLanguage, restartLanguageButton);
+        actions.setAlignment(Pos.CENTER_RIGHT);
+        VBox panel = new VBox(14, question, detail, actions);
+        panel.setMaxSize(460 * appZoom, Region.USE_PREF_SIZE);
+        panel.getStyleClass().add("busy-panel");
+        languageCard = new StackPane(panel);
+        languageCard.getStyleClass().add("busy-overlay");
+        appRoot.getChildren().add(languageCard);
+        cancelLanguage.setOnAction(event -> {
+            appRoot.getChildren().remove(languageCard);
+            languageCard = null;
+            if (previous != null) {
+                previous.requestFocus();
+            }
+        });
+        restartLanguageButton.setOnAction(event -> {
+            cancelLanguage.fire();
+            requestRestart(id);
+        });
+        restartLanguageButton.requestFocus();
+    }
+
+    /** A restart belongs only to this write's success callback, after the saved state is applied. */
+    static <T> Consumer<T> afterSuccessfulSave(String language, Consumer<Runnable> schedule,
+        Consumer<String> closeAgain, Consumer<T> applySaved) {
+        return language == null ? applySaved
+            : applySaved.andThen(saved -> schedule.accept(() -> closeAgain.accept(language)));
+    }
+
+    private void requestRestart(String id) {
+        restartLanguage = id;
+        try {
+            exitApplication();
+        } finally {
+            restartLanguage = null;
+        }
+    }
+
+    private boolean restart() {
+        String previous = USER_PREFERENCES.get("language", null);
+        try {
+            List<String> command = FacturxDesktopLauncher.restartCommand(
+                currentDocument == null ? null : currentDocument.sourcePath());
+            USER_PREFERENCES.put("language", restartLanguage);
+            USER_PREFERENCES.flush();
+            new ProcessBuilder(command).inheritIO().start();
+            return true;
+        } catch (Exception failure) {
+            try {
+                if (previous == null) {
+                    USER_PREFERENCES.remove("language");
+                } else {
+                    USER_PREFERENCES.put("language", previous);
+                }
+                USER_PREFERENCES.flush();
+            } catch (java.util.prefs.BackingStoreException | SecurityException rollback) {
+                failure.addSuppressed(rollback);
+            }
+            showError(ErrorTitle.of("language.failure"), failure);
+            return false;
+        }
     }
 
     private void exitApplication() {
@@ -1382,13 +1577,13 @@ public class FacturxDesktopApp extends Application {
      * tab after the file (a dot while unsaved, and a close button), and Convert and Validate at the
      * right, which drop to a second row in a narrow window.
      */
-    private TwoEndsToolbar documentRow() {
+    TwoEndsToolbar documentRow() {
         stateLabel.getStyleClass().add("document-state");
         profileBadge.getStyleClass().add("document-profile-badge");
         profileBadge.setMinWidth(Region.USE_PREF_SIZE);
         refreshProfileBadge();
 
-        sourceTabButton = new ToggleButton("Invoice");
+        sourceTabButton = new ToggleButton(Messages.text("invoice"));
         sourceTabButton.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.INVOICE_ICON, DesktopUi.ICON_DEFAULT, "document-tab-glyph")), 16, 16));
         sourceTabButton.setContentDisplay(ContentDisplay.LEFT);
@@ -1436,7 +1631,7 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         Path source = currentDocument == null ? null : currentDocument.sourcePath();
-        String name = source == null || source.getFileName() == null ? "Invoice" : source.getFileName().toString();
+        String name = source == null || source.getFileName() == null ? Messages.text("invoice") : source.getFileName().toString();
         updateSourceTab(name, hasUnsavedChanges());
         sourceTabButton.setTooltip(source == null ? null : new Tooltip(source.toString()));
         refreshProfileBadge();
@@ -1444,7 +1639,7 @@ public class FacturxDesktopApp extends Application {
 
     private void updateSourceTab(String name, boolean unsaved) {
         sourceTabButton.setText(unsaved ? name + " •" : name);
-        sourceTabButton.setAccessibleText(unsaved ? name + ", unsaved" : name);
+        sourceTabButton.setAccessibleText(unsaved ? Messages.text("tab.unsaved", name) : name);
         sourceTabButton.setTextOverrun(unsaved ? OverrunStyle.CENTER_ELLIPSIS : OverrunStyle.ELLIPSIS);
     }
 
@@ -1512,7 +1707,7 @@ public class FacturxDesktopApp extends Application {
         visualizationAvailable.set(entering.bytes != null);
         if (visualizationPageLabel != null) {
             if (entering.bytes == null) {
-                visualizationPageLabel.setText("No preview");
+                visualizationPageLabel.setText(Messages.text("no.preview"));
                 setZoomStatus(visualizationZoomLabel, entering.zoom);
             } else {
                 setPageAndZoom(visualizationPageLabel, visualizationZoomLabel, entering.page, entering.pageCount,
@@ -1548,7 +1743,7 @@ public class FacturxDesktopApp extends Application {
             }
         });
         documentRow = documentRow();
-        pageHolder = new StackPane(lazyTabPlaceholder("Invoice"));
+        pageHolder = new StackPane(lazyTabPlaceholder(Messages.text("invoice")));
         pageHolder.setMinSize(0, 0);
         VBox.setVgrow(pageHolder, Priority.ALWAYS);
         VBox body = new VBox(pageHolder);
@@ -1598,9 +1793,9 @@ public class FacturxDesktopApp extends Application {
 
         ToggleGroup ruleSets = new ToggleGroup();
         defaultRuleSetItem = ruleSetItem(ValidationProfile.DEFAULT,
-            "The latest rules for the detected syntax and profile", ruleSets);
+            Messages.text("the.latest.rules.for.the.detected.syntax"), ruleSets);
         franceCtcRuleSetItem = ruleSetItem(ValidationProfile.FRANCE_CTC,
-            "Adds the France CTC rule set in force; an older release can be chosen after the run", ruleSets);
+            Messages.text("adds.the.france.ctc.rule.set.in"), ruleSets);
         validateSplit.getItems().setAll(defaultRuleSetItem, franceCtcRuleSetItem);
 
         validationProfile.addListener((observable, previous, profile) -> {
@@ -1646,21 +1841,21 @@ public class FacturxDesktopApp extends Application {
         ValidationProfile profile = selectedValidationProfile();
         // The version Auto runs is named in the drawer's Rule set list, not on the button.
         String rules = ValidationUiPresentation.displayLabel(profile);
-        validateSplit.setText("Validate \u00b7 " + rules);
-        validateSplit.setAccessibleText("Validate with " + rules);
+        validateSplit.setText(Messages.text("validate.profile", rules));
+        validateSplit.setAccessibleText(Messages.text("validate.with.format", rules));
         defaultRuleSetItem.setSelected(profile == ValidationProfile.DEFAULT);
         franceCtcRuleSetItem.setSelected(profile == ValidationProfile.FRANCE_CTC);
-        String shortcut = VALIDATE_SHORTCUT.getDisplayText() + " or "
-            + VALIDATE_ALTERNATE_SHORTCUT.getDisplayText();
+        String shortcut = Messages.text("or.shortcuts", Messages.shortcut(VALIDATE_SHORTCUT),
+            Messages.shortcut(VALIDATE_ALTERNATE_SHORTCUT));
         boolean cdar = currentXmlCdar;
         String help = (profile == ValidationProfile.DEFAULT
-                ? "Validate the current XML with the " + (chosenRuleSetVersion.isEmpty() ? "latest version"
-                    : "version " + chosenRuleSetVersion) + " of the rules for its detected syntax and profile"
-                : "Validate the current XML with the " + ValidationUiPresentation.displayLabel(profile) + " rules"
-                    + (chosenRuleSetVersion.isEmpty() ? "" : ", release " + chosenRuleSetVersion))
+                ? Messages.text("validation.version", chosenRuleSetVersion.isEmpty() ? Messages.text("latest.version")
+                    : Messages.text("version.number", chosenRuleSetVersion))
+                : Messages.text("validate.the.current.xml.with.the.format", ValidationUiPresentation.displayLabel(profile))
+                    + (chosenRuleSetVersion.isEmpty() ? "" : Messages.text("release.number", chosenRuleSetVersion)))
             + " (" + shortcut + "). "
-            + (cdar ? "A CDAR message is validated only by the France CTC rules."
-                : "Choosing a rule set from the arrow validates right away; saving always checks with the Auto rules.");
+            + (cdar ? Messages.text("a.cdar.message.is.validated.only.by")
+                : Messages.text("choosing.a.rule.set.from.the.arrow"));
         validateSplit.setAccessibleHelp(help);
         Tooltip tip = validateSplit.getTooltip();
         if (tip == null) {
@@ -1691,9 +1886,8 @@ public class FacturxDesktopApp extends Application {
         convertMenu.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(CONVERT_ICON, DesktopUi.ICON_DEFAULT, "convert-glyph")), 16, 16));
         convertMenu.setContentDisplay(ContentDisplay.LEFT);
-        convertMenu.setAccessibleText("Convert");
-        convertMenu.setTooltip(new Tooltip("Convert the current XML, including unsaved changes: "
-            + "to the other syntax, which opens in its own tab, or to a Factur-X / ZUGFeRD PDF, which is saved as a file."));
+        convertMenu.setAccessibleText(Messages.text("convert"));
+        convertMenu.setTooltip(new Tooltip(Messages.text("convert.the.current.xml.including.unsaved.changes")));
         ublToCiiItem.setOnAction(event -> convertUblToCii());
         ciiToUblItem.setOnAction(event -> convertCiiToUbl());
         toFacturxItem.setOnAction(event -> convertToPdf(false));
@@ -1785,10 +1979,10 @@ public class FacturxDesktopApp extends Application {
             placeLookupPage();
             Motion.enter(lookupPageNode, 12, 0);
             topBar.foldLookup();
-            String close = "Esc or " + TopBar.LOOKUP_SHORTCUT.getDisplayText() + " closes it.";
+            String close = Messages.text("esc.or.format", Messages.shortcut(TopBar.LOOKUP_SHORTCUT));
             lookupStatus(lookupInInvoiceCard()
-                ? "Peppol lookup is open in place of the Document card. " + close
-                : "Peppol lookup is open beside the invoice. " + close);
+                ? Messages.text("peppol.lookup.is.open.in.place.of.format", close)
+                : Messages.text("peppol.lookup.is.open.beside.the.invoice.format", close));
         }
         lookupPage.focusField();
     }
@@ -2037,12 +2231,12 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         if (participantLookupScreen.lookupRunning()) {
-            status("A lookup is already running.");
+            status(Messages.text("a.lookup.is.already.running"));
             return;
         }
         if (participantLookupScreen.lookUp(text)) {
             lookupPage.setProblem(null);
-            lookupStatus("Looking up " + text.strip() + " live in Production and Test…");
+            lookupStatus(Messages.text("looking.up.format", text.strip()));
             invoiceOverview.setActiveParty(party != null ? party : partyOfIdentifier(text));
         } else {
             invoiceOverview.setActiveParty(null);
@@ -2055,23 +2249,23 @@ public class FacturxDesktopApp extends Application {
     private void submitDirectorySearch(String text) {
         invoiceOverview.setActiveParty(null);
         if (participantLookupScreen.searchRunning()) {
-            status("A Peppol Directory search is already running.");
+            status(Messages.text("a.peppol.directory.search.is.already.running"));
             return;
         }
         PeppolDirectoryQuery query;
         try {
             query = new PeppolDirectoryQuery(text, lookupPage.countryCode(), lookupPage.billingInvoicesOnly(), 0);
         } catch (IllegalArgumentException exception) {
-            lookupPage.setProblem(exception.getMessage());
-            participantLookupScreen.showProblem(exception.getMessage());
-            status(exception.getMessage());
+            lookupPage.setProblem(Messages.detailedError(exception));
+            participantLookupScreen.showProblem(Messages.detailedError(exception));
+            status(Messages.detailedError(exception));
             return;
         }
         lookupPage.setProblem(null);
         directoryFiltersPending = null;
         directoryPrefillUnsent = false;
         participantLookupScreen.search(query);
-        lookupStatus("Searching the Peppol Directory for " + DirectoryResults.quoted(query) + "…");
+        lookupStatus(Messages.text("searching.the.peppol.directory.for.format", DirectoryResults.quoted(query)));
     }
 
     /**
@@ -2123,13 +2317,13 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         if (participantLookupScreen.lookupRunning()) {
-            status("A lookup is already running.");
+            status(Messages.text("a.lookup.is.already.running"));
             return;
         }
         lookupPage.setIdentifier(participantId);
         if (participantLookupScreen.lookUpFromSearch(participantId)) {
             lookupPage.setProblem(null);
-            lookupStatus("Looking up " + participantId.strip() + " live in Production and Test…");
+            lookupStatus(Messages.text("looking.up.format", participantId.strip()));
             invoiceOverview.setActiveParty(partyOfIdentifier(participantId));
         } else {
             lookupPage.setProblem(participantLookupScreen.problem());
@@ -2149,7 +2343,7 @@ public class FacturxDesktopApp extends Application {
         lookupPage.setIdentifier(name.strip());
         directoryPrefillUnsent = true;
         directoryFiltersPending = null;
-        lookupStatus("Press Enter or Search to search the Peppol Directory for this name. Nothing is sent before that.");
+        lookupStatus(Messages.text("press.enter.or.search.to.search.the"));
     }
 
     /** The party of the open invoice whose participant ID is {@code text}, or null. */
@@ -2165,7 +2359,7 @@ public class FacturxDesktopApp extends Application {
 
     /** Closes the open invoice and returns to the Start screen, after the usual unsaved-changes check. */
     private void closeInvoice() {
-        if (busy || currentDocument == null || !confirmDiscardUnsavedDocuments("Closing the invoice")) {
+        if (busy || currentDocument == null || !confirmDiscardUnsavedDocuments(Messages.text("closing.the.invoice"))) {
             return;
         }
         closeGeneratedXmlTabs();
@@ -2199,14 +2393,14 @@ public class FacturxDesktopApp extends Application {
             pdfStack.release();
         }
         if (pageLabel != null) {
-            pageLabel.setText("No PDF");
+            pageLabel.setText(Messages.text("no.pdf"));
         }
         selectDocument(null);
         clearVisualization();
-        stateLabel.setText("Ready");
+        stateLabel.setText(Messages.text("ready"));
         stateLabel.getStyleClass().remove("document-unsaved");
         refreshCommandState();
-        status("Invoice closed.");
+        status(Messages.text("invoice.closed"));
         if (!lookupOpen || !isInside(scene.getFocusOwner(), lookupPageNode)) {
             Platform.runLater(() -> startOpenButton.requestFocus());
         }
@@ -2218,7 +2412,7 @@ public class FacturxDesktopApp extends Application {
         String profile = currentDocument == null || shown == null ? "" : shown.profileName();
         boolean present = profile != null && !profile.isBlank();
         profileBadge.setText(present ? profile : "");
-        profileBadge.setAccessibleText(present ? "Invoice profile: " + profile : "");
+        profileBadge.setAccessibleText(present ? Messages.text("invoice.profile.format", profile) : "");
         profileBadge.setVisible(present);
         profileBadge.setManaged(present);
     }
@@ -2236,7 +2430,7 @@ public class FacturxDesktopApp extends Application {
             aboutPage = new AboutPage(APP_NAME, appIcon, applicationVersion(), AboutPage.currentRuntimeLine(),
                 this::openExternalLink, this::closeAbout);
         }
-        showPage(aboutPage.node(), "About is open. Esc closes it.");
+        showPage(aboutPage.node(), Messages.text("about.is.open.esc.closes.it"));
         aboutPage.focusClose();
     }
 
@@ -2257,7 +2451,7 @@ public class FacturxDesktopApp extends Application {
         if (codeListsPage == null) {
             codeListsPage = new CodeListsPage(this::openExternalLink, this::closeAbout);
         }
-        showPage(codeListsPage.node(), "Peppol code lists are open. Esc closes them.");
+        showPage(codeListsPage.node(), Messages.text("peppol.code.lists.are.open.esc.closes"));
         return true;
     }
 
@@ -2269,7 +2463,7 @@ public class FacturxDesktopApp extends Application {
         if (testInvoicePage == null) {
             testInvoicePage = new TestInvoicePage(this::createTestInvoice, this::closeAbout);
         }
-        showPage(testInvoicePage.node(), "New test invoice is open. Esc closes it.");
+        showPage(testInvoicePage.node(), Messages.text("new.test.invoice.is.open.esc.closes"));
         testInvoicePage.focusFirst();
     }
 
@@ -2288,8 +2482,8 @@ public class FacturxDesktopApp extends Application {
         }
         String extension = invoice.format().container().extension();
         runCancellableWork(
-            "Creating the test invoice...",
-            "New test invoice failed",
+            Messages.text("creating.the.test.invoice"),
+            ErrorTitle.of("new.test.invoice.failed"),
             () -> {
                 byte[] ubl = service().createTestInvoice(invoice);
                 byte[] bytes = switch (invoice.format().container()) {
@@ -2302,7 +2496,7 @@ public class FacturxDesktopApp extends Application {
             saved -> {
                 recentInvoices.remember(saved);
                 testInvoicePage.newNumber();
-                announce("Saved the test invoice as " + saved.getFileName() + ".");
+                announce(Messages.text("saved.the.test.invoice.as.format", saved.getFileName()));
                 // The work counts as running until this handler has returned.
                 Platform.runLater(() -> {
                     closeAbout();
@@ -2319,7 +2513,7 @@ public class FacturxDesktopApp extends Application {
     private Path chooseTestInvoiceTarget(TestInvoice invoice) {
         String extension = invoice.format().container().extension();
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Save test invoice");
+        chooser.setTitle(Messages.text("save.test.invoice"));
         chooser.getExtensionFilters().setAll(new FileChooser.ExtensionFilter(
             invoice.format().label().replaceFirst(" \\([^)]*\\)$", "") + " (*" + extension + ")", "*" + extension));
         Path directory = lastOpenDirectory();
@@ -2327,11 +2521,11 @@ public class FacturxDesktopApp extends Application {
             chooser.setInitialDirectory(directory.toFile());
         }
         chooser.setInitialFileName(invoice.number().replaceAll("[/+]", "-") + extension);
-        return chooseNewFile(chooser, extension, "New test invoice");
+        return chooseNewFile(chooser, extension, ErrorTitle.of("new.test.invoice"));
     }
 
     /** The file the user picks for a new output, with {@code extension}; never an open file. Null when none. */
-    private Path chooseNewFile(FileChooser chooser, String extension, String errorTitle) {
+    private Path chooseNewFile(FileChooser chooser, String extension, ErrorTitle errorTitle) {
         var file = chooser.showSaveDialog(stage);
         return file == null ? null : newFileTarget(file.toPath(), extension, errorTitle);
     }
@@ -2341,13 +2535,13 @@ public class FacturxDesktopApp extends Application {
      * after a message, when that added name exists already (the dialog asked about the name without it) or when
      * the file is open in the app.
      */
-    private Path newFileTarget(Path chosenName, String extension, String errorTitle) {
+    private Path newFileTarget(Path chosenName, String extension, ErrorTitle errorTitle) {
         Path chosen = chosenName.toAbsolutePath().normalize();
         if (!chosen.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(extension)) {
             chosen = chosen.resolveSibling(chosen.getFileName() + extension);
             if (Files.exists(chosen)) {
                 // The save dialog asked about the name without the extension.
-                showError(errorTitle, "Choose another file name: " + chosen.getFileName() + " exists already.");
+                showError(errorTitle, Messages.text("choose.another.file.name.format", chosen.getFileName()));
                 return null;
             }
         }
@@ -2430,7 +2624,7 @@ public class FacturxDesktopApp extends Application {
     }
     private String applicationVersion() {
         String version = FacturxDesktopApp.class.getPackage().getImplementationVersion();
-        return version == null || version.isBlank() ? "development build" : version;
+        return version == null || version.isBlank() ? Messages.text("development.build") : version;
     }
 
     private StackPane busyOverlay() {
@@ -2440,7 +2634,7 @@ public class FacturxDesktopApp extends Application {
         indicator.accessibleTextProperty().bind(busyLabel.textProperty());
 
         busyCancelButton.setCancelButton(true);
-        busyCancelButton.setTooltip(new Tooltip("Stop this operation and its background worker (Esc)"));
+        busyCancelButton.setTooltip(new Tooltip(Messages.text("stop.this.operation.and.its.background.worker")));
         busyCancelButton.setOnAction(event -> cancelCurrentWork());
         busyCancelButton.setVisible(false);
         busyCancelButton.setManaged(false);
@@ -2465,16 +2659,16 @@ public class FacturxDesktopApp extends Application {
         try {
             pageHolder.getChildren().setAll(invoicePane());
         } catch (RuntimeException failure) {
-            Label error = new Label("Could not load the invoice view: " + displayMessage(failure));
+            Label error = new Label(Messages.text("could.not.load.the.invoice.view.format", displayMessage(failure)));
             error.setWrapText(true);
             error.getStyleClass().add("utility-message-error");
             pageHolder.getChildren().setAll(new StackPane(error));
-            status("Could not load the invoice view: " + displayMessage(failure));
+            status(Messages.text("could.not.load.the.invoice.view.format", displayMessage(failure)));
         }
     }
 
     private Node lazyTabPlaceholder(String title) {
-        Label loading = new Label("Loading " + title + "…");
+        Label loading = new Label(Messages.text("loading.format", title));
         loading.getStyleClass().add("utility-empty-state");
         StackPane placeholder = new StackPane(loading);
         placeholder.getStyleClass().add("utility-canvas");
@@ -2545,10 +2739,10 @@ public class FacturxDesktopApp extends Application {
         }
         visualizationNode = visualizeInvoicePane();
         ToggleGroup group = new ToggleGroup();
-        pdfModeButton = documentModeButton("Original PDF", "Show the Factur-X PDF as it is", DocumentMode.PDF, group);
-        xmlModeButton = documentModeButton("XML", "Show and edit the XML", DocumentMode.XML, group);
-        renderedModeButton = documentModeButton("Visualize from XML",
-            "Show the invoice rendered from its XML", DocumentMode.RENDERED, group);
+        pdfModeButton = documentModeButton(Messages.text("original.pdf"), Messages.text("show.the.factur.x.pdf.as.it"), DocumentMode.PDF, group);
+        xmlModeButton = documentModeButton("XML", Messages.text("show.and.edit.the.xml"), DocumentMode.XML, group);
+        renderedModeButton = documentModeButton(Messages.text("visualize.from.xml"),
+            Messages.text("show.the.invoice.rendered.from.its.xml"), DocumentMode.RENDERED, group);
         group.selectedToggleProperty().addListener((observable, previous, selected) -> {
             if (selected == null) {
                 if (previous != null) {
@@ -2566,7 +2760,7 @@ public class FacturxDesktopApp extends Application {
         documentSwitch.setAlignment(Pos.CENTER_LEFT);
         // One row always: the tabs at the left; paging and zoom at the right, which folds into a "⋯" menu
         // a control group at a time as the card narrows.
-        for (Button control : List.of(previousPageButton, nextPageButton, zoomOutButton, zoomInButton,
+        for (Button control : List.of(printOriginal, printVisualization, previousPageButton, nextPageButton, zoomOutButton, zoomInButton,
             previousVisualizationPageButton, nextVisualizationPageButton, visualizationZoomOutButton,
             visualizationZoomInButton, renderAgainButton, saveVisualizationButton)) {
             control.getStyleClass().add(DesktopUi.QUIET_BUTTON);
@@ -2594,7 +2788,7 @@ public class FacturxDesktopApp extends Application {
     }
 
     /** The right group of the Document card's header for one view: its controls, "⋯" and the folding stages. */
-    private record PagingControls(List<Node> controls, MenuButton more, List<FoldingToolbar.Stage> stages) {
+    record PagingControls(List<Node> controls, MenuButton more, List<FoldingToolbar.Stage> stages) {
     }
 
     /** A menu item that does what a button does, and is disabled with it. */
@@ -2607,22 +2801,24 @@ public class FacturxDesktopApp extends Application {
 
     /** "Page 4 / 12   100%" as "4 / 12"; any other text (No PDF, Opening…) as it is. */
     static String compactPageLabel(String text) {
-        if (text != null && text.startsWith("Page ")) {
+        if (text != null && text.startsWith(Messages.text("page"))) {
             int end = text.indexOf("  ");
-            return (end < 0 ? text : text.substring(0, end)).substring("Page ".length());
+            return (end < 0 ? text : text.substring(0, end)).substring(Messages.text("page").length());
         }
         return text;
     }
 
     /**
-     * Page label, previous/next and zoom for one view, in the stages the header folds through as the
-     * Document card narrows: everything; the arrows in "⋯"; the zoom in "⋯" as well; the label as
-     * "4 / 12"; and last "⋯" alone, whose first item states the page and the zoom. {@code permanent}
+     * Print, page label, previous/next and zoom for one view, in the stages the header folds through as the
+     * Document card narrows: everything; the arrows in "⋯"; Print and zoom in "⋯" as well; the label as
+     * "4 / 12"; and last "⋯" alone, with Print and a separator before the page and zoom. {@code permanent}
      * are the items "⋯" always holds, and make it visible at every stage.
      */
-    private static PagingControls pagingControls(Label label, Button previous, Button next, Button zoomOut,
+    static PagingControls pagingControls(Button print, Label label, Button previous, Button next, Button zoomOut,
         Label zoomLabel, Button zoomIn, MenuButton more, List<MenuItem> permanent) {
+        label.setMinWidth(Region.USE_PREF_SIZE);
         Label compact = new Label();
+        compact.setMinWidth(Region.USE_PREF_SIZE);
         compact.getStyleClass().addAll(label.getStyleClass());
         compact.textProperty().bind(javafx.beans.binding.Bindings.createStringBinding(
             () -> compactPageLabel(label.getText()), label.textProperty()));
@@ -2633,14 +2829,14 @@ public class FacturxDesktopApp extends Application {
         status.textProperty().bind(javafx.beans.binding.Bindings.concat(
             label.textProperty(), "   ", zoomLabel.textProperty()));
         status.setDisable(true);
-        MenuItem previousItem = mirrorItem(previous, "Previous page");
-        MenuItem nextItem = mirrorItem(next, "Next page");
-        MenuItem zoomOutItem = mirrorItem(zoomOut, "Zoom out");
-        MenuItem zoomInItem = mirrorItem(zoomIn, "Zoom in");
+        MenuItem previousItem = mirrorItem(previous, Messages.text("previous.page"));
+        MenuItem nextItem = mirrorItem(next, Messages.text("next.page"));
+        MenuItem zoomOutItem = mirrorItem(zoomOut, Messages.text("zoom.out"));
+        MenuItem zoomInItem = mirrorItem(zoomIn, Messages.text("zoom.in"));
         boolean always = !permanent.isEmpty();
-        List<Node> all = new ArrayList<>(List.of(label, compact, previous, next, zoomStepper, more));
-        List<Node> full = new ArrayList<>(List.of(label, previous, next, zoomStepper));
-        List<Node> noArrows = new ArrayList<>(List.of(label, zoomStepper, more));
+        List<Node> all = new ArrayList<>(List.of(print, label, compact, previous, next, zoomStepper, more));
+        List<Node> full = new ArrayList<>(List.of(print, label, previous, next, zoomStepper));
+        List<Node> noArrows = new ArrayList<>(List.of(print, label, zoomStepper, more));
         List<FoldingToolbar.Stage> stages = new ArrayList<>();
         if (always) {
             full.add(more);
@@ -2648,21 +2844,23 @@ public class FacturxDesktopApp extends Application {
         stages.add(new FoldingToolbar.Stage(full, FoldingToolbar.menu(List.of(), permanent)));
         stages.add(new FoldingToolbar.Stage(noArrows,
             FoldingToolbar.menu(List.of(previousItem, nextItem), permanent)));
-        List<MenuItem> navigation = List.of(previousItem, nextItem, zoomOutItem, zoomInItem);
+        MenuItem printItem = mirrorItem(print, Messages.text("print"));
+        List<MenuItem> navigation = List.of(printItem, new SeparatorMenuItem(), previousItem, nextItem, zoomOutItem, zoomInItem);
         stages.add(new FoldingToolbar.Stage(List.of(label, more), FoldingToolbar.menu(navigation, permanent)));
         stages.add(new FoldingToolbar.Stage(List.of(compact, more), FoldingToolbar.menu(navigation, permanent)));
         List<MenuItem> everything = new ArrayList<>();
+        everything.addAll(navigation.subList(0, 2));
         everything.add(status);
         everything.add(new SeparatorMenuItem());
-        everything.addAll(navigation);
+        everything.addAll(navigation.subList(2, navigation.size()));
         stages.add(new FoldingToolbar.Stage(List.of(more), FoldingToolbar.menu(everything, permanent)));
         return new PagingControls(all, more, stages);
     }
 
     private PagingControls pdfPaging() {
         if (pdfPaging == null) {
-            pdfPaging = pagingControls(pageLabel, previousPageButton, nextPageButton, zoomOutButton,
-                pdfZoomLabel, zoomInButton, FoldingToolbar.moreButton("More page controls", "Page and zoom controls"), List.of());
+            pdfPaging = pagingControls(printOriginal, pageLabel, previousPageButton, nextPageButton, zoomOutButton,
+                pdfZoomLabel, zoomInButton, FoldingToolbar.moreButton(Messages.text("more.page.controls"), Messages.text("page.and.zoom.controls")), List.of());
         }
         return pdfPaging;
     }
@@ -2677,9 +2875,9 @@ public class FacturxDesktopApp extends Application {
             MenuItem saveAs = new MenuItem(saveVisualizationButton.getText());
             saveAs.setOnAction(event -> saveVisualizationButton.fire());
             saveAs.disableProperty().bind(saveVisualizationButton.disableProperty());
-            visualizationPaging = pagingControls(visualizationPageLabel, previousVisualizationPageButton,
+            visualizationPaging = pagingControls(printVisualization, visualizationPageLabel, previousVisualizationPageButton,
                 nextVisualizationPageButton, visualizationZoomOutButton, visualizationZoomLabel, visualizationZoomInButton,
-                FoldingToolbar.moreButton("More document actions", "Render again, Save PDF as"), List.of(renderAgain, saveAs));
+                FoldingToolbar.moreButton(Messages.text("more.document.actions"), Messages.text("render.again.save.pdf.as")), List.of(renderAgain, saveAs));
         }
         return visualizationPaging;
     }
@@ -2859,10 +3057,10 @@ public class FacturxDesktopApp extends Application {
 
     private VBox pdfPane() {
         initializePdfControls();
-        describeButton(previousPageButton, "Previous page", "Show the previous PDF page");
-        describeButton(nextPageButton, "Next page", "Show the next PDF page");
-        describeButton(zoomOutButton, "Zoom out", "Zoom out the PDF page");
-        describeButton(zoomInButton, "Zoom in", "Zoom in the PDF page");
+        describeButton(previousPageButton, Messages.text("previous.page"), Messages.text("show.the.previous.pdf.page"));
+        describeButton(nextPageButton, Messages.text("next.page"), Messages.text("show.the.next.pdf.page"));
+        describeButton(zoomOutButton, Messages.text("zoom.out"), Messages.text("zoom.out.the.pdf.page"));
+        describeButton(zoomInButton, Messages.text("zoom.in"), Messages.text("zoom.in.the.pdf.page"));
         previousPageButton.setOnAction(event -> changePage(-1));
         nextPageButton.setOnAction(event -> changePage(1));
         zoomOutButton.setOnAction(event -> changeZoom(-0.1));
@@ -2891,29 +3089,29 @@ public class FacturxDesktopApp extends Application {
         });
         pdfStack.setOnRendered(heapRelease::workFinished);
         followOutputScale(pdfStack);
-        pdfStack.setOnFailure(failure -> status("Could not render a PDF page: " + failure.getMessage()));
-        pageLabel = new Label("No PDF");
+        pdfStack.setOnFailure(failure -> status(Messages.text("could.not.render.a.pdf.page.format", Messages.detailedError(failure))));
+        pageLabel = new Label(Messages.text("no.pdf"));
     }
 
     private VBox xmlPane() {
         initializeXmlControls();
         // Save beside the edits: the same command as File > Save changes and Ctrl+S, enabled while there
         // are unsaved changes.
-        Button saveXmlButton = DesktopUi.quietTextButton(DesktopUi.SAVE_ICON, "Save", "Save changes");
+        Button saveXmlButton = DesktopUi.quietTextButton(DesktopUi.SAVE_ICON, Messages.text("save"), Messages.text("save.changes"));
         saveXmlButton.setOnAction(event -> fireIfEnabled(saveButton));
         saveXmlButton.disableProperty().bind(saveButton.disableProperty());
-        saveXmlButton.setTooltip(new Tooltip("Save changes to the current file (" + SAVE_SHORTCUT.getDisplayText() + ")"));
-        Button formatButton = DesktopUi.quietTextButton(DesktopUi.FORMAT_ICON, "Pretty print", "Pretty print XML");
+        saveXmlButton.setTooltip(new Tooltip(Messages.text("save.changes.to.the.current.file.format", Messages.shortcut(SAVE_SHORTCUT))));
+        Button formatButton = DesktopUi.quietTextButton(DesktopUi.FORMAT_ICON, Messages.text("pretty.print"), Messages.text("pretty.print.xml"));
         formatButton.setOnAction(event -> formatXml());
         // Save as lives in the File menu and on Ctrl+Shift+S, not on this toolbar; the button stays as
         // the one command both of them fire (it is not shown).
         saveAsButton.setOnAction(event -> saveSelectedDocumentAs());
-        Button copyXmlButton = DesktopUi.quietTextButton(DesktopUi.COPY_ICON, "Copy", "Copy XML");
+        Button copyXmlButton = DesktopUi.quietTextButton(DesktopUi.COPY_ICON, Messages.text("copy.action"), Messages.text("copy.xml"));
         copyXmlButton.setOnAction(event -> {
             copyToClipboard(xmlEditor.getText());
-            status("XML copied to the clipboard.");
+            status(Messages.text("xml.copied.to.the.clipboard"));
         });
-        copyXmlButton.setTooltip(new Tooltip("Copy the whole XML to the clipboard"));
+        copyXmlButton.setTooltip(new Tooltip(Messages.text("copy.the.whole.xml.to.the.clipboard")));
 
         // plainTextChanges, not textProperty: a listener on the text property
         // rebuilds the whole document string on every keystroke.
@@ -2962,7 +3160,7 @@ public class FacturxDesktopApp extends Application {
         if (xmlEditor != null) {
             return;
         }
-        xmlEditor = new AccessibleCodeArea("Invoice XML");
+        xmlEditor = new AccessibleCodeArea(Messages.text("invoice.xml"));
         XmlEditorMenu.install(xmlEditor, this::lookUpXmlText);
         xmlFindBar = new XmlFindBar(xmlEditor);
         watchFindSpace(xmlFindBar, xmlEditor);
@@ -2982,24 +3180,24 @@ public class FacturxDesktopApp extends Application {
         String syntax = hasDocument ? selectedXmlSyntax() : null;
         boolean ubl = "UBL".equals(syntax);
         boolean cii = "CII".equals(syntax);
-        String shown = selectedOutput == null ? "the open XML" : "this output";
-        String cdarNote = cdar ? "not available for a CDAR message" : null;
-        String ublReason = !hasDocument ? "open an invoice first" : cdarNote != null ? cdarNote
+        String shown = selectedOutput == null ? Messages.text("the.open.xml") : Messages.text("this.output");
+        String cdarNote = cdar ? Messages.text("convert.cdar") : null;
+        String ublReason = !hasDocument ? Messages.text("convert.requires.invoice") : cdarNote != null ? cdarNote
             : ubl ? null
-            : cii ? shown + " is CII; available when it is UBL"
-            : "available when the XML is UBL";
-        String ciiReason = !hasDocument ? "open an invoice first" : cdarNote != null ? cdarNote
+            : cii ? Messages.text("is.cii.available.when.it.is.ubl.format", shown)
+            : Messages.text("available.when.the.xml.is.ubl");
+        String ciiReason = !hasDocument ? Messages.text("convert.requires.invoice") : cdarNote != null ? cdarNote
             : cii ? null
-            : ubl ? shown + " is UBL; available when it is CII"
-            : "available when the XML is CII";
-        describeConvertItem(ublToCiiItem, "UBL to CII", ublReason, busy || !engineReady);
-        describeConvertItem(ciiToUblItem, "CII to UBL", ciiReason, busy || !engineReady);
-        String facturxReason = !hasDocument ? "open an invoice first" : cdarNote != null ? cdarNote
+            : ubl ? Messages.text("is.ubl.available.when.it.is.cii.format", shown)
+            : Messages.text("available.when.the.xml.is.cii");
+        describeConvertItem(ublToCiiItem, Messages.text("ubl.to.cii"), ublReason, busy || !engineReady);
+        describeConvertItem(ciiToUblItem, Messages.text("cii.to.ubl"), ciiReason, busy || !engineReady);
+        String facturxReason = !hasDocument ? Messages.text("convert.requires.invoice") : cdarNote != null ? cdarNote
             : selectedOutput == null && currentDocument.sourceType() == InvoiceSourceType.PDF
-                ? "this invoice is a hybrid PDF already"
-            : ubl || cii ? null : "available when the XML is CII or UBL";
-        describeConvertItem(toFacturxItem, "To Factur-X / ZUGFeRD PDF", facturxReason, busy || !engineReady);
-        describeConvertItem(toXRechnungPdfItem, "To ZUGFeRD XRECHNUNG PDF", facturxReason, busy || !engineReady);
+                ? Messages.text("this.invoice.is.a.hybrid.pdf.already")
+            : ubl || cii ? null : Messages.text("available.when.the.xml.is.cii.or");
+        describeConvertItem(toFacturxItem, Messages.text("to.factur.x.zugferd.pdf"), facturxReason, busy || !engineReady);
+        describeConvertItem(toXRechnungPdfItem, Messages.text("to.zugferd.xrechnung.pdf"), facturxReason, busy || !engineReady);
         convertMenu.setDisable(busy || !engineReady || !hasDocument);
     }
 
@@ -3011,21 +3209,21 @@ public class FacturxDesktopApp extends Application {
 
     private VBox visualizeInvoicePane() {
         initializeVisualizationControls();
-        describeButton(previousVisualizationPageButton, "Previous page",
-            "Show the previous page of the visualization");
-        describeButton(nextVisualizationPageButton, "Next page", "Show the next page of the visualization");
-        describeButton(visualizationZoomOutButton, "Zoom out", "Zoom out the visualization");
-        describeButton(visualizationZoomInButton, "Zoom in", "Zoom in the visualization");
+        describeButton(previousVisualizationPageButton, Messages.text("previous.page"),
+            Messages.text("show.the.previous.page.of.the.visualization"));
+        describeButton(nextVisualizationPageButton, Messages.text("next.page"), Messages.text("show.the.next.page.of.the.visualization"));
+        describeButton(visualizationZoomOutButton, Messages.text("zoom.out"), Messages.text("zoom.out.the.visualization"));
+        describeButton(visualizationZoomInButton, Messages.text("zoom.in"), Messages.text("zoom.in.the.visualization"));
         previousVisualizationPageButton.setOnAction(event -> changeVisualizationPage(-1));
         nextVisualizationPageButton.setOnAction(event -> changeVisualizationPage(1));
         visualizationZoomOutButton.setOnAction(event -> changeVisualizationZoom(-0.1));
         visualizationZoomInButton.setOnAction(event -> changeVisualizationZoom(0.1));
         renderAgainButton.setOnAction(event -> visualizeXmlIntoPdf());
-        renderAgainButton.setTooltip(new Tooltip("Render the invoice again from the XML as it is now"));
+        renderAgainButton.setTooltip(new Tooltip(Messages.text("render.the.invoice.again.from.the.xml")));
         renderAgainButton.visibleProperty().bind(visualizationAvailable);
         renderAgainButton.managedProperty().bind(visualizationAvailable);
         saveVisualizationButton.setOnAction(event -> saveVisualizationAs());
-        saveVisualizationButton.setTooltip(new Tooltip("Save the generated PDF visualization to a new file"));
+        saveVisualizationButton.setTooltip(new Tooltip(Messages.text("save.the.generated.pdf.visualization.to.a")));
 
         // Its controls sit in the Document card's one toolbar row (documentPane).
         visualizationPageLabel.getStyleClass().add("toolbar-status");
@@ -3059,8 +3257,8 @@ public class FacturxDesktopApp extends Application {
         visualizationStack.setOnRendered(heapRelease::workFinished);
         followOutputScale(visualizationStack);
         visualizationStack.setOnFailure(failure ->
-            status("Could not render a visualization page: " + failure.getMessage()));
-        visualizationPageLabel = new Label("No preview");
+            status(Messages.text("could.not.render.a.visualization.page.format", Messages.detailedError(failure))));
+        visualizationPageLabel = new Label(Messages.text("no.preview"));
     }
 
     private void handleXmlShortcut(KeyEvent event) {
@@ -3145,18 +3343,18 @@ public class FacturxDesktopApp extends Application {
         if (refusedWhileBusy() || serviceInitializationFailure != null && !ensureServiceReady(null)) {
             return;
         }
-        if (!confirmDiscardUnsavedDocuments("Opening another invoice")) {
+        if (!confirmDiscardUnsavedDocuments(Messages.text("opening.another.invoice"))) {
             return;
         }
 
         Path invoicePath = requested;
         if (invoicePath == null) {
             FileChooser chooser = new FileChooser();
-            chooser.setTitle("Open invoice");
+            chooser.setTitle(Messages.text("open.invoice"));
             chooser.getExtensionFilters().setAll(
-                new FileChooser.ExtensionFilter("Invoice files", "*.pdf", "*.xml"),
-                new FileChooser.ExtensionFilter("PDF files", "*.pdf"),
-                new FileChooser.ExtensionFilter("XML files", "*.xml")
+                new FileChooser.ExtensionFilter(Messages.text("invoice.files"), "*.pdf", "*.xml"),
+                new FileChooser.ExtensionFilter(Messages.text("pdf.files"), "*.pdf"),
+                new FileChooser.ExtensionFilter(Messages.text("xml.files"), "*.xml")
             );
             Path lastDirectory = lastOpenDirectory();
             if (lastDirectory != null) {
@@ -3183,8 +3381,8 @@ public class FacturxDesktopApp extends Application {
         String fileName = openPath.getFileName().toString();
         boolean fromHistory = requested != null && recentInvoices.paths().contains(requested);
         runCancellableWork(
-            "Opening " + fileName + "...",
-            "Open failed",
+            Messages.text("opening.format", fileName),
+            ErrorTitle.of("open.failed"),
             () -> {
                 if (fromHistory && Files.notExists(openPath)) {
                     throw new java.nio.file.NoSuchFileException(openPath.toString());
@@ -3194,7 +3392,7 @@ public class FacturxDesktopApp extends Application {
             loaded -> {
                 rememberLastOpenDirectory(openPath.getParent());
                 applyLoadedDocument(loaded);
-                announce("Opened " + fileName + "." + automaticProfileNote);
+                announce(Messages.text("opened.format", fileName, automaticProfileNote));
                 // A standalone XML draws its page first (applyLoadedDocument queued that).
                 FacturxDocument opened = currentDocument;
                 Runnable next = () -> {
@@ -3215,9 +3413,9 @@ public class FacturxDesktopApp extends Application {
             failure -> {
                 if (fromHistory && failure instanceof java.nio.file.NoSuchFileException) {
                     recentInvoices.remove(openPath);
-                    announce("Cannot find " + fileName + ". Removed from recent files.");
+                    announce(Messages.text("cannot.find.format", fileName));
                 } else {
-                    showError("Open failed", failure);
+                    showError(ErrorTitle.of("open.failed"), failure);
                 }
             });
     }
@@ -3235,8 +3433,8 @@ public class FacturxDesktopApp extends Application {
             Platform.runLater(() -> openInvoice(path));
             return;
         }
-        found.notFound().ifPresent(argument -> Platform.runLater(() -> showError("Open failed",
-            "The file named on the command line was not found: " + argument)));
+        found.notFound().ifPresent(argument -> Platform.runLater(() -> showError(ErrorTitle.of("open.failed"),
+            Messages.text("the.file.named.on.the.command.line.format", argument))));
     }
 
     private Path lastOpenDirectory() {
@@ -3365,7 +3563,7 @@ public class FacturxDesktopApp extends Application {
                 pdfStack.release();
             }
             if (pageLabel != null) {
-                pageLabel.setText("No PDF");
+                pageLabel.setText(Messages.text("no.pdf"));
             }
         }
         // A successful open starts the user on the opened invoice, regardless of which document and tab
@@ -3424,7 +3622,7 @@ public class FacturxDesktopApp extends Application {
         boolean unsaved = hasUnsavedChanges();
         // Every edit makes the report out of date, even one that brings the text back to the saved file:
         // the report describes the text that was validated, not the file on disk.
-        markDocumentOutdated(null, "XML changed");
+        markDocumentOutdated(null, Messages.text("xml.changed"));
         invalidateVisualization(null);
         refreshDocumentState();
         if (syntaxWasKnown || unsaved != commandStateUnsaved) {
@@ -3446,7 +3644,7 @@ public class FacturxDesktopApp extends Application {
             : null;
         String outputSystemId = target == null ? null : selectedXmlSourceName(currentDocument);
         ValidationLocations locations = new ValidationLocations(new String(validatedBytes, StandardCharsets.UTF_8));
-        String subject = target == null ? "" : target.title + ": ";
+
         Node startFocus = scene.getFocusOwner();
         if (!busy) {
             validationDrawer.setValidating(true);
@@ -3454,15 +3652,17 @@ public class FacturxDesktopApp extends Application {
             busyOverlay.getStyleClass().add("validation-running");
         }
         runCancellableWork(
-            target == null ? "Validating invoice..." : "Validating " + target.title + "...",
-            "Validation failed",
+            target == null ? Messages.text("validating.invoice") : Messages.text("validating.format", target.title),
+            ErrorTitle.of("validation.failed"),
             () -> target == null
                 ? validationReport(request)
                 : xmlValidationReportForDisplay(validatedBytes, outputSystemId, null, profile, version),
             report -> {
                 java.time.LocalTime time = java.time.LocalTime.now();
-                String finished = subject + ValidationUiPresentation.displayLabel(profile) + " validation finished: "
-                    + ValidationUiPresentation.summary(report) + ".";
+                String finished = Messages.text("validation.finished.format", ValidationUiPresentation.displayLabel(profile), ValidationUiPresentation.summary(report));
+                if (target != null) {
+                    finished = Messages.text("label.value", target.title, finished);
+                }
                 if (selectedOutput != target) {
                     // The user selected another document meanwhile: the report belongs to the one validated.
                     storeValidation(target, new DocumentValidation(
@@ -3481,11 +3681,12 @@ public class FacturxDesktopApp extends Application {
                 // A validator that could not run produced no verdict: show that,
                 // never the previous report and never "Validation failed".
                 if (selectedOutput != target) {
-                    DesktopDialogs.ErrorText text = DesktopDialogs.describe("Validation", failure);
+                    DesktopDialogs.ErrorText text = DesktopDialogs.describe("validation", failure);
                     storeValidation(target, new DocumentValidation(
                         ValidationScreen.Snapshot.couldNotRun(text.summary(), text.technical()),
                         java.time.LocalTime.now(), version));
-                    status(subject + "Validation could not run: " + text.summary());
+                    String message = Messages.text("validation.could.not.run.format", text.summary());
+                    status(target == null ? message : Messages.text("label.value", target.title, message));
                     return;
                 }
                 boolean announce = userStillWhereValidationStarted(target, startFocus);
@@ -3572,9 +3773,9 @@ public class FacturxDesktopApp extends Application {
     }
 
     private void showValidationCouldNotRun(Throwable failure) {
-        DesktopDialogs.ErrorText text = DesktopDialogs.describe("Validation", failure);
+        DesktopDialogs.ErrorText text = DesktopDialogs.describe("validation", failure);
         validationScreen.setCouldNotRun(text.summary(), text.technical());
-        status("Validation could not run: " + text.summary());
+        status(Messages.text("validation.failure", text.summary()));
         statusLabel.getStyleClass().add("status-fatal");
     }
 
@@ -3674,7 +3875,7 @@ public class FacturxDesktopApp extends Application {
         } else {
             Optional<XmlLocationFinder.Match> match = XmlLocationFinder.locate(xmlText, issue.location());
             if (match.isEmpty()) {
-                status("Could not find " + issue.location() + " in the XML editor.");
+                status(Messages.text("could.not.find.format", issue.location()));
                 return;
             }
             caret = match.get().start();
@@ -3719,9 +3920,8 @@ public class FacturxDesktopApp extends Application {
         });
         String where = XmlTextSearch.position(xmlText, caret);
         status(view.missing().isPresent()
-            ? "Showing where " + view.missing().get().termLabel() + " would go in the XML editor. " + where + "."
-            : issue.code() + ": " + where + "." + (view.outdated()
-                ? " The results are out of date, so the element may have moved." : ""));
+            ? Messages.text("showing.where.format", view.missing().get().termLabel(), where)
+            : Messages.text(view.outdated() ? "issue.source.stale" : "issue.source", issue.code(), where));
     }
 
     /**
@@ -3741,7 +3941,7 @@ public class FacturxDesktopApp extends Application {
         } else {
             Optional<XmlLocationFinder.Match> match = XmlLocationFinder.locate(xmlText, issue.location());
             if (match.isEmpty()) {
-                status("Could not find " + issue.location() + " in " + output.title + ".");
+                status(Messages.text("missing.in.output", issue.location(), output.title));
                 return;
             }
             from = match.get().start();
@@ -3769,9 +3969,8 @@ public class FacturxDesktopApp extends Application {
         editor.requestFollowCaret();
         String where = XmlTextSearch.position(xmlText, from);
         status(view.missing().isPresent()
-            ? "Showing where " + view.missing().get().termLabel() + " would go in " + output.title + ". " + where + "."
-            : issue.code() + " in " + output.title + ": " + where + "." + (view.outdated()
-                ? " The results are out of date, so the element may have moved." : ""));
+            ? Messages.text("location.in.output", view.missing().get().termLabel(), output.title, where)
+            : Messages.text(view.outdated() ? "issue.output.stale" : "issue.output", issue.code(), output.title, where));
     }
 
     private VBox findingCard(FindingCard.View view) {
@@ -3852,7 +4051,11 @@ public class FacturxDesktopApp extends Application {
     }
 
     private void saveInvoice() {
-        if (refusedWhileBusy() || !ensureServiceReady(this::saveInvoice) || currentDocument == null) {
+        saveInvoice(null);
+    }
+
+    private void saveInvoice(String resumeLanguage) {
+        if (refusedWhileBusy() || !ensureServiceReady(() -> saveInvoice(resumeLanguage)) || currentDocument == null) {
             return;
         }
         Path targetPath = chooseInvoiceSaveTarget(currentDocument);
@@ -3860,7 +4063,7 @@ public class FacturxDesktopApp extends Application {
             return;
         }
 
-        saveInvoiceToTarget(currentDocument, targetPath);
+        saveInvoiceToTarget(currentDocument, targetPath, resumeLanguage);
     }
 
     private void saveInvoiceAs() {
@@ -3882,8 +4085,8 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         if (hasUnsavedChanges()) {
-            showError("Repair unavailable",
-                "Save or discard the XML editor changes before repairing the PDF container.");
+            showError(ErrorTitle.of("repair.unavailable"),
+                Messages.text("save.or.discard.the.xml.editor.changes"));
             return;
         }
 
@@ -3894,21 +4097,19 @@ public class FacturxDesktopApp extends Application {
         Path source = currentDocument.sourcePath().toAbsolutePath().normalize();
         Path target = targetPath.toAbsolutePath().normalize();
         if (source.equals(target)) {
-            showError("Choose a new output file",
-                "PDF repair creates a separate copy so the original invoice remains unchanged.");
+            showError(ErrorTitle.of("choose.a.new.output.file"),
+                Messages.text("pdf.repair.creates.a.separate.copy.so"));
             return;
         }
 
         // Writes a separate copy and never touches the original, so an
         // affirmative default is safe here.
-        ButtonType repair = new ButtonType("Create repaired copy", ButtonBar.ButtonData.OK_DONE);
-        ButtonType cancel = DesktopDialogs.cancelButton("Cancel");
+        ButtonType repair = new ButtonType(Messages.text("create.repaired.copy"), ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancel = DesktopDialogs.cancelButton(Messages.text("cancel"));
         Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.CONFIRMATION,
-            "Repair Factur-X PDF",
-            "Rebuild the hybrid PDF container?",
-            "The app will preserve the embedded invoice XML, rebuild the Factur-X XMP and "
-                + "attachment metadata, validate the staged PDF, and write the repaired copy to:"
-                + System.lineSeparator() + System.lineSeparator() + target,
+            Messages.text("repair.factur.x.pdf"),
+            Messages.text("rebuild.the.hybrid.pdf.container"),
+            Messages.text("the.app.will.preserve.the.embedded.invoice.format", System.lineSeparator(), System.lineSeparator(), target),
             repair, cancel);
         if (!alert.showAndWait().orElse(cancel).equals(repair)) {
             return;
@@ -3919,8 +4120,8 @@ public class FacturxDesktopApp extends Application {
 
     private Path chooseRepairedPdfTarget(FacturxDocument document) {
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Save repaired Factur-X PDF");
-        chooser.getExtensionFilters().setAll(new FileChooser.ExtensionFilter("PDF invoice", "*.pdf"));
+        chooser.setTitle(Messages.text("save.repaired.factur.x.pdf"));
+        chooser.getExtensionFilters().setAll(new FileChooser.ExtensionFilter(Messages.text("pdf.invoice"), "*.pdf"));
         Path source = document.sourcePath().toAbsolutePath().normalize();
         if (source.getParent() != null && source.getParent().toFile().isDirectory()) {
             chooser.setInitialDirectory(source.getParent().toFile());
@@ -3935,10 +4136,14 @@ public class FacturxDesktopApp extends Application {
     }
 
     private void saveInvoiceToTarget(FacturxDocument document, Path targetPath) {
+        saveInvoiceToTarget(document, targetPath, null);
+    }
+
+    private void saveInvoiceToTarget(FacturxDocument document, Path targetPath, String resumeLanguage) {
         byte[] xml = currentXmlBytes();
         runBackgroundWork(
-            "Validating edited XML...",
-            "Save validation failed",
+            Messages.text("validating.edited.xml"),
+            ErrorTitle.of("save.validation.failed"),
             () -> new SaveValidation(
                 document,
                 xml,
@@ -3947,17 +4152,17 @@ public class FacturxDesktopApp extends Application {
             validation -> {
                 if (ValidationUiPresentation.blockingCount(validation.report()) > 0) {
                     // Asks first: the dialog is not a part of the work.
-                    Platform.runLater(() -> continueSaveAfterValidation(validation));
+                    Platform.runLater(() -> continueSaveAfterValidation(validation, resumeLanguage));
                 } else {
-                    followWork(() -> continueSaveAfterValidation(validation));
+                    followWork(() -> continueSaveAfterValidation(validation, resumeLanguage));
                 }
             },
             failure -> {
                 // The file is untouched, but any report on screen no longer
                 // describes the XML that was about to be saved.
-                DesktopDialogs.ErrorText text = DesktopDialogs.describe("Validation", failure);
+                DesktopDialogs.ErrorText text = DesktopDialogs.describe("validation", failure);
                 validationScreen.setCouldNotRun(text.summary(), text.technical());
-                showError("Save validation failed", failure);
+                showError(ErrorTitle.of("save.validation.failed"), failure);
             });
     }
 
@@ -3972,26 +4177,25 @@ public class FacturxDesktopApp extends Application {
     private Path chooseInvoiceSaveTarget(FacturxDocument document) {
         // Save changes is the one constructive choice: the filled, Enter-default button. A copy is made with
         // File > Save as, so the dialog offers only Save changes and Cancel.
-        ButtonType save = new ButtonType("Save changes", ButtonBar.ButtonData.OK_DONE);
-        ButtonType cancel = DesktopDialogs.cancelButton("Cancel");
+        ButtonType save = new ButtonType(Messages.text("save.changes"), ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancel = DesktopDialogs.cancelButton(Messages.text("cancel"));
         Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.CONFIRMATION,
-            "Save invoice",
-            "Replace the original invoice?",
+            Messages.text("save.invoice"),
+            Messages.text("replace.the.original.invoice"),
             "",
             save, cancel);
         // What saving does; the document row already names the file, so the dialog does not repeat its path.
         DesktopDialogs.setBody(alert, DesktopDialogs.paragraph(
-            "Saving replaces the invoice XML in this file. No backup is created. "
-                + "To keep the original, choose Cancel, then File > Save as"));
+            Messages.text("saving.replaces.the.invoice.xml.in.this")));
         return alert.showAndWait().orElse(cancel) == save ? document.sourcePath() : null;
     }
 
     private Path chooseInvoiceSaveCopyTarget(FacturxDocument document) {
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Save invoice copy");
+        chooser.setTitle(Messages.text("save.invoice.copy"));
         boolean pdf = document.sourceType() == InvoiceSourceType.PDF;
         chooser.getExtensionFilters().setAll(new FileChooser.ExtensionFilter(
-            pdf ? "PDF invoice" : "XML invoice", pdf ? "*.pdf" : "*.xml"));
+            pdf ? Messages.text("pdf.invoice") : Messages.text("xml.invoice"), pdf ? "*.pdf" : "*.xml"));
         Path source = document.sourcePath().toAbsolutePath().normalize();
         if (source.getParent() != null && source.getParent().toFile().isDirectory()) {
             chooser.setInitialDirectory(source.getParent().toFile());
@@ -4028,9 +4232,8 @@ public class FacturxDesktopApp extends Application {
             : document.sourcePath().getFileName().toString();
     }
 
-    private void continueSaveAfterValidation(SaveValidation validation) {
+    private void continueSaveAfterValidation(SaveValidation validation, String resumeLanguage) {
         ValidationReport report = validation.report();
-        SaveOptions options = SaveOptions.STRICT;
         if (ValidationUiPresentation.blockingCount(report) > 0) {
             // Save validation always uses the Default profile; say so on the
             // Validation screen. No tab changes until the user has answered.
@@ -4038,28 +4241,31 @@ public class FacturxDesktopApp extends Application {
             validationScreen.setLocations(new ValidationLocations(new String(validation.xml(), StandardCharsets.UTF_8)));
             validationScreen.setReport(report, ValidationProfile.DEFAULT);
             validationStatus(
-                "Save validation found issues: " + ValidationUiPresentation.summary(report) + ".",
+                Messages.text("save.validation.found.issues.format", ValidationUiPresentation.summary(report)),
                 report);
-            InvalidSaveChoice choice = confirmInvalidSave(report);
-            if (choice == InvalidSaveChoice.REVIEW) {
-                // The user asked to review the findings: the one time a save opens the drawer.
-                revealValidationResult(true);
-                return;
-            }
-            if (choice != InvalidSaveChoice.SAVE_ANYWAY) {
-                return;
-            }
-            options = SaveOptions.ALLOW_INVALID_XML;
+            handleInvalidSave(confirmInvalidSave(report), () -> revealValidationResult(true),
+                () -> writeValidatedInvoice(validation, resumeLanguage, SaveOptions.ALLOW_INVALID_XML));
+            return;
         }
+        writeValidatedInvoice(validation, resumeLanguage, SaveOptions.STRICT);
+    }
 
+    static void handleInvalidSave(InvalidSaveChoice choice, Runnable review, Runnable saveAnyway) {
+        switch (choice) {
+            case REVIEW -> review.run();
+            case SAVE_ANYWAY -> saveAnyway.run();
+            case CANCEL -> { }
+        }
+    }
+
+    private void writeValidatedInvoice(SaveValidation validation, String resumeLanguage, SaveOptions saveOptions) {
         FacturxDocument document = validation.document();
         byte[] xml = validation.xml();
-        SaveOptions saveOptions = options;
         CompletableFuture<Void> previewClosed =
             closePdfPreviewBeforeOverwrite(document, validation.targetPath());
         runBackgroundWork(
-            "Saving invoice...",
-            "Save failed",
+            Messages.text("saving.invoice"),
+            ErrorTitle.of("save.failed"),
             () -> {
                 // The close runs on the background executor. Waiting here, off
                 // the JavaFX thread, guarantees Windows can replace an in-place
@@ -4068,26 +4274,25 @@ public class FacturxDesktopApp extends Application {
                 return saveDocument(document, xml, saveOptions, validation.targetPath(),
                     new PrevalidatedXml(xml, validation.report(), this::saveValidationReport));
             },
-            saved -> {
+            afterSuccessfulSave(resumeLanguage, this::followWork, this::requestRestart, saved -> {
                 SaveResult result = saved.result();
                 applyLoadedDocument(saved.loaded(), DocumentReload.AFTER_SAVE);
                 showSaveReport(result.validationReport());
 
-                String message = "Saved " + result.outputPath().getFileName()
-                    + ". " + ValidationUiPresentation.summary(result.validationReport()) + ".";
+                String message = Messages.text("saved.format", result.outputPath().getFileName(), ValidationUiPresentation.summary(result.validationReport()));
                 if (!saved.reloadWarning().isBlank()) {
                     message += " " + saved.reloadWarning();
                 }
                 saveStatus(message, result.validationReport(), saved.reloadWarning().isBlank());
                 selectXmlTabAfterSave();
                 Platform.runLater(this::selectXmlTabAfterSave);
-            },
+            }),
             failure -> {
                 reloadPdfPreviewAfterFailedSave();
                 if (canOfferUnsignedTestCopy(failure, validation.document())) {
                     offerUnsignedTestCopyRecovery(validation);
                 } else {
-                    showError("Save failed", failure);
+                    showError(ErrorTitle.of("save.failed"), failure);
                 }
             });
     }
@@ -4121,21 +4326,16 @@ public class FacturxDesktopApp extends Application {
         SaveValidation validation) {
 
         FacturxDocument document = validation.document();
-        ButtonType saveUnsigned = DesktopDialogs.riskyButton("Save unsigned test copy");
-        ButtonType cancel = DesktopDialogs.cancelButton("Cancel");
+        ButtonType saveUnsigned = DesktopDialogs.riskyButton(Messages.text("save.unsigned.test.copy"));
+        ButtonType cancel = DesktopDialogs.cancelButton(Messages.text("cancel"));
         Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.WARNING,
-            "Save signed invoice failed",
-            "The PDF signature cannot survive the edited XML save.",
-            "The save attempt failed because the staged PDF remains signed. "
-                + "If XML business-rule findings were present, this was after your Save anyway choice. "
-                + "You may create a separate Factur-X test copy with all PDF digital signature fields and "
-                + "signature permissions removed. The original signed invoice will not be changed."
-                + System.lineSeparator() + System.lineSeparator()
-                + "This copy is intended for testing only and must be signed again before production use.",
+            Messages.text("save.signed.invoice.failed"),
+            Messages.text("the.pdf.signature.cannot.survive.the.edited"),
+            Messages.text("the.save.attempt.failed.because.the.staged.format", System.lineSeparator(), System.lineSeparator()),
             saveUnsigned, cancel);
         DesktopDialogs.useSafeDefault(alert);
         if (!alert.showAndWait().filter(saveUnsigned::equals).isPresent()) {
-            status("Unsigned test-copy recovery cancelled. The signed source was unchanged.");
+            status(Messages.text("unsigned.test.copy.recovery.cancelled.the.signed"));
             return;
         }
 
@@ -4146,16 +4346,16 @@ public class FacturxDesktopApp extends Application {
         Path source = document.sourcePath().toAbsolutePath().normalize();
         target = target.toAbsolutePath().normalize();
         if (source.equals(target)) {
-            showError("Choose a new output file",
-                "Unsigned test-copy recovery never overwrites the original signed invoice.");
+            showError(ErrorTitle.of("choose.a.new.output.file"),
+                Messages.text("unsigned.test.copy.recovery.never.overwrites.the"));
             return;
         }
 
         Path output = target;
         byte[] xml = validation.xml();
         runBackgroundWork(
-            "Creating unsigned Factur-X test copy...",
-            "Unsigned test-copy failed",
+            Messages.text("creating.unsigned.factur.x.test.copy"),
+            ErrorTitle.of("unsigned.test.copy.failed"),
             () -> {
                 SaveResult result = service().saveUnsignedFacturxCopy(
                     source,
@@ -4180,15 +4380,13 @@ public class FacturxDesktopApp extends Application {
                     return new SavedDocument(
                         result,
                         prepareLoadedDocument(fallback),
-                        "Saved file could not be parsed for the summary view.");
+                        Messages.text("saved.file.could.not.be.parsed.for"));
                 }
             },
             saved -> {
                 applyLoadedDocument(saved.loaded(), DocumentReload.AFTER_SAVE);
                 showSaveReport(saved.result().validationReport());
-                String message = "Saved unsigned Factur-X test copy "
-                    + saved.result().outputPath().getFileName()
-                    + ". Digital signature fields were removed; the original signed invoice is unchanged.";
+                String message = Messages.text("saved.unsigned.factur.x.test.copy.format", saved.result().outputPath().getFileName());
                 if (!saved.reloadWarning().isBlank()) {
                     message += " " + saved.reloadWarning();
                 }
@@ -4196,13 +4394,13 @@ public class FacturxDesktopApp extends Application {
                 selectXmlTabAfterSave();
                 Platform.runLater(this::selectXmlTabAfterSave);
             },
-            failureAfterRecovery -> showError("Unsigned test-copy failed", failureAfterRecovery));
+            failureAfterRecovery -> showError(ErrorTitle.of("unsigned.test.copy.failed"), failureAfterRecovery));
     }
 
     private Path chooseUnsignedTestCopyTarget(FacturxDocument document, Path attemptedTarget) {
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Save unsigned Factur-X test copy");
-        chooser.getExtensionFilters().setAll(new FileChooser.ExtensionFilter("PDF invoice", "*.pdf"));
+        chooser.setTitle(Messages.text("save.unsigned.factur.x.test.copy"));
+        chooser.getExtensionFilters().setAll(new FileChooser.ExtensionFilter(Messages.text("pdf.invoice"), "*.pdf"));
         Path source = document.sourcePath().toAbsolutePath().normalize();
         Path base = attemptedTarget == null ? source : attemptedTarget.toAbsolutePath().normalize();
         if (source.getParent() != null && source.getParent().toFile().isDirectory()) {
@@ -4294,7 +4492,7 @@ public class FacturxDesktopApp extends Application {
         Path stagedCopy = null;
         Path targetParent = target.getParent();
         if (saveAsCopy && targetParent == null) {
-            throw new IOException("The selected output path has no parent directory.");
+            throw new IOException(Messages.text("the.selected.output.path.has.no.parent"));
         }
         SaveResult result;
         // Staging is inside the try so a failed copy removes its partial file too.
@@ -4339,8 +4537,14 @@ public class FacturxDesktopApp extends Application {
         byte[] xml,
         SaveResult result
     ) {
+        return reopenSavedDocument(document, xml, result, this::openDocument, this::prepareLoadedDocument);
+    }
+
+    static SavedDocument reopenSavedDocument(FacturxDocument document, byte[] xml, SaveResult result,
+        java.util.function.Function<Path, LoadedDocument> reopen,
+        java.util.function.Function<FacturxDocument, LoadedDocument> prepare) {
         try {
-            return new SavedDocument(result, openDocument(result.outputPath()), "");
+            return new SavedDocument(result, reopen.apply(result.outputPath()), "");
         } catch (FacturxException e) {
             FacturxDocument fallback = new FacturxDocument(
                 result.outputPath(),
@@ -4354,9 +4558,9 @@ public class FacturxDesktopApp extends Application {
             return new SavedDocument(
                 result,
                 preparedOrUnparsed(
-                    () -> prepareLoadedDocument(fallback),
+                    () -> prepare.apply(fallback),
                     () -> new LoadedDocument(fallback, UNPARSED_XML_ANALYSIS, "", "")),
-                "Saved file could not be parsed for the summary view.");
+                Messages.text("saved.file.could.not.be.parsed.for"));
         }
     }
 
@@ -4383,12 +4587,12 @@ public class FacturxDesktopApp extends Application {
         }
         byte[] xml = currentXmlBytes();
         runBackgroundWork(
-            "Pretty printing XML...",
-            "Pretty print failed",
+            Messages.text("pretty.printing.xml"),
+            ErrorTitle.of("pretty.print.failed"),
             () -> service().prettyPrintXml(xml),
             formatted -> {
                 setXmlEditorText(formatted);
-                announce("Pretty printed the XML.");
+                announce(Messages.text("pretty.printed.the.xml"));
             });
     }
 
@@ -4418,8 +4622,8 @@ public class FacturxDesktopApp extends Application {
         PdfRenderTarget renderTarget =
             pdfRenderTarget(visualizationStack == null ? null : visualizationStack.scrollPane());
         runCancellableWork(
-            "Visualizing invoice...",
-            "Visualize failed",
+            Messages.text("visualizing.invoice"),
+            ErrorTitle.of("visualize.failed"),
             () -> visualizeDocument(xml, sourceName, renderTarget),
             visualized -> {
                 if (selectedOutput != target) {
@@ -4446,7 +4650,7 @@ public class FacturxDesktopApp extends Application {
                     }
                 }
                 showDocumentMode(false);
-                announce("Rendered the invoice from its XML.");
+                announce(Messages.text("rendered.the.invoice.from.its.xml"));
             });
     }
 
@@ -4486,22 +4690,22 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         if (isOpenFile(outputPath, null)) {
-            showError("Save visualization failed", REPLACES_OPEN_FILE);
+            showError(ErrorTitle.of("save.visualization.failed"), REPLACES_OPEN_FILE);
             return;
         }
 
         byte[] preview = visualizationPdfBytes;
         runBackgroundWork(
-            "Saving PDF visualization...",
-            "Save visualization failed",
+            Messages.text("saving.pdf.visualization"),
+            ErrorTitle.of("save.visualization.failed"),
             () -> saveVisualizationPdf(preview, outputPath),
-            savedPath -> announce("Saved PDF visualization as " + savedPath.getFileName() + "."));
+            savedPath -> announce(Messages.text("saved.pdf.visualization.as.format", savedPath.getFileName())));
     }
 
     private Path chooseVisualizationSaveTarget() {
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Save PDF visualization");
-        chooser.getExtensionFilters().setAll(new FileChooser.ExtensionFilter("PDF files", "*.pdf"));
+        chooser.setTitle(Messages.text("save.pdf.visualization"));
+        chooser.getExtensionFilters().setAll(new FileChooser.ExtensionFilter(Messages.text("pdf.files"), "*.pdf"));
 
         if (currentDocument != null) {
             Path source = currentDocument.sourcePath().toAbsolutePath().normalize();
@@ -4524,7 +4728,7 @@ public class FacturxDesktopApp extends Application {
         Path target = outputPath.toAbsolutePath().normalize();
         Path parent = target.getParent();
         if (parent == null) {
-            throw new IOException("The selected output path has no parent directory.");
+            throw new IOException(Messages.text("the.selected.output.path.has.no.parent"));
         }
 
         Path staged = Files.createTempFile(parent, ".peppol-utils-visualization-", ".pdf");
@@ -4566,8 +4770,8 @@ public class FacturxDesktopApp extends Application {
         FacturxDocument document = currentDocument;
         String syntax = selectedXmlSyntax();
         if (syntax == null) {
-            showError("Save anonymized copy",
-                "An anonymized copy can be made of a CII invoice or a UBL invoice or credit note.");
+            showError(ErrorTitle.of("save.anonymized.copy"),
+                Messages.text("an.anonymized.copy.can.be.made.of"));
             return;
         }
         boolean pdfPossible = "CII".equals(syntax);
@@ -4580,8 +4784,8 @@ public class FacturxDesktopApp extends Application {
         String sourceName = selectedXmlSourceName(document);
         WorkerOperation operation = target.pdf() ? WorkerOperation.ANONYMIZE_TO_FACTURX : WorkerOperation.ANONYMIZE_XML;
         runCancellableWork(
-            "Anonymizing invoice...",
-            "Save anonymized copy failed",
+            Messages.text("anonymizing.invoice"),
+            ErrorTitle.of("save.anonymized.copy.failed"),
             () -> {
                 byte[] bytes = WorkerResultAdapter.singleOutputBytes(
                     workerClient.execute(new WorkerRequest(operation, xml, null, sourceName, sourceName,
@@ -4591,8 +4795,8 @@ public class FacturxDesktopApp extends Application {
             },
             saved -> {
                 recentInvoices.remember(saved);
-                announce("Saved an anonymized copy as " + saved.getFileName()
-                    + (target.pdf() ? " (Factur-X PDF drawn from the anonymized XML)." : "."));
+                announce(Messages.text("saved.an.anonymized.copy.as.format", saved.getFileName())
+                    + (target.pdf() ? Messages.text("factur.x.pdf.drawn.from.the.anonymized") : "."));
             });
     }
 
@@ -4601,10 +4805,10 @@ public class FacturxDesktopApp extends Application {
 
     private AnonymizedTarget chooseAnonymizedTarget(FacturxDocument document, boolean pdfPossible, boolean preferPdf) {
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Save anonymized copy");
+        chooser.setTitle(Messages.text("save.anonymized.copy"));
         FileChooser.ExtensionFilter pdfFilter = new FileChooser.ExtensionFilter(
-            "Factur-X PDF, pages drawn from the anonymized XML (*.pdf)", "*.pdf");
-        FileChooser.ExtensionFilter xmlFilter = new FileChooser.ExtensionFilter("XML invoice (*.xml)", "*.xml");
+            Messages.text("factur.x.pdf.pages.drawn.from.the"), "*.pdf");
+        FileChooser.ExtensionFilter xmlFilter = new FileChooser.ExtensionFilter(Messages.text("xml.invoice.xml"), "*.xml");
         if (pdfPossible) {
             chooser.getExtensionFilters().setAll(preferPdf ? List.of(pdfFilter, xmlFilter) : List.of(xmlFilter, pdfFilter));
         } else {
@@ -4631,13 +4835,13 @@ public class FacturxDesktopApp extends Application {
         boolean pdf = name.endsWith(".pdf")
             || !name.endsWith(".xml") && chooser.getSelectedExtensionFilter() == pdfFilter;
         if (pdf && !pdfPossible) {
-            showError("Save anonymized copy",
-                "A Factur-X PDF carries CII XML; save the anonymized copy of a UBL invoice as .xml.");
+            showError(ErrorTitle.of("save.anonymized.copy"),
+                Messages.text("a.factur.x.pdf.carries.cii.xml"));
             return null;
         }
         // The copy never replaces an open file (the invoice it is made from included), nor a file the save
         // dialog did not ask about because the extension is added here.
-        Path chosen = newFileTarget(file.toPath(), pdf ? ".pdf" : ".xml", "Save anonymized copy");
+        Path chosen = newFileTarget(file.toPath(), pdf ? ".pdf" : ".xml", ErrorTitle.of("save.anonymized.copy"));
         return chosen == null ? null : new AnonymizedTarget(chosen, pdf);
     }
 
@@ -4646,7 +4850,7 @@ public class FacturxDesktopApp extends Application {
         Path target = outputPath.toAbsolutePath().normalize();
         Path parent = target.getParent();
         if (parent == null) {
-            throw new IOException("The selected output path has no parent directory.");
+            throw new IOException(Messages.text("the.selected.output.path.has.no.parent"));
         }
         Path staged = Files.createTempFile(parent, ".peppol-utils-output-", suffix);
         try {
@@ -4665,7 +4869,7 @@ public class FacturxDesktopApp extends Application {
     private record FacturxCopy(Path path, String declared, String specification, List<String> lost,
                                boolean xrechnung) {
         String title() {
-            return xrechnung ? "Convert to ZUGFeRD XRECHNUNG PDF" : "Convert to Factur-X / ZUGFeRD PDF";
+            return xrechnung ? Messages.text("convert.to.zugferd.xrechnung.pdf") : Messages.text("convert.to.factur.x.zugferd.pdf");
         }
     }
 
@@ -4681,7 +4885,7 @@ public class FacturxDesktopApp extends Application {
         if (stopping.get() || currentDocument == null || conversionReason(item) != null) {
             return;
         }
-        String title = xrechnung ? "Convert to ZUGFeRD XRECHNUNG PDF" : "Convert to Factur-X / ZUGFeRD PDF";
+        String title = xrechnung ? Messages.text("convert.to.zugferd.xrechnung.pdf") : Messages.text("convert.to.factur.x.zugferd.pdf");
         FacturxDocument document = currentDocument;
         String sourceName = selectedXmlSourceName(document);
         FileChooser chooser = new FileChooser();
@@ -4694,14 +4898,14 @@ public class FacturxDesktopApp extends Application {
         }
         chooser.setInitialFileName(sourceName.replaceFirst("\\.[^.]*$", "")
             + (xrechnung ? "-xrechnung.pdf" : "-facturx.pdf"));
-        Path target = chooseNewFile(chooser, ".pdf", title);
+        Path target = chooseNewFile(chooser, ".pdf", new ErrorTitle("convert", title));
         if (target == null) {
             return;
         }
         byte[] xml = selectedXmlBytes();
         runCancellableWork(
-            xrechnung ? "Converting to a ZUGFeRD XRECHNUNG PDF..." : "Converting to a Factur-X / ZUGFeRD PDF...",
-            title + " failed",
+            xrechnung ? Messages.text("converting.to.a.zugferd.xrechnung.pdf") : Messages.text("converting.to.a.factur.x.zugferd.pdf"),
+            ErrorTitle.of("operation.failed", title),
             () -> {
                 byte[] pdf = WorkerResultAdapter.singleOutputBytes(workerClient.execute(new WorkerRequest(
                     xrechnung ? WorkerOperation.CONVERT_TO_ZUGFERD_XRECHNUNG : WorkerOperation.CONVERT_TO_FACTURX,
@@ -4714,7 +4918,7 @@ public class FacturxDesktopApp extends Application {
             },
             copy -> {
                 recentInvoices.remember(copy.path());
-                announce("Saved the PDF as " + copy.path().getFileName() + ".");
+                announce(Messages.text("saved.the.pdf.as.format", copy.path().getFileName()));
                 // The work counts as running until this handler has returned.
                 Platform.runLater(() -> offerFacturxCopy(copy));
             });
@@ -4738,13 +4942,13 @@ public class FacturxDesktopApp extends Application {
         if (stopping.get()) {
             return;
         }
-        ButtonType open = new ButtonType("Open the PDF", ButtonBar.ButtonData.OK_DONE);
+        ButtonType open = new ButtonType(Messages.text("open.the.pdf"), ButtonBar.ButtonData.OK_DONE);
         Alert alert = DesktopDialogs.alert(stage,
             copy.lost().isEmpty() ? Alert.AlertType.INFORMATION : Alert.AlertType.WARNING,
             copy.title(),
-            "Saved " + copy.path().getFileName(),
+            Messages.text("saved.target", copy.path().getFileName()),
             facturxCopyText(copy.declared(), copy.specification(), copy.lost(), copy.xrechnung()),
-            open, DesktopDialogs.cancelButton("Close"));
+            open, DesktopDialogs.cancelButton(Messages.text("close")));
         showWholeList(alert, copy.lost());
         if (alert.showAndWait().filter(open::equals).isPresent()) {
             openInvoice(copy.path());
@@ -4761,17 +4965,16 @@ public class FacturxDesktopApp extends Application {
      */
     static String facturxCopyText(String declared, String specification, List<String> lost, boolean xrechnungChecked) {
         boolean xrechnung = specification.toLowerCase(Locale.ROOT).contains("xrechnung");
-        String text = "Its pages are drawn from the CII XML it carries. "
-            + (xrechnungChecked ? "That XML meets the XRechnung rules; the PDF has not been validated yet."
-                : "It has not been validated yet.")
-            + (xrechnung ? "\n\nIt has the ZUGFeRD profile XRECHNUNG, for Germany; France does not take that profile."
+        String text = Messages.text("its.pages.are.drawn.from.the.cii")
+            + (xrechnungChecked ? Messages.text("that.xml.meets.the.xrechnung.rules.the")
+                : Messages.text("it.has.not.been.validated.yet"))
+            + (xrechnung ? Messages.text("has.the.zugferd.profile.xrechnung.for.germany")
                 : "")
-            + (lost.isEmpty() ? "" : "\n\nThese values of the UBL are not in the PDF:\n\n" + lostContentList(lost));
+            + (lost.isEmpty() ? "" : Messages.text("e.values.of.the.ubl.are.not.format", lostContentList(lost)));
         if (specification.equals(declared)) {
             return text;
         }
-        return text + "\n\nThe PDF names " + specificationName(specification)
-            + " as its specification (BT-24). The invoice names " + declared + ".";
+        return Messages.text("pdf.names.format", text, specificationName(specification), declared);
     }
 
     private static String specificationName(String specification) {
@@ -4789,8 +4992,8 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         runCancellableWork(
-            "Checking for updates...",
-            "Check for updates failed",
+            Messages.text("checking.for.updates"),
+            ErrorTitle.of("check.for.updates.failed"),
             () -> new String(WorkerResultAdapter.singleOutputBytes(workerClient.execute(new WorkerRequest(
                 WorkerOperation.CHECK_FOR_UPDATES, null, null, "update.txt", "update.txt",
                 ValidationProfile.DEFAULT)), "version"), StandardCharsets.US_ASCII),
@@ -4804,9 +5007,9 @@ public class FacturxDesktopApp extends Application {
         }
         UpdateNotice notice = UpdateNotice.of(released, applicationVersion(), UpdateCheck.isStoreInstall());
         status(notice.header() + ".");
-        ButtonType close = DesktopDialogs.cancelButton(notice.page() == null ? "Close" : "Not now");
+        ButtonType close = DesktopDialogs.cancelButton(notice.page() == null ? Messages.text("close") : Messages.text("not.now"));
         ButtonType open = new ButtonType(notice.button(), ButtonBar.ButtonData.OK_DONE);
-        Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.INFORMATION, "Check for updates",
+        Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.INFORMATION, Messages.text("check.for.updates"),
             notice.header(), notice.text(),
             notice.page() == null ? new ButtonType[] {close} : new ButtonType[] {open, close});
         if (alert.showAndWait().filter(open::equals).isPresent()) {
@@ -4824,8 +5027,8 @@ public class FacturxDesktopApp extends Application {
         String sourceName = selectedXmlSourceName(document);
         String systemId = selectedOutput == null ? xmlSystemId(document) : sourceName;
         runCancellableWork(
-            "Converting UBL to CII...",
-            "UBL to CII failed",
+            Messages.text("converting.ubl.to.cii"),
+            ErrorTitle.of("ubl.to.cii.failed"),
             () -> {
                 var result = WorkerResultAdapter.ublToCii(
                     workerClient.execute(new WorkerRequest(
@@ -4854,8 +5057,8 @@ public class FacturxDesktopApp extends Application {
         String sourceName = selectedXmlSourceName(document);
         String systemId = selectedOutput == null ? xmlSystemId(document) : sourceName;
         runCancellableWork(
-            "Converting CII to UBL...",
-            "CII to UBL failed",
+            Messages.text("converting.cii.to.ubl"),
+            ErrorTitle.of("cii.to.ubl.failed"),
             () -> {
                 var result = WorkerResultAdapter.ciiToUbl(
                     workerClient.execute(new WorkerRequest(
@@ -4882,11 +5085,10 @@ public class FacturxDesktopApp extends Application {
         if (stopping.get() || lost.isEmpty()) {
             return;
         }
-        Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.WARNING, "Convert " + from + " to " + to,
-            "The " + to + " leaves out part of the invoice",
-            "These values of the " + from + " are not in the converted " + to + ":\n\n" + lostContentList(lost)
-                + "\n\nCheck them before you use the " + to + ". Your invoice is not changed.",
-            DesktopDialogs.cancelButton("Close"));
+        Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.WARNING, Messages.text("convert.between", from, to),
+            Messages.text("the.format", to),
+            Messages.text("these.values.of.the.format", from, to, lostContentList(lost), to),
+            DesktopDialogs.cancelButton(Messages.text("close")));
         showWholeList(alert, lost);
         alert.showAndWait();
     }
@@ -4903,50 +5105,48 @@ public class FacturxDesktopApp extends Application {
     static String lostContentList(List<String> lost) {
         int shown = lost.size() <= LISTED_LOSSES ? lost.size() : LISTED_LOSSES - 1;
         return "• " + String.join("\n• ", lost.subList(0, shown))
-            + (shown < lost.size() ? "\n• and " + (lost.size() - shown) + " more" : "");
+            + (shown < lost.size() ? "\n• " + Messages.text("and.more", lost.size() - shown) : "");
     }
 
     private void showConvertedUblResult(CiiToUblResult result) {
         String xmlText = workerXmlText(result.xml());
         GeneratedXmlTabState state = new GeneratedXmlTabState(
-            "Converted UBL",
+            Messages.text("converted.ubl"),
             xmlText,
             result.suggestedOutputPath(),
             "UBL");
         configureGeneratedXmlTab(state, xmlText);
         selectDocument(state);
-        announce("Converted CII to UBL. Review or save the result from the Converted UBL tab.");
+        announce(Messages.text("converted.cii.to.ubl.review.or.save"));
     }
 
     private void showConvertedCiiResult(UblToCiiResult result) {
         String xmlText = workerXmlText(result.xml());
         GeneratedXmlTabState state = new GeneratedXmlTabState(
-            "Converted CII",
+            Messages.text("converted.cii"),
             xmlText,
             result.suggestedOutputPath(),
             "CII");
         configureGeneratedXmlTab(state, xmlText);
         selectDocument(state);
-        announce("Converted UBL to CII. Review or save the result from the Converted CII tab.");
+        announce(Messages.text("converted.ubl.to.cii.review.or.save"));
     }
 
     private void configureGeneratedXmlTab(GeneratedXmlTabState state, String xmlText) {
-        Button formatButton = DesktopUi.quietTextButton(DesktopUi.FORMAT_ICON, "Pretty print", "Pretty print XML");
+        Button formatButton = DesktopUi.quietTextButton(DesktopUi.FORMAT_ICON, Messages.text("pretty.print"), Messages.text("pretty.print.xml"));
         formatButton.setOnAction(event -> formatGeneratedXml(state));
-        Button saveButton = DesktopUi.quietTextButton(DesktopUi.SAVE_ICON, "Save as", "Save as");
+        Button saveButton = DesktopUi.quietTextButton(DesktopUi.SAVE_ICON, Messages.text("save.as"), Messages.text("save.as"));
         saveButton.setOnAction(event -> saveGeneratedXml(state, true));
-        Button copyXmlButton = DesktopUi.quietTextButton(DesktopUi.COPY_ICON, "Copy", "Copy XML");
+        Button copyXmlButton = DesktopUi.quietTextButton(DesktopUi.COPY_ICON, Messages.text("copy.action"), Messages.text("copy.xml"));
         copyXmlButton.setOnAction(event -> {
             copyToClipboard(state.editor.getText());
-            status("XML copied to the clipboard.");
+            status(Messages.text("xml.copied.to.the.clipboard"));
         });
-        copyXmlButton.setTooltip(new Tooltip("Copy the whole XML to the clipboard"));
+        copyXmlButton.setTooltip(new Tooltip(Messages.text("copy.the.whole.xml.to.the.clipboard")));
         String sourceSyntax = "UBL".equals(state.syntaxToken) ? "CII" : "UBL";
         // Provenance only: the tab's dot and the Saved/Unsaved state say whether the output is on disk.
-        Label generatedDescription = new Label("Converted from " + sourceSyntax);
-        generatedDescription.setTooltip(new Tooltip("Converted from the current " + sourceSyntax
-            + " invoice. Output syntax: " + state.syntaxToken
-            + ". The first save asks for a file and later saves update it; the original invoice is not changed."));
+        Label generatedDescription = new Label(Messages.text("converted.from.format", sourceSyntax));
+        generatedDescription.setTooltip(new Tooltip(Messages.text("converted.from.the.current.format", sourceSyntax, state.syntaxToken)));
         generatedDescription.setMinWidth(0);
         HBox generatedBanner = new HBox(generatedDescription);
         generatedBanner.setAlignment(Pos.CENTER_LEFT);
@@ -4969,7 +5169,7 @@ public class FacturxDesktopApp extends Application {
             boolean hadSyntax = state.currentSyntax != null;
             state.currentSyntax = null;
             state.saved.edited();
-            markDocumentOutdated(state, "XML changed");
+            markDocumentOutdated(state, Messages.text("xml.changed"));
             invalidateVisualization(state);
             state.highlightPause.playFromStart();
             state.refreshState();
@@ -5001,9 +5201,9 @@ public class FacturxDesktopApp extends Application {
         select.setTooltip(new Tooltip(state.documentLabel()));
         select.setFocusTraversable(true);
         state.tabButton = select;
-        Button close = DesktopUi.iconButton(DesktopUi.CLOSE_ICON, "Close " + state.title);
+        Button close = DesktopUi.iconButton(DesktopUi.CLOSE_ICON, Messages.text("close.output", state.title));
         close.getStyleClass().addAll(DesktopUi.QUIET_BUTTON, "document-tab-close");
-        close.setTooltip(new Tooltip("Close this output (Ctrl+W)"));
+        close.setTooltip(new Tooltip(Messages.text("close.this.output.ctrl.w")));
         close.setOnAction(event -> requestOutputClose(state));
         HBox box = new HBox(select, close);
         box.setAlignment(Pos.CENTER_LEFT);
@@ -5094,18 +5294,22 @@ public class FacturxDesktopApp extends Application {
     private void formatGeneratedXml(GeneratedXmlTabState state) {
         byte[] xml = state.currentXmlBytes();
         runBackgroundWork(
-            "Pretty printing " + state.documentLabel() + " XML...",
-            "Pretty print failed",
+            Messages.text("pretty.printing.format", state.syntaxToken),
+            ErrorTitle.of("pretty.print.failed"),
             () -> service().prettyPrintXml(xml),
             formatted -> {
                 state.editor.replaceText(formatted);
                 state.refreshState();
-                announce("Pretty printed the " + state.documentLabel() + " XML.");
+                announce(Messages.text("pretty.printed.the.format", state.syntaxToken));
             });
     }
 
     /** Saves an output: to a file the user picks, or, once it is on disk, again to the same file. */
     private void saveGeneratedXml(GeneratedXmlTabState state, boolean chooseTarget) {
+        saveGeneratedXml(state, chooseTarget, null);
+    }
+
+    private void saveGeneratedXml(GeneratedXmlTabState state, boolean chooseTarget, String resumeLanguage) {
         if (refusedWhileBusy()) {
             return;
         }
@@ -5116,29 +5320,29 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         if (isOpenFile(outputPath, state)) {
-            showError(state.syntaxToken + " save failed", REPLACES_OPEN_FILE);
+            showError(ErrorTitle.of("save.output.failed", state.syntaxToken), REPLACES_OPEN_FILE);
             return;
         }
         String writtenText = state.editor.getText();
         byte[] xml = writtenText.getBytes(StandardCharsets.UTF_8);
         runBackgroundWork(
-            "Saving " + state.documentLabel() + " XML...",
-            state.syntaxToken + " save failed",
+            Messages.text("saving.format", state.syntaxToken),
+            ErrorTitle.of("save.output.failed", state.syntaxToken),
             () -> service().saveXmlWithoutValidation(outputPath, xml),
-            result -> {
+            afterSuccessfulSave(resumeLanguage, this::followWork, this::requestRestart, result -> {
                 recentInvoices.remember(result.outputPath());
                 state.markSaved(result.outputPath(), writtenText);
                 selectDocument(state);
                 refreshCommandState();
-                announce("Saved " + result.outputPath().getFileName() + ".");
-            });
+                announce(Messages.text("saved.file", result.outputPath().getFileName()));
+            }));
     }
 
     private Path chooseGeneratedXmlTarget(GeneratedXmlTabState state) {
         FileChooser chooser = new FileChooser();
-        chooser.setTitle("Save Converted " + state.syntaxToken + " XML");
+        chooser.setTitle(Messages.text("save.converted.format", state.syntaxToken));
         chooser.getExtensionFilters().setAll(
-            new FileChooser.ExtensionFilter("XML files", "*.xml"));
+            new FileChooser.ExtensionFilter(Messages.text("xml.files"), "*.xml"));
         Path suggested = state.outputPath;
         if (suggested != null) {
             Path absoluteSuggested = suggested.toAbsolutePath().normalize();
@@ -5177,17 +5381,17 @@ public class FacturxDesktopApp extends Application {
      */
     private void openExternalLink(String url) {
         if (!isHttpsLink(url)) {
-            showError("Open link failed", "Only https links can be opened.");
+            showError(ErrorTitle.of("open.link.failed"), Messages.text("only.https.links.can.be.opened"));
             return;
         }
-        status("Opening " + url + "...");
+        status(Messages.text("opening.format", url));
         Thread.ofVirtual().name("open-link").start(() -> {
             try {
                 ExternalLinks.open(url);
                 // The opener runs on its own: that it started is all the app can know.
-                Platform.runLater(() -> status("Sent to your browser: " + url));
+                Platform.runLater(() -> status(Messages.text("sent.to.your.browser.format", url)));
             } catch (IOException | RuntimeException e) {
-                Platform.runLater(() -> showError("Open link failed", e));
+                Platform.runLater(() -> showError(ErrorTitle.of("open.link.failed"), e));
             }
         });
     }
@@ -5249,15 +5453,15 @@ public class FacturxDesktopApp extends Application {
     private static Label zoomStatusLabel() {
         Label label = new Label("100%");
         label.getStyleClass().add("xml-zoom-status");
-        label.setTooltip(new Tooltip("Current zoom"));
-        label.setAccessibleText("Zoom 100%");
+        label.setTooltip(new Tooltip(Messages.text("current.zoom")));
+        label.setAccessibleText(Messages.text("zoom.100"));
         return label;
     }
 
     private static void setZoomStatus(Label label, double zoom) {
         String percentage = PdfPagePreview.zoomText(zoom);
         label.setText(percentage);
-        label.setAccessibleText("Zoom " + percentage);
+        label.setAccessibleText(Messages.text("zoom.format", percentage));
     }
 
     /** "Page 4 / 12" in the page label and the zoom in its own label, between minus and plus. */
@@ -5295,18 +5499,23 @@ public class FacturxDesktopApp extends Application {
         if (document == null || document.sourceType() != InvoiceSourceType.PDF || pdfStack == null) {
             return;
         }
+        var snapshot = new java.util.concurrent.atomic.AtomicReference<>(originalPdfBytes);
         PDDocument shownPdf = currentPdf;
         long generation = ++pdfRenderGeneration;
         pdfRendering = true;
-        pageLabel.setText("Opening the PDF…");
+        pageLabel.setText(Messages.text("opening.the.pdf"));
         refreshPdfButtons();
         try {
             loadPreview(shownPdf,
                 // Loaded from memory so the preview never holds the invoice file open while a save replaces it.
-                () -> Loader.loadPDF(readPreviewPdf(document.sourcePath())), "current",
+                () -> {
+                    snapshot.set(readPreviewPdf(document.sourcePath()));
+                    return Loader.loadPDF(snapshot.get());
+                }, "current",
                 () -> generation != pdfRenderGeneration || currentDocument != document || currentPdf != shownPdf,
                 (openedPdf, pages, failure) -> {
                     currentPdf = openedPdf;
+                    originalPdfBytes = failure == null ? snapshot.get() : null;
                     pdfRendering = false;
                     if (failure == null) {
                         pageCount = pages.count();
@@ -5314,14 +5523,14 @@ public class FacturxDesktopApp extends Application {
                         pdfStack.restore(pdfPosition);
                         updatePageLabel();
                     } else {
-                        pageLabel.setText("The PDF could not be opened");
-                        status("Could not open the PDF: " + failure.getMessage());
+                        pageLabel.setText(Messages.text("the.pdf.could.not.be.opened"));
+                        status(Messages.text("could.not.open.the.pdf.format", Messages.detailedError(failure)));
                     }
                     refreshPdfButtons();
                 });
         } catch (RuntimeException exception) {
             pdfRendering = false;
-            status("Could not start PDF rendering: " + exception.getMessage());
+            status(Messages.text("could.not.start.pdf.rendering.format", Messages.detailedError(exception)));
             refreshPdfButtons();
         }
     }
@@ -5336,7 +5545,7 @@ public class FacturxDesktopApp extends Application {
         PDDocument shownPdf = visualizationPdf;
         long generation = ++visualizationRenderGeneration;
         visualizationRendering = true;
-        visualizationPageLabel.setText("Opening the visualization…");
+        visualizationPageLabel.setText(Messages.text("opening.the.visualization"));
         refreshVisualizationButtons();
         try {
             loadPreview(shownPdf, () -> Loader.loadPDF(pdfBytes), "visualization",
@@ -5351,14 +5560,14 @@ public class FacturxDesktopApp extends Application {
                         visualizationStack.restore(visualizationPosition);
                         updateVisualizationLabel();
                     } else {
-                        visualizationPageLabel.setText("The visualization could not be opened");
-                        status("Could not open the visualization: " + failure.getMessage());
+                        visualizationPageLabel.setText(Messages.text("the.visualization.could.not.be.opened"));
+                        status(Messages.text("could.not.open.the.visualization.format", Messages.detailedError(failure)));
                     }
                     refreshVisualizationButtons();
                 });
         } catch (RuntimeException exception) {
             visualizationRendering = false;
-            status("Could not start visualization rendering: " + exception.getMessage());
+            status(Messages.text("could.not.start.visualization.rendering.format", Messages.detailedError(exception)));
             refreshVisualizationButtons();
         }
     }
@@ -5488,7 +5697,7 @@ public class FacturxDesktopApp extends Application {
         }
         if (verdict.outdated() && validationStatusMessage != null
             && validationStatusMessage.equals(statusLabel.getText())) {
-            status("Validation out of date: " + verdict.reasonNote() + ". Validate again for current results.");
+            status(Messages.text("validation.out.of.date.format", verdict.reasonNote()));
         }
         updateGutter(verdict);
         if (validationDrawer != null) {
@@ -5610,7 +5819,7 @@ public class FacturxDesktopApp extends Application {
     private FacturxService service() {
         FacturxService current = service;
         if (stopping.get() || current == null || !serviceReady.get()) {
-            throw new IllegalStateException("The invoice engine is still starting.");
+            throw new IllegalStateException(Messages.text("engine.starting.notice"));
         }
         return current;
     }
@@ -5630,9 +5839,9 @@ public class FacturxDesktopApp extends Application {
         initializeServiceAfterWindowShown();
         if (serviceInitializationFailure != null) {
             pendingServiceAction.set(null);
-            status("Invoice engine unavailable: " + displayMessage(serviceInitializationFailure));
+            status(Messages.text("invoice.engine.unavailable.format", displayMessage(serviceInitializationFailure)));
         } else {
-            status("The invoice engine is starting. Your command runs as soon as it is ready.");
+            status(Messages.text("the.invoice.engine.is.starting.your.command"));
         }
         return false;
     }
@@ -5689,7 +5898,7 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         validationProfile.set(ValidationProfile.FRANCE_CTC);
-        automaticProfileNote = " Validation profile switched to France CTC because this is a CDAR message.";
+        automaticProfileNote = Messages.text("validation.profile.switched.to.france.ctc.because");
         status(automaticProfileNote.strip());
     }
 
@@ -5702,6 +5911,8 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         boolean hasPdf = currentDocument != null && currentDocument.sourceType() == InvoiceSourceType.PDF;
+        refreshPrint(printOriginal, busy || pdfRendering && originalPdfBytes == null ? Messages.text("please.wait")
+            : printReason(DocumentMode.PDF, originalPdfBytes != null, false));
         previousPageButton.setDisable(busy || pdfRendering || !hasPdf || currentPage <= 0);
         nextPageButton.setDisable(busy || pdfRendering || !hasPdf || currentPage + 1 >= pageCount);
         zoomOutButton.setDisable(busy || pdfRendering || !hasPdf);
@@ -5713,6 +5924,8 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         boolean hasPreview = visualizationPdfBytes != null;
+        refreshPrint(printVisualization, busy ? Messages.text("please.wait")
+            : printReason(DocumentMode.RENDERED, false, hasPreview));
         previousVisualizationPageButton.setDisable(
             busy || visualizationRendering || !hasPreview || visualizationCurrentPage <= 0);
         nextVisualizationPageButton.setDisable(
@@ -5736,12 +5949,12 @@ public class FacturxDesktopApp extends Application {
         boolean sourceDirty = hasUnsavedChanges();
         Path path = currentDocument.sourcePath();
         if (sourceTabButton != null) {
-            updateSourceTab(path == null || path.getFileName() == null ? "Invoice" : path.getFileName().toString(), sourceDirty);
+            updateSourceTab(path == null || path.getFileName() == null ? Messages.text("invoice") : path.getFileName().toString(), sourceDirty);
         }
         boolean unsaved = generated == null ? sourceDirty : generated.hasUnsavedChanges();
-        String name = generated == null ? "Invoice" : generated.title;
-        stateLabel.setText(unsaved ? "Unsaved" : "Saved");
-        stateLabel.setAccessibleText(name + ": " + (unsaved ? "unsaved" : "saved"));
+        String name = generated == null ? Messages.text("invoice") : generated.title;
+        stateLabel.setText(unsaved ? Messages.text("unsaved") : Messages.text("saved.state"));
+        stateLabel.setAccessibleText(Messages.text("label.value", name, unsaved ? Messages.text("unsaved") : Messages.text("saved.state")));
         stateLabel.getStyleClass().remove("document-unsaved");
         if (unsaved) {
             stateLabel.getStyleClass().add("document-unsaved");
@@ -5749,7 +5962,7 @@ public class FacturxDesktopApp extends Application {
         if (xmlModeButton != null) {
             // A dot on the XML tab while the selected document's XML has unsaved edits.
             xmlModeButton.setText(unsaved ? "XML \u2022" : "XML");
-            xmlModeButton.setAccessibleText(unsaved ? "XML, unsaved changes" : "XML");
+            xmlModeButton.setAccessibleText(unsaved ? Messages.text("xml.unsaved.changes") : "XML");
         }
     }
 
@@ -5758,12 +5971,12 @@ public class FacturxDesktopApp extends Application {
     }
 
     private boolean confirmCloseWhileBusy() {
-        ButtonType exitAndCancel = DesktopDialogs.riskyButton("Exit and cancel");
-        ButtonType keepWorking = DesktopDialogs.cancelButton("Keep working");
+        ButtonType exitAndCancel = DesktopDialogs.riskyButton(Messages.text("exit.and.cancel"));
+        ButtonType keepWorking = DesktopDialogs.cancelButton(Messages.text("keep.working"));
         Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.WARNING,
-            "Operation in progress",
-            "An operation is still in progress.",
-            "Exiting cancels the operation. Any unsaved changes remain unsaved.",
+            Messages.text("operation.in.progress"),
+            Messages.text("an.operation.is.still.in.progress"),
+            Messages.text("exiting.cancels.the.operation.any.unsaved.changes"),
             exitAndCancel, keepWorking);
         DesktopDialogs.useSafeDefault(alert);
         return alert.showAndWait().filter(exitAndCancel::equals).isPresent();
@@ -5779,18 +5992,18 @@ public class FacturxDesktopApp extends Application {
 
         List<String> dirtyDocuments = new ArrayList<>();
         if (hasUnsavedChanges()) {
-            dirtyDocuments.add("the current invoice XML");
+            dirtyDocuments.add(Messages.text("the.current.invoice.xml"));
         }
         for (GeneratedXmlTabState generatedTab : dirtyGeneratedTabs) {
             dirtyDocuments.add(generatedTab.documentLabel());
         }
 
-        ButtonType saveAndReview = new ButtonType("Save", ButtonBar.ButtonData.OTHER);
-        ButtonType discard = DesktopDialogs.riskyButton("Discard");
-        ButtonType cancel = DesktopDialogs.cancelButton("Cancel");
+        ButtonType saveAndReview = new ButtonType(Messages.text("save"), ButtonBar.ButtonData.OTHER);
+        ButtonType discard = DesktopDialogs.riskyButton(Messages.text("discard"));
+        ButtonType cancel = DesktopDialogs.cancelButton(Messages.text("cancel"));
         Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.CONFIRMATION,
-            "Unsaved changes",
-            DesktopDialogs.unsavedChangesTitle(action),
+            Messages.text("unsaved.changes"),
+            action,
             DesktopDialogs.unsavedChangesBody(dirtyDocuments),
             saveAndReview, discard, cancel);
         DesktopDialogs.useSafeDefault(alert);
@@ -5803,11 +6016,11 @@ public class FacturxDesktopApp extends Application {
             }
             if (hasUnsavedChanges()) {
                 showSourceXml();
-                saveInvoice();
+                saveInvoice(restartLanguage);
             } else {
                 GeneratedXmlTabState generatedTab = dirtyGeneratedTabs.getFirst();
                 selectDocument(generatedTab);
-                saveGeneratedXml(generatedTab, !generatedTab.persisted);
+                saveGeneratedXml(generatedTab, !generatedTab.persisted, restartLanguage);
             }
             return false;
         }
@@ -5819,13 +6032,13 @@ public class FacturxDesktopApp extends Application {
             return true;
         }
 
-        ButtonType saveAndReview = new ButtonType("Save", ButtonBar.ButtonData.OTHER);
-        ButtonType discard = DesktopDialogs.riskyButton("Discard");
-        ButtonType cancel = DesktopDialogs.cancelButton("Cancel");
+        ButtonType saveAndReview = new ButtonType(Messages.text("save"), ButtonBar.ButtonData.OTHER);
+        ButtonType discard = DesktopDialogs.riskyButton(Messages.text("discard"));
+        ButtonType cancel = DesktopDialogs.cancelButton(Messages.text("cancel"));
         Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.CONFIRMATION,
-            "Unsaved generated XML",
-            "Close this generated XML without saving?",
-            "Choose Save to select an output file, then close the tab after the save completes. Discarding cannot be undone.",
+            Messages.text("unsaved.generated.xml"),
+            Messages.text("close.this.generated.xml.without.saving"),
+            Messages.text("choose.save.to.select.an.output.file"),
             saveAndReview, discard, cancel);
         DesktopDialogs.useSafeDefault(alert);
 
@@ -5883,7 +6096,7 @@ public class FacturxDesktopApp extends Application {
             visualizationStack.release();
         }
         if (visualizationPageLabel != null) {
-            visualizationPageLabel.setText("No preview");
+            visualizationPageLabel.setText(Messages.text("no.preview"));
         }
         visualizationCurrentPage = 0;
         visualizationPosition = null;
@@ -5938,7 +6151,7 @@ public class FacturxDesktopApp extends Application {
         }
     }
 
-    private static final String XML_NOT_WELL_FORMED = "XML is not currently well-formed.";
+    private static final String XML_NOT_WELL_FORMED = Messages.text("xml.is.not.currently.well.formed");
 
     private EditorRefresh createEditorRefresh(String text, XmlSyntaxHighlighter.Range edit) {
         var highlighting = XmlSyntaxHighlighter.highlight(text, edit);
@@ -5991,7 +6204,7 @@ public class FacturxDesktopApp extends Application {
         }
         // The edit repaired the XML: the status must not go on saying that it is broken.
         if (XML_NOT_WELL_FORMED.equals(statusLabel.getText())) {
-            status("XML is well-formed again.");
+            status(Messages.text("xml.is.well.formed.again"));
         }
         currentXmlCdar = refresh.cdar();
         currentXmlCii = refresh.cii();
@@ -6019,23 +6232,19 @@ public class FacturxDesktopApp extends Application {
         }
     }
 
-    private enum InvalidSaveChoice { REVIEW, SAVE_ANYWAY, CANCEL }
+    enum InvalidSaveChoice { REVIEW, SAVE_ANYWAY, CANCEL }
 
     private InvalidSaveChoice confirmInvalidSave(ValidationReport report) {
-        ButtonType review = new ButtonType("Review findings", ButtonBar.ButtonData.OTHER);
-        ButtonType saveAnyway = DesktopDialogs.riskyButton("Save anyway");
-        ButtonType cancel = DesktopDialogs.cancelButton("Cancel");
+        ButtonType review = new ButtonType(Messages.text("review.findings"), ButtonBar.ButtonData.OTHER);
+        ButtonType saveAnyway = DesktopDialogs.riskyButton(Messages.text("save.anyway"));
+        ButtonType cancel = DesktopDialogs.cancelButton(Messages.text("cancel"));
         boolean pdf = currentDocument != null && currentDocument.sourceType() == InvoiceSourceType.PDF;
         String saveAnywayGuidance = pdf
-            ? "Saving anyway allows XML schema, profile, or business-rule findings. The embedded "
-                + "XML must still be readable and the Factur-X attachment, XMP, PDF/A-3, and other "
-                + "PDF safety checks must pass."
-            : "Saving anyway writes the edited standalone XML even when its syntax, schema, profile, "
-                + "or business-rule validation reports findings. Use this low-level option only when "
-                + "you intentionally need an invalid XML file for testing.";
+            ? Messages.text("saving.anyway.allows.xml.schema.profile.or")
+            : Messages.text("saving.anyway.writes.the.edited.standalone.xml");
         Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.WARNING,
-            "Save invalid invoice?",
-            "Validation found " + ValidationUiPresentation.summary(report) + ".",
+            Messages.text("save.invalid.invoice"),
+            Messages.text("validation.found.format", ValidationUiPresentation.summary(report)),
             ValidationUiPresentation.perSetCounts(report)
                 + System.lineSeparator() + System.lineSeparator() + saveAnywayGuidance,
             review, saveAnyway, cancel);
@@ -6050,12 +6259,18 @@ public class FacturxDesktopApp extends Application {
         return selected.equals(saveAnyway) ? InvalidSaveChoice.SAVE_ANYWAY : InvalidSaveChoice.CANCEL;
     }
 
-    private void showError(String title, String message) {
-        showError(title, DesktopDialogs.describe(title, message));
+    private record ErrorTitle(String key, String label) {
+        static ErrorTitle of(String key, Object... args) {
+            return new ErrorTitle(key, Messages.text(key, args));
+        }
+    }
+
+    private void showError(ErrorTitle title, String message) {
+        showError(title, DesktopDialogs.describe(title.key(), message));
     }
 
     private static final String REPLACES_OPEN_FILE =
-        "Choose another file name: that file is open in Fakt-utils, and a copy is never saved over it.";
+        Messages.text("choose.another.file.name.that.file.is");
 
     /**
      * Whether a Save as target is the opened invoice or the file of another open output
@@ -6093,29 +6308,29 @@ public class FacturxDesktopApp extends Application {
 
     /** The work finished, but showing its result threw: say so, without calling the work failed. */
     static DesktopDialogs.ErrorText resultNotShown(Throwable failure) {
-        DesktopDialogs.ErrorText details = DesktopDialogs.describe("Display not refreshed", failure);
+        DesktopDialogs.ErrorText details = DesktopDialogs.describe("display.not.refreshed", failure);
         return new DesktopDialogs.ErrorText(
-            "The operation finished, but the window could not show its result.",
-            "Close and reopen the file to see its current state.",
+            Messages.text("the.operation.finished.but.the.window.could"),
+            Messages.text("close.and.reopen.the.file.to.see"),
             details.technical());
     }
 
-    private void showError(String title, Throwable failure) {
-        showError(title, DesktopDialogs.describe(title, failure));
+    private void showError(ErrorTitle title, Throwable failure) {
+        showError(title, DesktopDialogs.describe(title.key(), failure));
     }
 
-    private void showError(String title, DesktopDialogs.ErrorText text) {
+    private void showError(ErrorTitle title, DesktopDialogs.ErrorText text) {
         // Report the outcome first: behind the dialog the status must not still say the work is running.
-        status(title + ": " + text.summary());
+        status(Messages.text("label.value", title.label(), text.summary()));
         Alert alert = DesktopDialogs.alert(stage, Alert.AlertType.ERROR,
-            title, text.summary(), text.nextStep(), ButtonType.OK);
+            title.label(), text.summary(), text.nextStep(), ButtonType.OK);
         DesktopDialogs.expandableTechnicalDetails(alert, text.technical());
         alert.showAndWait();
     }
 
     private <T> void runBackgroundWork(
         String message,
-        String failureTitle,
+        ErrorTitle failureTitle,
         BackgroundWork<T> work,
         Consumer<T> onSuccess
     ) {
@@ -6124,7 +6339,7 @@ public class FacturxDesktopApp extends Application {
 
     private <T> void runBackgroundWork(
         String message,
-        String failureTitle,
+        ErrorTitle failureTitle,
         BackgroundWork<T> work,
         Consumer<T> onSuccess,
         Consumer<Throwable> onFailure
@@ -6139,7 +6354,7 @@ public class FacturxDesktopApp extends Application {
      */
     private <T> void runCancellableWork(
         String message,
-        String failureTitle,
+        ErrorTitle failureTitle,
         BackgroundWork<T> work,
         Consumer<T> onSuccess
     ) {
@@ -6148,7 +6363,7 @@ public class FacturxDesktopApp extends Application {
 
     private <T> void runCancellableWork(
         String message,
-        String failureTitle,
+        ErrorTitle failureTitle,
         BackgroundWork<T> work,
         Consumer<T> onSuccess,
         Consumer<Throwable> onFailure
@@ -6205,11 +6420,11 @@ public class FacturxDesktopApp extends Application {
             }
             // A finished operation never leaves its "...ing" message behind.
             if (message != null && message.equals(statusLabel.getText())) {
-                status("Ready.");
+                status(Messages.text("ready.notice"));
             }
             if (successHandlerException != null) {
                 // The work itself succeeded (a save wrote its file): do not report it as failed.
-                showError("Display not refreshed", resultNotShown(successHandlerException));
+                showError(ErrorTitle.of("display.not.refreshed"), resultNotShown(successHandlerException));
             } else if (followUp != null && !cancelRequested) {
                 Runnable next = followUp;
                 followUp = null;
@@ -6250,14 +6465,14 @@ public class FacturxDesktopApp extends Application {
         if (!busy) {
             return false;
         }
-        status("Wait for \"" + busyLabel.getText() + "\" to finish, then try again.");
+        status(Messages.text("wait.for.format", busyLabel.getText()));
         return true;
     }
 
     private void finishCancelled(String message) {
         cancelRequested = false;
         String operation = message == null ? "" : message.replaceAll("[.…]+$", "").strip();
-        status((operation.isEmpty() ? "Operation" : operation) + " cancelled.");
+        status(Messages.text("operation.cancelled", operation.isEmpty() ? Messages.text("operation") : operation));
     }
 
     /**
@@ -6270,10 +6485,12 @@ public class FacturxDesktopApp extends Application {
             return;
         }
         cancelRequested = true;
-        busyLabel.setText("Cancelling…");
+        busyLabel.setText(Messages.text("cancelling"));
         busyCancelButton.setDisable(true);
         // Stopping the process tree waits for it to end (up to twice its grace); the window must not.
-        Thread.ofVirtual().name("peppol-utils-worker-cancel").start(workerClient::cancel);
+        var printing = printCancellation;
+        Thread.ofVirtual().name("peppol-utils-worker-cancel").start(
+            printing == null ? workerClient::cancel : printing::cancel);
         // Stopping the worker ends the work it was waiting on. Work stuck in this process
         // (rendering, say) does not end that way, so after a grace period the task is
         // abandoned: the overlay closes and the thread is left to finish or die on its own.
@@ -6325,11 +6542,14 @@ public class FacturxDesktopApp extends Application {
     private void setBusy(boolean busy, String message, boolean cancellable) {
         this.busy = busy;
         this.busyCancellable = busy && cancellable;
+        if (!busy) {
+            printCancellation = null;
+        }
         busyState.set(busy);
         if (stopping.get()) {
             return;
         }
-        busyLabel.setText(message == null || message.isBlank() ? "Processing..." : message);
+        busyLabel.setText(message == null || message.isBlank() ? Messages.text("processing") : message);
         if (busy) {
             if (commandPalette != null) {
                 commandPalette.close();
@@ -6451,9 +6671,9 @@ public class FacturxDesktopApp extends Application {
 
     private String displayMessage(Throwable throwable) {
         if (throwable == null) {
-            return "Unexpected error.";
+            return Messages.text("unexpected.error");
         }
-        String message = throwable.getMessage();
+        String message = Messages.detailedError(throwable);
         return message == null || message.isBlank()
             ? throwable.getClass().getSimpleName()
             : message;
@@ -6522,6 +6742,7 @@ public class FacturxDesktopApp extends Application {
         pdfRendering = false;
         PDDocument pdf = currentPdf;
         currentPdf = null;
+        originalPdfBytes = null;
         if (pdf != null) {
             return closePdfAsync(pdf, "current");
         }
@@ -6556,7 +6777,7 @@ public class FacturxDesktopApp extends Application {
         try (var input = Files.newInputStream(pdf)) {
             byte[] bytes = input.readNBytes((int) MAX_PREVIEW_PDF_BYTES + 1);
             if (bytes.length > MAX_PREVIEW_PDF_BYTES) {
-                throw new IOException("The PDF is larger than the preview limit.");
+                throw new IOException(Messages.text("the.pdf.is.larger.than.the.preview"));
             }
             return bytes;
         }
@@ -6633,6 +6854,7 @@ public class FacturxDesktopApp extends Application {
         // The native window, the JAR's relaunched JVM and the development launcher all enter here.
         System.setProperty("javafx.enablePreview", "true");
         smoothText(System.getProperties());
+        Messages.initialize();
         launch(args);
     }
 

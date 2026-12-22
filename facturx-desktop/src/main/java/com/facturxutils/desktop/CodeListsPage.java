@@ -66,13 +66,13 @@ import javafx.util.Duration;
  * touches the network; the source link opens the browser only when clicked.
  */
 final class CodeListsPage {
-    private static final String ALL_STATES = "All states";
+    private static final String ALL_STATES = Messages.text("all.states");
     private static final KeyCodeCombination COPY = new KeyCodeCombination(KeyCode.C, KeyCombination.SHORTCUT_DOWN);
     /** A filter set to something other than its "All …" entry: the chip takes the accent tint. */
     private static final PseudoClass FILTERING = PseudoClass.getPseudoClass("filtering");
 
     private final VBox page = new VBox(10);
-    private final Button closeButton = new Button("Close");
+    private final Button closeButton = new Button(Messages.text("close"));
     private final TabPane tabs = new TabPane();
     private final Map<String, CodeList> lists = new LinkedHashMap<>();
     /** Built when its tab is first selected: five tables at once held the window for a fifth of a second. */
@@ -82,10 +82,9 @@ final class CodeListsPage {
         page.getStyleClass().add("about-page");
         page.setMinSize(0, 0);
 
-        Label title = new Label("Peppol code lists");
+        Label title = new Label(Messages.text("peppol.code.lists"));
         title.getStyleClass().add("about-page-title");
-        Label release = new Label("OpenPeppol eDEC Code Lists v" + CodeListCatalog.VERSION
-            + " · released " + CodeListCatalog.RELEASE_DATE + " · bundled with the app");
+        Label release = new Label(Messages.text("bundled.with.the.app.format", CodeListCatalog.VERSION, CodeListCatalog.RELEASE_DATE));
         release.getStyleClass().add("about-text");
         Hyperlink source = new Hyperlink("docs.peppol.eu");
         source.getStyleClass().add("about-link");
@@ -97,13 +96,13 @@ final class CodeListsPage {
         titles.setAlignment(Pos.BASELINE_LEFT);
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        Label escHint = new Label("Esc");
+        Label escHint = new Label(Messages.shortcut("@esc@"));
         escHint.getStyleClass().add("about-text");
         closeButton.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.CLOSE_ICON, DesktopUi.ICON_INLINE, "about-close-glyph")), 14, 14));
         closeButton.setContentDisplay(ContentDisplay.LEFT);
-        closeButton.setAccessibleText("Close Peppol code lists");
-        closeButton.setTooltip(new Tooltip("Close Peppol code lists (Esc)"));
+        closeButton.setAccessibleText(Messages.text("close.peppol.code.lists"));
+        closeButton.setTooltip(new Tooltip(Messages.text("close.peppol.code.lists.esc")));
         closeButton.setOnAction(event -> close.run());
         closeButton.setMinWidth(Region.USE_PREF_SIZE);
         closeButton.getStyleClass().add("page-close-button");
@@ -126,10 +125,10 @@ final class CodeListsPage {
             }
             selectedPane();
         } catch (RuntimeException exception) {
-            Label failure = new Label("The code lists could not be read: " + exception.getMessage());
+            Label failure = new Label(Messages.text("the.code.lists.could.not.be.read.format", Messages.detailedError(exception)));
             failure.setWrapText(true);
             failure.getStyleClass().add("about-text");
-            tabs.getTabs().add(new Tab("Code lists", failure));
+            tabs.getTabs().add(new Tab(Messages.text("code.lists"), failure));
         }
         tabs.getSelectionModel().selectedItemProperty().addListener((obs, was, now) -> {
             selectedPane();
@@ -212,11 +211,13 @@ final class CodeListsPage {
 
     /** "All categories", "All communities", "All countries", "All schemes". */
     static String allLabel(String facet) {
-        String lower = facet.toLowerCase(Locale.ROOT);
-        if (lower.endsWith("y")) {
-            return "All " + lower.substring(0, lower.length() - 1) + "ies";
-        }
-        return "All " + lower + "s";
+        return switch (facet.toLowerCase(Locale.ROOT)) {
+            case "category" -> Messages.text("category.all");
+            case "community" -> Messages.text("community.all");
+            case "scheme" -> Messages.text("scheme.all");
+            case "country" -> Messages.text("all.countries");
+            default -> throw new IllegalArgumentException(facet);
+        };
     }
 
     /** One list: its filters, table and details. */
@@ -231,7 +232,7 @@ final class CodeListsPage {
         private final ComboBox<String> state = new ComboBox<>();
         private final List<ComboBox<String>> facetFilters = new ArrayList<>();
         private final Label count = new Label();
-        private final Button clearFilters = DesktopUi.quietTextButton(DesktopUi.CLOSE_ICON, "Clear", "Clear the search and filters");
+        private final Button clearFilters = DesktopUi.quietTextButton(DesktopUi.CLOSE_ICON, Messages.text("clear"), Messages.text("clear.the.search.and.filters"));
         private final FilteredList<Entry> rows;
         private final TableView<Entry> table = new TableView<>();
         private final VBox details = new VBox(12);
@@ -244,14 +245,14 @@ final class CodeListsPage {
             description.setWrapText(true);
             description.getStyleClass().add("about-text");
 
-            search.setPromptText("Search " + list.title().toLowerCase(Locale.ROOT) + "…");
-            search.setAccessibleText("Search " + list.title());
-            search.setTooltip(new Tooltip("Every word must appear in a column or a detail. Esc clears."));
+            search.setPromptText(Messages.text("search.format", list.title()));
+            search.setAccessibleText(Messages.text("search.list", list.title()));
+            search.setTooltip(new Tooltip(Messages.text("every.word.must.appear.in.a.column")));
             search.getStyleClass().addAll("tonal-search-field", "code-lists-search");
             search.setMaxWidth(Double.MAX_VALUE);
             search.textProperty().addListener((obs, was, now) -> refilter());
             // A text field takes its accessible name only from a label linked to it.
-            Label searchName = hiddenLabelFor(search, "Search " + list.title());
+            Label searchName = hiddenLabelFor(search, Messages.text("search.list", list.title()));
             StackPane searchGlyph = zoomedSize(
                 new StackPane(zoomedIcon(DesktopUi.SEARCH_ICON, DesktopUi.ICON_DEFAULT, "code-lists-search-glyph")), 16, 16);
             searchGlyph.setMouseTransparent(true);
@@ -263,17 +264,17 @@ final class CodeListsPage {
             searchWidth = root.widthProperty().divide(DesktopUi.interfaceZoom());
             state.getItems().setAll(ALL_STATES, State.ACTIVE.label(), State.DEPRECATED.label(), State.REMOVED.label());
             state.setValue(ALL_STATES);
-            state.setAccessibleText("State");
-            configureFilter(state, "State");
+            state.setAccessibleText(Messages.text("state"));
+            configureFilter(state, "state", Messages.text("state"));
             state.valueProperty().addListener((obs, was, now) -> refilter());
             // A combo box, like a text field, takes its accessible name only from a linked label.
-            HBox filters = new HBox(8, hiddenLabelFor(state, "State"), state);
+            HBox filters = new HBox(8, hiddenLabelFor(state, Messages.text("state")), state);
             filters.setAlignment(Pos.CENTER_LEFT);
             filters.setMinWidth(0);
             HBox.setHgrow(state, Priority.ALWAYS);
             for (Facet facet : list.facets()) {
                 ComboBox<String> filter = new ComboBox<>();
-                filter.getItems().add(allLabel(facet.label()));
+                filter.getItems().add(allLabel(facet.key()));
                 for (String value : list.facetValues(facet)) {
                     filter.getItems().add(CodeListCatalog.facetDisplay(facet, value));
                 }
@@ -282,9 +283,9 @@ final class CodeListsPage {
                 filter.setAccessibleText(facet.label());
                 // In a narrow window the filter shows only the start of its value.
                 Tooltip whole = new Tooltip();
-                whole.textProperty().bind(filter.valueProperty().map(value -> facet.label() + ": " + value));
+                whole.textProperty().bind(filter.valueProperty().map(value -> Messages.text("label.value", facet.label(), value)));
                 filter.setTooltip(whole);
-                configureFilter(filter, facet.label());
+                configureFilter(filter, facet.key(), facet.label());
                 filter.valueProperty().addListener((obs, was, now) -> refilter());
                 facetFilters.add(filter);
                 HBox.setHgrow(filter, Priority.ALWAYS);
@@ -332,7 +333,7 @@ final class CodeListsPage {
             sorted.comparatorProperty().bind(table.comparatorProperty());
             table.setItems(sorted);
             table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-            Label noMatch = new Label("No row matches the search and filters.");
+            Label noMatch = new Label(Messages.text("no.row.matches.the.search.and.filters"));
             noMatch.getStyleClass().add("code-lists-placeholder");
             table.setPlaceholder(noMatch);
             table.setAccessibleText(list.title());
@@ -377,12 +378,12 @@ final class CodeListsPage {
             refilter();
         }
 
-        private void configureFilter(ComboBox<String> box, String name) {
+        private void configureFilter(ComboBox<String> box, String key, String name) {
             box.getStyleClass().add("code-lists-filter");
             // Leave more space for the two longer facet labels than for State.
-            if (name.equals("Community")) {
+            if (key.equals("community")) {
                 box.setStyle("-fx-pref-width: 2.75em;");
-            } else if (!name.equals("State")) {
+            } else if (!key.equals("state")) {
                 box.setStyle("-fx-pref-width: 1.35em;");
             }
             box.setButtonCell(new javafx.scene.control.ListCell<>() {
@@ -484,8 +485,8 @@ final class CodeListsPage {
                 return CodeListCatalog.matches(entry, query);
             });
             count.setText(rows.size() == list.entries().size()
-                ? list.entries().size() + " rows"
-                : rows.size() + " of " + list.entries().size() + " rows");
+                ? Messages.text("rows", Integer.toString(list.entries().size()))
+                : Messages.text("rows.filtered", rows.size(), list.entries().size()));
             boolean filtering = !search.getText().isBlank();
             state.pseudoClassStateChanged(FILTERING, wantedState != null && !ALL_STATES.equals(wantedState));
             filtering |= wantedState != null && !ALL_STATES.equals(wantedState);
@@ -509,7 +510,7 @@ final class CodeListsPage {
         private void showDetails(Entry entry) {
             details.getChildren().clear();
             if (entry == null) {
-                Label empty = new Label("Select a row to see its details.");
+                Label empty = new Label(Messages.text("select.a.row.to.see.its.details"));
                 empty.getStyleClass().add("about-text");
                 details.getChildren().add(empty);
                 return;
@@ -528,10 +529,10 @@ final class CodeListsPage {
             // The code on a grey well: the one value a user comes for, whole and selectable.
             TextArea code = DesktopUi.selectableText(entry.code());
             code.getStyleClass().addAll("code-lists-code", "code-lists-mono");
-            code.setAccessibleText("Code");
+            code.setAccessibleText(Messages.text("code"));
             HBox.setHgrow(code, Priority.ALWAYS);
-            Button copyCode = copyButton(entry.code(), "Copy the code (Ctrl+C in the table)");
-            HBox codeWell = new HBox(8, hiddenLabelFor(code, "Code"), code, copyCode);
+            Button copyCode = copyButton(entry.code(), Messages.text("copy.the.code.ctrl.c.in.the"));
+            HBox codeWell = new HBox(8, hiddenLabelFor(code, Messages.text("code")), code, copyCode);
             codeWell.setAlignment(Pos.CENTER_LEFT);
             codeWell.getStyleClass().add("code-lists-code-well");
 
@@ -563,7 +564,7 @@ final class CodeListsPage {
             if (detail.monospace() && detail.links().isEmpty()) {
                 Region spacer = new Region();
                 HBox.setHgrow(spacer, Priority.ALWAYS);
-                keyLine.getChildren().addAll(spacer, copyButton(detail.value(), "Copy " + detail.label()));
+                keyLine.getChildren().addAll(spacer, copyButton(detail.value(), Messages.text("copy.format", detail.label())));
             }
             return new VBox(1, keyLine, value);
         }
@@ -579,7 +580,7 @@ final class CodeListsPage {
                         hyperlink.getStyleClass().add("code-lists-mono");
                     }
                     ListPane target = panes.get(link.listId());
-                    hyperlink.setTooltip(new Tooltip("Show in " + (target == null ? "its list" : target.list.title())));
+                    hyperlink.setTooltip(new Tooltip(Messages.text("show.list", target == null ? Messages.text("its.list") : target.list.title())));
                     hyperlink.setOnAction(event -> show(link.listId(), link.query()));
                     links.getChildren().add(hyperlink);
                 }
@@ -626,7 +627,7 @@ final class CodeListsPage {
             if (!copy.getStyleClass().contains("code-lists-copied")) {
                 copy.getStyleClass().add("code-lists-copied");
             }
-            tooltip.setText("Copied");
+            tooltip.setText(Messages.text("copied"));
             copied.playFromStart();
         });
         return copy;

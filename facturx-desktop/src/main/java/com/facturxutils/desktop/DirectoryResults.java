@@ -46,9 +46,8 @@ import javafx.scene.text.TextFlow;
  */
 final class DirectoryResults {
     /** Keep in step with the Peppol lookup section of README.md and docs/guide/peppol.md. */
-    static final String SOURCE_NOTE_TITLE = "From the Peppol Directory,";
-    static final String SOURCE_NOTE = " which can lag behind the SMP. Open a result or search an exact "
-        + "participant ID for live data.";
+    static final String SOURCE_NOTE_TITLE = Messages.text("from.the.peppol.directory");
+    static final String SOURCE_NOTE = Messages.text("which.can.lag.behind.the.smp.open");
 
     private DirectoryResults() {
     }
@@ -59,7 +58,7 @@ final class DirectoryResults {
     }
 
     static String results(int value) {
-        return count(value) + (value == 1 ? " result" : " results");
+        return Messages.text("count.results", value);
     }
 
     /** The quoted text of a search, as it is shown in titles and messages. */
@@ -74,7 +73,7 @@ final class DirectoryResults {
             parts.add(CountryNames.label(query.countryCode()));
         }
         if (query.billingInvoicesOnly()) {
-            parts.add("receives Billing invoices");
+            parts.add(Messages.text("receives.billing.invoices"));
         }
         return String.join(" · ", parts);
     }
@@ -82,12 +81,12 @@ final class DirectoryResults {
     /** The short state on an environment tile. */
     static String tileState(PeppolDirectorySearchResult result, boolean searching) {
         if (result == null) {
-            return searching ? "Searching" : "Not searched";
+            return searching ? Messages.text("searching") : Messages.text("not.searched");
         }
         return switch (result.status()) {
             case FOUND -> results(result.totalCount());
-            case RATE_LIMITED -> "Asked to wait";
-            case FAILED -> "Search failed";
+            case RATE_LIMITED -> Messages.text("asked.to.wait");
+            case FAILED -> Messages.text("search.failed");
         };
     }
 
@@ -100,13 +99,12 @@ final class DirectoryResults {
                 continue;
             }
             parts.add(switch (result.status()) {
-                case FOUND -> results(result.totalCount()) + " in " + environment.label();
-                case RATE_LIMITED -> "asked to wait in " + environment.label();
-                case FAILED -> "failed in " + environment.label();
+                case FOUND -> Messages.text("environment.results", results(result.totalCount()), Messages.environment(environment));
+                case RATE_LIMITED -> Messages.text("asked.to.wait.in", Messages.environment(environment));
+                case FAILED -> Messages.text("failed.in", Messages.environment(environment));
             });
         }
-        return "Peppol Directory search for " + quoted(query) + " finished: " + String.join(", ", parts)
-            + " (Directory data, not checked live).";
+        return Messages.text("peppol.directory.search.for.format", quoted(query), String.join(", ", parts));
     }
 
     /**
@@ -131,16 +129,16 @@ final class DirectoryResults {
     /** "in 30 seconds", "in 5 minutes", "in 2 hours" or "in a moment" for a Retry-After wait. */
     static String waitAdvice(int seconds) {
         if (seconds <= 0) {
-            return "in a moment";
+            return Messages.text("in.a.moment");
         }
         if (seconds < 120) {
-            return "in " + seconds + (seconds == 1 ? " second" : " seconds");
+            return Messages.text("count.seconds", seconds);
         }
         long minutes = (seconds + 59L) / 60;
         if (minutes < 120) {
-            return "in " + minutes + " minutes";
+            return Messages.text("count.minutes", minutes);
         }
-        return "in " + (minutes + 59) / 60 + " hours";
+        return Messages.text("count.hours", (minutes + 59) / 60);
     }
 
     /** A Directory participant the live lookup can look up: an ISO 6523 identifier. */
@@ -157,18 +155,18 @@ final class DirectoryResults {
             String name = CountryNames.name(country);
             text.append(", ").append(name == null ? country : name);
         }
-        text.append(", ").append(match.listsBillingInvoice() ? "lists Billing invoice" : "no Billing invoice listed");
+        text.append(", ").append(match.listsBillingInvoice() ? Messages.text("lists.billing.invoice") : Messages.text("no.billing.invoice.listed"));
         text.append(", ").append(documentTypes(match.documentTypeCount()));
         return text.toString();
     }
 
     static String displayName(PeppolDirectoryMatch match) {
         String name = match.displayName();
-        return name.isBlank() ? "No name published" : name;
+        return name.isBlank() ? Messages.text("no.name.published") : name;
     }
 
     static String documentTypes(int count) {
-        return count(count) + (count == 1 ? " document type" : " document types");
+        return Messages.text("count.types", count);
     }
 
     /** The pinned note over Directory results: where they come from, and how to get live data. */
@@ -203,6 +201,7 @@ final class DirectoryResults {
         grid.setMaxWidth(Double.MAX_VALUE);
         grid.getStyleClass().addAll("peppol-environment-selector", "environment-segments");
         ToggleGroup group = new ToggleGroup();
+        List<PeppolEnvironmentSelector.EnvironmentCard> row = new ArrayList<>();
         int column = 0;
         for (PeppolEnvironment environment : PeppolEnvironment.values()) {
             ColumnConstraints share = new ColumnConstraints();
@@ -212,13 +211,13 @@ final class DirectoryResults {
             PeppolDirectorySearchResult result = results.get(environment);
             boolean loading = searching && result == null;
 
-            RadioButton button = new RadioButton(environment.label());
+            RadioButton button = new RadioButton(Messages.environment(environment));
             button.setToggleGroup(group);
             button.setSelected(environment == selected);
             button.setMinWidth(Region.USE_PREF_SIZE);
             button.getStyleClass().add("peppol-environment-option");
             String state = tileState(result, loading);
-            button.setAccessibleText(environment.label() + " Directory, " + state);
+            button.setAccessibleText(Messages.text("environment.tile", Messages.environment(environment), state));
             button.setMouseTransparent(true);
             FocusKeeper.tag(button, "directory-environment:" + environment.name());
             button.setOnAction(event -> {
@@ -231,22 +230,32 @@ final class DirectoryResults {
             Label stateLabel = new Label(state);
             stateLabel.setMinWidth(0);
             stateLabel.getStyleClass().add("peppol-environment-state-text");
-            Region spacer = new Region();
-            HBox.setHgrow(spacer, Priority.ALWAYS);
-            HBox card = new HBox(8, button, spacer);
+            Node mark = null;
             if (loading) {
                 ProgressIndicator indicator = new ProgressIndicator();
                 indicator.setMouseTransparent(true);
                 indicator.setFocusTraversable(false);
-                indicator.setAccessibleText("Searching the " + environment.label() + " Directory");
-                card.getChildren().add(zoomedSize(new StackPane(indicator), 14, 14));
+                indicator.setAccessibleText(Messages.text("environment.search", Messages.environment(environment)));
+                mark = zoomedSize(new StackPane(indicator), 14, 14);
             }
-            card.getChildren().add(stateLabel);
+            HBox card;
+            if (Messages.LANGUAGE.equals("en")) {
+                Region spacer = new Region();
+                HBox.setHgrow(spacer, Priority.ALWAYS);
+                card = new HBox(8, button, spacer);
+                if (mark != null) {
+                    card.getChildren().add(mark);
+                }
+                card.getChildren().add(stateLabel);
+            } else {
+                card = new PeppolEnvironmentSelector.EnvironmentCard(button, mark, stateLabel, state, row);
+                card.setSpacing(8);
+            }
             card.setAlignment(Pos.CENTER_LEFT);
             card.setMinWidth(0);
             card.setMaxWidth(Double.MAX_VALUE);
             PeppolEnvironmentSelector.configureSegment(card, button);
-            Tooltip.install(card, new Tooltip(environment.label() + " Peppol Directory: " + state));
+            Tooltip.install(card, new Tooltip(Messages.text("environment.tip", Messages.environment(environment), state)));
             GridPane.setFillWidth(card, true);
             grid.add(card, column++, 0);
         }
@@ -271,7 +280,7 @@ final class DirectoryResults {
         Label id = new Label(match.participantId());
         id.setMinWidth(0);
         id.getStyleClass().add("directory-result-id");
-        Label billing = new Label(match.listsBillingInvoice() ? "Billing invoice" : "No Billing invoice listed");
+        Label billing = new Label(match.listsBillingInvoice() ? Messages.text("billing.invoice") : Messages.text("billing.missing"));
         billing.setMinWidth(Region.USE_PREF_SIZE);
         billing.getStyleClass().addAll("directory-pill",
             match.listsBillingInvoice() ? "directory-pill-billing" : "directory-pill-missing");
@@ -312,11 +321,11 @@ final class DirectoryResults {
         boolean openable = openable(match);
         openButton.setAccessibleText(rowAccessibleText(match));
         openButton.setAccessibleHelp(openable
-            ? "Looks up this participant live on the Peppol Production and Test networks"
-            : "The lookup supports ISO 6523 participant identifiers only");
+            ? Messages.text("looks.up.this.participant.live.on.the")
+            : Messages.text("the.lookup.supports.iso.6523.participant.identifiers"));
         openButton.setTooltip(new Tooltip(openable
-            ? "Look up " + match.participantId() + " live on Production and Test"
-            : "The lookup supports ISO 6523 participant identifiers only"));
+            ? Messages.text("look.up.format", match.participantId())
+            : Messages.text("the.lookup.supports.iso.6523.participant.identifiers")));
         openButton.setDisable(!openable);
         FocusKeeper.tag(openButton, "directory-result:" + index);
         openButton.setOnAction(event -> open.accept(match.participantId()));
@@ -329,8 +338,8 @@ final class DirectoryResults {
     }
 
     private static Button copyButton(String participantId, int index) {
-        Button button = CopyFeedback.button(participantId, "Copy participant ID",
-            "Copy participant ID " + participantId, 24);
+        Button button = CopyFeedback.button(participantId, Messages.text("copy.participant.id"),
+            Messages.text("copy.participant.value", participantId), 24);
         FocusKeeper.tag(button, "directory-copy:" + index);
         return button;
     }

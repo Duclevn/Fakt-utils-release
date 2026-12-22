@@ -823,8 +823,7 @@ final class PdfPageStack {
         }
 
         void describe(int index, int count, double zoom) {
-            view.setAccessibleText("PDF page " + (index + 1) + " of " + count
-                + ", zoom " + Math.round(zoom * 100) + "%");
+            view.setAccessibleText(Messages.text("page.accessible", index + 1, count, Math.round(zoom * 100)));
         }
 
         void clearImage() {

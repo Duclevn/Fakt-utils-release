@@ -88,7 +88,7 @@ final class PeppolLookupRunner implements AutoCloseable {
     /** Run a batch on the calling thread; results follow the request order. */
     List<PeppolLookupResult> run(List<Lookup> lookups) {
         if (closed.get()) {
-            return failedAll(lookups, "Peppol lookup was cancelled.");
+            return failedAll(lookups, Messages.text("peppol.lookup.was.cancelled"));
         }
         byte[] request;
         try {
@@ -96,13 +96,13 @@ final class PeppolLookupRunner implements AutoCloseable {
                 .map(lookup -> new WorkerPeppolLookups.Lookup(lookup.participantId(), lookup.environment()))
                 .toList());
         } catch (IOException exception) {
-            return failedAll(lookups, "Peppol lookup could not start: " + exception.getMessage());
+            return failedAll(lookups, Messages.text("peppol.lookup.could.not.start.format", Messages.detailedError(exception)));
         }
         InvoiceWorkerClient client = clientFactory.get();
         activeClients.add(client);
         try {
             if (closed.get()) {
-                return failedAll(lookups, "Peppol lookup was cancelled.");
+                return failedAll(lookups, Messages.text("peppol.lookup.was.cancelled"));
             }
             WorkerResult result = client.execute(new WorkerRequest(WorkerOperation.PEPPOL_LOOKUP,
                 request, null, REQUEST_NAME, REQUEST_NAME, null));
@@ -122,22 +122,22 @@ final class PeppolLookupRunner implements AutoCloseable {
                         outputs.getFirst().bytes(), lookups.size());
                     for (int index = 0; index < lookups.size(); index++) {
                         if (decoded.get(index).environment() != lookups.get(index).environment()) {
-                            throw new IOException("Peppol lookup results do not match the request.");
+                            throw new IOException(Messages.text("peppol.lookup.results.do.not.match.the"));
                         }
                     }
                     return decoded;
                 } catch (IOException exception) {
-                    return failedAll(lookups, "Peppol lookup failed: " + exception.getMessage());
+                    return failedAll(lookups, Messages.text("peppol.lookup.failed.format", Messages.detailedError(exception)));
                 }
             }
-            return failedAll(lookups, "Peppol lookup failed: the worker returned no results.");
+            return failedAll(lookups, Messages.text("peppol.lookup.failed.the.worker.returned.no"));
         }
         return failedAll(lookups, switch (result.status()) {
-            case TIMEOUT -> "Lookup timed out after " + WORKER_TIMEOUT.toSeconds() + " seconds.";
-            case CANCELLED -> "Peppol lookup was cancelled.";
+            case TIMEOUT -> Messages.text("lookup.timed.out.after.format", WORKER_TIMEOUT.toSeconds());
+            case CANCELLED -> Messages.text("peppol.lookup.was.cancelled");
             default -> result.message().isBlank()
-                ? "Peppol lookup could not run."
-                : "Peppol lookup could not run: " + result.message();
+                ? Messages.text("peppol.lookup.could.not.run")
+                : Messages.text("lookup.failure", result.message());
         });
     }
 

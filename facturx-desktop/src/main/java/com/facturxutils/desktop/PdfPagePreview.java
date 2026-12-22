@@ -248,7 +248,7 @@ final class PdfPagePreview {
 
     /** "Page 4 / 12", the Document card's page label; the zoom has its own label. */
     static String pageText(int pageIndex, int pageCount) {
-        return "Page " + (pageIndex + 1) + " / " + pageCount;
+        return Messages.text("page.position", Messages.text("page"), pageIndex + 1, pageCount);
     }
 
     /** "100%". */

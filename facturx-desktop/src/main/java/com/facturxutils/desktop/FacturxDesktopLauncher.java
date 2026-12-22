@@ -48,6 +48,51 @@ public final class FacturxDesktopLauncher {
         FacturxDesktopApp.main(args);
     }
 
+    static List<String> restartCommand(Path invoice) throws URISyntaxException {
+        String executable = ProcessHandle.current().info().command().orElseThrow();
+        Path application = "runtime".equals(System.getProperty("org.graalvm.nativeimage.imagecode")) ? null
+            : Path.of(FacturxDesktopLauncher.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        return restartCommand(executable, application, invoice, application == null ? List.of()
+            : ManagementFactory.getRuntimeMXBean().getInputArguments());
+    }
+
+    /** Only reopen the invoice. Worker arguments and native library locks belong to the old process. */
+    static List<String> restartCommand(String executable, Path application, Path invoice) {
+        return restartCommand(executable, application, invoice, List.of());
+    }
+
+    static List<String> restartCommand(String executable, Path application, Path invoice, List<String> options) {
+        List<String> command = new ArrayList<>();
+        command.add(executable);
+        if (application != null) {
+            command.addAll(userOptions(options));
+            if (Files.isDirectory(application)) {
+                command.add("--enable-native-access=ALL-UNNAMED");
+                command.add("-Djavafx.enablePreview=true");
+                command.add("-cp");
+                command.add(System.getProperty("java.class.path"));
+                command.add(FacturxDesktopLauncher.class.getName());
+            } else {
+                command.add("-jar");
+                command.add(application.toString());
+            }
+        }
+        if (invoice != null) {
+            command.add(invoice.toAbsolutePath().toString());
+        }
+        return List.copyOf(command);
+    }
+
+    private static List<String> userOptions(List<String> options) {
+        return options.stream().filter(option -> option.startsWith("-Xms") || option.startsWith("-Xmx")
+            || option.startsWith("-XX:ReservedCodeCacheSize=") || option.startsWith("-XX:TieredStopAtLevel=")
+            || option.startsWith("-D") && !option.startsWith("-D" + Messages.PROPERTY + "=")
+                && !option.startsWith("-D" + NATIVE_READY_PROPERTY + "=")
+                && !option.startsWith("-D" + NATIVE_USAGE_PROPERTY + "=")
+                && !option.startsWith("-Djava.library.path=") && !option.startsWith("-Djavafx.enablePreview="))
+            .toList();
+    }
+
     private static void retainNativeUsageLock() {
         String configuredDirectory = System.getProperty(NATIVE_USAGE_PROPERTY, "").trim();
         if (configuredDirectory.isEmpty()) {
@@ -85,12 +130,18 @@ public final class FacturxDesktopLauncher {
         List<String> command = new ArrayList<>();
         command.add(javaRuntime.toString());
         command.addAll(desktopJvmOptions(ManagementFactory.getRuntimeMXBean().getInputArguments()));
+        userOptions(ManagementFactory.getRuntimeMXBean().getInputArguments()).stream()
+            .filter(option -> option.startsWith("-D")).forEach(command::add);
         command.addAll(dockOptions(platform, nativeDirectory));
         command.add("--enable-native-access=ALL-UNNAMED");
         command.add("-Djavafx.enablePreview=true");
         command.add("-Djava.library.path=" + nativeDirectory);
         command.add("-D" + NATIVE_READY_PROPERTY + "=true");
         command.add("-D" + NATIVE_USAGE_PROPERTY + "=" + nativeDirectory);
+        String language = System.getProperty(Messages.PROPERTY);
+        if (language != null) {
+            command.add("-D" + Messages.PROPERTY + "=" + language);
+        }
         command.add("-jar");
         command.add(applicationJar.toString());
         command.addAll(List.of(args));

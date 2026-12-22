@@ -20,6 +20,19 @@ final class PeppolDocumentPresentation {
     private PeppolDocumentPresentation() {
     }
 
+    static String localizedName(String formatted) {
+        String syntax = splitName(formatted).main();
+        String key = switch (syntax) {
+            case "Other document" -> "document.other";
+            case "UBL Invoice" -> "document.ubl.invoice";
+            case "UBL Credit Note" -> "document.ubl.credit.note";
+            case "CII Invoice" -> "document.cii.invoice";
+            case "Cross-domain acknowledgement" -> "document.cross.domain.ack";
+            default -> null;
+        };
+        return key == null ? formatted : Messages.text(key) + formatted.substring(syntax.length());
+    }
+
     static List<DocumentGroup> group(PeppolDiscoveryDetails details) {
         if (details == null) {
             return List.of();
@@ -88,22 +101,43 @@ final class PeppolDocumentPresentation {
      * scheduled endpoint from an inactive or expired one.
      */
     static String lifecycleStatus(PeppolEndpointDetails endpoint, Instant checkedAt) {
+        return lifecycle(endpoint, checkedAt).label();
+    }
+
+    enum Lifecycle {
+        ACTIVE("active", "active"), FUTURE("not.yet.active", "future"), INACTIVE("inactive", "inactive"),
+        EXPIRED("expired", "expired"), UNKNOWN("not.available", "inactive"), NONE("", "inactive");
+
+        private final String key;
+        final String style;
+
+        Lifecycle(String key, String style) {
+            this.key = key;
+            this.style = style;
+        }
+
+        String label() {
+            return key.isEmpty() ? "" : Messages.text(key);
+        }
+    }
+
+    static Lifecycle lifecycle(PeppolEndpointDetails endpoint, Instant checkedAt) {
         if (endpoint == null) {
-            return "Not available";
+            return Lifecycle.UNKNOWN;
         }
         Instant reference = checkedAt == null ? Instant.now() : checkedAt;
         if (endpoint.active()) {
-            return "Active";
+            return Lifecycle.ACTIVE;
         }
         if (endpoint.serviceActiveFrom() != null
             && endpoint.serviceActiveFrom().isAfter(reference)) {
-            return "Not yet active";
+            return Lifecycle.FUTURE;
         }
         if (endpoint.serviceExpiresAt() != null
             && !endpoint.serviceExpiresAt().isAfter(reference)) {
-            return "Expired";
+            return Lifecycle.EXPIRED;
         }
-        return "Inactive";
+        return Lifecycle.INACTIVE;
     }
 
     /**
@@ -153,7 +187,7 @@ final class PeppolDocumentPresentation {
         if (processCount <= 0) {
             return "";
         }
-        return processCount == 1 ? "1 process" : processCount + " processes";
+        return Messages.text("count.process", processCount);
     }
 
     /**
@@ -161,20 +195,24 @@ final class PeppolDocumentPresentation {
      * then Inactive, then Expired. Blank when there is no endpoint.
      */
     static String bestStatus(List<PeppolEndpointDetails> endpoints, Instant checkedAt) {
+        return bestLifecycle(endpoints, checkedAt).label();
+    }
+
+    static Lifecycle bestLifecycle(List<PeppolEndpointDetails> endpoints, Instant checkedAt) {
         if (endpoints == null) {
-            return "";
+            return Lifecycle.NONE;
         }
         return endpoints.stream()
             .filter(endpoint -> endpoint != null)
-            .map(endpoint -> lifecycleStatus(endpoint, checkedAt))
-            .min(Comparator.comparingInt(PeppolDocumentPresentation::statusRank))
-            .orElse("");
+            .map(endpoint -> lifecycle(endpoint, checkedAt))
+            .min(Comparator.naturalOrder())
+            .orElse(Lifecycle.NONE);
     }
 
     /** The accessible name of a document-type row: the name, then what the row shows besides it. */
     static String rowAccessibleText(String friendlyName, int processCount, String status,
         boolean thisInvoice) {
-        StringBuilder text = new StringBuilder(friendlyName).append(" document type");
+        StringBuilder text = new StringBuilder(friendlyName).append(Messages.text("document.type"));
         if (processCount > 0) {
             text.append(", ").append(processCountText(processCount));
             if (status != null && !status.isBlank()) {
@@ -182,7 +220,7 @@ final class PeppolDocumentPresentation {
             }
         }
         if (thisInvoice) {
-            text.append(", this invoice");
+            text.append(Messages.text("this.invoice.suffix"));
         }
         return text.toString();
     }
@@ -196,10 +234,10 @@ final class PeppolDocumentPresentation {
             return format.format(from) + " – " + format.format(until);
         }
         if (from != null) {
-            return "from " + format.format(from);
+            return Messages.text("date.from", format.format(from));
         }
         if (until != null) {
-            return "until " + format.format(until);
+            return Messages.text("date.until", format.format(until));
         }
         return "";
     }
@@ -214,17 +252,9 @@ final class PeppolDocumentPresentation {
             || certificates.getFirst().validUntil() == null) {
             return "";
         }
-        return "valid until " + dateFormat.format(certificates.getFirst().validUntil());
+        return Messages.text("valid.until.format", dateFormat.format(certificates.getFirst().validUntil()));
     }
 
-    private static int statusRank(String status) {
-        return switch (status) {
-            case "Active" -> 0;
-            case "Not yet active" -> 1;
-            case "Expired" -> 3;
-            default -> 2;
-        };
-    }
 
     private static void addDocumentType(Map<String, List<PeppolEndpointDetails>> grouped,
         String documentType) {

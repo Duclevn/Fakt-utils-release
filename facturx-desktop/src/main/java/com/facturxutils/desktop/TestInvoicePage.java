@@ -28,6 +28,7 @@ import java.util.function.Function;
 import java.util.stream.IntStream;
 import javafx.application.Platform;
 import javafx.beans.binding.BooleanBinding;
+import javafx.beans.property.ReadOnlyDoubleProperty;
 import javafx.css.PseudoClass;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
@@ -62,38 +63,54 @@ import javafx.util.StringConverter;
 final class TestInvoicePage {
     private static final PseudoClass INVALID = PseudoClass.getPseudoClass("invalid");
     private static final DateTimeFormatter NUMBER = DateTimeFormatter.ofPattern("'TEST-'yyyyMMdd-HHmmss", Locale.ROOT);
+    /** Style classes that only tell {@link #arrangeFields} which names need their own treatment. */
+    private static final String BESIDE_CONTROL = "test-invoice-name-beside";
+    private static final String PRECEDING_NAME = "test-invoice-preceding-name";
     /** Below this width, at 100% zoom, the companies and totals go under the form. */
     private static final double TWO_COLUMNS = 960;
+    /**
+     * Below this width, at 100% zoom, the header fields stack in one column and the lines take two rows each.
+     */
+    private static final double COMPACT = 630;
+    /**
+     * The translated field names and the preceding invoice need more room than the English ones: below this width
+     * they stand above their controls, two pairs to a row, so they cost no width.
+     */
+    private static final double NAMES_BESIDE = Messages.LANGUAGE.equals("en") ? COMPACT : 780;
 
     private final VBox page = new VBox(10);
-    private final ComboBox<Country> country = combo(Country::label);
+    private final ComboBox<Country> country = combo(value -> Messages.LANGUAGE.equals("en") ? value.label() : CountryNames.name(value.code()));
     private final ComboBox<Format> format = combo(Format::label);
-    private final ComboBox<Process> process = combo(value -> value.label() + " · " + value.value());
-    private final RadioButton invoiceType = new RadioButton("Invoice");
-    private final RadioButton creditNoteType = new RadioButton("Credit note");
+    private final ComboBox<Process> process = combo(value -> Messages.text("process." + value.name()) + " · " + value.value());
+    private final RadioButton invoiceType = new RadioButton(Messages.text("invoice"));
+    private final RadioButton creditNoteType = new RadioButton(Messages.text("credit.note"));
     private final TextField number = new TextField();
     private final TextField issueDate = new TextField();
+    private final ReadOnlyDoubleProperty dateHeight = issueDate.heightProperty();
     private final TextField precedingNumber = new TextField("TEST-0000");
     private final TextField precedingDate = new TextField();
     private final Label countryNote = new Label();
     private final GridPane lineGrid = new GridPane();
     private final List<LineRow> lines = new ArrayList<>();
     private final List<AdjustmentRow> adjustments = new ArrayList<>();
-    private final Button addLine = DesktopUi.quietTextButton(DesktopUi.PLUS_ICON, "Add line", "Add line");
-    private final Button addDiscount = DesktopUi.quietTextButton(DesktopUi.PLUS_ICON, "Add discount", "Add discount");
-    private final Button addCharge = DesktopUi.quietTextButton(DesktopUi.PLUS_ICON, "Add charge", "Add charge");
+    private final Button addLine = DesktopUi.quietTextButton(DesktopUi.PLUS_ICON, Messages.text("add.line"), Messages.text("add.line"));
+    private final Button addDiscount = DesktopUi.quietTextButton(DesktopUi.PLUS_ICON, Messages.text("add.discount"), Messages.text("add.discount"));
+    private final Button addCharge = DesktopUi.quietTextButton(DesktopUi.PLUS_ICON, Messages.text("add.charge"), Messages.text("add.charge"));
     private final GridPane parties = new GridPane();
     private final GridPane totals = new GridPane();
     /** The labels of the shown totals, row by row, and which of the rows are sums. */
     private final List<Label> totalNames = new ArrayList<>();
     private final List<Label> totalValues = new ArrayList<>();
+    private List<String> vatRates = List.of();
     private List<Boolean> totalSums = List.of();
     private final Label problem = new Label();
-    private final Button goToField = new Button("Go to field");
-    private final Button create = new Button("Create and open");
+    private final Button goToField = new Button(Messages.text("go.to.field"));
+    private final Button create = new Button(Messages.text("create.and.open"));
     private final BooleanBinding twoColumns;
     private final BooleanBinding compact;
-    private final Label dateHint = new Label("YYYY-MM-DD");
+    /** True while the header fields have their names above them, which only translated names do. */
+    private final BooleanBinding namesAbove;
+    private final Label dateHint = new Label(Messages.text("date.format"));
     private final Label numberHint = new Label();
     /** True while the form itself changes several controls, so the totals are worked out once at the end. */
     private boolean updating;
@@ -112,12 +129,12 @@ final class TestInvoicePage {
         precedingDate.setText(today.minusDays(30).toString());
         newNumber();
         for (TextField date : List.of(issueDate, precedingDate)) {
-            date.setPromptText("YYYY-MM-DD");
+            date.setPromptText(Messages.text("date.format"));
         }
 
         create.getStyleClass().add("primary-action");
         create.setMaxWidth(Double.MAX_VALUE);
-        create.setAccessibleHelp("Choose where to save the test invoice. It then opens and is validated.");
+        create.setAccessibleHelp(Messages.text("choose.where.to.save.the.test.invoice"));
         create.setOnAction(event -> {
             TestInvoice invoice = read();
             if (invoice != null) {
@@ -134,9 +151,12 @@ final class TestInvoicePage {
         GridPane fields = fields();
         var cells = fields.getChildren().stream().map(FieldCell::new).toList();
         Region form = card(fields, linesSection);
-        compact = form.widthProperty().lessThan(DesktopUi.interfaceZoom().multiply(630));
+        compact = form.widthProperty().lessThan(DesktopUi.interfaceZoom().multiply(COMPACT));
+        namesAbove = form.widthProperty().lessThan(DesktopUi.interfaceZoom().multiply(NAMES_BESIDE))
+            .and(compact.not());
+        compact.subscribe(small -> arrangeFields(fields, cells));
+        namesAbove.subscribe(above -> arrangeFields(fields, cells));
         compact.subscribe(small -> {
-            arrangeFields(fields, cells, small);
             if (!lines.isEmpty()) {
                 Node focus = page.getScene() == null ? null : page.getScene().getFocusOwner();
                 boolean restore = DesktopUi.isInside(focus, lineGrid);
@@ -146,7 +166,7 @@ final class TestInvoicePage {
                 }
             }
         });
-        Label totalsTitle = section("Totals");
+        Label totalsTitle = section(Messages.text("totals"));
         totalsTitle.getStyleClass().add("test-invoice-next-section");
         // The message is under the button, so the button keeps its place when a message comes and goes.
         goToField.getStyleClass().add("link-button");
@@ -183,8 +203,7 @@ final class TestInvoicePage {
                 columns.add(countryNote, 0, 2);
             }
         });
-        Label beta = new Label("This form makes basic invoices only and is still being developed. To add more "
-            + "information, edit the XML by hand once the invoice is open. The companies are fictional.");
+        Label beta = new Label(Messages.text("this.form.makes.basic.invoices.only.and"));
         beta.setWrapText(true);
         beta.setMinHeight(Region.USE_PREF_SIZE);
         beta.getStyleClass().add("about-text");
@@ -215,19 +234,19 @@ final class TestInvoicePage {
     }
 
     private HBox header(Runnable close) {
-        Label title = new Label("New test invoice (beta)");
+        Label title = new Label(Messages.text("new.test.invoice.beta"));
         title.getStyleClass().add("about-page-title");
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        Label escHint = new Label("Esc");
+        Label escHint = new Label(Messages.shortcut("@esc@"));
         escHint.getStyleClass().add("about-text");
         escHint.setMinWidth(Region.USE_PREF_SIZE);
-        Button closeButton = new Button("Close");
+        Button closeButton = new Button(Messages.text("close"));
         closeButton.setGraphic(zoomedSize(
             new StackPane(zoomedIcon(DesktopUi.CLOSE_ICON, DesktopUi.ICON_INLINE, "about-close-glyph")), 14, 14));
         closeButton.setContentDisplay(ContentDisplay.LEFT);
-        closeButton.setAccessibleText("Close New test invoice");
-        closeButton.setTooltip(new Tooltip("Close New test invoice (Esc)"));
+        closeButton.setAccessibleText(Messages.text("close.new.test.invoice"));
+        closeButton.setTooltip(new Tooltip(Messages.text("close.new.test.invoice.esc")));
         closeButton.setOnAction(event -> close.run());
         closeButton.setMinWidth(Region.USE_PREF_SIZE);
         closeButton.getStyleClass().add("page-close-button");
@@ -239,21 +258,26 @@ final class TestInvoicePage {
     private GridPane fields() {
         GridPane grid = new GridPane();
         grid.getStyleClass().add("test-invoice-fields");
-        grid.addRow(0, name("Country", country), country, name("Format", format), format);
-        grid.add(name("Process (BT-23)", process), 0, 1);
+        grid.addRow(0, name(Messages.text("country"), country), country, name(Messages.text("format"), format), format);
+        grid.add(name(Messages.text("process.bt.23"), process), 0, 1);
         grid.add(process, 1, 1, 3, 1);
         HBox type = new HBox(18, invoiceType, creditNoteType);
         type.setAlignment(Pos.CENTER_LEFT);
-        Label typeName = new Label("Type");
+        Label typeName = new Label(Messages.text("type"));
         typeName.getStyleClass().add("overview-label");
         // The invoice a credit note is about stands at the right of the Type row, in room that is always there:
         // choosing Credit note shows it without moving anything.
-        Label precedingName = name("Preceding invoice", precedingNumber);
+        Label precedingName = name(Messages.text("preceding.invoice"), precedingNumber);
+        // Keep room for the format picker even with a long label such as the German one.
+        precedingName.setWrapText(true);
+        precedingName.getStyleClass().add(PRECEDING_NAME);
+        precedingName.setStyle("-fx-max-width: 10em;");
+        precedingName.setMinHeight(Region.USE_PREF_SIZE);
         Label precedingDateName = rowName(precedingDate);
-        precedingDateName.setText("Its date");
+        precedingDateName.setText(Messages.text("its.date"));
         precedingNumber.setMinWidth(0);
         precedingDate.getStyleClass().add("test-invoice-date");
-        precedingDate.setTooltip(new Tooltip("Date of the preceding invoice"));
+        precedingDate.setTooltip(new Tooltip(Messages.text("date.of.the.preceding.invoice")));
         HBox.setHgrow(precedingNumber, Priority.ALWAYS);
         HBox preceding = new HBox(6, precedingNumber, precedingDate, precedingDateName);
         grid.add(typeName, 0, 2);
@@ -271,13 +295,14 @@ final class TestInvoicePage {
             hint.setMinHeight(Region.USE_PREF_SIZE);
             hint.setWrapText(true);
         }
-        grid.addRow(3, name("Invoice number", number), new VBox(3, number, numberHint),
-            name("Issue date", issueDate), new VBox(3, issueDate, dateHint));
+        grid.addRow(3, name(Messages.text("invoice.number"), number), new VBox(3, number, numberHint),
+            name(Messages.text("issue.date"), issueDate), new VBox(3, issueDate, dateHint));
         for (Node child : grid.getChildren()) {
             if (GridPane.getRowIndex(child) == 3) {
                 GridPane.setValignment(child, VPos.TOP);
                 if (child instanceof Label label) {
-                    label.minHeightProperty().bind(issueDate.heightProperty());
+                    label.getStyleClass().add(BESIDE_CONTROL);
+                    label.minHeightProperty().bind(dateHeight);
                     label.setAlignment(Pos.CENTER_LEFT);
                 }
             }
@@ -292,18 +317,29 @@ final class TestInvoicePage {
         }
     }
 
-    private void arrangeFields(GridPane grid, List<FieldCell> cells, boolean small) {
+    /**
+     * One of three arrangements of the header fields: name and control beside each other in two pairs to a row;
+     * the same pairs with each name above its control; or everything in one column.
+     */
+    private void arrangeFields(GridPane grid, List<FieldCell> cells) {
+        boolean small = compact.get();
+        boolean above = namesAbove.get();
         ColumnConstraints control = new ColumnConstraints();
         control.setHgrow(Priority.ALWAYS);
         control.setMinWidth(0);
         if (small) {
             grid.getColumnConstraints().setAll(control);
+        } else if (above) {
+            control.setPercentWidth(50);
+            ColumnConstraints second = new ColumnConstraints();
+            second.setPercentWidth(50);
+            grid.getColumnConstraints().setAll(control, second);
         } else {
             ColumnConstraints name = new ColumnConstraints();
             name.setMinWidth(Region.USE_PREF_SIZE);
             ColumnConstraints secondName = new ColumnConstraints();
             secondName.setMinWidth(Region.USE_PREF_SIZE);
-            control.setPercentWidth(33);
+            control.setPercentWidth(Messages.LANGUAGE.equals("en") ? 33 : 30);
             ColumnConstraints second = new ColumnConstraints();
             second.setMinWidth(0);
             second.setHgrow(Priority.ALWAYS);
@@ -312,13 +348,35 @@ final class TestInvoicePage {
         int row = 0;
         for (FieldCell cell : cells) {
             Node node = cell.node();
-            GridPane.setConstraints(node, small ? 0 : cell.column(), small ? row++ : cell.row());
-            GridPane.setColumnSpan(node, small ? Integer.valueOf(1) : cell.span());
+            if (above) {
+                // Columns 0 and 1 are the first pair, 2 and 3 the second; the control goes under its name.
+                GridPane.setConstraints(node, cell.column() / 2, cell.row() * 2 + cell.column() % 2);
+                GridPane.setColumnSpan(node, cell.span() != null && cell.span() > 1 ? 2 : 1);
+            } else {
+                GridPane.setConstraints(node, small ? 0 : cell.column(), small ? row++ : cell.row());
+                GridPane.setColumnSpan(node, small ? Integer.valueOf(1) : cell.span());
+            }
             node.managedProperty().unbind();
+            // In one column the hidden preceding invoice closes its gap; beside or under the Type row it keeps
+            // its place, so choosing Credit note moves nothing.
             if (small) {
                 node.managedProperty().bind(node.visibleProperty());
             } else {
                 node.setManaged(true);
+            }
+            if (node instanceof Label label) {
+                if (label.getStyleClass().contains(BESIDE_CONTROL)) {
+                    label.minHeightProperty().unbind();
+                    if (above) {
+                        label.setMinHeight(Region.USE_PREF_SIZE);
+                    } else {
+                        label.minHeightProperty().bind(dateHeight);
+                    }
+                }
+                if (label.getStyleClass().contains(PRECEDING_NAME)) {
+                    // Beside its control the name must leave room for the format picker.
+                    label.setStyle(above ? "" : "-fx-max-width: 10em;");
+                }
             }
         }
     }
@@ -330,7 +388,7 @@ final class TestInvoicePage {
             BigDecimal rate = chosen.vatRates().stream()
                 .filter(known -> lines.stream().noneMatch(line -> known.equals(line.rate.getValue())))
                 .findFirst().orElse(chosen.vatRates().getFirst());
-            LineRow row = new LineRow(new Line("Item " + (lines.size() + 1), BigDecimal.ONE, new BigDecimal("100.00"), rate));
+            LineRow row = new LineRow(new Line(Messages.text("item", lines.size() + 1), BigDecimal.ONE, new BigDecimal("100.00"), rate));
             lines.add(row);
             rebuildRows();
             row.description.requestFocus();
@@ -344,7 +402,7 @@ final class TestInvoicePage {
         countryNote.getStyleClass().add("about-text");
         countryNote.managedProperty().bind(countryNote.visibleProperty());
         countryNote.visibleProperty().bind(countryNote.textProperty().isNotEmpty());
-        VBox section = new VBox(8, section("Lines"), lineGrid, add);
+        VBox section = new VBox(8, section(Messages.text("lines")), lineGrid, add);
         section.setMinWidth(0);
         return section;
     }
@@ -361,7 +419,12 @@ final class TestInvoicePage {
         updating = true;
         format.getItems().setAll(now.formats());
         format.setValue(now.formats().getFirst());
-        countryNote.setText(now.note());
+        countryNote.setText(Messages.LANGUAGE.equals("en") || now.note().isEmpty() ? now.note()
+            : Messages.text("domestic", switch (now.code()) {
+                case "IT" -> "FatturaPA";
+                case "PL" -> "KSeF FA(3)";
+                default -> "AEAT";
+            }));
         List<Line> samples = now.sampleLines();
         if (lines.isEmpty()) {
             samples.forEach(line -> lines.add(new LineRow(line)));
@@ -438,10 +501,10 @@ final class TestInvoicePage {
             }
             lineGrid.getColumnConstraints().add(constraints);
         }
-        String price = "Net price (" + currency + ")";
+        String price = Messages.text("net.price.format", currency);
         if (!small) {
             int column = 0;
-            for (String title : List.of("Description", "Quantity", price, "VAT", "Amount")) {
+            for (String title : List.of(Messages.text("description"), Messages.text("quantity"), price, Messages.text("vat"), Messages.text("amount"))) {
                 Label heading = new Label(title);
                 heading.getStyleClass().add("overview-label");
                 GridPane.setHalignment(heading, column == 0 || column == 3 ? HPos.LEFT : HPos.RIGHT);
@@ -451,14 +514,14 @@ final class TestInvoicePage {
         int row = small ? 0 : 1;
         for (int index = 0; index < lines.size(); index++) {
             LineRow line = lines.get(index);
-            line.named("Line " + (index + 1));
+            line.named(Messages.text("line", index + 1));
             line.remove.setVisible(lines.size() > 1);
             Node[] cells = line.nodes();
             if (small) {
-                lineGrid.add(compactHeading("Line " + (index + 1) + " description", line.remove), 0, row++, 2, 1);
+                lineGrid.add(compactHeading(Messages.text("field.description.format", Messages.text("line", index + 1)), line.remove), 0, row++, 2, 1);
                 lineGrid.add(cells[0], 0, row++, 2, 1);
-                lineGrid.addRow(row++, labelled("Quantity", cells[1]), labelled(price, cells[2]));
-                lineGrid.addRow(row++, labelled("VAT", cells[3]), labelled("Amount", cells[4]));
+                lineGrid.addRow(row++, labelled(Messages.text("quantity"), cells[1]), labelled(price, cells[2]));
+                lineGrid.addRow(row++, labelled(Messages.text("vat"), cells[3]), labelled(Messages.text("amount"), cells[4]));
             } else {
                 lineGrid.addRow(row++, cells);
             }
@@ -466,11 +529,11 @@ final class TestInvoicePage {
         for (int index = 0; index < adjustments.size(); index++) {
             AdjustmentRow adjustment = adjustments.get(index);
             adjustment.targetsChanged();
-            adjustment.named((adjustment.charge ? "Freight charge " : "Discount ") + (index + 1));
+            adjustment.named(Messages.text(adjustment.charge ? "freight.charge" : "discount", index + 1));
             if (small) {
                 lineGrid.add(adjustment.what, 0, row++, 2, 1);
-                lineGrid.addRow(row++, labelled(price, adjustment.amount), labelled("VAT", adjustment.rate));
-                lineGrid.add(compactHeading("Amount", adjustment.remove), 0, row);
+                lineGrid.addRow(row++, labelled(price, adjustment.amount), labelled(Messages.text("vat"), adjustment.rate));
+                lineGrid.add(compactHeading(Messages.text("amount"), adjustment.remove), 0, row);
                 lineGrid.add(adjustment.shown, 1, row++);
                 continue;
             }
@@ -504,9 +567,9 @@ final class TestInvoicePage {
         mark(number, numberValid);
         boolean dateValid = date(issueDate) != null;
         mark(issueDate, dateValid);
-        numberHint.setText(numberValid ? "" : "1–35 letters, digits or - + _ /");
+        numberHint.setText(numberValid ? "" : Messages.text("1.35.letters.digits.or"));
         number.setAccessibleHelp(numberHint.getText());
-        dateHint.setText(dateValid ? "YYYY-MM-DD" : "Use YYYY-MM-DD (2000–2099)");
+        dateHint.setText(dateValid ? Messages.text("date.format") : Messages.text("date.hint"));
         if (dateValid != dateHint.getStyleClass().contains("overview-label")) {
             dateHint.getStyleClass().setAll("label", dateValid ? "overview-label" : "test-invoice-problem");
         }
@@ -514,18 +577,19 @@ final class TestInvoicePage {
         mark(precedingNumber, precedingValid);
         mark(precedingDate, precedingDateValid);
         if (!numberValid) {
-            message = "Invoice number: 1 to 35 letters, digits or - + _ /";
+            message = Messages.text("invoice.number.1.to.35.letters.digits");
         } else if (!dateValid) {
-            message = "Issue date: use YYYY-MM-DD, from 2000 to 2099";
+            message = Messages.text("issue.date.use.yyyy.mm.dd.from");
         } else if (!precedingValid) {
-            message = "Preceding invoice: 1 to 35 letters, digits or - + _ /";
+            message = Messages.text("preceding.invoice.1.to.35.letters.digits");
         } else if (!precedingDateValid) {
-            message = "Preceding invoice date: use YYYY-MM-DD, from 2000 to 2099";
+            message = Messages.text("preceding.invoice.date.use.yyyy.mm.dd");
         } else if (complete) {
             try {
                 build(readLines, readAdjustments);
             } catch (FacturxException refused) {
-                message = refused.getMessage();
+                message = refused.getCode() == FacturxException.Code.TEST_DISCOUNT
+                    ? discountProblem(sums) : Messages.detailedError(refused);
             }
         }
         problem.setText(message == null ? "" : message);
@@ -533,6 +597,15 @@ final class TestInvoicePage {
         problem.setManaged(message != null);
         goToField.setVisible(message != null && (!complete || !numberValid || !dateValid || !precedingValid || !precedingDateValid));
         create.setDisable(message != null);
+    }
+
+    /** Which of the two discount rules refused the invoice, in the UI language. */
+    private static String discountProblem(Totals sums) {
+        if (sums.lineAmounts().stream().anyMatch(amount -> amount.signum() < 0)) {
+            return Messages.text("test.invoice.discount.line");
+        }
+        return Messages.text("test.invoice.discount.rate", sums.vat().stream()
+            .filter(vat -> vat.taxable().signum() < 0).findFirst().orElseThrow().rate().toPlainString());
     }
 
     /** Reads every row it can; null, or what is wrong with the first one that cannot be used. */
@@ -545,7 +618,7 @@ final class TestInvoicePage {
                 row.shown.setText(money(line.amount()));
             } catch (FacturxException invalid) {
                 row.shown.setText("—");
-                message = message == null ? invalid.getMessage() : message;
+                message = message == null ? row.problem() : message;
             }
         }
         for (AdjustmentRow row : adjustments) {
@@ -555,7 +628,7 @@ final class TestInvoicePage {
                 row.shown.setText((row.charge ? "" : "−") + money(adjustment.amount()));
             } catch (FacturxException invalid) {
                 row.shown.setText("—");
-                message = message == null ? invalid.getMessage() : message;
+                message = message == null ? Messages.text("test.invoice.adjustment.range") : message;
             }
         }
         return message;
@@ -590,8 +663,8 @@ final class TestInvoicePage {
         parties.getChildren().clear();
         parties.getStyleClass().setAll("test-invoice-facts");
         int row = 0;
-        row = showParty("Seller", chosen, chosen.seller(), row);
-        showParty("Buyer", chosen, chosen.buyer(), row);
+        row = showParty(Messages.text("seller"), chosen, chosen.seller(), row);
+        showParty(Messages.text("buyer"), chosen, chosen.buyer(), row);
     }
 
     private int showParty(String title, Country chosen, Company company, int row) {
@@ -600,8 +673,8 @@ final class TestInvoicePage {
         if (row > 1) {
             heading.getStyleClass().add("test-invoice-next-section");
         }
-        String[][] facts = {{"Name", company.name()}, {"Address", company.address(chosen)},
-            {"VAT ID", company.vatId()}, {"Peppol ID", company.participantId()}};
+        String[][] facts = {{Messages.text("name"), company.name()}, {Messages.text("address"), company.address(chosen)},
+            {Messages.text("vat.id"), company.vatId()}, {Messages.text("peppol.id"), company.participantId()}};
         for (String[] fact : facts) {
             fact(parties, row++, fact[0], fact[1], HPos.LEFT, "overview-value");
         }
@@ -620,19 +693,22 @@ final class TestInvoicePage {
     private void showTotals(Totals sums) {
         if (sums == null) {
             totalValues.forEach(value -> value.setText("—"));
-            totalNames.forEach(name -> name.setText(name.getText().replaceFirst(" on .*", " on —")));
+            for (int index = 0; index < vatRates.size(); index++) {
+                totalNames.get(index + 1).setText(Messages.text("vat.total", vatRates.get(index), "—"));
+            }
             return;
         }
         String currency = " " + country.getValue().currency();
         List<TotalRow> rows = new ArrayList<>();
-        rows.add(new TotalRow("Net", money(sums.net()), false));
+        rows.add(new TotalRow(Messages.text("net"), money(sums.net()), false));
+        vatRates = sums.vat().stream().map(vat -> vat.rate().toPlainString()).toList();
         for (VatTotal vat : sums.vat()) {
-            rows.add(new TotalRow("VAT " + vat.rate().toPlainString() + " % on " + money(vat.taxable()), money(vat.tax()), false));
+            rows.add(new TotalRow(Messages.text("vat.total", vat.rate().toPlainString(), money(vat.taxable())), money(vat.tax()), false));
         }
-        rows.add(new TotalRow("Total", money(sums.total()) + currency, true));
+        rows.add(new TotalRow(Messages.text("total"), money(sums.total()) + currency, true));
         if (process.getValue().alreadyPaid()) {
-            rows.add(new TotalRow("Paid", "−" + money(sums.paid()), false));
-            rows.add(new TotalRow("Amount due", money(sums.due()) + currency, true));
+            rows.add(new TotalRow(Messages.text("paid"), "−" + money(sums.paid()), false));
+            rows.add(new TotalRow(Messages.text("amount.due"), money(sums.due()) + currency, true));
         }
         if (!rows.stream().map(TotalRow::sum).toList().equals(totalSums)) {
             totalSums = rows.stream().map(TotalRow::sum).toList();
@@ -736,7 +812,7 @@ final class TestInvoicePage {
         final ComboBox<BigDecimal> rate = combo(value -> value.toPlainString() + " %");
         final Label rateName = rowName(rate);
         final Label shown = new Label();
-        final Button remove = DesktopUi.quietIconButton(DesktopUi.CLOSE_ICON, "Remove");
+        final Button remove = DesktopUi.quietIconButton(DesktopUi.CLOSE_ICON, Messages.text("remove.action"));
 
         Row() {
             rate.getStyleClass().add("test-invoice-rate");
@@ -753,9 +829,9 @@ final class TestInvoicePage {
         }
 
         void nameRemove(String row) {
-            remove.setAccessibleText("Remove " + row);
-            remove.getTooltip().setText("Remove " + row);
-            rateName.setText(row + " VAT rate");
+            remove.setAccessibleText(Messages.text("remove.row", row));
+            remove.getTooltip().setText(Messages.text("remove.row", row));
+            rateName.setText(Messages.text("vat.rate.format", row));
         }
     }
 
@@ -788,15 +864,24 @@ final class TestInvoicePage {
         }
 
         void named(String name) {
-            descriptionName.setText(name + " description");
-            quantityName.setText(name + " quantity");
-            priceName.setText(name + " net price");
+            descriptionName.setText(Messages.text("field.description.format", name));
+            quantityName.setText(Messages.text("field.quantity.format", name));
+            priceName.setText(Messages.text("row.net.price", name));
             nameRemove(name);
         }
 
         Node[] nodes() {
             return new Node[] {new StackPane(description, descriptionName), new StackPane(quantity, quantityName),
                 new StackPane(price, priceName), new StackPane(rate, rateName), shown, remove};
+        }
+
+        /** What is wrong with the first unusable field, in the order the invoice checks them. */
+        String problem() {
+            if (description.getPseudoClassStates().contains(INVALID)) {
+                return Messages.text("test.invoice.description.range");
+            }
+            return Messages.text(quantity.getPseudoClassStates().contains(INVALID)
+                ? "test.invoice.quantity.range" : "test.invoice.price.range");
         }
 
         Line read() {
@@ -824,7 +909,7 @@ final class TestInvoicePage {
         final boolean charge;
         /** The index of a line, or {@link Adjustment#WHOLE_INVOICE}. */
         final ComboBox<Integer> target = combo(index ->
-            index == Adjustment.WHOLE_INVOICE ? "on the whole invoice" : "on line " + (index + 1));
+            index == Adjustment.WHOLE_INVOICE ? Messages.text("on.the.whole.invoice") : Messages.text("on.line", index + 1));
         final Label targetName = rowName(target);
         final TextField amount;
         final Label amountName;
@@ -839,7 +924,7 @@ final class TestInvoicePage {
             amount = number(charge ? "15.00" : "50.00", "test-invoice-price");
             amountName = rowName(amount);
             invoiceRate = lines.getFirst().rate.getValue();
-            Label kind = new Label(charge ? "Freight charge" : "Discount");
+            Label kind = new Label(charge ? Messages.text("charge.label") : Messages.text("discount.label"));
             kind.setMinWidth(Region.USE_PREF_SIZE);
             kind.getStyleClass().add("test-invoice-kind");
             HBox.setHgrow(target, Priority.ALWAYS);
@@ -890,8 +975,8 @@ final class TestInvoicePage {
         }
 
         void named(String name) {
-            targetName.setText(name + " applies to");
-            amountName.setText(name + " amount");
+            targetName.setText(Messages.text("applies.to.format", name));
+            amountName.setText(Messages.text("field.amount.format", name));
             nameRemove(name);
         }
 

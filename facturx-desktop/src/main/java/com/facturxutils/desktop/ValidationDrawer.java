@@ -34,7 +34,7 @@ final class ValidationDrawer {
     private static final double PASSED_HEIGHT = 76;
     private static final double DEFAULT_MAX_SHARE = 0.4;
     private static final double FALLBACK_DIVIDER = 0.58;
-    private static final String NOT_RUN_HINT = "Validate checks this invoice with the selected rule set";
+    private static final String NOT_RUN_HINT = Messages.text("validate.checks.this.invoice.with.the.selected");
 
     private Node document;
     private final VBox panel = new VBox();
@@ -79,7 +79,7 @@ final class ValidationDrawer {
     private final Label result = new Label();
     private final Label meta = new Label();
     private final Region spacer = new Region();
-    private final Button validateAgainButton = new Button("Validate again");
+    private final Button validateAgainButton = new Button(Messages.text("validate.again"));
     private final SVGPath maximizeGlyph = zoomedIcon(MAXIMIZE_ICON, DesktopUi.ICON_DEFAULT, "quiet-icon");
     private final Button maximizeButton = new Button();
     private final SVGPath toggleGlyph = zoomedIcon(UP_ICON, DesktopUi.ICON_DEFAULT, "quiet-icon");
@@ -129,7 +129,7 @@ final class ValidationDrawer {
         validateAgainButton.setOnAction(event -> validateAgain.run());
         validateAgainButton.disableProperty().bind(validateDisabled);
         validateAgainButton.getStyleClass().add("link-button");
-        validateAgainButton.setTooltip(new Tooltip("Run the validation again on the invoice as it is now"));
+        validateAgainButton.setTooltip(new Tooltip(Messages.text("run.the.validation.again.on.the.invoice")));
         FocusKeeper.tag(validateAgainButton, "validation-drawer-validate-again");
 
         iconify(maximizeButton, maximizeGlyph);
@@ -351,7 +351,7 @@ final class ValidationDrawer {
 
     private void refresh() {
         updatePanel();
-        result.setText(validating ? "Validating…" : verdict.resultText());
+        result.setText(validating ? Messages.text("validation.progress") : verdict.resultText());
         result.setGraphic(null);
         if (!validating && verdict.state() == ValidationStateModel.State.RESULT && !verdict.outdated()) {
             HBox words = new HBox();
@@ -374,18 +374,18 @@ final class ValidationDrawer {
 
         setShown(validateAgainButton, verdict.outdated() && !validating);
 
-        String state = expanded ? "Hide validation" : "Show validation";
+        String state = expanded ? Messages.text("hide.validation") : Messages.text("show.validation");
         toggleButton.setText(state);
         toggleGlyph.setContent(expanded ? DOWN_ICON : UP_ICON);
         toggleButton.setAccessibleText(state);
         maximizeButton.setVisible(expanded);
-        String size = maximized ? "Restore" : "Maximize";
+        String size = maximized ? Messages.text("restore") : Messages.text("maximize");
         maximizeButton.setText(size);
         maximizeGlyph.setContent(maximized ? RESTORE_ICON : MAXIMIZE_ICON);
         maximizeButton.setAccessibleText(size);
         maximizeButton.setTooltip(new Tooltip(maximized
-            ? "Return the validation results to their usual height"
-            : "Give the validation results the height of the Document column"));
+            ? Messages.text("return.the.validation.results.to.their.usual")
+            : Messages.text("give.the.validation.results.the.height.of")));
         String details = joined(line, runSummary);
         result.setAccessibleHelp(details);
         toggleButton.setTooltip(new Tooltip(details.isEmpty() || validating ? state : state + "\n" + details));

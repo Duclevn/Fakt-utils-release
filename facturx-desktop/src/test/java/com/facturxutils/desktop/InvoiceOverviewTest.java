@@ -36,38 +36,48 @@ class InvoiceOverviewTest {
     @Test
     void invoiceSectionNamesTheTypeCodeAndLeadsWithTheNumber() {
         List<InvoiceOverview.Row> rows = InvoiceOverview.invoiceRows(SUMMARY);
-        assertEquals(List.of("Invoice number", "Type code", "Issue date", "Line items", "Currency"),
+        assertEquals(List.of(Messages.text("invoice.number"), Messages.text("type.code"), Messages.text("issue.date"), Messages.text("line.items"), Messages.text("currency")),
             rows.stream().map(InvoiceOverview.Row::label).toList());
         // One text style for every value; only Amount due stands out.
         assertTrue(rows.stream().noneMatch(row -> row.strong() || row.mono()));
-        assertEquals("380 (Commercial invoice)", value(rows, "Type code"));
-        assertEquals("3", value(rows, "Line items"));
+        assertEquals(InvoiceTypeCodes.display("380"), value(rows, Messages.text("type.code")));
+        assertEquals("3", value(rows, Messages.text("line.items")));
     }
 
     @Test
     void anUnknownTypeCodeShowsTheNumberAloneAndAMissingOneOmitsTheRow() {
         InvoiceSummary unknown = new InvoiceSummary("A", "999", "", "", "", "", 0, "", "", "", "", "", "", "");
-        assertEquals("999", value(InvoiceOverview.invoiceRows(unknown), "Type code"));
-        assertEquals(null, value(InvoiceOverview.invoiceRows(InvoiceSummary.empty()), "Type code"));
+        assertEquals("999", value(InvoiceOverview.invoiceRows(unknown), Messages.text("type.code")));
+        assertEquals(null, value(InvoiceOverview.invoiceRows(InvoiceSummary.empty()), Messages.text("type.code")));
     }
 
     @Test
     void amountsCarryTheCurrencyAndAmountDueIsBold() {
         List<InvoiceOverview.Row> rows = InvoiceOverview.amountRows(SUMMARY);
-        assertEquals(List.of("Amount due", "Grand total", "Tax total"),
+        assertEquals(List.of(Messages.text("amount.due"), Messages.text("grand.total"), Messages.text("tax.total")),
             rows.stream().map(InvoiceOverview.Row::label).toList());
         assertTrue(rows.getFirst().strong());
-        assertEquals("100.00 EUR", value(rows, "Amount due"));
-        assertEquals("120.00 EUR", value(rows, "Grand total"));
-        assertEquals("20.00 EUR", value(rows, "Tax total"));
+        assertEquals("100.00 EUR", value(rows, Messages.text("amount.due")));
+        assertEquals("120.00 EUR", value(rows, Messages.text("grand.total")));
+        assertEquals("20.00 EUR", value(rows, Messages.text("tax.total")));
     }
 
     @Test
     void formatSectionListsFormatSyntaxAndProfile() {
         List<InvoiceOverview.Row> rows = InvoiceOverview.formatRows(SUMMARY, "Factur-X");
-        assertEquals("Factur-X", value(rows, "Format"));
-        assertEquals("EN 16931", value(rows, "Profile"));
-        assertEquals("urn:cen.eu:en16931:2017", value(rows, "Guideline"));
+        assertEquals("Factur-X", value(rows, Messages.text("format")));
+        assertEquals("EN 16931", value(rows, Messages.text("profile")));
+        assertEquals("urn:cen.eu:en16931:2017", value(rows, Messages.text("guideline")));
+    }
+
+    @Test
+    void theCoresFormatNamesAreSaidInTheUiLanguage() {
+        assertEquals(Messages.text("format.standalone.xml"),
+            value(InvoiceOverview.formatRows(SUMMARY, "Standalone XML"), Messages.text("format")));
+        assertEquals(Messages.text("format.hybrid.pdf", "XRechnung"),
+            value(InvoiceOverview.formatRows(SUMMARY, "XRechnung hybrid PDF"), Messages.text("format")));
+        assertEquals(Messages.text("format.hybrid.pdf.invoice"),
+            value(InvoiceOverview.formatRows(SUMMARY, "Hybrid PDF invoice"), Messages.text("format")));
     }
 
     private static List<String> labels(List<InvoiceOverview.Row> rows) {
@@ -78,32 +88,32 @@ class InvoiceOverviewTest {
     void partyRowsShowCompanyVatCountryAndParticipantId() {
         List<InvoiceOverview.Row> rows = InvoiceOverview.partyRows(PeppolParty.SELLER, SUMMARY,
             eligible(PeppolParty.SELLER), new InvoicePartyDetails(PeppolParty.SELLER, "FR12345678901", "TAX-1", "fr"));
-        assertEquals(List.of("Company name", "VAT ID", "Country", "Participant ID"), labels(rows));
-        assertEquals("Seller SAS", value(rows, "Company name"));
-        assertEquals("FR12345678901", value(rows, "VAT ID"));
-        assertEquals("France (FR)", value(rows, "Country"));
-        assertEquals("0009:123456789", value(rows, "Participant ID"));
+        assertEquals(List.of(Messages.text("company.name"), Messages.text("vat.id"), Messages.text("country"), Messages.text("participant.id")), labels(rows));
+        assertEquals("Seller SAS", value(rows, Messages.text("company.name")));
+        assertEquals("FR12345678901", value(rows, Messages.text("vat.id")));
+        assertEquals(CountryNames.name("FR") + " (FR)", value(rows, Messages.text("country")));
+        assertEquals("0009:123456789", value(rows, Messages.text("participant.id")));
         assertTrue(rows.stream().noneMatch(row -> row.strong() || row.mono()));
         // The tooltips name the business terms; the participant ID's also names its scheme.
-        assertEquals("Seller VAT identifier (BT-31)", hint(rows, "VAT ID"));
-        assertEquals("Seller country code (BT-40)", hint(rows, "Country"));
-        assertEquals("0009 — SIRET-CODE\nSeller electronic address (BT-34)", hint(rows, "Participant ID"));
+        assertEquals(Messages.text("seller.vat.identifier.bt.31"), hint(rows, Messages.text("vat.id")));
+        assertEquals(Messages.text("seller.country.code.bt.40"), hint(rows, Messages.text("country")));
+        assertEquals("0009 — SIRET-CODE\n" + Messages.text("seller.electronic.address.bt.34"), hint(rows, Messages.text("participant.id")));
     }
 
     @Test
     void withoutAVatIdTheTaxNumberShowsAndMissingValuesHaveNoRow() {
         List<InvoiceOverview.Row> taxNumber = InvoiceOverview.partyRows(PeppolParty.SELLER, SUMMARY, null,
             new InvoicePartyDetails(PeppolParty.SELLER, "", "201/113/40209", "DE"));
-        assertEquals(List.of("Company name", "Tax number", "Country", "Participant ID"), labels(taxNumber));
-        assertEquals("201/113/40209", value(taxNumber, "Tax number"));
-        assertEquals("Seller tax registration identifier (BT-32)", hint(taxNumber, "Tax number"));
-        assertEquals("Not available", value(taxNumber, "Participant ID"));
-        assertEquals("Seller electronic address (BT-34)", hint(taxNumber, "Participant ID"));
+        assertEquals(List.of(Messages.text("company.name"), Messages.text("tax.number"), Messages.text("country"), Messages.text("participant.id")), labels(taxNumber));
+        assertEquals("201/113/40209", value(taxNumber, Messages.text("tax.number")));
+        assertEquals(Messages.text("seller.tax.registration.identifier.bt.32"), hint(taxNumber, Messages.text("tax.number")));
+        assertEquals(Messages.text("not.available"), value(taxNumber, Messages.text("participant.id")));
+        assertEquals(Messages.text("seller.electronic.address.bt.34"), hint(taxNumber, Messages.text("participant.id")));
 
         List<InvoiceOverview.Row> buyer = InvoiceOverview.partyRows(PeppolParty.BUYER, SUMMARY, null, null);
-        assertEquals(List.of("Company name", "Participant ID"), labels(buyer));
-        assertEquals("Buyer SARL", value(buyer, "Company name"));
-        assertEquals("Buyer electronic address (BT-49)", hint(buyer, "Participant ID"));
+        assertEquals(List.of(Messages.text("company.name"), Messages.text("participant.id")), labels(buyer));
+        assertEquals("Buyer SARL", value(buyer, Messages.text("company.name")));
+        assertEquals(Messages.text("buyer.electronic.address.bt.49"), hint(buyer, Messages.text("participant.id")));
         // An unknown country code is shown as the invoice gives it.
         assertEquals("XX", InvoiceOverview.countryDisplay("XX"));
     }
@@ -114,11 +124,11 @@ class InvoiceOverviewTest {
             PeppolEndpointState.INVALID_SCHEME, null, "schemeID is not an active Peppol participant scheme.");
         List<InvoiceOverview.Row> rows = InvoiceOverview.partyRows(PeppolParty.BUYER, SUMMARY, badScheme,
             new InvoicePartyDetails(PeppolParty.BUYER, "BE0123456789", "", "BE"));
-        assertEquals(List.of("Company name", "VAT ID", "Country", "Endpoint ID"), labels(rows));
-        assertEquals("152857363", value(rows, "Endpoint ID"));
-        assertEquals("schemeID ZZZZ\nBuyer electronic address (BT-49)", hint(rows, "Endpoint ID"));
-        assertEquals("Buyer VAT identifier (BT-48)", hint(rows, "VAT ID"));
-        assertEquals("Buyer country code (BT-55)", hint(rows, "Country"));
+        assertEquals(List.of(Messages.text("company.name"), Messages.text("vat.id"), Messages.text("country"), Messages.text("endpoint.id")), labels(rows));
+        assertEquals("152857363", value(rows, Messages.text("endpoint.id")));
+        assertEquals("schemeID ZZZZ\n" + Messages.text("buyer.electronic.address.bt.49"), hint(rows, Messages.text("endpoint.id")));
+        assertEquals(Messages.text("buyer.vat.identifier.bt.48"), hint(rows, Messages.text("vat.id")));
+        assertEquals(Messages.text("buyer.country.code.bt.55"), hint(rows, Messages.text("country")));
     }
 
     @Test
@@ -129,13 +139,13 @@ class InvoiceOverviewTest {
 
         InvoiceOverview.LookupTarget none = InvoiceOverview.lookupTarget(null);
         assertFalse(none.enabled());
-        assertEquals("No Endpoint ID (electronic address) is declared in the invoice.", none.reason());
+        assertEquals(Messages.text("no.endpoint.id.electronic.address.is.declared"), none.reason());
 
         PeppolEndpointCandidate email = new PeppolEndpointCandidate(PeppolParty.SELLER, "a@example.com", "EM", "",
             PeppolEndpointState.EMAIL, null, "Endpoint ID is an email address, not a Peppol participant ID.");
         InvoiceOverview.LookupTarget disabled = InvoiceOverview.lookupTarget(email);
         assertFalse(disabled.enabled());
-        assertEquals("Endpoint ID is an email address, not a Peppol participant ID.", disabled.reason());
+        assertEquals(Messages.text("endpoint.EMAIL"), disabled.reason());
 
         PeppolEndpointCandidate badScheme = new PeppolEndpointCandidate(PeppolParty.SELLER, "x", "ZZZZ", "",
             PeppolEndpointState.INVALID_SCHEME, null, "schemeID is not an active Peppol participant scheme.");

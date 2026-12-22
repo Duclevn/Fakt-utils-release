@@ -43,10 +43,9 @@ class DesktopDialogsTest {
     @Test
     void theUnsavedChangesTitleAsksAboutTheAction() {
         assertEquals("Save changes before closing Fakt-utils?",
-            DesktopDialogs.unsavedChangesTitle("Closing Fakt-utils"));
+            Messages.text("closing.format", "Fakt-utils"));
         assertEquals("Save changes before opening another invoice?",
-            DesktopDialogs.unsavedChangesTitle("Opening another invoice"));
-        assertEquals("Save changes first?", DesktopDialogs.unsavedChangesTitle(" "));
+            Messages.text("opening.another.invoice"));
     }
 
     @Test
@@ -92,12 +91,12 @@ class DesktopDialogsTest {
     void technicalDetailsKeepTheRawMessageAndTheCauseChain() {
         Exception failure = new IllegalStateException("Outer failure.", new java.io.IOException("disk is full"));
 
-        DesktopDialogs.ErrorText text = DesktopDialogs.describe("Save failed", failure);
+        DesktopDialogs.ErrorText text = DesktopDialogs.describe("save.failed", failure);
 
         assertEquals("Outer failure.", text.summary());
         assertTrue(text.technical().contains("java.lang.IllegalStateException: Outer failure."), text.technical());
-        assertTrue(text.technical().contains("Caused by: java.io.IOException: disk is full"), text.technical());
-        assertTrue(text.nextStep().contains("writable"), text.nextStep());
+        assertTrue(text.technical().contains(Messages.text("cause", "java.io.IOException: disk is full")), text.technical());
+        assertTrue(text.nextStep().contains(Messages.text("check.that.the.target.folder.is.writable")), text.nextStep());
     }
 
     @Test
@@ -105,17 +104,17 @@ class DesktopDialogsTest {
         Exception failure = new NullPointerException(
             "Cannot invoke \"javafx.scene.image.ImageView.setImage(javafx.scene.image.Image)\" because \"<parameter2>\" is null");
 
-        DesktopDialogs.ErrorText text = DesktopDialogs.describe("Visualize failed", failure);
+        DesktopDialogs.ErrorText text = DesktopDialogs.describe("visualize.failed", failure);
 
         assertFalse(text.summary().contains("javafx"), text.summary());
-        assertTrue(text.summary().contains("internal error"), text.summary());
+        assertTrue(text.summary().contains(Messages.text("fakt.utils.ran.into.an.internal.error")), text.summary());
         assertTrue(text.technical().contains("java.lang.NullPointerException: Cannot invoke"), text.technical());
-        assertTrue(text.nextStep().contains("XML tab"), text.nextStep());
+        assertTrue(text.nextStep().contains(Messages.text("try.again.if.it.keeps.failing.keep")), text.nextStep());
     }
 
     @Test
     void workerFailuresRebuiltAsIllegalStateKeepTheirOwnMessage() {
-        DesktopDialogs.ErrorText text = DesktopDialogs.describe("Visualize failed",
+        DesktopDialogs.ErrorText text = DesktopDialogs.describe("visualize.failed",
             new IllegalStateException("The invoice could not be rendered: missing seller name."));
 
         assertEquals("The invoice could not be rendered: missing seller name.", text.summary());
@@ -123,8 +122,8 @@ class DesktopDialogsTest {
 
     @Test
     void nextStepFollowsTheFailedOperation() {
-        assertTrue(DesktopDialogs.nextStepFor("Open failed").contains("open it again"));
-        assertTrue(DesktopDialogs.nextStepFor("Validation failed").contains("validating again"));
+        assertTrue(DesktopDialogs.nextStepFor("open.failed").contains(Messages.text("check.that.the.file.is.a.readable")));
+        assertTrue(DesktopDialogs.nextStepFor("validation.failed").contains(Messages.text("try.validating.again.if.it.keeps.failing")));
         assertFalse(DesktopDialogs.nextStepFor("Something else").isBlank());
         assertFalse(DesktopDialogs.nextStepFor(null).isBlank());
     }

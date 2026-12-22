@@ -81,7 +81,7 @@ class XmlFindBarReplaceTest {
 
             bar.replaceAll();
             assertEquals("<a>x</a><b>x and x</b>", editor.getText());
-            assertEquals("3 replaced", bar.statusText());
+            assertEquals(Messages.text("find.replaced", 3), bar.statusText());
 
             editor.undo();
             assertEquals(XML, editor.getText(), "one Ctrl+Z undoes the whole Replace all");

@@ -7,20 +7,18 @@ record UpdateNotice(String header, String text, String button, String page) {
 
     static UpdateNotice of(String released, String installed, boolean store) {
         if (!UpdateCheck.isVersion(released)) {
-            throw new IllegalArgumentException("Not a version");
+            throw new IllegalArgumentException(Messages.text("invalid.version"));
         }
         boolean known = UpdateCheck.isVersion(installed);
         if (known && !UpdateCheck.isNewer(released, installed)) {
-            return new UpdateNotice("Fakt-utils is up to date",
-                "You have " + installed + ". The newest release is " + released + ".", "", null);
+            return new UpdateNotice(Messages.text("fakt.utils.is.up.to.date"),
+                Messages.text("you.have.format", installed, released), "", null);
         }
-        String have = known ? "You have " + installed + "." : "This is a development build.";
+        String have = known ? Messages.text("updates.installed", installed) : Messages.text("this.is.a.development.build");
         return store
-            ? new UpdateNotice("Fakt-utils " + released + " is available", have
-                + " Your copy comes from the Microsoft Store, which can offer a new version some days later.",
-                "Open the Store page", UpdateCheck.STORE_PAGE)
-            : new UpdateNotice("Fakt-utils " + released + " is available", have
-                + " Nothing is downloaded until you choose a file on the download page.",
-                "Open the download page", UpdateCheck.RELEASE_PAGE);
+            ? new UpdateNotice(Messages.text("is.available.format", released), Messages.text("your.copy.comes.from.the.microsoft.store.format", have),
+                Messages.text("open.the.store.page"), UpdateCheck.STORE_PAGE)
+            : new UpdateNotice(Messages.text("is.available.format", released), Messages.text("nothing.is.downloaded.until.you.choose.a.format", have),
+                Messages.text("open.the.download.page"), UpdateCheck.RELEASE_PAGE);
     }
 }

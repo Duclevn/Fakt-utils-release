@@ -21,8 +21,9 @@ class ParticipantLookupScreenTest {
             PeppolStatus.NOT_REGISTERED, PeppolBillingCapability.UNKNOWN, Instant.EPOCH, ""));
         PeppolParticipantId participant = new PeppolParticipantId("0192", "991825827");
 
-        assertEquals("Peppol lookup of " + participant.displayValue()
-                + " finished: Production not registered, Test registered.",
+        assertEquals(Messages.text("search.finished", participant.displayValue()) + " "
+                + Messages.text("production") + " " + DesktopUi.peppolStatusWords(PeppolStatus.NOT_REGISTERED) + ", "
+                + Messages.text("test") + " " + DesktopUi.peppolStatusWords(PeppolStatus.REGISTERED) + ".",
             ParticipantLookupScreen.lookupOutcome(participant, results));
     }
 

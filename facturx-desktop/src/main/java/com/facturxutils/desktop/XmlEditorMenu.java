@@ -49,11 +49,11 @@ final class XmlEditorMenu {
      * text when the user chooses the lookup item.
      */
     static ContextMenu install(AccessibleCodeArea editor, Consumer<String> lookup) {
-        MenuItem copy = new MenuItem("Copy");
+        MenuItem copy = new MenuItem(Messages.text("copy.action"));
         copy.setOnAction(event -> editor.copy());
-        MenuItem paste = new MenuItem("Paste");
+        MenuItem paste = new MenuItem(Messages.text("paste"));
         paste.setOnAction(event -> editor.paste());
-        MenuItem peppol = new MenuItem("Peppol lookup");
+        MenuItem peppol = new MenuItem(Messages.text("peppol.lookup"));
         ContextMenu menu = new ContextMenu(copy, paste, new SeparatorMenuItem(), peppol);
         menu.setOnShowing(event -> {
             boolean selected = editor.getSelection().getLength() > 0;
@@ -214,14 +214,13 @@ final class XmlEditorMenu {
     /** The lookup item's words: what it will do with which text, or why it cannot use the selection. */
     static String itemText(String target, boolean selected) {
         if (target == null) {
-            return selected ? "Peppol lookup (select one line, up to "
-                + PeppolDirectoryQuery.MAX_TEXT_LENGTH + " characters)" : "Peppol lookup";
+            return selected ? Messages.text("peppol.lookup.select.one.line.up.to.format", PeppolDirectoryQuery.MAX_TEXT_LENGTH) : Messages.text("peppol.lookup");
         }
         String shown = target.length() > LABEL_LENGTH
             ? target.substring(0, LABEL_LENGTH - 1).strip() + "\u2026"
             : target;
         return LookupPage.isSearchText(target)
-            ? "Search Peppol Directory for \u201c" + shown + "\u201d"
-            : "Peppol lookup " + shown;
+            ? Messages.text("search.peppol.directory.for.format", shown)
+            : Messages.text("lookup.selection", shown);
     }
 }

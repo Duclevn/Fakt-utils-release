@@ -81,8 +81,8 @@ class PeppolDetailsViewTest {
 
     @Test
     void keepsPrimarySummaryCheckingStateSeparateFromParticipantNotCheckedState() {
-        assertEquals("Checking", PeppolDetailsView.formatPeppolRegistration(null, true));
-        assertEquals("Not checked", PeppolDetailsView.formatPeppolRegistration(null, false));
+        assertEquals(Messages.text("checking"), PeppolDetailsView.formatPeppolRegistration(null, true));
+        assertEquals(Messages.text("not.checked"), PeppolDetailsView.formatPeppolRegistration(null, false));
     }
 
     @Test
@@ -90,8 +90,7 @@ class PeppolDetailsViewTest {
         String truncated = PeppolDetailsView.endpointMetadataMessage(
             PeppolEndpointMetadataStatus.TRUNCATED);
 
-        assertTrue(truncated.contains("not fetched"));
-        assertTrue(truncated.contains("safety limit"));
+        assertEquals(Messages.text("endpoint.metadata.was.not.fetched.because.the"), truncated);
         assertNotEquals(truncated, PeppolDetailsView.endpointMetadataMessage(
             PeppolEndpointMetadataStatus.MISSING));
         assertNotEquals(truncated, PeppolDetailsView.endpointMetadataMessage(
@@ -124,7 +123,7 @@ class PeppolDetailsViewTest {
         Platform.runLater(() -> {
             try {
                 PeppolDetailsView.TabStrip strip = new PeppolDetailsView.TabStrip(10);
-                for (String name : new String[] {"Overview", "SMP & AP", "Business Card", "Document Types"}) {
+                for (String name : new String[] {Messages.text("overview"), "SMP & AP", Messages.text("business.card"), Messages.text("documents.tab")}) {
                     javafx.scene.control.ToggleButton button = new javafx.scene.control.ToggleButton(name);
                     button.setUserData(PeppolDetailsTab.values()[strip.getChildren().size()]);
                     javafx.scene.control.Label badge = new javafx.scene.control.Label("12");
@@ -150,14 +149,14 @@ class PeppolDetailsViewTest {
                 boolean badgesGone = strip.counted.stream().allMatch(entry -> entry.button().getGraphic() == null);
                 root.resize(280, 80);
                 root.layout();
-                assertEquals("Card", strip.counted.get(2).button().getText());
-                assertEquals("Documents", strip.counted.get(3).button().getText());
+                assertEquals(Messages.text("card"), strip.counted.get(2).button().getText());
+                assertEquals(Messages.text("documents"), strip.counted.get(3).button().getText());
                 root.resize(full + 40, 80);
                 for (int pass = 0; pass < 3; pass++) {
                     root.applyCss();
                     root.layout();
                 }
-                assertEquals("Business Card", strip.counted.get(2).button().getText());
+                assertEquals(Messages.text("business.card"), strip.counted.get(2).button().getText());
                 done.complete(new boolean[] {wide, narrow, badgesGone, strip.countsShown()});
             } catch (Throwable failure) {
                 done.completeExceptionally(failure);

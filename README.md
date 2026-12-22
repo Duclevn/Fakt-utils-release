@@ -1,4 +1,4 @@
-# Fakt-utils 2.4.7
+# Fakt-utils 2.4.8
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
@@ -16,10 +16,10 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 winget install Fakt-utils
 ```
 
-**macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.7/fakt-utils-2.4.7.jar). With Java 25.0.5.1 or newer, run this in the download folder:
+**macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.4.8/fakt-utils-2.4.8.jar). With Java 25.0.5.1 or newer, run this in the download folder:
 
 ```shell
-java -jar fakt-utils-2.4.7.jar
+java -jar fakt-utils-2.4.8.jar
 ```
 
 For command-line use, build the CLI JAR from source as the [development guide](docs/DEVELOPMENT.md#cli) describes.
@@ -28,7 +28,7 @@ More: [Installation and updates](docs/guide/install.md) · [Command line](docs/g
 
 ## Verify a download
 
-On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the JAR and its matching `.sha256`. In the download folder, substitute the actual filename, such as `fakt-utils-2.4.7.jar`, for `FILE` below.
+On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the JAR and its matching `.sha256`. In the download folder, substitute the actual filename, such as `fakt-utils-2.4.8.jar`, for `FILE` below.
 
 1. Calculate the SHA-256 with `Get-FileHash -Algorithm SHA256 .\FILE` in PowerShell, `shasum -a 256 FILE` on macOS or `sha256sum FILE` on Linux. Compare all 64 digits with the sidecar. Letter case does not matter.
 2. For releases built from a public source tag, use the [GitHub CLI](https://cli.github.com/) to verify the build provenance. Sign in with `gh auth login` if needed.
@@ -43,6 +43,8 @@ Stop before opening the file if the digest differs or verification fails. Older 
 
 ## Appearance
 
+Use the globe menu (Alt+L on Windows and Linux) to choose English, French, German, Spanish or Dutch. Confirm the restart to reopen the invoice in the selected language.
+
 Choose `Tools` > `Appearance` or use the theme button in the title bar. The choices are Light, Dark, Dimmed and Christmas. In Christmas, turn off `Falling snow` to stop the snow and twinkling lights. When you zoom in on a PDF, pause after scrolling to let the preview sharpen.
 
 More: [Keyboard and appearance](docs/guide/keyboard-and-appearance.md)
@@ -52,6 +54,8 @@ More: [Keyboard and appearance](docs/guide/keyboard-and-appearance.md)
 1. Choose **Open invoice** and select a Factur-X / ZUGFeRD PDF or a CII or UBL `.xml` file. No file handy? [Create a sample](#create-a-test-invoice).
 2. Click **Validate** (`F5`). **Auto** selects the rules for your invoice.
 3. Select a finding to see where to edit the **XML**. In this example, the seller’s name is missing. After editing, choose **Validate again**.
+
+Use **Print** (Ctrl+P) in Original PDF or Visualize from XML to print the displayed PDF on the selected paper.
 
 ![Selecting BR-06 highlights where the seller’s name belongs in the XML.](docs/images/missing-element-ghost-line.png)
 
@@ -124,7 +128,7 @@ Read the [contributing guide](CONTRIBUTING.md), the [code signing policy](docs/C
 
 Use the included Maven Wrapper with JDK 25.0.5.1 or a later JDK 25 update. On macOS and Linux, replace `.\mvnw.cmd` with `./mvnw`.
 
-Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with `.\mvnw.cmd -pl facturx-desktop -am package` and `java -jar facturx-desktop\target\fakt-utils-2.4.7.jar`.
+Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with `.\mvnw.cmd -pl facturx-desktop -am package` and `java -jar facturx-desktop\target\fakt-utils-2.4.8.jar`.
 
 - `facturx-core` provides the Java API for invoice processing and Peppol lookup.
 - `facturx-desktop` contains the JavaFX application.

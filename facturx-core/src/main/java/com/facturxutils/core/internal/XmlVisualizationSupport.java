@@ -45,11 +45,11 @@ public final class XmlVisualizationSupport {
         PhloxProgramWatermark.setInstance(null);
         try (InputStream input = XmlVisualizationSupport.class.getResourceAsStream(THEME)) {
             if (input == null) {
-                throw new FacturxException("The visualization theme is missing from the application.");
+                throw new FacturxException(FacturxException.Code.THEME_MISSING, "The visualization theme is missing from the application.");
             }
             theme = PhloxThemeReader.read(input, null);
         } catch (IOException e) {
-            throw new FacturxException("Could not read the visualization theme: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.THEME_READ, "Could not read the visualization theme: " + e.getMessage(), e);
         }
     }
 
@@ -58,26 +58,26 @@ public final class XmlVisualizationSupport {
         try {
             document = XmlSupport.parse(xml);
         } catch (Exception e) {
-            throw new FacturxException("Could not visualize XML into PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + e.getMessage(), e);
         }
         String root = document.getDocumentElement().getLocalName();
         boolean cii = "CrossIndustryInvoice".equals(root);
         if (!cii && !"Invoice".equals(root) && !"CreditNote".equals(root)) {
-            throw new FacturxException(NO_OUTPUT);
+            throw new FacturxException(FacturxException.Code.NO_VISUALIZATION, NO_OUTPUT);
         }
         ErrorList errors = new ErrorList();
         PhloxInvoice invoice;
         try {
             invoice = read(document, root, errors);
         } catch (RuntimeException e) {
-            throw new FacturxException("Could not visualize XML into PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + e.getMessage(), e);
         }
         if (invoice == null) {
-            throw new FacturxException(errors.isEmpty() ? NO_OUTPUT
+            throw new FacturxException(FacturxException.Code.NO_VISUALIZATION, errors.isEmpty() ? NO_OUTPUT
                 : "Could not visualize XML into PDF: " + firstErrors(errors));
         }
         if (errors.containsAtLeastOneError()) {
-            throw new FacturxException("Could not visualize XML into PDF: " + firstErrors(errors));
+            throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + firstErrors(errors));
         }
         try {
             PdfRenderContext context = new PdfRenderContext().applyTheme(theme);
@@ -85,7 +85,7 @@ public final class XmlVisualizationSupport {
             new PdfInvoiceWriter().writeTo(invoice, context, output);
             return output.toByteArray();
         } catch (Exception e) {
-            throw new FacturxException("Could not visualize XML into PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + e.getMessage(), e);
         }
     }
 

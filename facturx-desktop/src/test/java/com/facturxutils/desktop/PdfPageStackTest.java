@@ -559,8 +559,8 @@ class PdfPageStackTest {
 
     @Test
     void theLabelNamesThePageAndTheZoom() {
-        assertEquals("Page 3 / 12   100%", PdfPagePreview.pageLabelText(2, 12, 1.0));
-        assertEquals("Page 1 / 1   150%", PdfPagePreview.pageLabelText(0, 1, 1.5));
+        assertEquals(Messages.text("page") + "3 / 12   100%", PdfPagePreview.pageLabelText(2, 12, 1.0));
+        assertEquals(Messages.text("page") + "1 / 1   150%", PdfPagePreview.pageLabelText(0, 1, 1.5));
     }
 
     private static void waitUntil(BooleanSupplier condition) throws Exception {

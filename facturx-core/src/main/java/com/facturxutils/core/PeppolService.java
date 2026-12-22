@@ -557,28 +557,28 @@ public final class PeppolService {
         if (identifier.regionMatches(true, 0, metaSchemePrefix, 0, metaSchemePrefix.length())) {
             identifier = identifier.substring(metaSchemePrefix.length()).trim();
         } else if (identifier.contains("::")) {
-            throw new FacturxException("Use an ISO 6523 participant identifier such as 0225:123456789.");
+            throw new FacturxException(FacturxException.Code.PARTICIPANT_ID, "Use an ISO 6523 participant identifier such as 0225:123456789.");
         }
 
         int separator = identifier.indexOf(':');
         if (separator <= 0 || separator == identifier.length() - 1) {
-            throw new FacturxException("Enter the participant scheme and value, for example 0225:123456789.");
+            throw new FacturxException(FacturxException.Code.PARTICIPANT_SCHEME, "Enter the participant scheme and value, for example 0225:123456789.");
         }
         String scheme = identifier.substring(0, separator).trim();
         String value = identifier.substring(separator + 1).trim();
         IPeppolParticipantIdentifierScheme definition =
             PeppolParticipantIdentifierSchemeManager.getSchemeOfISO6523Code(scheme);
         if (definition == null || isRemoved(definition)) {
-            throw new FacturxException("Participant scheme " + scheme + " is not an active Peppol scheme.");
+            throw new FacturxException(FacturxException.Code.INACTIVE_SCHEME, "Participant scheme " + scheme + " is not an active Peppol scheme.");
         }
         if (NON_REGISTRABLE_CODDEST.equals(scheme)) {
-            throw new FacturxException("Participant scheme " + scheme + " cannot be registered in Peppol SML/SMP.");
+            throw new FacturxException(FacturxException.Code.INVALID_SCHEME, "Participant scheme " + scheme + " cannot be registered in Peppol SML/SMP.");
         }
 
         PeppolParticipantId participantId = new PeppolParticipantId(scheme, value);
         if (!PeppolIdentifierFactory.INSTANCE.isParticipantIdentifierValueValid(
             PARTICIPANT_META_SCHEME, participantId.displayValue())) {
-            throw new FacturxException("The participant value does not match the format required by scheme "
+            throw new FacturxException(FacturxException.Code.PARTICIPANT_FORMAT, "The participant value does not match the format required by scheme "
                 + scheme + ".");
         }
         return participantId;

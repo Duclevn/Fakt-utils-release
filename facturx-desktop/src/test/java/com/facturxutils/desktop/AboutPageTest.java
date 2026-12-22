@@ -16,6 +16,8 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.layout.StackPane;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -48,13 +50,52 @@ class AboutPageTest {
     }
 
     @Test
-    void aWideWindowShowsTwoColumnsAndANarrowOneShowsTwoTabs() throws Exception {
+    void aWideWindowShowsTwoColumnsAndANarrowOneShowsThreeTabs() throws Exception {
         assumeTrue(toolkit, "no JavaFX toolkit on this machine");
         boolean wide = onFxThread(() -> pageIn(1290).twoColumns());
         boolean narrow = onFxThread(() -> pageIn(900).twoColumns());
 
         assertTrue(wide);
         assertFalse(narrow);
+        String changeLog = Messages.text("change.log");
+        String libraries = Messages.text("libraries");
+        assertEquals(List.of(changeLog, libraries), onFxThread(() -> tabNames(pageIn(1290))));
+        assertEquals(List.of(Messages.text("about"), changeLog, libraries), onFxThread(() -> tabNames(pageIn(900))));
+        assertEquals(List.of(changeLog, libraries), onFxThread(() -> {
+            AboutPage page = pageIn(900);
+            page.node().resize(1290, 700);
+            page.node().layout();
+            page.node().resize(900, 700);
+            page.node().layout();
+            page.node().resize(1290, 700);
+            return tabNames(page);
+        }), "the tabs follow the width");
+    }
+
+    @Test
+    void theChangeLogShowsEveryVersionAndChange() throws Exception {
+        assumeTrue(toolkit, "no JavaFX toolkit on this machine");
+        List<String> shown = onFxThread(() -> {
+            List<String> texts = new ArrayList<>();
+            for (Node label : tabs(pageIn(1290)).getTabs().getFirst().getContent().lookupAll(".label")) {
+                texts.add(((javafx.scene.control.Label) label).getText());
+            }
+            return texts;
+        });
+        for (ChangeLog.Release release : ChangeLog.load()) {
+            assertTrue(shown.contains(release.version()), release.version());
+            for (ChangeLog.Change change : release.changes()) {
+                assertTrue(shown.contains(change.title()) && shown.contains(change.description()), change.title());
+            }
+        }
+    }
+
+    private static TabPane tabs(AboutPage page) {
+        return (TabPane) page.node().lookup(".about-tabs");
+    }
+
+    private static List<String> tabNames(AboutPage page) {
+        return tabs(page).getTabs().stream().map(Tab::getText).toList();
     }
 
     @Test
@@ -73,7 +114,7 @@ class AboutPageTest {
             assertTrue(opened.isEmpty(), "opening the page opens no link");
             Button close = (Button) page.node().lookup(".button");
             assertNotNull(close);
-            assertEquals("Close About", close.getAccessibleText());
+            assertEquals(Messages.text("close.about"), close.getAccessibleText());
             close.fire();
             Hyperlink link = (Hyperlink) page.node().lookup(".about-link");
             link.fire();
@@ -106,6 +147,11 @@ class AboutPageTest {
         assumeTrue(toolkit, "no JavaFX toolkit on this machine");
         int[] counts = onFxThread(() -> {
             AboutPage page = pageIn(1290);
+            tabs(page).getSelectionModel().select(1);
+            for (int pass = 0; pass < 2; pass++) {
+                page.node().applyCss();
+                page.node().layout();
+            }
             var list = (javafx.scene.control.ListView<?>) page.node().lookup(".about-dependency-list");
             return list == null ? null
                 : new int[] {list.getItems().size(), page.node().lookupAll(".about-dependency-row").size()};

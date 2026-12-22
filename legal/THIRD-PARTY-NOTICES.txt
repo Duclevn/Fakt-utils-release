@@ -56,48 +56,48 @@ Apache-2.0 - Apache License, Version 2.0
   * peppol-id-datatypes 13.4.1 [com.helger.peppol:peppol-id-datatypes] - https://github.com/phax/peppol-commons/peppol-id-datatypes
   * peppol-smp-client 13.4.1 [com.helger.peppol:peppol-smp-client] - https://github.com/phax/peppol-commons/peppol-smp-client
   * peppol-smp-datatypes 13.4.1 [com.helger.peppol:peppol-smp-datatypes] - https://github.com/phax/peppol-commons/peppol-smp-datatypes
-  * ph-annotations 12.9.3 [com.helger.commons:ph-annotations] - https://github.com/phax/ph-commons/ph-annotations
-  * ph-base 12.9.3 [com.helger.commons:ph-base] - https://github.com/phax/ph-commons/ph-base
-  * ph-cache 12.9.3 [com.helger.commons:ph-cache] - https://github.com/phax/ph-commons/ph-cache
+  * ph-annotations 12.9.4 [com.helger.commons:ph-annotations] - https://github.com/phax/ph-commons/ph-annotations
+  * ph-base 12.9.4 [com.helger.commons:ph-base] - https://github.com/phax/ph-commons/ph-base
+  * ph-cache 12.9.4 [com.helger.commons:ph-cache] - https://github.com/phax/ph-commons/ph-cache
   * ph-cii-d16b 4.1.4 [com.helger.cii:ph-cii-d16b] - https://github.com/phax/ph-cii/ph-cii-d16b
   * ph-cii-d22b 4.1.4 [com.helger.cii:ph-cii-d22b] - https://github.com/phax/ph-cii/ph-cii-d22b
   * ph-cii-d25a 4.1.4 [com.helger.cii:ph-cii-d25a] - https://github.com/phax/ph-cii/ph-cii-d25a
   * ph-codelists-unit 1.0.0 [com.helger.codelists:ph-codelists-unit] - https://github.com/phax/ph-codelists/ph-codelists-unit
-  * ph-collection 12.9.3 [com.helger.commons:ph-collection] - https://github.com/phax/ph-commons/ph-collection
-  * ph-commons 12.9.3 [com.helger.commons:ph-commons] - https://github.com/phax/ph-commons/ph-commons
-  * ph-config 12.9.3 [com.helger.commons:ph-config] - https://github.com/phax/ph-commons/ph-config
-  * ph-datetime 12.9.3 [com.helger.commons:ph-datetime] - https://github.com/phax/ph-commons/ph-datetime
-  * ph-diagnostics 12.9.3 [com.helger.commons:ph-diagnostics] - https://github.com/phax/ph-commons/ph-diagnostics
+  * ph-collection 12.9.4 [com.helger.commons:ph-collection] - https://github.com/phax/ph-commons/ph-collection
+  * ph-commons 12.9.4 [com.helger.commons:ph-commons] - https://github.com/phax/ph-commons/ph-commons
+  * ph-config 12.9.4 [com.helger.commons:ph-config] - https://github.com/phax/ph-commons/ph-config
+  * ph-datetime 12.9.4 [com.helger.commons:ph-datetime] - https://github.com/phax/ph-commons/ph-datetime
+  * ph-diagnostics 12.9.4 [com.helger.commons:ph-diagnostics] - https://github.com/phax/ph-commons/ph-diagnostics
   * ph-diver-api 4.6.0 [com.helger.diver:ph-diver-api] - https://github.com/phax/ph-diver/ph-diver-api
   * ph-dns 11.5.2 [com.helger.web:ph-dns] - https://github.com/phax/ph-web/ph-dns
   * ph-fonts-api 6.1.1 [com.helger.font:ph-fonts-api] - https://github.com/phax/ph-fonts/ph-fonts-api
-  * ph-http 12.9.3 [com.helger.commons:ph-http] - https://github.com/phax/ph-commons/ph-http
+  * ph-http 12.9.4 [com.helger.commons:ph-http] - https://github.com/phax/ph-commons/ph-http
   * ph-httpclient 11.5.2 [com.helger.web:ph-httpclient] - https://github.com/phax/ph-web/ph-httpclient
-  * ph-io 12.9.3 [com.helger.commons:ph-io] - https://github.com/phax/ph-commons/ph-io
+  * ph-io 12.9.4 [com.helger.commons:ph-io] - https://github.com/phax/ph-commons/ph-io
   * phive-api 13.0.3 [com.helger.phive:phive-api] - https://github.com/phax/phive/phive-api
-  * phive-rules-en16931 5.1.3 [com.helger.phive.rules:phive-rules-en16931] - https://github.com/phax/phive-rules/phive-rules-en16931
-  * phive-rules-france 5.1.3 [com.helger.phive.rules:phive-rules-france] - https://github.com/phax/phive-rules/phive-rules-france
-  * phive-rules-peppol 5.1.3 [com.helger.phive.rules:phive-rules-peppol] - https://github.com/phax/phive-rules/phive-rules-peppol
+  * phive-rules-en16931 5.1.4 [com.helger.phive.rules:phive-rules-en16931] - https://github.com/phax/phive-rules/phive-rules-en16931
+  * phive-rules-france 5.1.4 [com.helger.phive.rules:phive-rules-france] - https://github.com/phax/phive-rules/phive-rules-france
+  * phive-rules-peppol 5.1.4 [com.helger.phive.rules:phive-rules-peppol] - https://github.com/phax/phive-rules/phive-rules-peppol
   * phive-rules-shared 2.0.0 [com.helger.phive.rules:phive-rules-shared] - https://github.com/phax/phive-rules-shared
-  * phive-rules-xrechnung 5.1.3 [com.helger.phive.rules:phive-rules-xrechnung] - https://github.com/phax/phive-rules/phive-rules-xrechnung
-  * phive-rules-zugferd 5.1.3 [com.helger.phive.rules:phive-rules-zugferd] - https://github.com/phax/phive-rules/phive-rules-zugferd
+  * phive-rules-xrechnung 5.1.4 [com.helger.phive.rules:phive-rules-xrechnung] - https://github.com/phax/phive-rules/phive-rules-xrechnung
+  * phive-rules-zugferd 5.1.4 [com.helger.phive.rules:phive-rules-zugferd] - https://github.com/phax/phive-rules/phive-rules-zugferd
   * phive-xml 13.0.3 [com.helger.phive:phive-xml] - https://github.com/phax/phive/phive-xml
   * phive-xml-source 13.0.3 [com.helger.phive:phive-xml-source] - https://github.com/phax/phive/phive-xml-source
-  * ph-jaxb 12.9.3 [com.helger.commons:ph-jaxb] - https://github.com/phax/ph-commons/ph-jaxb
-  * ph-json 12.9.3 [com.helger.commons:ph-json] - https://github.com/phax/ph-commons/ph-json
+  * ph-jaxb 12.9.4 [com.helger.commons:ph-jaxb] - https://github.com/phax/ph-commons/ph-jaxb
+  * ph-json 12.9.4 [com.helger.commons:ph-json] - https://github.com/phax/ph-commons/ph-json
   * phlox-api 0.7.0 [com.helger.phlox:phlox-api] - https://github.com/phax/phlox/tree/main/phlox-api
   * phlox-cii 0.7.0 [com.helger.phlox:phlox-cii] - https://github.com/phax/phlox/tree/main/phlox-cii
   * phlox-pdf 0.7.0 [com.helger.phlox:phlox-pdf] - https://github.com/phax/phlox/tree/main/phlox-pdf
   * phlox-template 0.7.0 [com.helger.phlox:phlox-template] - https://github.com/phax/phlox/tree/main/phlox-template
   * phlox-theme 0.7.0 [com.helger.phlox:phlox-theme] - https://github.com/phax/phlox/tree/main/phlox-theme
   * phlox-ubl 0.7.0 [com.helger.phlox:phlox-ubl] - https://github.com/phax/phlox/tree/main/phlox-ubl
-  * ph-mime 12.9.3 [com.helger.commons:ph-mime] - https://github.com/phax/ph-commons/ph-mime
+  * ph-mime 12.9.4 [com.helger.commons:ph-mime] - https://github.com/phax/ph-commons/ph-mime
   * ph-network 11.5.2 [com.helger.web:ph-network] - https://github.com/phax/ph-web/ph-network
   * phoxtrot-xdm 0.6.1 [com.helger.phoxtrot:phoxtrot-xdm] - https://github.com/phax/phoxtrot
   * phoxtrot-xpath 0.6.1 [com.helger.phoxtrot:phoxtrot-xpath] - https://github.com/phax/phoxtrot
   * phoxtrot-xslt 0.6.1 [com.helger.phoxtrot:phoxtrot-xslt] - https://github.com/phax/phoxtrot
-  * ph-pdf-layout 8.5.0 [com.helger:ph-pdf-layout] - https://github.com/phax/ph-pdf-layout/ph-pdf-layout
-  * ph-pdf-layout-richtext 8.5.0 [com.helger:ph-pdf-layout-richtext] - https://github.com/phax/ph-pdf-layout/ph-pdf-layout-richtext
+  * ph-pdf-layout 8.4.5 [com.helger:ph-pdf-layout] - https://github.com/phax/ph-pdf-layout/ph-pdf-layout
+  * ph-pdf-layout-richtext 8.4.5 [com.helger:ph-pdf-layout-richtext] - https://github.com/phax/ph-pdf-layout/ph-pdf-layout-richtext
   * ph-redact 2.0.0 [com.helger:ph-redact] - https://github.com/phax/ph-redact/ph-redact
   * ph-sbdh 6.1.0 [com.helger:ph-sbdh] - https://github.com/phax/ph-sbdh
   * ph-schematron-api 11.2.2 [com.helger.schematron:ph-schematron-api] - https://github.com/phax/ph-schematron
@@ -110,16 +110,16 @@ Apache-2.0 - Apache License, Version 2.0
   * ph-schematron-schxslt 11.2.2 [com.helger.schematron:ph-schematron-schxslt] - https://github.com/phax/ph-schematron
   * ph-schematron-schxslt2 11.2.2 [com.helger.schematron:ph-schematron-schxslt2] - https://github.com/phax/ph-schematron
   * ph-schematron-xslt 11.2.2 [com.helger.schematron:ph-schematron-xslt] - https://github.com/phax/ph-schematron/ph-schematron-xslt
-  * ph-security 12.9.3 [com.helger.commons:ph-security] - https://github.com/phax/ph-commons/ph-security
-  * ph-statistics 12.9.3 [com.helger.commons:ph-statistics] - https://github.com/phax/ph-commons/ph-statistics
+  * ph-security 12.9.4 [com.helger.commons:ph-security] - https://github.com/phax/ph-commons/ph-security
+  * ph-statistics 12.9.4 [com.helger.commons:ph-statistics] - https://github.com/phax/ph-commons/ph-statistics
   * ph-telemetry 1.1.3 [com.helger.telemetry:ph-telemetry] - https://github.com/phax/ph-telemetry/ph-telemetry
-  * ph-text 12.9.3 [com.helger.commons:ph-text] - https://github.com/phax/ph-commons/ph-text
-  * ph-typeconvert 12.9.3 [com.helger.commons:ph-typeconvert] - https://github.com/phax/ph-commons/ph-typeconvert
+  * ph-text 12.9.4 [com.helger.commons:ph-text] - https://github.com/phax/ph-commons/ph-text
+  * ph-typeconvert 12.9.4 [com.helger.commons:ph-typeconvert] - https://github.com/phax/ph-commons/ph-typeconvert
   * ph-ubl21 10.3.0 [com.helger.ubl:ph-ubl21] - https://github.com/phax/ph-ubl/ph-ubl21
   * ph-ubl23 10.3.0 [com.helger.ubl:ph-ubl23] - https://github.com/phax/ph-ubl/ph-ubl23
   * ph-ubl25 10.3.0 [com.helger.ubl:ph-ubl25] - https://github.com/phax/ph-ubl/ph-ubl25
-  * ph-url 12.9.3 [com.helger.commons:ph-url] - https://github.com/phax/ph-commons/ph-url
-  * ph-xml 12.9.3 [com.helger.commons:ph-xml] - https://github.com/phax/ph-commons/ph-xml
+  * ph-url 12.9.4 [com.helger.commons:ph-url] - https://github.com/phax/ph-commons/ph-url
+  * ph-xml 12.9.4 [com.helger.commons:ph-xml] - https://github.com/phax/ph-commons/ph-xml
   * ph-xsds-bdxr-smp1 4.1.2 [com.helger.xsd:ph-xsds-bdxr-smp1] - https://github.com/phax/ph-xsds/ph-xsds-bdxr-smp1
   * ph-xsds-bdxr-smp2 4.1.2 [com.helger.xsd:ph-xsds-bdxr-smp2] - https://github.com/phax/ph-xsds/ph-xsds-bdxr-smp2
   * ph-xsds-ccts-cct-schemamodule 4.1.2 [com.helger.xsd:ph-xsds-ccts-cct-schemamodule] - https://github.com/phax/ph-xsds/ph-xsds-ccts-cct-schemamodule
@@ -137,10 +137,10 @@ BSD-2-Clause - BSD 2-Clause License
   * commonmark-java core 0.33.0 [org.commonmark:commonmark] - https://github.com/commonmark/commonmark-java
   * commonmark-java extension for strikethrough 0.33.0 [org.commonmark:commonmark-ext-gfm-strikethrough] - https://github.com/commonmark/commonmark-java
   * commonmark-java extension for tables 0.33.0 [org.commonmark:commonmark-ext-gfm-tables] - https://github.com/commonmark/commonmark-java
-  * flowless 0.7.4 [org.fxmisc.flowless:flowless] - https://github.com/FXMisc/Flowless/#flowless
+  * flowless 0.7.5 [org.fxmisc.flowless:flowless] - https://github.com/FXMisc/Flowless/#flowless
   * jmustache 1.17 [com.samskivert:jmustache] - http://github.com/samskivert/jmustache
   * ReactFX 2.0-M5 [org.reactfx:reactfx] - http://www.reactfx.org/
-  * RichTextFX 0.11.7 [org.fxmisc.richtext:richtextfx] - https://github.com/FXMisc/RichTextFX/#richtextfx
+  * RichTextFX 0.11.8 [org.fxmisc.richtext:richtextfx] - https://github.com/FXMisc/RichTextFX/#richtextfx
   * UndoFX 2.1.1 [org.fxmisc.undo:undofx] - http://www.fxmisc.org/undo/
   * WellBehavedFX 0.3.3 [org.fxmisc.wellbehaved:wellbehavedfx] - http://www.fxmisc.org/wellbehaved/
 
@@ -188,7 +188,7 @@ MPL-2.0 - Mozilla Public License, Version 2.0
 2. WHERE A LIBRARY OFFERS A CHOICE OF LICENSE
 ==============================================================================
 
-  * RichTextFX 0.11.7: offered under The BSD 2-Clause License | GPLv2 with the Classpath Exception. Fakt-utils uses it under BSD-2-Clause.
+  * RichTextFX 0.11.8: offered under The BSD 2-Clause License | GPLv2 with the Classpath Exception. Fakt-utils uses it under BSD-2-Clause.
   * veraPDF Feature Reporting for Jakarta EE 1.30.4: offered under GNU General Public License, version 3 (GPL-3.0) | Mozilla Public License 2.0 (MPL-2.0). Fakt-utils uses it under MPL-2.0.
   * veraPDF Library core for Jakarta EE 1.30.4: offered under GNU General Public License, version 3 (GPL-3.0) | Mozilla Public License 2.0 (MPL-2.0). Fakt-utils uses it under MPL-2.0.
   * veraPDF Metadata Fixer for Jakarta EE 1.30.4: offered under GNU General Public License, version 3 (GPL-3.0) | Mozilla Public License 2.0 (MPL-2.0). Fakt-utils uses it under MPL-2.0.
@@ -304,7 +304,7 @@ please check the country's laws, regulations and policies concerning the import,
 possession, or use, and re-export of encryption software, to see if this is
 permitted.
 
---- Notice 2, supplied with: bdxr-id 13.4.1, ddd 1.0.0, ddd-model 1.0.0, edelivery-commons 13.4.1, edelivery-id 13.4.1, en16931-basics 1.1.0, en16931-cii2ubl 4.0.3, en16931-ubl2cii 3.0.1, peppol-commons 13.4.1, peppol-directory-businesscard 13.4.1, peppol-directory-searchapi 1.0.2, peppol-directory-searchclient 1.0.2, peppol-id 13.4.1, peppol-id-datatypes 13.4.1, peppol-smp-client 13.4.1, peppol-smp-datatypes 13.4.1, ph-cache 12.9.3, ph-cii-d16b 4.1.4, ph-cii-d22b 4.1.4, ph-cii-d25a 4.1.4, ph-codelists-unit 1.0.0, ph-config 12.9.3, ph-datetime 12.9.3, ph-diagnostics 12.9.3, ph-diver-api 4.6.0, ph-dns 11.5.2, ph-http 12.9.3, ph-httpclient 11.5.2, phive-api 13.0.3, phive-rules-shared 2.0.0, phive-xml 13.0.3, phive-xml-source 13.0.3, ph-json 12.9.3, ph-mime 12.9.3, ph-network 11.5.2, ph-statistics 12.9.3, ph-telemetry 1.1.3, ph-typeconvert 12.9.3, ph-ubl23 10.3.0, ph-ubl25 10.3.0, ph-url 12.9.3, ph-xml 12.9.3, ph-xsds-bdxr-smp1 4.1.2, ph-xsds-bdxr-smp2 4.1.2, ph-xsds-ccts-cct-schemamodule 4.1.2, ph-xsds-wsaddr 4.1.2, ph-xsds-xades132 4.1.2, ph-xsds-xades141 4.1.2, ph-xsds-xml 4.1.2, ph-xsds-xmldsig 4.1.2, ph-xsds-xmldsig11 4.1.2, smp-client-base 13.4.1
+--- Notice 2, supplied with: bdxr-id 13.4.1, ddd 1.0.0, ddd-model 1.0.0, edelivery-commons 13.4.1, edelivery-id 13.4.1, en16931-basics 1.1.0, en16931-cii2ubl 4.0.3, en16931-ubl2cii 3.0.1, peppol-commons 13.4.1, peppol-directory-businesscard 13.4.1, peppol-directory-searchapi 1.0.2, peppol-directory-searchclient 1.0.2, peppol-id 13.4.1, peppol-id-datatypes 13.4.1, peppol-smp-client 13.4.1, peppol-smp-datatypes 13.4.1, ph-cache 12.9.4, ph-cii-d16b 4.1.4, ph-cii-d22b 4.1.4, ph-cii-d25a 4.1.4, ph-codelists-unit 1.0.0, ph-config 12.9.4, ph-datetime 12.9.4, ph-diagnostics 12.9.4, ph-diver-api 4.6.0, ph-dns 11.5.2, ph-http 12.9.4, ph-httpclient 11.5.2, phive-api 13.0.3, phive-rules-shared 2.0.0, phive-xml 13.0.3, phive-xml-source 13.0.3, ph-json 12.9.4, ph-mime 12.9.4, ph-network 11.5.2, ph-statistics 12.9.4, ph-telemetry 1.1.3, ph-typeconvert 12.9.4, ph-ubl23 10.3.0, ph-ubl25 10.3.0, ph-url 12.9.4, ph-xml 12.9.4, ph-xsds-bdxr-smp1 4.1.2, ph-xsds-bdxr-smp2 4.1.2, ph-xsds-ccts-cct-schemamodule 4.1.2, ph-xsds-wsaddr 4.1.2, ph-xsds-xades132 4.1.2, ph-xsds-xades141 4.1.2, ph-xsds-xml 4.1.2, ph-xsds-xmldsig 4.1.2, ph-xsds-xmldsig11 4.1.2, smp-client-base 13.4.1
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -742,7 +742,7 @@ Copyright 2002-2026 The Apache Software Foundation
 This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 
---- Notice 18, supplied with: ph-annotations 12.9.3
+--- Notice 18, supplied with: ph-annotations 12.9.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -751,7 +751,7 @@ This product includes Open Source Software developed by
 Findbugs - JSR305 Annotations for Findbugs
 Source: https://central.sonatype.com/artifact/com.google.code.findbugs/jsr305
 
---- Notice 19, supplied with: ph-base 12.9.3, ph-io 12.9.3
+--- Notice 19, supplied with: ph-base 12.9.4, ph-io 12.9.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -762,7 +762,7 @@ Philip Helger - https://www.helger.com/
 This product includes/uses software(s) developed by 'Robert Harder' (http://iharder.net/)
   - Base64 (http://iharder.net/base64)
 
---- Notice 20, supplied with: ph-collection 12.9.3, ph-jaxb 12.9.3, ph-security 12.9.3
+--- Notice 20, supplied with: ph-collection 12.9.4, ph-jaxb 12.9.4, ph-security 12.9.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -775,7 +775,7 @@ This product includes/uses software(s) developed by 'Apache Software Foundation'
   - commons-primitives (http://commons.apache.org/proper/commons-primitives/)
   - commons-codec (http://commons.apache.org/proper/commons-codec/)
 
---- Notice 21, supplied with: ph-commons 12.9.3, ph-text 12.9.3
+--- Notice 21, supplied with: ph-commons 12.9.4, ph-text 12.9.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -799,7 +799,7 @@ Philip Helger - http://www.helger.com/
 
 This product includes Open Source Software developed by phloc systems (http://www.phloc.com/)
 
---- Notice 23, supplied with: phive-rules-en16931 5.1.3
+--- Notice 23, supplied with: phive-rules-en16931 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -817,7 +817,7 @@ https://github.com/ConnectingEurope/eInvoicing-EN16931 (CEN/TC 434, releases "va
 
 The XSLT files of this module are generated from the upstream Schematron sources.
 
---- Notice 24, supplied with: phive-rules-france 5.1.3
+--- Notice 24, supplied with: phive-rules-france 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -843,7 +843,7 @@ The contained France Flux 1 XML Schemas include third-party schemas:
 The XSLT files are generated from the upstream Schematron sources by the
 ph-schematron-maven-plugin purely for performance reasons.
 
---- Notice 25, supplied with: phive-rules-peppol 5.1.3
+--- Notice 25, supplied with: phive-rules-peppol 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -867,7 +867,7 @@ Copyright (C) 2020-2023 OpenPEPPOL AISBL, licensed under the Apache License, Ver
 
 The XSLT files of this module are generated from the upstream Schematron sources.
 
---- Notice 26, supplied with: phive-rules-xrechnung 5.1.3
+--- Notice 26, supplied with: phive-rules-xrechnung 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -884,7 +884,7 @@ EN 16931 data model and syntaxes, copyright of CEN, and that reproduction is per
 Upstream Schematron release 1.2.0 did not ship a LICENSE file; the license was first shipped with release 1.2.1.
 The XSLT files in this module are generated from the upstream Schematron sources for performance reasons only.
 
---- Notice 27, supplied with: phive-rules-zugferd 5.1.3
+--- Notice 27, supplied with: phive-rules-zugferd 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -899,7 +899,7 @@ Copyright AWV e.V., FNFE (as stated in the technical appendices of the packages)
 License: for the packages of version 2.1 and 2.2 the Apache License, Version 2.0 (SPDX: Apache-2.0), as included in the ReadMe of the package.
 The XSLT files in this module are generated from the upstream Schematron sources for performance reasons only.
 
---- Notice 28, supplied with: ph-pdf-layout 8.5.0
+--- Notice 28, supplied with: ph-pdf-layout 8.4.5
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -912,7 +912,7 @@ This product includes Open Source Software developed by phloc systems (http://ww
 This product includes software developed by
 The Apache Software Foundation (http://www.apache.org/).
 
---- Notice 29, supplied with: ph-pdf-layout-richtext 8.5.0
+--- Notice 29, supplied with: ph-pdf-layout-richtext 8.4.5
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =

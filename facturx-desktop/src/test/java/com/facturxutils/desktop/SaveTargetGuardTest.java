@@ -41,7 +41,7 @@ class SaveTargetGuardTest {
         DesktopDialogs.ErrorText text = FacturxDesktopApp.resultNotShown(
             new IllegalStateException("tab was closed", new IOException("cause")));
 
-        assertEquals("The operation finished, but the window could not show its result.", text.summary());
+        assertEquals(Messages.text("the.operation.finished.but.the.window.could"), text.summary());
         assertFalse(text.summary().toLowerCase(java.util.Locale.ROOT).contains("failed"));
         assertTrue(text.technical().contains("tab was closed"), text.technical());
         assertTrue(text.technical().contains("cause"), text.technical());

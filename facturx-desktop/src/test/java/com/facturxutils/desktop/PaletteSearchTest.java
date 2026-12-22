@@ -38,16 +38,16 @@ class PaletteSearchTest {
         var theme = new javafx.beans.property.SimpleObjectProperty<>(DesktopTheme.LIGHT);
         List<Command> commands = new ArrayList<>();
         FacturxDesktopApp.addThemeCommands(commands, theme);
-        assertEquals(List.of("Theme: Light", "Theme: Dark", "Theme: Dimmed", "Theme: Christmas"),
+        assertEquals(List.of(Messages.text("theme.format", Messages.text("light")), Messages.text("theme.format", Messages.text("dark")), Messages.text("theme.format", Messages.text("dimmed")), Messages.text("theme.format", Messages.text("christmas"))),
             commands.stream().map(Command::title).toList());
         var themes = new PaletteSearch(commands, CodeListCatalog::load, (list, code) -> {}, text -> {});
-        themes.find("dimmed").rows().getFirst().run().run();
+        themes.find(Messages.text("dimmed")).rows().getFirst().run().run();
         assertEquals(DesktopTheme.DIMMED, theme.get());
-        assertEquals("In use", themes.find("dimmed").rows().getFirst().reason());
+        assertEquals(Messages.text("in.use"), themes.find(Messages.text("dimmed")).rows().getFirst().reason());
         assertEquals(commands.stream().map(Command::title).toList(),
-            themes.find("theme").rows().stream().map(Row::title).toList());
+            themes.find(Messages.text("theme.format", "").strip()).rows().stream().map(Row::title).toList());
         theme.set(DesktopTheme.CHRISTMAS);
-        assertTrue(themes.find("dimmed").rows().getFirst().available());
+        assertTrue(themes.find(Messages.text("dimmed")).rows().getFirst().available());
     }
 
     @Test
@@ -58,7 +58,7 @@ class PaletteSearchTest {
         assertEquals(List.of("Theme: Dark"), titles("> dark"));
         assertEquals(List.of("Validate · Auto", "Validate · France CTC"), titles("vldt"));
         assertTrue(titles("zzz").isEmpty());
-        assertTrue(search.find("zzz").message().startsWith("No command matches"));
+        assertTrue(search.find("zzz").message().equals(Messages.text("no.command.matches.start.with.for.a")));
     }
 
     @Test
@@ -66,7 +66,7 @@ class PaletteSearchTest {
         assertEquals(List.of("Convert UBL to CII", "Convert CII to UBL"), titles("ubl"));
         Row row = search.find("cii to").rows().getLast();
         assertFalse(row.available());
-        assertEquals("Convert CII to UBL, unavailable: The open XML is UBL; available when it is CII", row.spoken());
+        assertEquals("Convert CII to UBL, " + Messages.text("unavailable.reason", "The open XML is UBL; available when it is CII"), row.spoken());
         assertEquals(7, titles("").size());
         assertFalse(search.find("").rows().getLast().available());
     }
@@ -84,7 +84,7 @@ class PaletteSearchTest {
     void aHashSearchesTheBundledCodeLists() {
         Row row = search.find("#0009").rows().getFirst();
         assertTrue(row.title().startsWith("0009 · "), row.title());
-        assertTrue(row.detail().startsWith("Participant identifier schemes"), row.detail());
+        assertTrue(row.detail().startsWith(Messages.text("catalog.participant.identifier.schemes")), row.detail());
         row.run().run();
         assertEquals(List.of(CodeListCatalog.PARTICIPANT_SCHEMES + "/0009"), ran);
         assertTrue(titles("#siret").stream().anyMatch(title -> title.startsWith("0009")));
@@ -98,8 +98,8 @@ class PaletteSearchTest {
         assertTrue(titles("@").isEmpty());
         Row lookup = search.find("@0225:123456789").rows().getFirst();
         Row directory = search.find("@ Some company").rows().getFirst();
-        assertEquals("Look up 0225:123456789 in Peppol", lookup.title());
-        assertEquals("Search the Peppol Directory for “Some company”", directory.title());
+        assertEquals(Messages.text("lookup.in.peppol", "0225:123456789"), lookup.title());
+        assertEquals(Messages.text("search.the.peppol.directory.for.format", "Some company"), directory.title());
         assertTrue(ran.isEmpty());
         lookup.run().run();
         directory.run().run();

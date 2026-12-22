@@ -91,17 +91,17 @@ class DirectoryResultsTest {
     void rowsReadTheNameIdCountryBillingAndDocumentTypes() {
         PeppolDirectoryMatch match = new PeppolDirectoryMatch("9930:DE150625857", List.of("a", "b"), 2, true,
             List.of(new PeppolBusinessEntity(List.of(new PeppolBusinessName("", "Acme GmbH")), "DE", null)));
+        PeppolDirectoryMatch otherScheme = new PeppolDirectoryMatch("other-scheme::0088:123", List.of(), 0, false,
+            List.of());
+        assertFalse(DirectoryResults.openable(otherScheme));
+        assertTrue(DirectoryResults.openable(match));
         assertEquals("Acme GmbH, 9930:DE150625857, Germany, lists Billing invoice, 2 document types",
             DirectoryResults.rowAccessibleText(match));
-        assertTrue(DirectoryResults.openable(match));
 
         PeppolDirectoryMatch anonymous = new PeppolDirectoryMatch("0088:123", List.of(), 1, false, List.of());
         assertEquals("No name published, 0088:123, no Billing invoice listed, 1 document type",
             DirectoryResults.rowAccessibleText(anonymous));
 
-        PeppolDirectoryMatch otherScheme = new PeppolDirectoryMatch("other-scheme::0088:123", List.of(), 0, false,
-            List.of());
-        assertFalse(DirectoryResults.openable(otherScheme));
     }
 
     @Test

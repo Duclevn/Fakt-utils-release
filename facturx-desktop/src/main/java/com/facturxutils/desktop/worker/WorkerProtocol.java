@@ -364,6 +364,9 @@ final class WorkerProtocol {
         return withReports(response, trimmed);
     }
 
+    // Stable wire diagnostics. The desktop translates the notice by code and preserves these six counts.
+    private static final String TRIM_GUIDANCE = "Fix the findings shown and validate again to see the rest.";
+
     private static void addTrimNotice(ValidationReport report, int shown, int total, List<ValidationIssue> omitted) {
         Severity highest = omitted.stream().map(ValidationIssue::severity)
             .max(Comparator.naturalOrder()).orElseThrow();
@@ -377,7 +380,7 @@ final class WorkerProtocol {
                 + "%d errors, %d warnings, and %d other findings.",
             shown, total, fatal, errors, warnings, omitted.size() - fatal - errors - warnings);
         report.add(highest, layer, TRIM_NOTICE_CODE, message, "", "", ValidationIssueDetails.EMPTY,
-            "Fix the findings shown and validate again to see the rest.");
+            TRIM_GUIDANCE);
     }
 
     private static ResponseFile withReports(ResponseFile response, List<ValidationReport> reports) {

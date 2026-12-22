@@ -7,7 +7,7 @@
   <parent>
     <groupId>com.facturxutils</groupId>
     <artifactId>facturx-utils-parent</artifactId>
-    <version>2.4.7</version>
+    <version>2.4.8</version>
   </parent>
 
   <artifactId>facturx-desktop</artifactId>
@@ -17,6 +17,7 @@
     <!-- JavaFX 25 is compiled for Java 23; core and CLI keep the Java 21 API baseline. -->
     <maven.compiler.release>25</maven.compiler.release>
     <!-- JavaFX loads its natives from the class path; the desktop launcher passes the same flag. -->
+    <peppolutils.language>en</peppolutils.language>
     <argLine>--enable-native-access=ALL-UNNAMED</argLine>
   </properties>
 
@@ -90,6 +91,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
           <systemPropertyVariables>
+            <peppolutils.language>${peppolutils.language}</peppolutils.language>
             <!-- As in the app: the title bar is JavaFX 25's preview HeaderBar. -->
             <javafx.enablePreview>true</javafx.enablePreview>
             <javafx.suppressPreviewWarning>true</javafx.suppressPreviewWarning>

@@ -25,15 +25,15 @@ final class XmlFindBar {
 
     private final CodeArea editor;
     private final TextField field = new TextField();
-    private final Button previousButton = DesktopUi.iconButton(DesktopUi.UP_ICON, "Previous match");
-    private final Button nextButton = DesktopUi.iconButton(DesktopUi.DOWN_ICON, "Next match");
-    private final Button closeButton = DesktopUi.iconButton(DesktopUi.CLOSE_ICON, "Close find");
+    private final Button previousButton = DesktopUi.iconButton(DesktopUi.UP_ICON, Messages.text("previous.match"));
+    private final Button nextButton = DesktopUi.iconButton(DesktopUi.DOWN_ICON, Messages.text("next.match"));
+    private final Button closeButton = DesktopUi.iconButton(DesktopUi.CLOSE_ICON, Messages.text("close.find"));
     private final Label statusLabel = new Label("");
-    private final Button toggleButton = DesktopUi.iconButton(DesktopUi.NEXT_ICON, "Toggle replace");
+    private final Button toggleButton = DesktopUi.iconButton(DesktopUi.NEXT_ICON, Messages.text("toggle.replace"));
     private final TextField replaceField = new TextField();
-    private final Label replaceLabel = new Label("Replace");
-    private final Button replaceButton = new Button("Replace");
-    private final Button replaceAllButton = new Button("Replace all");
+    private final Label replaceLabel = new Label(Messages.text("replace"));
+    private final Button replaceButton = new Button(Messages.text("replace"));
+    private final Button replaceAllButton = new Button(Messages.text("replace.all"));
     private final XmlFindBarPane bar;
     private boolean replaceOpen;
     // "5 replaced", shown once by the rescan that the replacement itself triggers.
@@ -45,26 +45,26 @@ final class XmlFindBar {
 
     XmlFindBar(CodeArea editor) {
         this.editor = editor;
-        field.setPromptText("Find in XML");
+        field.setPromptText(Messages.text("find.in.xml"));
         // The prompt says what the field is for; the label only names it for screen readers.
-        Label findLabel = new Label("Find");
+        Label findLabel = new Label(Messages.text("find"));
         findLabel.setLabelFor(field);
         findLabel.setVisible(false);
         findLabel.setManaged(false);
-        previousButton.setTooltip(new Tooltip("Previous match (Shift+Enter)"));
-        nextButton.setTooltip(new Tooltip("Next match (Enter)"));
-        closeButton.setTooltip(new Tooltip("Close find (Esc)"));
+        previousButton.setTooltip(new Tooltip(Messages.text("previous.match.shift.enter")));
+        nextButton.setTooltip(new Tooltip(Messages.text("next.match.enter")));
+        closeButton.setTooltip(new Tooltip(Messages.text("close.find.esc")));
         for (Button button : new Button[] {previousButton, nextButton, closeButton}) {
             button.getStyleClass().add(DesktopUi.QUIET_BUTTON);
         }
-        replaceField.setPromptText("Replace");
+        replaceField.setPromptText(Messages.text("replace"));
         replaceLabel.setLabelFor(replaceField);
         replaceLabel.setVisible(false);
         replaceLabel.setManaged(false);
-        toggleButton.setTooltip(new Tooltip("Show replace (Ctrl+H)"));
+        toggleButton.setTooltip(new Tooltip(Messages.text("show.replace.ctrl.h")));
         toggleButton.getStyleClass().add(DesktopUi.QUIET_BUTTON);
-        replaceButton.setTooltip(new Tooltip("Replace this match and go to the next (Enter)"));
-        replaceAllButton.setTooltip(new Tooltip("Replace every match"));
+        replaceButton.setTooltip(new Tooltip(Messages.text("replace.this.match.and.go.to.the")));
+        replaceAllButton.setTooltip(new Tooltip(Messages.text("replace.every.match")));
         for (Button button : new Button[] {replaceButton, replaceAllButton}) {
             button.getStyleClass().add(DesktopUi.QUIET_BUTTON);
             // Nothing to replace without a query, and nothing may change in a read-only editor.
@@ -154,7 +154,7 @@ final class XmlFindBar {
             node.setManaged(open);
         }
         toggleButton.getGraphic().setRotate(open ? 90 : 0);
-        toggleButton.getTooltip().setText(open ? "Hide replace (Ctrl+H)" : "Show replace (Ctrl+H)");
+        toggleButton.getTooltip().setText(open ? Messages.text("hide.replace.ctrl.h") : Messages.text("show.replace.ctrl.h"));
         bar.requestLayout();
     }
 
@@ -240,7 +240,7 @@ final class XmlFindBar {
             return;
         }
         if (starts.length == 0) {
-            setStatus("No matches");
+            setStatus(Messages.text("no.matches"));
             return;
         }
 
@@ -261,7 +261,7 @@ final class XmlFindBar {
      * carries the same name when it is reached with Tab.
      */
     private void setStatus(String text) {
-        String accessibleResult = text.isEmpty() ? null : "Find result: " + text;
+        String accessibleResult = text.isEmpty() ? null : Messages.text("find.result.format", text);
         statusLabel.setText(text);
         statusLabel.setAccessibleText(accessibleResult);
         field.setAccessibleHelp(accessibleResult);
@@ -328,7 +328,7 @@ final class XmlFindBar {
             changes.replaceTextAbsolutely(starts[index], starts[index] + query.length(), replacement);
         }
         changes.commit();
-        replacedNote = starts.length + " replaced";
+        replacedNote = Messages.text("find.replaced", starts.length);
         setStatus(replacedNote);
     }
 

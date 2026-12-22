@@ -37,7 +37,7 @@ import javafx.scene.layout.VBox;
 final class CommandPalette {
     static final KeyCodeCombination SHORTCUT = new KeyCodeCombination(
         KeyCode.P, KeyCombination.SHORTCUT_DOWN, KeyCombination.SHIFT_DOWN);
-    static final String NAME = "Command palette";
+    static final String NAME = Messages.text("command.palette");
     private static final PseudoClass UNAVAILABLE = PseudoClass.getPseudoClass("unavailable");
     private static final int VISIBLE_ROWS = 10;
     /** In steps of 4px a row is whole device pixels at 125, 150 and 175 %, so rows that fit never scroll. */
@@ -60,7 +60,7 @@ final class CommandPalette {
         this.search = search;
         this.fallbackFocus = fallbackFocus;
 
-        field.setPromptText("Type a command, # for a Peppol code, @ to search Peppol");
+        field.setPromptText(Messages.text("type.a.command.for.a.peppol.code"));
         field.getStyleClass().add("command-palette-field");
         field.textProperty().addListener((obs, was, now) -> refresh());
         // A text field takes its accessible name only from a label linked to it.
@@ -70,7 +70,7 @@ final class CommandPalette {
         name.setManaged(false);
 
         list.setCellFactory(view -> new RowCell());
-        list.setAccessibleText("Commands");
+        list.setAccessibleText(Messages.text("commands"));
         list.getStyleClass().add("command-palette-list");
         list.fixedCellSizeProperty().bind(Bindings.createDoubleBinding(
             () -> (double) ROW_HEIGHT_STEP * Math.round(ROW_HEIGHT_STEPS * DesktopUi.interfaceZoom().get()),
@@ -80,7 +80,7 @@ final class CommandPalette {
         list.setMinHeight(0);
         message.setWrapText(true);
         message.getStyleClass().add("command-palette-message");
-        Label keys = new Label("↑↓ choose    Enter run    Esc close");
+        Label keys = new Label(Messages.text("choose.enter.run.esc.close"));
         keys.getStyleClass().add("command-palette-keys");
         panel = new VBox(name, field, list, message, keys);
         panel.setMaxHeight(Region.USE_PREF_SIZE);

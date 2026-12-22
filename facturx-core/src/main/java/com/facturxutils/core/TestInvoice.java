@@ -46,10 +46,10 @@ public record TestInvoice(
         lines = List.copyOf(lines);
         adjustments = List.copyOf(adjustments);
         if (!country.formats().contains(format)) {
-            throw new FacturxException(format.label() + " is not available for " + country.label() + ".");
+            throw new FacturxException(FacturxException.Code.TEST_FORMAT, format.label() + " is not available for " + country.label() + ".");
         }
         if (!processes(country, format, creditNote).contains(process)) {
-            throw new FacturxException("The process " + process.value() + " is not valid for this document.");
+            throw new FacturxException(FacturxException.Code.TEST_PROCESS, "The process " + process.value() + " is not valid for this document.");
         }
         requireNumber("Invoice number", number);
         requireDate("Issue date", issueDate);
@@ -61,7 +61,7 @@ public record TestInvoice(
             precedingDate = null;
         }
         if (lines.isEmpty() || lines.size() > MAX_LINES || adjustments.size() > MAX_ADJUSTMENTS) {
-            throw new FacturxException("A test invoice has 1 to " + MAX_LINES + " lines and at most "
+            throw new FacturxException(FacturxException.Code.TEST_LINES, "A test invoice has 1 to " + MAX_LINES + " lines and at most "
                 + MAX_ADJUSTMENTS + " discounts and charges.");
         }
         for (Line line : lines) {
@@ -69,7 +69,7 @@ public record TestInvoice(
         }
         for (Adjustment adjustment : adjustments) {
             if (adjustment.line() >= lines.size()) {
-                throw new FacturxException("A discount or charge belongs to a line that does not exist.");
+                throw new FacturxException(FacturxException.Code.TEST_ADJUSTMENT, "A discount or charge belongs to a line that does not exist.");
             }
             if (adjustment.line() < 0) {
                 requireRate(country, adjustment.vatRate());
@@ -77,11 +77,11 @@ public record TestInvoice(
         }
         Totals totals = Totals.of(lines, adjustments, process.alreadyPaid());
         if (totals.lineAmounts().stream().anyMatch(amount -> amount.signum() < 0)) {
-            throw new FacturxException("A discount is larger than its line");
+            throw new FacturxException(FacturxException.Code.TEST_DISCOUNT, "A discount is larger than its line");
         }
         for (VatTotal vat : totals.vat()) {
             if (vat.taxable().signum() < 0) {
-                throw new FacturxException("The discount is larger than the lines at " + vat.rate().toPlainString()
+                throw new FacturxException(FacturxException.Code.TEST_DISCOUNT, "The discount is larger than the lines at " + vat.rate().toPlainString()
                     + " % VAT");
             }
         }
@@ -122,26 +122,26 @@ public record TestInvoice(
 
     private static void requireNumber(String field, String value) {
         if (!isValidNumber(value)) {
-            throw new FacturxException(field + ": 1 to 35 letters, digits or - + _ /");
+            throw new FacturxException(FacturxException.Code.TEST_NUMBER, field + ": 1 to 35 letters, digits or - + _ /");
         }
     }
 
     private static void requireDate(String field, LocalDate date) {
         if (!isValidDate(date)) {
-            throw new FacturxException(field + ": a date from 2000 to 2099");
+            throw new FacturxException(FacturxException.Code.TEST_DATE, field + ": a date from 2000 to 2099");
         }
     }
 
     private static void requireRate(Country country, BigDecimal rate) {
         if (country.vatRates().stream().noneMatch(known -> known.compareTo(rate) == 0)) {
-            throw new FacturxException(rate.toPlainString() + " % is not a VAT rate of " + country.label() + ".");
+            throw new FacturxException(FacturxException.Code.TEST_RATE, rate.toPlainString() + " % is not a VAT rate of " + country.label() + ".");
         }
     }
 
     private static BigDecimal requirePositive(BigDecimal value, int decimals, BigDecimal max, String message) {
         if (value == null || value.signum() <= 0 || value.compareTo(max) > 0
             || value.stripTrailingZeros().scale() > decimals) {
-            throw new FacturxException(message);
+            throw new FacturxException(FacturxException.Code.TEST_AMOUNT, message);
         }
         return value;
     }
@@ -151,7 +151,7 @@ public record TestInvoice(
         public Line {
             description = description == null ? "" : description.strip();
             if (description.isEmpty() || description.length() > MAX_DESCRIPTION || !isXmlText(description)) {
-                throw new FacturxException("Description: 1 to " + MAX_DESCRIPTION + " characters");
+                throw new FacturxException(FacturxException.Code.TEST_DESCRIPTION, "Description: 1 to " + MAX_DESCRIPTION + " characters");
             }
             requirePositive(quantity, 3, MAX_QUANTITY, "Quantity: above 0, up to 9,999, at most 3 decimals");
             requirePositive(netPrice, 4, MAX_AMOUNT, "Net price: above 0, up to 99,999.99, at most 4 decimals");

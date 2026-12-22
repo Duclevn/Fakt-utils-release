@@ -15,25 +15,25 @@ class ValidationVerdictTest {
     void beforeAnyRunNothingIsClaimed() {
         ValidationVerdict verdict = ValidationVerdict.notRun();
         assertEquals("neutral", verdict.tone());
-        assertEquals("Not validated yet", verdict.headline());
+        assertEquals(Messages.text("not.validated.yet"), verdict.headline());
         assertEquals("", verdict.meta());
     }
 
     @Test
     void errorsWarningsAndCleanRunsHaveDistinctTones() {
         assertEquals("failed", result(false, 2, 1).tone());
-        assertEquals("Failed · 2 errors", result(false, 2, 1).headline());
+        assertEquals(Messages.text("failed.format", Messages.text("count.errors", 2), ""), result(false, 2, 1).headline());
         assertEquals("warning", result(false, 0, 1).tone());
-        assertEquals("Passed with 1 warning", result(false, 0, 1).headline());
+        assertEquals(Messages.text("validation.passed.with", Messages.text("count.warnings", 1)), result(false, 0, 1).headline());
         assertEquals("passed", result(false, 0, 0).tone());
-        assertEquals("Passed", result(false, 0, 0).headline());
+        assertEquals(Messages.text("passed"), result(false, 0, 0).headline());
     }
 
     @Test
     void anEditedInvoiceIsNeverShownAsPassed() {
         ValidationVerdict stale = result(true, 0, 0);
         assertEquals("stale", stale.tone());
-        assertEquals("Out of date", stale.headline());
+        assertEquals(Messages.text("outdated.label"), stale.headline());
     }
 
     @Test
@@ -46,41 +46,41 @@ class ValidationVerdictTest {
     void theLineNamesTheRulesTheRunUsed() {
         ValidationVerdict older = new ValidationVerdict(
             State.RESULT, false, ValidationProfile.DEFAULT, 1, 0, "", "", "EN 16931 CII 1.3.14 (older)");
-        assertEquals("Auto · EN 16931 CII 1.3.14 (older)", older.meta());
+        assertEquals(Messages.text("auto") + " · EN 16931 CII 1.3.14 (older)", older.meta());
         ValidationVerdict stale = new ValidationVerdict(
             State.RESULT, true, ValidationProfile.DEFAULT, 1, 0, "", "XML changed", "EN 16931 CII 1.3.17");
-        assertEquals("Was: Failed, 1 error · Auto · EN 16931 CII 1.3.17", stale.meta());
+        assertEquals(Messages.text("was.format", Messages.text("validation.failed.count", Messages.text("count.errors", 1)) + " · " + Messages.text("auto") + " · EN 16931 CII 1.3.17"), stale.meta());
     }
 
     @Test
     void resultSentenceCoversEveryOutcomeAndPluralizesCounts() {
-        assertEquals("Not validated yet", ValidationVerdict.notRun().resultText());
-        assertEquals("Validation could not run", new ValidationVerdict(State.COULD_NOT_RUN, false,
+        assertEquals(Messages.text("not.validated.yet"), ValidationVerdict.notRun().resultText());
+        assertEquals(Messages.text("validation.unavailable"), new ValidationVerdict(State.COULD_NOT_RUN, false,
             ValidationProfile.DEFAULT, 0, 0, "Unavailable").resultText());
-        assertEquals("Validation results: 2 errors, 1 warning", result(false, 2, 1).resultText());
-        assertEquals("Validation results: 1 error", result(false, 1, 0).resultText());
-        assertEquals("Validation results: passed with 1 warning", result(false, 0, 1).resultText());
-        assertEquals("Validation results: passed with 5 warnings", result(false, 0, 5).resultText());
-        assertEquals("Validation results: passed", result(false, 0, 0).resultText());
-        assertEquals("Out of date", result(true, 2, 0).resultText());
+        assertEquals(Messages.text("validation.results") + Messages.text("count.errors", 2) + ", " + Messages.text("count.warnings", 1), result(false, 2, 1).resultText());
+        assertEquals(Messages.text("validation.results") + Messages.text("count.errors", 1), result(false, 1, 0).resultText());
+        assertEquals(Messages.text("validation.results") + Messages.text("passed.with") + Messages.text("count.warnings", 1), result(false, 0, 1).resultText());
+        assertEquals(Messages.text("validation.results") + Messages.text("passed.with") + Messages.text("count.warnings", 5), result(false, 0, 5).resultText());
+        assertEquals(Messages.text("validation.results") + Messages.text("result.pass"), result(false, 0, 0).resultText());
+        assertEquals(Messages.text("outdated.label"), result(true, 2, 0).resultText());
     }
 
     @Test
     void schemaErrorsSayThatTheRulesDidNotRun() {
         ValidationVerdict verdict = new ValidationVerdict(
             State.RESULT, false, ValidationProfile.DEFAULT, 1, 2, "", "", "", true);
-        assertEquals("Validation results: 1 error, 2 warnings (rules not run)", verdict.resultText());
-        assertEquals("Failed · 1 error · rules not run", verdict.headline());
+        assertEquals(Messages.text("validation.results") + Messages.text("count.errors", 1) + ", " + Messages.text("count.warnings", 2) + Messages.text("rules.skipped.note"), verdict.resultText());
+        assertEquals(Messages.text("failed.format", Messages.text("count.errors", 1), Messages.text("rules.skipped.suffix")), verdict.headline());
     }
 
     @Test
     void anOutOfDateLineSaysWhatTheRunHadSaidAndWhyItIsStale() {
         ValidationVerdict stale = new ValidationVerdict(
             State.RESULT, true, ValidationProfile.DEFAULT, 1, 0, "", "XML changed");
-        assertEquals("Was: Failed, 1 error · Auto", stale.meta());
+        assertEquals(Messages.text("was.format", Messages.text("validation.failed.count", Messages.text("count.errors", 1)) + " · " + Messages.text("auto")), stale.meta());
         assertEquals("XML changed", stale.reasonNote());
-        assertEquals("Was: Passed · Auto", result(true, 0, 0).meta());
-        assertEquals("Was: Failed, 1 error", stale.staleNote());
+        assertEquals(Messages.text("was.format", Messages.text("passed") + " · " + Messages.text("auto")), result(true, 0, 0).meta());
+        assertEquals(Messages.text("was.format", Messages.text("validation.failed.count", Messages.text("count.errors", 1))), stale.staleNote());
         assertEquals("", result(false, 1, 0).staleNote());
         assertEquals("", result(false, 1, 0).reasonNote());
     }
@@ -90,7 +90,7 @@ class ValidationVerdictTest {
         ValidationVerdict verdict =
             new ValidationVerdict(State.COULD_NOT_RUN, false, ValidationProfile.DEFAULT, 0, 0, "Worker stopped.");
         assertEquals("failed", verdict.tone());
-        assertEquals("Validation could not run", verdict.headline());
+        assertEquals(Messages.text("validation.unavailable"), verdict.headline());
         assertEquals("", verdict.meta());
     }
 }

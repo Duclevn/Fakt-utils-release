@@ -200,14 +200,14 @@ final class XmlEditorPane {
     ) {
         // Pretty print and Copy are quiet buttons with an icon and a word, like Find and the stepper;
         // a hairline divides these document actions from the view controls.
-        Button findButton = DesktopUi.iconButton(DesktopUi.SEARCH_ICON, "Find in XML");
-        findButton.setTooltip(new Tooltip("Find in XML (Ctrl+F)"));
+        Button findButton = DesktopUi.iconButton(DesktopUi.SEARCH_ICON, Messages.text("find.in.xml"));
+        findButton.setTooltip(new Tooltip(Messages.text("find.in.xml.ctrl.f")));
         findButton.getStyleClass().add(DesktopUi.QUIET_BUTTON);
         findButton.setOnAction(event -> findBar.toggle());
         HBox stepper = XmlEditorZoomControls.create(editor, zoom);
         Region gap = new Region();
         gap.getStyleClass().add("toolbar-divider");
-        MenuButton more = FoldingToolbar.moreButton("More XML tools", "Find, text size");
+        MenuButton more = FoldingToolbar.moreButton(Messages.text("more.xml.tools"), Messages.text("find.text.size"));
 
         List<MenuItem> actionItems = new ArrayList<>();
         for (Button action : actions) {
@@ -217,13 +217,13 @@ final class XmlEditorPane {
             item.disableProperty().bind(action.disableProperty());
             actionItems.add(item);
         }
-        MenuItem find = new MenuItem("Find in XML");
+        MenuItem find = new MenuItem(Messages.text("find.in.xml"));
         find.setOnAction(event -> findBar.toggle());
-        MenuItem replace = new MenuItem("Replace in XML");
+        MenuItem replace = new MenuItem(Messages.text("replace.in.xml"));
         replace.setOnAction(event -> findBar.showReplace());
-        MenuItem smaller = new MenuItem("Smaller text");
+        MenuItem smaller = new MenuItem(Messages.text("smaller.text"));
         smaller.setOnAction(event -> zoom.set(zoom.get() - XmlEditorZoomControls.ZOOM_STEP));
-        MenuItem larger = new MenuItem("Larger text");
+        MenuItem larger = new MenuItem(Messages.text("larger.text"));
         larger.setOnAction(event -> zoom.set(zoom.get() + XmlEditorZoomControls.ZOOM_STEP));
 
         List<Node> all = new ArrayList<>(actions);

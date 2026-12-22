@@ -2,6 +2,18 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.4.8
+
+The desktop now offers English, French, German, Spanish and Dutch through the globe menu and command palette.
+
+Print the original or visualized PDF through the system print dialog with Ctrl+P.
+
+About has a Change log tab beside Libraries. It lists the changes of each version since 2.4.5, newest first, from the bundled `changelog.txt`. The text is English in every interface language.
+
+The libraries move to phive-rules 5.1.4, ph-commons 12.9.4 and RichTextFX 0.11.8 with Flowless 0.7.5. phive-rules 5.1.4 is built against the phive, ph-schematron and phoxtrot releases already in use. ph-pdf-layout goes back to 8.4.5, the version phlox 0.7.0 is built against: 8.5.0 treats the page number placeholders phlox writes as plain text, so 2.4.7 printed them in the footer (`FacturxServiceTest.numbersEveryPageOfTheRendering`).
+
+The native desktop includes the message bundles and locales of the five languages. `ui-flows.ps1` also prints to a PDF file and starts the window in every language.
+
 ## Version 2.4.7
 
 The libraries move to their latest stable releases. Patch releases: phive-rules 5.1.3 with phive 13.0.3, ph-schematron 11.2.2 and phoxtrot 0.6.1 (kept in step; phive-rules 5.1.3 is built against the previous patch level of the other three), ph-commons 12.9.3, ph-diver-api 4.6.0, ph-pdf-layout 8.5.0, Mustang 2.27.0, Jackson 2.23.1, JAXB 4.0.10 with istack 4.2.1, httpclient5 5.7 with httpcore5 5.5.1, Rhino 1.9.3 and xmlresolver 6.2.1. Larger steps: phlox 0.7.0 (tabs render as spaces; the Visualize PDF links supporting-document references only for `http`, `https` and `mailto`), DDD 1.0.0 (all 668 profile observations of the test corpus unchanged) and ph-redact 2.0.0 (its two stylesheets are byte-identical to 1.1.0; a new test checks that a party name surviving as an item name is refused without being disclosed). ph-cii stays at 4.1.4: upstream published 10.1.0 by mistake and without the D25A edition that phlox and both EN 16931 converters need. Pre-releases (slf4j 2.1 alpha, JUnit 6.2 milestone, JAXB API 4.1 milestone, JavaFX 28 early access) are not taken. The worker and desktop native metadata were regenerated; the native worker matches the JVM worker (`NativeWorkerEquivalenceTest`).

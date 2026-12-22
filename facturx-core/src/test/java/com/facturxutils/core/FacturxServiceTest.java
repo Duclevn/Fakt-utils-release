@@ -109,6 +109,28 @@ class FacturxServiceTest {
     }
 
     @Test
+    void numbersEveryPageOfTheRendering() throws IOException {
+        String xml;
+        try (var input = getClass().getResourceAsStream("complete-ubl-invoice.xml")) {
+            xml = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        int start = xml.indexOf("<cac:InvoiceLine>");
+        int end = xml.lastIndexOf("</cac:InvoiceLine>") + "</cac:InvoiceLine>".length();
+        xml = xml.substring(0, start) + xml.substring(start, end).repeat(20) + xml.substring(end);
+        try (PDDocument document = Loader.loadPDF(service.visualizeXmlIntoPdf(xml.getBytes(StandardCharsets.UTF_8)))) {
+            int pages = document.getNumberOfPages();
+            assertTrue(pages > 1, "pages: " + pages);
+            for (int page = 1; page <= pages; page++) {
+                PDFTextStripper stripper = new PDFTextStripper();
+                stripper.setStartPage(page);
+                stripper.setEndPage(page);
+                String text = stripper.getText(document);
+                assertTrue(text.contains("Page " + page + " of " + pages), text);
+            }
+        }
+    }
+
+    @Test
     void visualizesSupportingDocumentReferencesEvenWhenTheLinkSchemeIsBlocked() throws IOException {
         String xml;
         try (var input = getClass().getResourceAsStream("complete-ubl-invoice.xml")) {

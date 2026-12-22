@@ -42,7 +42,7 @@ public class FacturxService {
 
     public SaveResult saveInvoice(FacturxDocument document, byte[] editedXml, SaveOptions options) {
         if (document == null) {
-            throw new FacturxException("No invoice is open.");
+            throw new FacturxException(FacturxException.Code.NO_INVOICE, "No invoice is open.");
         }
         if (document.sourceType() == InvoiceSourceType.PDF) {
             return overwritePdf(document.sourcePath(), editedXml, options);
@@ -111,10 +111,10 @@ public class FacturxService {
     /** An invoice file to read: a regular file of at most {@link #MAX_SOURCE_FILE_BYTES}. */
     static void requireSourceFileWithinLimit(Path source) throws IOException {
         if (!Files.isRegularFile(source)) {
-            throw new FacturxException("Invoice file does not exist or is not a regular file: " + source);
+            throw new FacturxException(FacturxException.Code.FILE_MISSING, "Invoice file does not exist or is not a regular file: " + source);
         }
         if (Files.size(source) > MAX_SOURCE_FILE_BYTES) {
-            throw new FacturxException("Invoice file exceeds the " + MAX_SOURCE_FILE_BYTES / (1024 * 1024) + " MiB limit.");
+            throw new FacturxException(FacturxException.Code.SOURCE_LIMIT, "Invoice file exceeds the " + MAX_SOURCE_FILE_BYTES / (1024 * 1024) + " MiB limit.");
         }
     }
 
@@ -142,10 +142,10 @@ public class FacturxService {
 
     static void requireXmlWithinLimit(byte[] xml) {
         if (xml == null) {
-            throw new FacturxException("XML content is required.");
+            throw new FacturxException(FacturxException.Code.XML_REQUIRED, "XML content is required.");
         }
         if (xml.length > MAX_XML_BYTES) {
-            throw new FacturxException("XML content exceeds the " + MAX_XML_BYTES / (1024 * 1024) + " MiB limit.");
+            throw new FacturxException(FacturxException.Code.XML_LIMIT, "XML content exceeds the " + MAX_XML_BYTES / (1024 * 1024) + " MiB limit.");
         }
     }
 
@@ -232,14 +232,14 @@ public class FacturxService {
             requireXmlWithinLimit(xml);
             byte[] pdf = visualizationSupport().render(xml);
             if (pdf == null || pdf.length == 0) {
-                throw new FacturxException("The visualizer did not produce a PDF.");
+                throw new FacturxException(FacturxException.Code.NO_VISUALIZATION, "The visualizer did not produce a PDF.");
             }
             return pdf;
         } catch (Exception e) {
             if (e instanceof FacturxException facturxException) {
                 throw facturxException;
             }
-            throw new FacturxException("Could not visualize XML into PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + e.getMessage(), e);
         }
     }
 
@@ -273,7 +273,7 @@ public class FacturxService {
         requireXmlWithinLimit(ciiXml);
         byte[] anonymized = XmlAnonymizationSupport.anonymize(ciiXml);
         if (!isCiiSyntax(anonymized)) {
-            throw new FacturxException("A Factur-X PDF carries CII XML; save the anonymized copy of a UBL invoice as XML.");
+            throw new FacturxException(FacturxException.Code.ANONYMIZE_UBL, "A Factur-X PDF carries CII XML; save the anonymized copy of a UBL invoice as XML.");
         }
         byte[] pages = visualizeXmlIntoPdf(anonymized);
         return FacturxPdfContainerSupport.createFacturxFromRenderedPdf(pages, anonymized, stagingDirectory);
@@ -315,7 +315,7 @@ public class FacturxService {
             .filter(issue -> issue.fatal() || issue.error())
             .toList();
         if (!failures.isEmpty()) {
-            throw new FacturxException(FacturxConversionSupport.xrechnungRefusal(failures));
+            throw new FacturxException(FacturxException.Code.XRECHNUNG_VALIDATION, FacturxConversionSupport.xrechnungRefusal(failures));
         }
         return FacturxPdfContainerSupport.createFacturxFromRenderedPdf(visualizeXmlIntoPdf(cii), cii, stagingDirectory);
     }
@@ -413,14 +413,14 @@ public class FacturxService {
      */
     public void publishStagedFile(Path staged, Path target) {
         if (staged == null || target == null) {
-            throw new FacturxException("A staged file and a target are required.");
+            throw new FacturxException(FacturxException.Code.SAVE_TARGET, "A staged file and a target are required.");
         }
         try {
             AtomicFileSupport.replace(staged, target);
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not replace " + target.toAbsolutePath() + ": " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.REPLACE_FILE, "Could not replace " + target.toAbsolutePath() + ": " + e.getMessage(), e);
         }
     }
 

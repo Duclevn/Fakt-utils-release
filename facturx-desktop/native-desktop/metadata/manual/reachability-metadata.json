@@ -443,6 +443,15 @@
       "glob" : "com/facturxutils/desktop/dependencies.txt"
     },
     {
+      "glob" : "com/facturxutils/desktop/changelog.txt"
+    },
+    {
+      "glob" : "com/facturxutils/desktop/messages*.properties"
+    },
+    {
+      "bundle" : "com.facturxutils.desktop.messages"
+    },
+    {
       "glob" : "com/facturxutils/desktop/christmas-street.txt"
     },
     {

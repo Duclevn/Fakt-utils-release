@@ -44,13 +44,13 @@ final class XmlEditorZoomControls {
     }
 
     static HBox create(CodeArea editor, DoubleProperty zoomProperty) {
-        Button zoomOut = DesktopUi.iconButton(DesktopUi.MINUS_ICON, "Zoom out XML editor text");
-        Button zoomIn = DesktopUi.iconButton(DesktopUi.PLUS_ICON, "Zoom in XML editor text");
+        Button zoomOut = DesktopUi.iconButton(DesktopUi.MINUS_ICON, Messages.text("zoom.out.xml.editor.text"));
+        Button zoomIn = DesktopUi.iconButton(DesktopUi.PLUS_ICON, Messages.text("zoom.in.xml.editor.text"));
         Label zoomStatus = new Label();
 
-        zoomOut.setTooltip(new Tooltip("Decrease the XML editor text size"));
-        zoomIn.setTooltip(new Tooltip("Increase the XML editor text size"));
-        zoomStatus.setTooltip(new Tooltip("Current XML editor text size"));
+        zoomOut.setTooltip(new Tooltip(Messages.text("decrease.the.xml.editor.text.size")));
+        zoomIn.setTooltip(new Tooltip(Messages.text("increase.the.xml.editor.text.size")));
+        zoomStatus.setTooltip(new Tooltip(Messages.text("current.xml.editor.text.size")));
         zoomOut.getStyleClass().add(DesktopUi.QUIET_BUTTON);
         zoomIn.getStyleClass().add(DesktopUi.QUIET_BUTTON);
         zoomStatus.getStyleClass().add("xml-zoom-status");
@@ -86,7 +86,7 @@ final class XmlEditorZoomControls {
         }
         String percentage = Math.round(boundedZoom * 100) + "%";
         zoomStatus.setText(percentage);
-        zoomStatus.setAccessibleText("XML editor text size " + percentage);
+        zoomStatus.setAccessibleText(Messages.text("xml.editor.text.size.format", percentage));
         zoomOut.setDisable(boundedZoom <= MIN_ZOOM);
         zoomIn.setDisable(boundedZoom >= MAX_ZOOM);
     }

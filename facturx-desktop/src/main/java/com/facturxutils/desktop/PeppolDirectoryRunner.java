@@ -68,19 +68,19 @@ final class PeppolDirectoryRunner implements AutoCloseable {
     /** Run a batch on the calling thread; results follow the request order. */
     List<PeppolDirectorySearchResult> run(List<WorkerDirectorySearches.Search> searches) {
         if (closed.get()) {
-            return failedAll(searches, "Peppol Directory search was cancelled.");
+            return failedAll(searches, Messages.text("peppol.directory.search.was.cancelled"));
         }
         byte[] request;
         try {
             request = WorkerDirectorySearches.encodeRequest(searches);
         } catch (IOException exception) {
-            return failedAll(searches, "Peppol Directory search could not start: " + exception.getMessage());
+            return failedAll(searches, Messages.text("peppol.directory.search.could.not.start.format", Messages.detailedError(exception)));
         }
         InvoiceWorkerClient client = clientFactory.get();
         activeClients.add(client);
         try {
             if (closed.get()) {
-                return failedAll(searches, "Peppol Directory search was cancelled.");
+                return failedAll(searches, Messages.text("peppol.directory.search.was.cancelled"));
             }
             WorkerResult result = client.execute(new WorkerRequest(WorkerOperation.PEPPOL_DIRECTORY_SEARCH,
                 request, null, REQUEST_NAME, REQUEST_NAME, null));
@@ -101,22 +101,22 @@ final class PeppolDirectoryRunner implements AutoCloseable {
                         outputs.getFirst().bytes(), searches.size());
                     for (int index = 0; index < searches.size(); index++) {
                         if (decoded.get(index).environment() != searches.get(index).environment()) {
-                            throw new IOException("Peppol Directory results do not match the request.");
+                            throw new IOException(Messages.text("peppol.directory.results.do.not.match.the"));
                         }
                     }
                     return decoded;
                 } catch (IOException exception) {
-                    return failedAll(searches, "Peppol Directory search failed: " + exception.getMessage());
+                    return failedAll(searches, Messages.text("peppol.directory.search.failed.format", Messages.detailedError(exception)));
                 }
             }
-            return failedAll(searches, "Peppol Directory search failed: the worker returned no results.");
+            return failedAll(searches, Messages.text("peppol.directory.search.failed.the.worker.returned"));
         }
         return failedAll(searches, switch (result.status()) {
-            case TIMEOUT -> "Peppol Directory search timed out after " + WORKER_TIMEOUT.toSeconds() + " seconds.";
-            case CANCELLED -> "Peppol Directory search was cancelled.";
+            case TIMEOUT -> Messages.text("peppol.directory.search.timed.out.after.format", WORKER_TIMEOUT.toSeconds());
+            case CANCELLED -> Messages.text("peppol.directory.search.was.cancelled");
             default -> result.message().isBlank()
-                ? "Peppol Directory search could not run."
-                : "Peppol Directory search could not run: " + result.message();
+                ? Messages.text("peppol.directory.search.could.not.run")
+                : Messages.text("directory.failure", result.message());
         });
     }
 

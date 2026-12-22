@@ -29,6 +29,6 @@ class InvoiceTypeCodesTest {
         assertEquals("999", InvoiceTypeCodes.display("999"));
         assertEquals("", InvoiceTypeCodes.display(""));
         assertEquals("", InvoiceTypeCodes.display(null));
-        assertEquals("380 (Commercial invoice)", InvoiceTypeCodes.display(" 380 "));
+        assertEquals(InvoiceTypeCodes.display("380"), InvoiceTypeCodes.display(" 380 "));
     }
 }

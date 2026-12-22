@@ -3,10 +3,10 @@ package com.facturxutils.desktop;
 import java.util.prefs.Preferences;
 
 enum DesktopTheme {
-    LIGHT("Light", DesktopUi.SUN_ICON),
-    DARK("Dark", DesktopUi.MOON_ICON),
-    DIMMED("Dimmed", DesktopUi.DIMMED_ICON),
-    CHRISTMAS("Christmas", DesktopUi.SNOWFLAKE_ICON);
+    LIGHT(Messages.text("light"), DesktopUi.SUN_ICON),
+    DARK(Messages.text("dark"), DesktopUi.MOON_ICON),
+    DIMMED(Messages.text("dimmed"), DesktopUi.DIMMED_ICON),
+    CHRISTMAS(Messages.text("christmas"), DesktopUi.SNOWFLAKE_ICON);
 
     final String label;
     final String icon;

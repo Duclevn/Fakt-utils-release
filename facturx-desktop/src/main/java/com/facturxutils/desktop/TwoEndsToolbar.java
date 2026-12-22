@@ -40,15 +40,15 @@ final class TwoEndsToolbar extends Pane {
         int count = 0;
         for (Node child : right.getChildren()) {
             if (child.isManaged()) {
-                width += child.prefWidth(-1);
+                width += snapSizeX(child.prefWidth(-1));
                 count++;
             }
         }
         if (count > 1) {
-            width += right.getHgap() * (count - 1);
+            width += snapSizeX(right.getHgap()) * (count - 1);
         }
         // One spare pixel: a flow pane sized to the exact sum wraps its last child after snapping.
-        return Math.ceil(width + right.getInsets().getLeft() + right.getInsets().getRight()) + 1;
+        return snapSizeX(width + right.getInsets().getLeft() + right.getInsets().getRight()) + 2;
     }
 
     private boolean fitsOnOneRow(double width) {

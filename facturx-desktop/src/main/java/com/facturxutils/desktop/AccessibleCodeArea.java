@@ -16,7 +16,7 @@ import org.fxmisc.richtext.CodeArea;
 import org.fxmisc.richtext.model.TwoDimensional.Bias;
 
 /**
- * A CodeArea that screen readers can read. RichTextFX 0.11.7 answers none of
+ * A CodeArea that screen readers can read. RichTextFX 0.11.8 answers none of
  * the text attributes, so a screen reader heard an empty, unnamed control.
  * This class answers the attributes the Windows text and value patterns ask
  * for (text, caret, selection, lines, character bounds) from the document.

@@ -56,11 +56,11 @@ final class FacturxXmlSupport {
                 );
             }
 
-            throw new FacturxException("Open a Factur-X .pdf file or a standalone .xml invoice using CII or UBL syntax.");
+            throw new FacturxException(FacturxException.Code.INPUT_FORMAT, "Open a Factur-X .pdf file or a standalone .xml invoice using CII or UBL syntax.");
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not open invoice: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.OPEN_INVOICE, "Could not open invoice: " + e.getMessage(), e);
         }
     }
 
@@ -69,7 +69,7 @@ final class FacturxXmlSupport {
             Path source = invoice.toAbsolutePath();
             FacturxService.requireSourceFileWithinLimit(source);
             if (!isXml(source)) {
-                throw new FacturxException("Open a Factur-X .pdf file or a standalone .xml invoice using CII or UBL syntax.");
+                throw new FacturxException(FacturxException.Code.INPUT_FORMAT, "Open a Factur-X .pdf file or a standalone .xml invoice using CII or UBL syntax.");
             }
             byte[] xml = readXmlFile(source);
             XmlInvoiceAnalysis analysis = analyzeXml(xml);
@@ -88,7 +88,7 @@ final class FacturxXmlSupport {
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not open invoice: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.OPEN_INVOICE, "Could not open invoice: " + e.getMessage(), e);
         }
     }
 
@@ -102,7 +102,7 @@ final class FacturxXmlSupport {
 
     static SaveResult overwriteXml(Path targetXml, byte[] editedXml, SaveOptions options, XmlSaveValidator validator) {
         if (validator == null) {
-            throw new FacturxException("An XML save validator is required.");
+            throw new FacturxException(FacturxException.Code.VALIDATOR_REQUIRED, "An XML save validator is required.");
         }
         SaveOptions saveOptions = saveOptions(options);
         FacturxService.requireXmlWithinLimit(editedXml);
@@ -112,17 +112,17 @@ final class FacturxXmlSupport {
         byte[] xml = editedXml.clone();
         ValidationReport report = validator.validate(xml.clone(), targetXml.getFileName().toString());
         if (report == null) {
-            throw new FacturxException("Cannot save: XML validation produced no report.");
+            throw new FacturxException(FacturxException.Code.NO_REPORT, "Cannot save: XML validation produced no report.");
         }
         if (!FacturxService.canProceedWithXmlReport(report, saveOptions)) {
-            throw new FacturxException("Cannot save: XML validation failed. " + report.summary());
+            throw new FacturxException(FacturxException.Code.XML_VALIDATION, "Cannot save: XML validation failed. " + report.summary());
         }
         try {
             Path target = targetXml.toAbsolutePath();
             writeXmlAtomically(target, xml);
             return new SaveResult(target, report);
         } catch (Exception e) {
-            throw new FacturxException("Could not overwrite XML file: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.OVERWRITE_XML, "Could not overwrite XML file: " + e.getMessage(), e);
         }
     }
 
@@ -134,14 +134,14 @@ final class FacturxXmlSupport {
         ValidationProfile validationProfile = profile == null ? ValidationProfile.DEFAULT : profile;
         ValidationReport report = service.validateXml(xml, outputXml.getFileName().toString(), validationProfile);
         if (!FacturxService.canProceedWithXmlReport(report, saveOptions)) {
-            throw new FacturxException("Cannot save: XML validation failed. " + report.summary());
+            throw new FacturxException(FacturxException.Code.XML_VALIDATION, "Cannot save: XML validation failed. " + report.summary());
         }
         try {
             Path target = outputXml.toAbsolutePath();
             writeXmlAtomically(target, xml);
             return new SaveResult(target, report);
         } catch (Exception e) {
-            throw new FacturxException("Could not save XML file: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.SAVE_XML, "Could not save XML file: " + e.getMessage(), e);
         }
     }
 
@@ -151,7 +151,7 @@ final class FacturxXmlSupport {
             writeXmlAtomically(target, xml);
             return new SaveResult(target, new ValidationReport());
         } catch (Exception e) {
-            throw new FacturxException("Could not save XML file: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.SAVE_XML, "Could not save XML file: " + e.getMessage(), e);
         }
     }
 
@@ -164,21 +164,21 @@ final class FacturxXmlSupport {
             Path source = sourceXml.toAbsolutePath();
             FacturxService.requireSourceFileWithinLimit(source);
             if (Files.size(source) > FacturxService.MAX_XML_BYTES) {
-                throw new FacturxException("XML file exceeds the " + FacturxService.MAX_XML_BYTES / (1024 * 1024) + " MiB limit.");
+                throw new FacturxException(FacturxException.Code.XML_LIMIT, "XML file exceeds the " + FacturxService.MAX_XML_BYTES / (1024 * 1024) + " MiB limit.");
             }
             // The size check above is only an early exit; bound the read itself so a
             // file that grows in between cannot exceed the limit.
             try (var input = Files.newInputStream(source)) {
                 byte[] bytes = input.readNBytes((int) FacturxService.MAX_XML_BYTES + 1);
                 if (bytes.length > FacturxService.MAX_XML_BYTES) {
-                    throw new FacturxException("XML file exceeds the " + FacturxService.MAX_XML_BYTES / (1024 * 1024) + " MiB limit.");
+                    throw new FacturxException(FacturxException.Code.XML_LIMIT, "XML file exceeds the " + FacturxService.MAX_XML_BYTES / (1024 * 1024) + " MiB limit.");
                 }
                 return bytes;
             }
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not read XML file: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.READ_XML, "Could not read XML file: " + e.getMessage(), e);
         }
     }
 

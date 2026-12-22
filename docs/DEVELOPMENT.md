@@ -22,7 +22,7 @@ Build the platform-specific runnable JAR:
 
 ```powershell
 .\mvnw.cmd -pl facturx-desktop -am package
-java -jar facturx-desktop\target\fakt-utils-2.4.7.jar
+java -jar facturx-desktop\target\fakt-utils-2.4.8.jar
 ```
 
 The shaded JAR contains the application and its runtime libraries. JavaFX native files are platform-specific, so distribute it to users on the same operating-system/CPU family used for the build.
@@ -31,7 +31,7 @@ Build a universal JAR for Windows x64, Linux x64/ARM64, and macOS on Apple Silic
 
 ```powershell
 .\mvnw.cmd -pl facturx-desktop -am package -Puniversal
-java -jar facturx-desktop\target\fakt-utils-2.4.7-universal.jar
+java -jar facturx-desktop\target\fakt-utils-2.4.8-universal.jar
 ```
 
 Run the desktop directly from source during development:
@@ -89,7 +89,7 @@ Build and smoke-test the shaded CLI JAR:
 
 ```powershell
 .\mvnw.cmd -pl facturx-cli -am package
-java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar --help
+java -jar facturx-cli\target\fakt-utils-cli-2.4.8.jar --help
 ```
 
 Commands write JSON results to standard output and JSON errors to standard error; a missing or extra argument is refused the same way, with exit code 2. `--help`
@@ -99,11 +99,11 @@ arrive as `don` or `?`); the CLI finds such a path again and refuses, with an `A
 name more than one existing file.
 
 ```powershell
-java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar inspect invoice.pdf
-java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar extract invoice.pdf factur-x.xml
-java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar validate invoice.xml
-java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar validate invoice.xml --rule-set-version <a version from "ruleSet.versions">
-java -jar facturx-cli\target\fakt-utils-cli-2.4.7.jar save invoice.pdf edited.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.4.8.jar inspect invoice.pdf
+java -jar facturx-cli\target\fakt-utils-cli-2.4.8.jar extract invoice.pdf factur-x.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.4.8.jar validate invoice.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.4.8.jar validate invoice.xml --rule-set-version <a version from "ruleSet.versions">
+java -jar facturx-cli\target\fakt-utils-cli-2.4.8.jar save invoice.pdf edited.xml
 ```
 
 ## Project structure
@@ -182,3 +182,11 @@ that a particular CVE is present or absent. For a public release the tagged work
 - ph-redact 2.0.0 (Apache-2.0) for `Tools` > `Save anonymized copy`: only its two XSLT 1.0 stylesheets are used (the Maven dependency excludes all its transitive dependencies), imported by the app's `anonymize-cii.xslt`/`anonymize-ubl.xslt` (which keep the VAT country prefix) and run on Saxon. `XmlAnonymizationSupport` parses with the hardened parser first and refuses a result that still holds an original identity value.
 - The OpenPeppol eDEC Code Lists v9.8 (`docs.peppol.eu/edelivery/codelists`), bundled as JSON under `com/facturxutils/desktop/codelists/` for `Tools` > `Peppol code lists`; `CodeListCatalog` reads them offline and checks their version.
 - JavaFX and RichTextFX for the desktop interface and XML editor.
+
+## Desktop messages
+
+Add a descriptive key to messages.properties beside the desktop CSS and supply the same key in _fr, _de, _es and _nl. Use Messages.text with MessageFormat arguments and choice patterns for counts. Keep complete sentences in each bundle. Use @shortcut@, @shift@, @enter@ and @esc@ for inline key names. Messages.shortcut formats them before arguments are inserted. Keep data and worker output locale independent. Use -Dpeppolutils.language=de to override the saved preference. Surefire defaults to English. The UI automation script passes PEPPOLUTILS_UI_FLOW_LANGUAGE=en to the launched process because the native executable treats command-line options as application arguments. The system property takes precedence.
+
+### Desktop worker errors
+
+The JVM and native workers send `CORE_<FacturxException.Code>` with the original English diagnostic for coded core failures. Deploy matching clients and workers. WorkerResultAdapter restores the exception so the desktop can translate by code. A failed inspection after a successful save keeps the written XML and validation report and displays a reload warning.

@@ -57,10 +57,10 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
 enum PeppolDetailsTab {
-    OVERVIEW("Overview"),
+    OVERVIEW(Messages.text("overview")),
     SMP_ACCESS_POINT("SMP & AP"),
-    BUSINESS_CARD("Business Card"),
-    DOCUMENT_TYPES("Document types");
+    BUSINESS_CARD(Messages.text("business.card")),
+    DOCUMENT_TYPES(Messages.text("documents.tab"));
 
     private final String label;
 
@@ -86,7 +86,7 @@ final class PeppolDetailsView {
         .ofPattern("yyyy-MM-dd HH:mm")
         .withZone(ZoneId.systemDefault());
     private static final DateTimeFormatter PEPPOL_DATE_FORMAT = DateTimeFormatter
-        .ofPattern("MMM d, uuuu", Locale.ENGLISH);
+        .ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(Messages.LANGUAGE));
     private static final DateTimeFormatter PEPPOL_ISO_DATE_FORMAT = DateTimeFormatter
         .ofPattern("yyyy-MM-dd")
         .withZone(ZoneId.systemDefault());
@@ -296,7 +296,7 @@ final class PeppolDetailsView {
             button.setMinWidth(0);
             button.setMaxWidth(Region.USE_PREF_SIZE);
             // The name repeats the visible label, count included.
-            button.setAccessibleText(label + " tab");
+            button.setAccessibleText(Messages.text("tab.name", label));
             button.setTooltip(new Tooltip(label));
             button.setUserData(tab);
             button.getStyleClass().add("peppol-detail-tab");
@@ -366,8 +366,8 @@ final class PeppolDetailsView {
                 for (Node node : getChildren()) {
                     if (node instanceof ToggleButton button && button.getUserData() instanceof PeppolDetailsTab tab) {
                         button.setText(!compact ? tab.label() : switch (tab) {
-                            case BUSINESS_CARD -> "Card";
-                            case DOCUMENT_TYPES -> "Documents";
+                            case BUSINESS_CARD -> Messages.text("card");
+                            case DOCUMENT_TYPES -> Messages.text("documents");
                             default -> tab.label();
                         });
                     }
@@ -405,7 +405,7 @@ final class PeppolDetailsView {
         if (result == null) {
             VBox message = flatSheet();
             // The panel builds the tabs while this environment is still awaiting its answer.
-            message.getChildren().add(textLine(WIDE_LABEL_COLUMN, "Status", formatPeppolRegistration(null, true)));
+            message.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("status"), formatPeppolRegistration(null, true)));
             return message;
         }
         PeppolDiscoveryDetails details = result.discoveryDetails();
@@ -419,37 +419,37 @@ final class PeppolDetailsView {
 
     private VBox peppolOverviewDetails(PeppolLookupResult result, PeppolDiscoveryDetails details) {
         VBox sheet = flatSheet();
-        sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, "Registration", formatPeppolRegistration(result)));
+        sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("registration"), formatPeppolRegistration(result)));
         PeppolCompatibility compatibility = peppolService.compatibility(
             invoiceDocumentType.get(), invoiceProcess.get(), List.of(result), false);
         sheet.getChildren().add(supportLine(
-            "Document type support",
+            Messages.text("document.type.support"),
             formatPeppolDocumentSupport(compatibility.documentTypeStatus()), "",
             peppolInvoiceSupportStyle(compatibility.documentTypeStatus()),
             peppolInvoiceSupportIcon(compatibility.documentTypeStatus())));
         // The result stands out; the reason after it steps back.
         sheet.getChildren().add(supportLine(
-            "Process / endpoint",
+            Messages.text("process.endpoint"),
             formatPeppolEndpointSupport(compatibility.processEndpointStatus()),
-            compatibility.processEndpointReason(),
+            CompatibilityReasons.text(compatibility.processEndpointReason()),
             peppolEndpointSupportStyle(compatibility.processEndpointStatus()),
             peppolEndpointSupportIcon(compatibility.processEndpointStatus())));
         if (!compatibility.matchedSmpRegistration().isBlank()) {
-            sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, "Matched registration",
+            sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("matched.registration"),
                 compatibility.matchedSmpRegistration()));
         }
         if (!compatibility.requestedProcess().isBlank()) {
-            sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, "Requested process",
+            sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("requested.process"),
                 compatibility.requestedProcess()));
         }
-        sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, "Checked",
+        sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("checked"),
             PEPPOL_TIME_FORMAT.format(result.checkedAt())));
         if (!result.message().isBlank()) {
-            sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, "Result", result.message()));
+            sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("result"), result.message()));
         }
-        sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, "Discovery", details.available()
-            ? "SML/SMP metadata returned."
-            : "No SML/SMP metadata was returned."));
+        sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("discovery"), details.available()
+            ? Messages.text("sml.smp.metadata.returned")
+            : Messages.text("no.sml.smp.metadata.was.returned")));
         return sheet;
     }
 
@@ -460,18 +460,18 @@ final class PeppolDetailsView {
     private Node peppolDiscoveryDetails(PeppolDiscoveryDetails details, Instant checkedAt) {
         if (!details.available()) {
             VBox message = flatSheet();
-            message.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Discovery",
-                "No SML/SMP metadata was returned."));
+            message.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("discovery"),
+                Messages.text("no.sml.smp.metadata.was.returned")));
             return message;
         }
         VBox discovery = flatSheet();
-        discovery.getChildren().add(flatTitle("Discovery"));
+        discovery.getChildren().add(flatTitle(Messages.text("discovery")));
         discovery.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "SML DNS", valueOrUnavailable(details.smlDnsZone())));
         PeppolInlineFlow smp = new PeppolInlineFlow();
         TextArea smpUrl = inlineValue(valueOrUnavailable(details.smpUrl()), "peppol-inline-identifier", null);
         smp.addValue(smpUrl, false);
         if (hasText(details.smpUrl())) {
-            smp.addIcon(peppolCopyButton("SMP URL", details.smpUrl()));
+            smp.addIcon(peppolCopyButton(Messages.text("smp.url"), details.smpUrl()));
         }
         discovery.getChildren().add(flatLine(smp, DETAIL_LABEL_COLUMN, "SMP", "SMP", smpUrl, null));
 
@@ -495,7 +495,7 @@ final class PeppolDetailsView {
         Instant checkedAt = result.checkedAt();
         List<PeppolDocumentPresentation.DocumentGroup> groups = PeppolDocumentPresentation.group(details);
         if (groups.isEmpty()) {
-            return textLine(WIDE_LABEL_COLUMN, "", "No document type details returned.");
+            return textLine(WIDE_LABEL_COLUMN, "", Messages.text("no.document.type.details.returned"));
         }
 
         // The row of the document type the open invoice is published under comes
@@ -527,10 +527,11 @@ final class PeppolDetailsView {
 
     private TitledPane peppolDocumentPane(PeppolDocumentPresentation.DocumentGroup group,
         PeppolDiscoveryDetails details, Instant checkedAt, boolean thisInvoice) {
-        String friendlyName = PeppolDocumentTypeFormatter.format(group.documentType());
+        String friendlyName = PeppolDocumentPresentation.localizedName(PeppolDocumentTypeFormatter.format(group.documentType()));
         PeppolDocumentPresentation.NameParts name = PeppolDocumentPresentation.splitName(friendlyName);
         int processCount = group.processGroups().size();
-        String status = PeppolDocumentPresentation.bestStatus(group.endpoints(), checkedAt);
+        var lifecycle = PeppolDocumentPresentation.bestLifecycle(group.endpoints(), checkedAt);
+        String status = lifecycle.label();
 
         // One baseline for every piece of text; the chevron and the dot sit on it.
         SVGPath chevron = zoomedIcon(NEXT_ICON, DesktopUi.ICON_INLINE, "peppol-document-chevron");
@@ -552,7 +553,7 @@ final class PeppolDetailsView {
         Tooltip.install(heading, new Tooltip(documentTooltip(friendlyName, group.documentType())));
 
         if (thisInvoice) {
-            Label tag = new Label("This invoice");
+            Label tag = new Label(Messages.text("this.invoice"));
             tag.setMinWidth(Region.USE_PREF_SIZE);
             tag.getStyleClass().add("peppol-this-invoice");
             heading.getChildren().add(tag);
@@ -585,7 +586,7 @@ final class PeppolDetailsView {
             // tooltip, and the row's accessible name carries it.
             Region dot = zoomedSize(new Region(), 8, 8);
             dot.getStyleClass().addAll("peppol-document-dot",
-                "peppol-document-dot-" + endpointStatusKind(status));
+                "peppol-document-dot-" + lifecycle.style);
             Tooltip.install(dot, new Tooltip(status));
             dotColumn.getChildren().add(dot);
         }
@@ -654,10 +655,10 @@ final class PeppolDetailsView {
         identifier.getStyleClass().add(SHEET_VALUE_STYLE);
         identity.addValue(identifier, false);
         if (!document.scheme().isBlank()) {
-            identity.addValue(inlineValue(document.scheme(), "peppol-inline-muted", "Document scheme"), true);
+            identity.addValue(inlineValue(document.scheme(), "peppol-inline-muted", Messages.text("document.scheme")), true);
         }
-        sheet.getChildren().add(sheetLine(identity, "Identifier", "Document identifier", identifier,
-            peppolCopyButton("document identifier", group.documentType())));
+        sheet.getChildren().add(sheetLine(identity, Messages.text("identifier"), Messages.text("document.identifier"), identifier,
+            peppolCopyButton(Messages.text("document.identifier.copy"), group.documentType())));
 
         if (group.endpoints().isEmpty()) {
             Label message = new Label(endpointMetadataMessage(details.endpointMetadataStatus(group.documentType())));
@@ -691,11 +692,11 @@ final class PeppolDetailsView {
         processId.getStyleClass().add(SHEET_VALUE_STYLE);
         processLine.addValue(processId, false);
         if (!process.scheme().isBlank()) {
-            processLine.addValue(inlineValue(process.scheme(), "peppol-inline-muted", "Process scheme"), true);
+            processLine.addValue(inlineValue(process.scheme(), "peppol-inline-muted", Messages.text("process.scheme")), true);
         }
-        sheet.getChildren().add(sheetLine(processLine, "Process", "Process identifier", processId,
+        sheet.getChildren().add(sheetLine(processLine, Messages.text("process"), Messages.text("process.identifier"), processId,
             statusOnProcess ? peppolEndpointStatusBadge(
-                PeppolDocumentPresentation.lifecycleStatus(endpoints.getFirst(), checkedAt)) : null));
+                PeppolDocumentPresentation.lifecycle(endpoints.getFirst(), checkedAt)) : null));
 
         for (PeppolEndpointDetails endpoint : endpoints) {
             PeppolInlineFlow endpointLine = new PeppolInlineFlow();
@@ -704,25 +705,25 @@ final class PeppolDetailsView {
             url.getStyleClass().add(SHEET_VALUE_STYLE);
             endpointLine.addValue(url, false);
             if (hasUrl) {
-                endpointLine.addIcon(peppolCopyButton("endpoint URL", endpoint.endpointUrl()));
+                endpointLine.addIcon(peppolCopyButton(Messages.text("endpoint.url"), endpoint.endpointUrl()));
             }
             if (!endpoint.transportProfile().isBlank()) {
                 endpointLine.addValue(inlineValue(endpoint.transportProfile(), "peppol-inline-muted",
-                    "Transport profile"), true);
+                    Messages.text("transport.profile")), true);
             }
             if (endpoint.serviceActiveFrom() != null) {
                 endpointLine.addValue(inlineValue(
-                    "active from " + PEPPOL_TIME_FORMAT.format(endpoint.serviceActiveFrom()),
-                    "peppol-inline-muted", "Service active from"), true);
+                    Messages.text("active.from.format", PEPPOL_TIME_FORMAT.format(endpoint.serviceActiveFrom())),
+                    "peppol-inline-muted", Messages.text("service.active.from")), true);
             }
             if (endpoint.serviceExpiresAt() != null) {
                 endpointLine.addValue(inlineValue(
-                    "expires " + PEPPOL_TIME_FORMAT.format(endpoint.serviceExpiresAt()),
-                    "peppol-inline-muted", "Service expires at"), true);
+                    Messages.text("date.expires", PEPPOL_TIME_FORMAT.format(endpoint.serviceExpiresAt())),
+                    "peppol-inline-muted", Messages.text("service.expires.at")), true);
             }
-            sheet.getChildren().add(sheetLine(endpointLine, "Endpoint", "Endpoint URL", url,
+            sheet.getChildren().add(sheetLine(endpointLine, Messages.text("endpoint"), Messages.text("endpoint.url"), url,
                 statusOnProcess ? null : peppolEndpointStatusBadge(
-                    PeppolDocumentPresentation.lifecycleStatus(endpoint, checkedAt))));
+                    PeppolDocumentPresentation.lifecycle(endpoint, checkedAt))));
         }
     }
 
@@ -845,14 +846,14 @@ final class PeppolDetailsView {
             field.getStyleClass().add(styleClass);
         }
         if (accessibleName != null) {
-            field.setAccessibleText(accessibleName + ": " + value);
+            field.setAccessibleText(Messages.text("label.value", accessibleName, value));
         }
         return field;
     }
 
     private Button peppolCopyButton(String subject, String value) {
         // The same naming as the invoice ID's "Copy full invoice ID".
-        return CopyFeedback.button(value, "Copy " + subject, "Copy full " + subject, 20);
+        return CopyFeedback.button(value, Messages.text("copy.format", subject), Messages.text("copy.full.format", subject), 20);
     }
 
     /** The Access Point section: its title with the status badge, then the details of the selected endpoint. */
@@ -862,18 +863,19 @@ final class PeppolDetailsView {
             .filter(candidate -> candidate.endpointUrl() != null && !candidate.endpointUrl().isBlank())
             .toList();
         PeppolEndpointDetails endpoint = PeppolDocumentPresentation.selectEndpoint(candidates, checkedAt);
-        String status = PeppolDocumentPresentation.lifecycleStatus(endpoint, checkedAt);
+        var lifecycle = PeppolDocumentPresentation.lifecycle(endpoint, checkedAt);
+        String status = lifecycle.label();
 
         // A collapsible row like the SMP signing certificate, open by default: the title,
         // the status badge, and the certificate's expiry at the right.
         SVGPath chevron = zoomedIcon(NEXT_ICON, DesktopUi.ICON_INLINE, "peppol-document-chevron");
         HBox heading = flatRowHeading(chevron);
-        Label title = new Label("Access Point");
+        Label title = new Label(Messages.text("access.point"));
         title.setMinWidth(Region.USE_PREF_SIZE);
         title.getStyleClass().add("peppol-document-name");
         heading.getChildren().add(title);
         if (endpoint != null) {
-            Node badge = peppolEndpointStatusBadge(status);
+            Node badge = peppolEndpointStatusBadge(lifecycle);
             HBox.setMargin(badge, new Insets(0, 0, 0, 8));
             heading.getChildren().add(badge);
         }
@@ -882,7 +884,7 @@ final class PeppolDetailsView {
         heading.getChildren().add(spacer);
         String hint = endpoint == null || endpoint.certificateValidUntil() == null
             ? ""
-            : "valid until " + PEPPOL_ISO_DATE_FORMAT.format(endpoint.certificateValidUntil());
+            : Messages.text("valid.until.format", PEPPOL_ISO_DATE_FORMAT.format(endpoint.certificateValidUntil()));
         if (!hint.isBlank()) {
             Label validity = new Label(hint);
             validity.setMinWidth(Region.USE_PREF_SIZE);
@@ -892,7 +894,7 @@ final class PeppolDetailsView {
         // The header is a graphic, which screen readers do not read inside a TitledPane,
         // so the name carries the endpoint, its status and the expiry.
         TitledPane pane = flatRow(heading, chevron,
-            "Access Point " + valueOrUnavailable(endpoint == null ? "" : endpoint.endpointUrl())
+            Messages.text("access.point.prefix", valueOrUnavailable(endpoint == null ? "" : endpoint.endpointUrl()))
                 + (endpoint == null ? "" : ", " + status) + (hint.isBlank() ? "" : ", " + hint),
             () -> peppolAccessPointContent(endpoint));
         pane.setExpanded(true);
@@ -905,7 +907,7 @@ final class PeppolDetailsView {
         sheet.setMaxWidth(Double.MAX_VALUE);
         sheet.getStyleClass().add("peppol-document-sheet");
         if (endpoint == null) {
-            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Details", "Not available"));
+            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("details"), Messages.text("not.available")));
             return sheet;
         }
 
@@ -914,20 +916,20 @@ final class PeppolDetailsView {
             TextArea url = inlineValue(endpoint.endpointUrl(), "peppol-inline-identifier", null);
             url.getStyleClass().add(SHEET_VALUE_STYLE);
             urlLine.addValue(url, false);
-            urlLine.addIcon(peppolCopyButton("endpoint URL", endpoint.endpointUrl()));
+            urlLine.addIcon(peppolCopyButton(Messages.text("endpoint.url"), endpoint.endpointUrl()));
             sheet.getChildren().add(flatLine(urlLine, DETAIL_LABEL_COLUMN, "URL", "URL", url, null));
         }
-        addOptionalLine(sheet, "Transport profile", "Transport profile", endpoint.transportProfile());
-        addOptionalLine(sheet, "Certificate", "Certificate", endpoint.certificateSubject());
-        addOptionalLine(sheet, "Issuer", "Certificate issuer", endpoint.certificateIssuer());
-        addOptionalLine(sheet, "Valid", "Certificate valid from \u2013 until",
+        addOptionalLine(sheet, Messages.text("transport.profile"), Messages.text("transport.profile"), endpoint.transportProfile());
+        addOptionalLine(sheet, Messages.text("certificate"), Messages.text("certificate"), endpoint.certificateSubject());
+        addOptionalLine(sheet, Messages.text("issuer"), Messages.text("certificate.issuer"), endpoint.certificateIssuer());
+        addOptionalLine(sheet, Messages.text("valid"), Messages.text("certificate.valid.from.until"),
             PeppolDocumentPresentation.periodText(endpoint.certificateValidFrom(),
                 endpoint.certificateValidUntil(), PEPPOL_TIME_FORMAT));
-        addOptionalLine(sheet, "Technical contact", "Technical contact", endpoint.technicalContactUrl());
-        addOptionalLine(sheet, "Technical information", "Technical information",
+        addOptionalLine(sheet, Messages.text("technical.contact"), Messages.text("technical.contact"), endpoint.technicalContactUrl());
+        addOptionalLine(sheet, Messages.text("technical.information"), Messages.text("technical.information"),
             endpoint.technicalInformationUrl());
-        addOptionalLine(sheet, "Service description", "Service description", endpoint.serviceDescription());
-        addOptionalLine(sheet, "Service period", "Service active from \u2013 expires at",
+        addOptionalLine(sheet, Messages.text("service.description"), Messages.text("service.description"), endpoint.serviceDescription());
+        addOptionalLine(sheet, Messages.text("service.period"), Messages.text("service.active.from.expires.at"),
             PeppolDocumentPresentation.periodText(endpoint.serviceActiveFrom(),
                 endpoint.serviceExpiresAt(), PEPPOL_TIME_FORMAT));
         return sheet;
@@ -947,7 +949,7 @@ final class PeppolDetailsView {
     private TitledPane peppolSmpPane(PeppolDiscoveryDetails details) {
         SVGPath chevron = zoomedIcon(NEXT_ICON, DesktopUi.ICON_INLINE, "peppol-document-chevron");
         HBox heading = flatRowHeading(chevron);
-        Label title = new Label("SMP signing certificate");
+        Label title = new Label(Messages.text("smp.signing.certificate"));
         title.setMinWidth(Region.USE_PREF_SIZE);
         title.getStyleClass().add("peppol-document-name");
         Region spacer = new Region();
@@ -964,7 +966,7 @@ final class PeppolDetailsView {
         // The header is a graphic, which screen readers do not read inside a
         // TitledPane, so the name carries the SMP and what the row holds.
         return flatRow(heading, chevron,
-            "SMP " + valueOrUnavailable(details.smpUrl()) + ", signing certificate details"
+            Messages.text("signing.certificate.details.format", valueOrUnavailable(details.smpUrl()))
                 + (hint.isBlank() ? "" : ", " + hint),
             () -> peppolSmpContent(details.smpSigningCertificates()));
     }
@@ -975,8 +977,8 @@ final class PeppolDetailsView {
         sheet.setMaxWidth(Double.MAX_VALUE);
         sheet.getStyleClass().add("peppol-document-sheet");
         if (certificates == null || certificates.isEmpty()) {
-            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Certificate details",
-                "SMP signing certificate details unavailable."));
+            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("certificate.details"),
+                Messages.text("smp.signing.certificate.details.unavailable")));
             return sheet;
         }
 
@@ -987,21 +989,22 @@ final class PeppolDetailsView {
                 sheet.getChildren().add(sheetDivider());
             }
             if (multipleCertificates) {
-                sheet.getChildren().add(flatTitle("Certificate " + (index + 1)));
+                sheet.getChildren().add(flatTitle(Messages.text("certificate.prefix", index + 1)));
             }
-            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Subject", valueOrUnavailable(certificate.subject())));
-            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Issuer", valueOrUnavailable(certificate.issuer())));
-            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Serial number",
+            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("subject"), valueOrUnavailable(certificate.subject())));
+            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("issuer"), valueOrUnavailable(certificate.issuer())));
+            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("serial.number"),
                 formatSmpSerial(certificate.serialNumber())));
-            addOptionalLine(sheet, "Valid", "Not before (valid from) \u2013 not after (valid until)",
+            addOptionalLine(sheet, Messages.text("valid"), Messages.text("not.before.valid.from.not.after.valid"),
                 PeppolDocumentPresentation.periodText(certificate.validFrom(), certificate.validUntil(),
                     PEPPOL_TIME_FORMAT));
             String publicKey = valueOrUnavailable(certificate.publicKeyAlgorithm());
-            if (certificate.publicKeySizeBits() > 0 && !publicKey.equals("Not available")) {
-                publicKey += " (" + certificate.publicKeySizeBits() + " bits)";
+            if (certificate.publicKeySizeBits() > 0 && certificate.publicKeyAlgorithm() != null
+                && !certificate.publicKeyAlgorithm().isBlank()) {
+                publicKey = Messages.text("key.bits", publicKey, String.valueOf(certificate.publicKeySizeBits()));
             }
-            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Public key", publicKey));
-            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Signature algorithm",
+            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("public.key"), publicKey));
+            sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("signature.algorithm"),
                 valueOrUnavailable(certificate.signatureAlgorithm())));
         }
         return sheet;
@@ -1009,7 +1012,7 @@ final class PeppolDetailsView {
 
     private String formatSmpSerial(String serialNumber) {
         String value = valueOrUnavailable(serialNumber);
-        if (value.equals("Not available")) {
+        if (serialNumber == null || serialNumber.isBlank()) {
             return value;
         }
         try {
@@ -1019,27 +1022,17 @@ final class PeppolDetailsView {
         }
     }
 
-    private Label peppolEndpointStatusBadge(String status) {
+    private Label peppolEndpointStatusBadge(PeppolDocumentPresentation.Lifecycle lifecycle) {
+        String status = lifecycle.label();
         Label badge = new Label(status);
         badge.getStyleClass().addAll("peppol-endpoint-status",
-            "peppol-endpoint-status-" + endpointStatusKind(status));
+            "peppol-endpoint-status-" + lifecycle.style);
         badge.setMinWidth(Region.USE_PREF_SIZE);
-        badge.setAccessibleText("Endpoint status: " + status);
+        badge.setAccessibleText(Messages.text("endpoint.status.format", status));
         return badge;
     }
 
     /** {@code active}, {@code future}, {@code expired} or {@code inactive}: the colour family of a lifecycle status. */
-    private static String endpointStatusKind(String status) {
-        String normalized = status == null ? "" : status.toLowerCase(Locale.ROOT);
-        if (normalized.contains("not yet")) {
-            return "future";
-        }
-        return switch (normalized) {
-            case "active" -> "active";
-            case "expired" -> "expired";
-            default -> "inactive";
-        };
-    }
 
     /**
      * Business Card: each entity is a block of label and value lines (the name
@@ -1052,8 +1045,8 @@ final class PeppolDetailsView {
         content.getStyleClass().add("peppol-detail-content");
         if (entities.isEmpty()) {
             VBox message = flatSheet();
-            message.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Business card",
-                "No Business Card information was returned."));
+            message.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("business.card.heading"),
+                Messages.text("no.business.card.information.was.returned")));
             content.getChildren().add(message);
             return content;
         }
@@ -1069,11 +1062,11 @@ final class PeppolDetailsView {
                     "peppol-inline-strong"));
             }
             if (!entity.countryCode().isBlank()) {
-                sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Country",
+                sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("country"),
                     countryDisplayName(entity.countryCode())));
             }
             if (entity.registrationDate() != null) {
-                sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, "Registration date",
+                sheet.getChildren().add(textLine(DETAIL_LABEL_COLUMN, Messages.text("registration.date"),
                     PEPPOL_DATE_FORMAT.format(entity.registrationDate())));
             }
             content.getChildren().add(sheet);
@@ -1083,18 +1076,18 @@ final class PeppolDetailsView {
 
     private String businessNameLabel(String language) {
         if (language == null || language.isBlank()) {
-            return "Name";
+            return Messages.text("name");
         }
-        String displayLanguage = Locale.forLanguageTag(language).getDisplayLanguage(Locale.ENGLISH);
+        String displayLanguage = Locale.forLanguageTag(language).getDisplayLanguage(Locale.forLanguageTag(Messages.LANGUAGE));
         if (displayLanguage.isBlank()) {
             displayLanguage = language.toUpperCase(Locale.ROOT);
         }
-        return "Name (" + displayLanguage + ")";
+        return Messages.text("name.language", displayLanguage);
     }
 
     private String countryDisplayName(String countryCode) {
         String normalized = countryCode.toUpperCase(Locale.ROOT);
-        String name = Locale.of("", normalized).getDisplayCountry(Locale.ENGLISH);
+        String name = Locale.of("", normalized).getDisplayCountry(Locale.forLanguageTag(Messages.LANGUAGE));
         return (name.isBlank() ? normalized : name) + " (" + normalized + ")";
     }
 
@@ -1165,7 +1158,7 @@ final class PeppolDetailsView {
             // The result's name already carries the reason; the area stays selectable.
             why.setAccessibleRole(AccessibleRole.NODE);
             flow.addValue(why, true);
-            field.setAccessibleText(label + ": " + result + " \u2014 " + reason);
+            field.setAccessibleText(Messages.text("label.value", label, result) + " \u2014 " + reason);
         }
         return flatLine(flow, WIDE_LABEL_COLUMN, label, label, field, null);
     }
@@ -1190,16 +1183,15 @@ final class PeppolDetailsView {
     }
 
     private String valueOrUnavailable(String value) {
-        return value == null || value.isBlank() ? "Not available" : value;
+        return value == null || value.isBlank() ? Messages.text("not.available") : value;
     }
 
     static String endpointMetadataMessage(PeppolEndpointMetadataStatus status) {
         return switch (status == null ? PeppolEndpointMetadataStatus.UNKNOWN : status) {
-            case FETCHED, MISSING -> "No endpoint metadata was returned for this document type.";
-            case FAILED -> "Endpoint metadata lookup failed for this document type.";
-            case TRUNCATED -> "Endpoint metadata was not fetched because the published document-type list "
-                + "exceeded the safety limit.";
-            case UNKNOWN -> "Endpoint metadata status is unknown for this document type.";
+            case FETCHED, MISSING -> Messages.text("no.endpoint.metadata.was.returned.for.this");
+            case FAILED -> Messages.text("endpoint.metadata.lookup.failed.for.this.document");
+            case TRUNCATED -> Messages.text("endpoint.metadata.was.not.fetched.because.the");
+            case UNKNOWN -> Messages.text("endpoint.metadata.status.is.unknown.for.this");
         };
     }
 
@@ -1209,7 +1201,7 @@ final class PeppolDetailsView {
 
     static String formatPeppolRegistration(PeppolLookupResult result, boolean checking) {
         if (result == null) {
-            return checking ? "Checking" : "Not checked";
+            return checking ? Messages.text("checking") : Messages.text("not.checked");
         }
         String registration = formatPeppolRegistrationState(result);
         String detail = result.status() == PeppolStatus.LOOKUP_FAILED && !result.message().isBlank()
@@ -1224,29 +1216,29 @@ final class PeppolDetailsView {
      */
     static String formatPeppolRegistrationState(PeppolLookupResult result) {
         return switch (result.status()) {
-            case REGISTERED -> "Registered";
-            case NOT_REGISTERED -> "Not registered";
-            case LOOKUP_FAILED -> "Lookup failed";
+            case REGISTERED -> Messages.text("registered");
+            case NOT_REGISTERED -> Messages.text("not.registered");
+            case LOOKUP_FAILED -> Messages.text("lookup.failed");
         };
     }
 
     /** Plain words: the same text is the accessible name of the environment options. */
     static String formatPeppolDocumentSupport(PeppolInvoiceSupport support) {
         return switch (support) {
-            case SUPPORTED -> "Published by SMP";
-            case NOT_SUPPORTED -> "Not published by SMP";
-            case CHECKING -> "Checking SMP publication";
-            case UNKNOWN -> "Publication unknown";
+            case SUPPORTED -> Messages.text("published.by.smp");
+            case NOT_SUPPORTED -> Messages.text("not.published.by.smp");
+            case CHECKING -> Messages.text("checking.smp.publication");
+            case UNKNOWN -> Messages.text("publication.unknown");
         };
     }
 
     static String formatPeppolEndpointSupport(PeppolProcessEndpointSupport support) {
         return switch (support) {
-            case SUPPORTED -> "Active AS4 v2 endpoint metadata available";
-            case AVAILABLE_REQUIRES_SELECTION -> "Active AS4 v2 endpoint metadata available; choose a process";
-            case NOT_SUPPORTED -> "No matching active endpoint";
-            case CHECKING -> "Checking process and endpoints";
-            case UNKNOWN -> "Process and endpoint unresolved";
+            case SUPPORTED -> Messages.text("active.as4.v2.endpoint.metadata.available");
+            case AVAILABLE_REQUIRES_SELECTION -> Messages.text("active.as4.v2.endpoint.metadata.available.choose");
+            case NOT_SUPPORTED -> Messages.text("no.matching.active.endpoint");
+            case CHECKING -> Messages.text("checking.process.and.endpoints");
+            case UNKNOWN -> Messages.text("process.and.endpoint.unresolved");
         };
     }
 

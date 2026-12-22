@@ -34,9 +34,9 @@ final class CodeListCatalog {
     static final String SPIS_USE_CASES = "spis-use-cases";
 
     enum State {
-        ACTIVE("Active", "May be used."),
-        DEPRECATED("Deprecated", "Do not use for new documents; it is still accepted until it is removed."),
-        REMOVED("Removed", "No longer accepted in the Peppol network.");
+        ACTIVE(Messages.text("catalog.active"), Messages.text("catalog.may.be.used")),
+        DEPRECATED(Messages.text("catalog.deprecated"), Messages.text("catalog.do.not.use.for.new")),
+        REMOVED(Messages.text("catalog.removed"), Messages.text("catalog.no.longer.accepted.in.the"));
 
         private final String label;
         private final String meaning;
@@ -167,15 +167,15 @@ final class CodeListCatalog {
         String path = RESOURCE_DIR + id + "-v" + VERSION + ".json";
         try (InputStream input = CodeListCatalog.class.getResourceAsStream(path)) {
             if (input == null) {
-                throw new IllegalStateException("The code list " + path + " is missing from the application.");
+                throw new IllegalStateException(Messages.text("catalog.missing", path));
             }
             JsonNode root = mapper.readTree(input);
             if (!VERSION.equals(root.path("version").asText())) {
-                throw new IllegalStateException("The code list " + path + " is not version " + VERSION + ".");
+                throw new IllegalStateException(Messages.text("catalog.versionMismatch", path, VERSION));
             }
             return root.path("values");
         } catch (IOException exception) {
-            throw new IllegalStateException("Could not read the code list " + path + ".", exception);
+            throw new IllegalStateException(Messages.text("catalog.load", path), exception);
         }
     }
 
@@ -198,29 +198,29 @@ final class CodeListCatalog {
             cells.put("state", State.of(text(node, "state")).label());
             cells.put("since", text(node, "initial-release"));
             List<Detail> details = new ArrayList<>();
-            details.add(Detail.code("Identifier", value));
-            details.add(Detail.code("Scheme", scheme));
-            details.add(Detail.code("Full identifier", scheme + "::" + value));
-            details.add(new Detail("Processes", processLinks.isEmpty() ? "None" : "", true, processLinks));
-            details.add(Detail.text("Category", text(node, "category")));
-            details.add(Detail.text("Community", text(node, "domain-community")));
-            details.add(Detail.text("BIS version", text(node, "bis-version")));
-            details.add(Detail.text("Abstract", yesNo(node, "abstract")));
-            details.add(Detail.text("Issued by OpenPeppol", yesNo(node, "issued-by-openpeppol")));
+            details.add(Detail.code(Messages.text("catalog.identifier"), value));
+            details.add(Detail.code(Messages.text("catalog.scheme"), scheme));
+            details.add(Detail.code(Messages.text("catalog.full.identifier"), scheme + "::" + value));
+            details.add(new Detail(Messages.text("catalog.processes"), processLinks.isEmpty() ? Messages.text("catalog.none") : "", true, processLinks));
+            details.add(Detail.text(Messages.text("catalog.category"), text(node, "category")));
+            details.add(Detail.text(Messages.text("catalog.community"), text(node, "domain-community")));
+            details.add(Detail.text(Messages.text("catalog.bis.version"), text(node, "bis-version")));
+            details.add(Detail.text(Messages.text("catalog.abstract"), yesNo(node, "abstract")));
+            details.add(Detail.text(Messages.text("catalog.issued.by.openpeppol"), yesNo(node, "issued-by-openpeppol")));
             addLifecycle(details, node);
-            details.add(Detail.text("Comment", text(node, "comment")));
+            details.add(Detail.text(Messages.text("catalog.comment"), text(node, "comment")));
             entries.add(entry(value, text(node, "name"), text(node, "state"), cells, details));
         }
-        return new CodeList(DOCUMENT_TYPES, "Document types",
-            "The document type identifiers a Peppol message may carry, with the processes each belongs to.",
+        return new CodeList(DOCUMENT_TYPES, Messages.text("catalog.document.types"),
+            Messages.text("catalog.the.document.type.identifiers.a"),
             List.of(
-                new Column("name", "Name", 300, false),
-                new Column("category", "Category", 150, false),
-                new Column("community", "Community", 120, false),
+                new Column("name", Messages.text("catalog.name"), 300, false),
+                new Column("category", Messages.text("catalog.category"), 150, false),
+                new Column("community", Messages.text("catalog.community"), 120, false),
                 new Column("bis", "BIS", 60, false),
-                new Column("state", "State", 100, false),
-                new Column("since", "Since", 70, false)),
-            List.of(new Facet("category", "Category"), new Facet("community", "Community")),
+                new Column("state", Messages.text("catalog.state"), 100, false),
+                new Column("since", Messages.text("catalog.since"), 70, false)),
+            List.of(new Facet("category", Messages.text("catalog.category")), new Facet("community", Messages.text("catalog.community"))),
             entries);
     }
 
@@ -236,28 +236,28 @@ final class CodeListCatalog {
             cells.put("state", State.of(text(node, "state")).label());
             List<Detail> details = new ArrayList<>();
             details.add(Detail.code("ICD (ISO 6523)", icd));
-            details.add(Detail.code("Scheme ID", text(node, "schemeid")));
-            details.add(Detail.code("Participant identifier", "iso6523-actorid-upis::" + icd + ":…"));
-            details.add(Detail.text("Country", CountryNames.label(text(node, "country"))));
-            details.add(Detail.text("Issuing agency", text(node, "issuing-agency")));
-            details.add(Detail.text("Structure", text(node, "structure")));
-            details.add(Detail.text("Display", text(node, "display")));
-            details.add(Detail.code("Examples", text(node, "examples")));
-            details.add(Detail.code("Validation rules", text(node, "validation-rules")));
-            details.add(Detail.text("Usage", text(node, "usage")));
-            details.add(Detail.text("Registrable in SMP", yesNo(node, "registrable")));
+            details.add(Detail.code(Messages.text("catalog.scheme.id"), text(node, "schemeid")));
+            details.add(Detail.code(Messages.text("catalog.participant.identifier"), "iso6523-actorid-upis::" + icd + ":…"));
+            details.add(Detail.text(Messages.text("catalog.country"), CountryNames.label(text(node, "country"))));
+            details.add(Detail.text(Messages.text("catalog.issuing.agency"), text(node, "issuing-agency")));
+            details.add(Detail.text(Messages.text("catalog.structure"), text(node, "structure")));
+            details.add(Detail.text(Messages.text("catalog.display"), text(node, "display")));
+            details.add(Detail.code(Messages.text("catalog.examples"), text(node, "examples")));
+            details.add(Detail.code(Messages.text("catalog.validation.rules"), text(node, "validation-rules")));
+            details.add(Detail.text(Messages.text("catalog.usage"), text(node, "usage")));
+            details.add(Detail.text(Messages.text("catalog.registrable.in.smp"), yesNo(node, "registrable")));
             addLifecycle(details, node);
             entries.add(entry(icd, text(node, "scheme-name"), text(node, "state"), cells, details));
         }
-        return new CodeList(PARTICIPANT_SCHEMES, "Participant identifier schemes",
-            "The ISO 6523 schemes (ICD) a Peppol participant identifier may use, such as 0009 (SIRET) or 0208 (Belgian KBO).",
+        return new CodeList(PARTICIPANT_SCHEMES, Messages.text("catalog.participant.identifier.schemes"),
+            Messages.text("catalog.the.iso.6523.schemes.icd"),
             List.of(
                 new Column("icd", "ICD", 70, true),
-                new Column("schemeid", "Scheme ID", 140, true),
-                new Column("name", "Name", 340, false),
-                new Column("country", "Country", 100, false),
-                new Column("state", "State", 100, false)),
-            List.of(new Facet("country", "Country")),
+                new Column("schemeid", Messages.text("catalog.scheme.id"), 140, true),
+                new Column("name", Messages.text("catalog.name"), 340, false),
+                new Column("country", Messages.text("catalog.country"), 100, false),
+                new Column("state", Messages.text("catalog.state"), 100, false)),
+            List.of(new Facet("country", Messages.text("catalog.country"))),
             entries);
     }
 
@@ -281,21 +281,20 @@ final class CodeListCatalog {
             cells.put("used", Integer.toString(documents.size()));
             cells.put("state", State.of(text(node, "state")).label());
             List<Detail> details = new ArrayList<>();
-            details.add(Detail.code("Identifier", value));
-            details.add(Detail.code("Scheme", scheme));
-            details.add(Detail.code("Full identifier", scheme + "::" + value));
-            details.add(new Detail("Used by " + documents.size() + " document "
-                + (documents.size() == 1 ? "type" : "types"), documents.isEmpty() ? "None" : "", false, documents));
+            details.add(Detail.code(Messages.text("catalog.identifier"), value));
+            details.add(Detail.code(Messages.text("catalog.scheme"), scheme));
+            details.add(Detail.code(Messages.text("catalog.full.identifier"), scheme + "::" + value));
+            details.add(new Detail(Messages.text("catalog.used.by", Messages.text("count.types", documents.size())), documents.isEmpty() ? Messages.text("catalog.none") : "", false, documents));
             entries.add(entry(value, value, text(node, "state"), cells, details));
         }
-        return new CodeList(PROCESSES, "Processes",
-            "The process identifiers a document type is exchanged in, such as the Peppol BIS Billing 3.0 process.",
+        return new CodeList(PROCESSES, Messages.text("catalog.processes"),
+            Messages.text("catalog.the.process.identifiers.a.document"),
             List.of(
-                new Column("value", "Identifier", 420, true),
-                new Column("scheme", "Scheme", 150, true),
-                new Column("used", "Document types", 110, false),
-                new Column("state", "State", 100, false)),
-            List.of(new Facet("scheme", "Scheme")),
+                new Column("value", Messages.text("catalog.identifier"), 420, true),
+                new Column("scheme", Messages.text("catalog.scheme"), 150, true),
+                new Column("used", Messages.text("catalog.document.types"), 110, false),
+                new Column("state", Messages.text("catalog.state"), 100, false)),
+            List.of(new Facet("scheme", Messages.text("catalog.scheme"))),
             entries);
     }
 
@@ -310,22 +309,22 @@ final class CodeListCatalog {
             cells.put("state", State.of(text(node, "state")).label());
             cells.put("since", text(node, "initial-release"));
             List<Detail> details = new ArrayList<>();
-            details.add(Detail.code("Profile ID", id));
-            details.add(Detail.text("Protocol", text(node, "protocol")));
-            details.add(Detail.text("Profile version", text(node, "profile-version")));
+            details.add(Detail.code(Messages.text("catalog.profile.id"), id));
+            details.add(Detail.text(Messages.text("catalog.protocol"), text(node, "protocol")));
+            details.add(Detail.text(Messages.text("catalog.profile.version"), text(node, "profile-version")));
             addLifecycle(details, node);
-            details.add(Detail.text("Comment", text(node, "comment")));
+            details.add(Detail.text(Messages.text("catalog.comment"), text(node, "comment")));
             entries.add(entry(id, text(node, "protocol") + " " + text(node, "profile-version"),
                 text(node, "state"), cells, details));
         }
-        return new CodeList(TRANSPORT_PROFILES, "Transport profiles",
-            "The transport protocols an access point may publish in an SMP endpoint.",
+        return new CodeList(TRANSPORT_PROFILES, Messages.text("catalog.transport.profiles"),
+            Messages.text("catalog.the.transport.protocols.an.access"),
             List.of(
-                new Column("protocol", "Protocol", 90, false),
-                new Column("version", "Version", 80, false),
-                new Column("id", "Profile ID", 300, true),
-                new Column("state", "State", 100, false),
-                new Column("since", "Since", 70, false)),
+                new Column("protocol", Messages.text("catalog.protocol"), 90, false),
+                new Column("version", Messages.text("catalog.version"), 80, false),
+                new Column("id", Messages.text("catalog.profile.id"), 300, true),
+                new Column("state", Messages.text("catalog.state"), 100, false),
+                new Column("since", Messages.text("catalog.since"), 70, false)),
             List.of(),
             entries);
     }
@@ -340,26 +339,26 @@ final class CodeListCatalog {
             cells.put("since", text(node, "initial-release"));
             cells.put("comment", text(node, "comment"));
             List<Detail> details = new ArrayList<>();
-            details.add(Detail.code("Use case ID", id));
+            details.add(Detail.code(Messages.text("catalog.use.case.id"), id));
             addLifecycle(details, node);
-            details.add(Detail.text("Comment", text(node, "comment")));
+            details.add(Detail.text(Messages.text("catalog.comment"), text(node, "comment")));
             entries.add(entry(id, id, text(node, "state"), cells, details));
         }
-        return new CodeList(SPIS_USE_CASES, "SPIS use cases",
-            "The use case identifiers of the Service Provider Identification Scheme (SPIS).",
+        return new CodeList(SPIS_USE_CASES, Messages.text("catalog.spis.use.cases"),
+            Messages.text("catalog.the.use.case.identifiers.of"),
             List.of(
-                new Column("id", "Use case ID", 120, true),
-                new Column("state", "State", 100, false),
-                new Column("since", "Since", 70, false),
-                new Column("comment", "Comment", 200, false)),
+                new Column("id", Messages.text("catalog.use.case.id"), 120, true),
+                new Column("state", Messages.text("catalog.state"), 100, false),
+                new Column("since", Messages.text("catalog.since"), 70, false),
+                new Column("comment", Messages.text("catalog.comment"), 200, false)),
             List.of(),
             entries);
     }
 
     private static void addLifecycle(List<Detail> details, JsonNode node) {
-        details.add(Detail.text("Since release", text(node, "initial-release")));
-        details.add(Detail.text("Deprecated in release", text(node, "deprecation-release")));
-        details.add(Detail.text("Removal date", text(node, "removal-date")));
+        details.add(Detail.text(Messages.text("catalog.since.release"), text(node, "initial-release")));
+        details.add(Detail.text(Messages.text("catalog.deprecated.in.release"), text(node, "deprecation-release")));
+        details.add(Detail.text(Messages.text("catalog.removal.date"), text(node, "removal-date")));
     }
 
     private static Entry entry(String code, String name, String state, Map<String, String> cells,
@@ -403,6 +402,6 @@ final class CodeListCatalog {
 
     private static String yesNo(JsonNode node, String field) {
         JsonNode value = node.get(field);
-        return value == null || value.isNull() ? "" : value.asBoolean() ? "Yes" : "No";
+        return value == null || value.isNull() ? "" : Messages.text(value.asBoolean() ? "catalog.yes" : "catalog.no");
     }
 }

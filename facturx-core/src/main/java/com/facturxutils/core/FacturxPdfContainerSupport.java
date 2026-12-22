@@ -47,7 +47,7 @@ final class FacturxPdfContainerSupport {
 
             ValidationReport xmlReport = service.validateXml(editedXml, "edited.xml");
             if (!FacturxService.canProceedWithXmlReport(xmlReport, saveOptions)) {
-                throw new FacturxException("Cannot save: XML validation failed. " + xmlReport.summary());
+                throw new FacturxException(FacturxException.Code.XML_VALIDATION, "Cannot save: XML validation failed. " + xmlReport.summary());
             }
 
             temp = createSaveTempPdf(source);
@@ -63,7 +63,7 @@ final class FacturxPdfContainerSupport {
 
             ValidationReport postWrite = service.validatePdf(temp);
             if (exportedWithMustang && hasUnreadableEmbeddedXml(postWrite)) {
-                Exception invalidMustangOutput = new FacturxException(
+                Exception invalidMustangOutput = new FacturxException(FacturxException.Code.EMBEDDED_MISSING,
                     "Mustang re-export produced a PDF without readable embedded Factur-X XML. "
                         + validationDetails(postWrite));
                 deleteQuietly(temp);
@@ -88,7 +88,7 @@ final class FacturxPdfContainerSupport {
                     && isEligibleSignedRecovery(postWrite)) {
                     throw new SignedPdfSaveException(source, postWrite, message);
                 }
-                throw new FacturxException(message);
+                throw new FacturxException(FacturxException.Code.PDF_VALIDATION, message);
             }
 
             replaceFile(temp, source);
@@ -97,7 +97,7 @@ final class FacturxPdfContainerSupport {
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not overwrite Factur-X PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.OVERWRITE_PDF, "Could not overwrite Factur-X PDF: " + e.getMessage(), e);
         } finally {
             deleteQuietly(temp);
         }
@@ -263,32 +263,32 @@ final class FacturxPdfContainerSupport {
         Path source = sourcePdf.toAbsolutePath().normalize();
         Path target = outputPdf.toAbsolutePath().normalize();
         if (!isPdf(source)) {
-            throw new FacturxException("Unsigned test-copy recovery requires a Factur-X PDF source.");
+            throw new FacturxException(FacturxException.Code.RECOVERY_SOURCE, "Unsigned test-copy recovery requires a Factur-X PDF source.");
         }
         try {
             // Before anything loads the PDF.
             FacturxService.requireSourceFileWithinLimit(source);
         } catch (IOException e) {
-            throw new FacturxException("Could not read the signed PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.READ_SIGNED, "Could not read the signed PDF: " + e.getMessage(), e);
         }
         if (FacturxPdfInspectionSupport.detectPdfHybridIdentity(source).standard()
             != FacturxService.PdfHybridStandard.FACTUR_X) {
-            throw new FacturxException(
+            throw new FacturxException(FacturxException.Code.RECOVERY_FORMAT,
                 "Unsigned test-copy recovery is available only for a Factur-X hybrid PDF.");
         }
         if (samePath(source, target)) {
-            throw new FacturxException(
+            throw new FacturxException(FacturxException.Code.RECOVERY_TARGET,
                 "Unsigned test-copy recovery writes a separate PDF and cannot overwrite the signed source.");
         }
         try {
             FacturxService.requireSourceFileWithinLimit(source);
             if (!hasPdfDigitalSignature(source)) {
-                throw new FacturxException(
+                throw new FacturxException(FacturxException.Code.RECOVERY_UNSIGNED,
                     "Unsigned test-copy recovery is available only for a digitally signed Factur-X PDF.");
             }
             Path parent = target.getParent();
             if (parent == null) {
-                throw new FacturxException("The selected output path has no parent directory.");
+                throw new FacturxException(FacturxException.Code.NO_PARENT, "The selected output path has no parent directory.");
             }
             Files.createDirectories(parent);
 
@@ -315,7 +315,7 @@ final class FacturxPdfContainerSupport {
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not save unsigned Factur-X test copy: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.SAVE_UNSIGNED, "Could not save unsigned Factur-X test copy: " + e.getMessage(), e);
         }
     }
 
@@ -332,7 +332,7 @@ final class FacturxPdfContainerSupport {
         try (PDDocument document = Loader.loadPDF(pdf.toAbsolutePath().toFile())) {
             return hasDigitalSignature(document);
         } catch (Exception e) {
-            throw new FacturxException("Could not inspect PDF signatures: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.INSPECT_SIGNATURES, "Could not inspect PDF signatures: " + e.getMessage(), e);
         }
     }
 
@@ -386,7 +386,7 @@ final class FacturxPdfContainerSupport {
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
-            throw new FacturxException("Could not build the Factur-X PDF: " + e.getMessage(), e);
+            throw new FacturxException(FacturxException.Code.BUILD_PDF, "Could not build the Factur-X PDF: " + e.getMessage(), e);
         } finally {
             if (staged != null) {
                 deleteQuietly(staged);
@@ -442,7 +442,7 @@ final class FacturxPdfContainerSupport {
             document.save(output.toFile());
         }
         if (hasPdfDigitalSignaturePath(output)) {
-            throw new FacturxException(
+            throw new FacturxException(FacturxException.Code.REMOVE_SIGNATURES,
                 "Could not remove all PDF signature fields from the unsigned Factur-X test copy.");
         }
     }
@@ -570,14 +570,14 @@ final class FacturxPdfContainerSupport {
         try (PDDocument document = Loader.loadPDF(sourcePdf.toFile())) {
             int replacementCount = replaceFacturxXmlAttachments(document, editedXml);
             if (replacementCount == 0) {
-                throw new FacturxException("No replaceable Factur-X XML attachment was found in the PDF.");
+                throw new FacturxException(FacturxException.Code.NO_ATTACHMENT, "No replaceable Factur-X XML attachment was found in the PDF.");
             }
             document.save(outputPdf.toFile());
         } catch (FacturxException e) {
             e.addSuppressed(mustangFailure);
             throw e;
         } catch (Exception e) {
-            FacturxException fallbackFailure = new FacturxException(
+            FacturxException fallbackFailure = new FacturxException(FacturxException.Code.REEXPORT,
                 "Mustang re-export failed (" + mustangFailure.getMessage()
                     + "), and direct XML attachment replacement also failed: " + e.getMessage(),
                 e);
