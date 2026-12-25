@@ -1,3 +1,5 @@
+> **Rust version (alpha).** Fakt-utils is also being rewritten in Rust. [R2.4.9-Alpha2](https://github.com/Duclevn/Fakt-utils-release/releases/tag/R2.4.9-Alpha2) is a test version for Windows, macOS and Linux: see [Rust version](README.md#rust-version-alpha).
+
 # Fakt-utils 2.4.9 release notes
 
 - **Printing on Linux.** Without the full Java runtime, Print went to the default printer without asking. Fakt-utils now prints nothing and names the package to install (`openjdk-25-jre` on Ubuntu and Debian).

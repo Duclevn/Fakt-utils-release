@@ -5,6 +5,7 @@ Use this guide to work with invoices on the desktop or command line and understa
 | Task | What you will find |
 | --- | --- |
 | [Install Fakt-utils](install.md) | Install from Microsoft Store or winget, run the universal JAR and check for updates. |
+| [Install the Rust version (alpha)](rust.md) | Try the test version for Windows, macOS and Linux. |
 | [Open and view an invoice](open-and-view.md) | Reopen recent files, read the overview and compare PDF pages with XML. |
 | [Validate an invoice](validate.md) | Choose rules and releases, investigate findings and copy a report. |
 | [Edit and save XML](edit-xml.md) | Find and replace text, fix missing elements, save safely and anonymize a copy. |

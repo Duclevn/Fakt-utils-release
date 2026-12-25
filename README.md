@@ -2,7 +2,7 @@
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
-[Full user guide](docs/guide/README.md) · [Install](#install) · [Verify a download](#verify-a-download) · [Appearance](#appearance) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy) · [Open source](#open-source) · [For developers](#for-developers) · [Release notes](README-RELEASES.md)
+[Full user guide](docs/guide/README.md) · [Install](#install) · [Rust version (alpha)](#rust-version-alpha) · [Verify a download](#verify-a-download) · [Appearance](#appearance) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy) · [Open source](#open-source) · [For developers](#for-developers) · [Release notes](README-RELEASES.md)
 
 ![The command palette lists invoice actions above the preview. Overview highlights the buyer, and Peppol lookup lists the buyer’s supported document types in Test.](docs/images/invoice-tab.png)
 
@@ -26,6 +26,23 @@ For command-line use, build the CLI JAR from source as the [development guide](d
 
 More: [Installation and updates](docs/guide/install.md) · [Command line](docs/guide/cli.md)
 
+## Rust version (alpha)
+
+Fakt-utils is also being rewritten in Rust: the same app, without Java and with much less memory. It can be installed beside the Java version.
+
+> [!WARNING]
+> The Rust version is still in its alpha phase and meant for testing. For real invoices, use the version above and check important results with it.
+
+| System | Download R2.4.9-Alpha2 |
+| --- | --- |
+| **Windows** x64 | [Rust-fakt-utils-R2.4.9-Alpha2-windows-x64-setup.exe](https://github.com/Duclevn/Fakt-utils-release/releases/download/R2.4.9-Alpha2/Rust-fakt-utils-R2.4.9-Alpha2-windows-x64-setup.exe) |
+| **macOS** 12 or newer, Apple Silicon | [Rust-fakt-utils-R2.4.9-Alpha2-macos-arm64.dmg](https://github.com/Duclevn/Fakt-utils-release/releases/download/R2.4.9-Alpha2/Rust-fakt-utils-R2.4.9-Alpha2-macos-arm64.dmg) |
+| **Linux** x64, Debian or Ubuntu | [Rust-fakt-utils-R2.4.9-Alpha2-linux-x64.deb](https://github.com/Duclevn/Fakt-utils-release/releases/download/R2.4.9-Alpha2/Rust-fakt-utils-R2.4.9-Alpha2-linux-x64.deb) |
+
+These installers are not signed yet, so Windows and macOS warn before the first start.
+
+More: [Install the Rust version](docs/guide/rust.md) · [Report a problem](https://github.com/Duclevn/Fakt-utils-release/issues)
+
 ## Verify a download
 
 On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the JAR and its matching `.sha256`. In the download folder, substitute the actual filename, such as `fakt-utils-2.4.9.jar`, for `FILE` below.
@@ -37,7 +54,7 @@ On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), d
    gh attestation verify FILE --repo Duclevn/Fakt-utils-release
    ```
 
-   Look for a successful verification from `.github/workflows/release.yml` for the version you chose. The checksum detects a changed download. The attestation ties the file to a build in this repository.
+   Look for a successful verification from `.github/workflows/release.yml` for the version you chose, or from `rust-preview.yml` for the Rust version. The checksum detects a changed download. The attestation ties the file to a build in this repository.
 
 Stop before opening the file if the digest differs or verification fails. Older releases may have no attestation. These instructions apply to GitHub downloads only. Microsoft Store and winget install the Store package, which Microsoft signs.
 
