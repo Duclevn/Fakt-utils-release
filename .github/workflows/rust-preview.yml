@@ -1,0 +1,214 @@
+# Builds the Rust version of Fakt-utils, a test version for now, and drafts its release. The source is in another
+# repository, read with a deploy key that can do nothing else.
+name: Rust version
+run-name: Rust version ${{ inputs.ref }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag of the Rust source, such as R2.4.9-Alpha2
+        required: true
+        type: string
+      release:
+        description: Draft a release of this tag
+        type: boolean
+        default: false
+      tests:
+        description: Also run the tests on macOS and Linux
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: rust-version-${{ inputs.ref }}
+
+jobs:
+  build:
+    if: github.repository == 'Duclevn/Fakt-utils-release'
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-2025, script: build-windows.mjs, files: '*-setup.exe' }
+          - { name: macos-arm64, os: macos-26, script: build-macos.mjs, files: '*.dmg' }
+          # The app runs with the glibc it was built with, or a newer one.
+          - { name: linux-x64, os: ubuntu-22.04, script: build-linux.mjs, files: '*.deb *.tar.gz' }
+    defaults:
+      run:
+        shell: bash
+    env:
+      # The logs are public. This one leaves the source out of what the compiler says.
+      CARGO_TERM_QUIET: 'true'
+      MACOSX_DEPLOYMENT_TARGET: '12.0'
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Duclevn/fakt-utils-rust
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.RUST_SOURCE_KEY }}
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable && cargo --version
+      - name: Match the tag to the version
+        id: version
+        env:
+          REF: ${{ inputs.ref }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          version=$(cargo pkgid -p fakt-core | sed 's/.*[#@]//')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          [[ $RELEASE != true || $REF == "R$version" ]] || { echo "The tag is $REF, the version R$version."; exit 1; }
+      - name: Tools for Windows
+        if: runner.os == 'Windows'
+        run: test -e "/c/Program Files (x86)/NSIS/makensis.exe" || choco install nsis -y --no-progress
+      - name: Tools for Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb imagemagick >/dev/null
+      - run: cargo fetch --locked
+      - run: cargo build --release --locked --message-format short -p fakt-slint --bin fakt-utils-editor
+      - name: Tests
+        if: inputs.tests && runner.os != 'Windows'
+        run: cargo test --workspace --locked --no-fail-fast --message-format short
+      - name: Package
+        run: node "packaging/${{ matrix.script }}"
+      - name: Take the files
+        env:
+          FILES: ${{ matrix.files }}
+        run: |
+          mkdir downloads pictures
+          (cd packaging/out && cp $FILES ../../downloads)
+          cd downloads
+          for file in *; do
+            if command -v sha256sum >/dev/null; then sha256sum --binary "$file"; else shasum -a 256 -b "$file"; fi > "$file.sha256"
+          done
+          ls -l
+          cat *.sha256
+          cp ../crates/fakt-core/tests/data/complete-ubl-invoice.xml "$RUNNER_TEMP/Example.xml"
+
+      - name: Install and start it on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-Item downloads/*-setup.exe
+          $done = Start-Process $setup.FullName /S -Wait -PassThru
+          if ($done.ExitCode) { throw "Setup ended with $($done.ExitCode)" }
+          $app = "$env:LOCALAPPDATA\Fakt-utils\fakt-utils-editor.exe"
+          if ((Get-Item $app).VersionInfo.ProductVersion -ne '${{ steps.version.outputs.version }}') { throw 'Wrong version' }
+          $run = Start-Process $app "`"$env:RUNNER_TEMP\Example.xml`"" -PassThru
+          Start-Sleep 15
+          $run.Refresh()
+          if ($run.HasExited -or !$run.MainWindowTitle) { throw 'The app did not stay open' }
+          "Window: $($run.MainWindowTitle)"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $size = [Windows.Forms.Screen]::PrimaryScreen.Bounds.Size
+          $picture = New-Object Drawing.Bitmap $size.Width, $size.Height
+          [Drawing.Graphics]::FromImage($picture).CopyFromScreen(0, 0, 0, 0, $size)
+          $picture.Save("$PWD\pictures\windows.png")
+          $run.Kill()
+          $done = Start-Process "$env:LOCALAPPDATA\Fakt-utils\uninstall.exe" "/S _?=$env:LOCALAPPDATA\Fakt-utils" -Wait -PassThru
+          if ($done.ExitCode -or (Test-Path $app)) { throw 'Uninstall failed' }
+      - name: Install and start it on macOS
+        if: runner.os == 'macOS'
+        run: |
+          mount=$(hdiutil attach -nobrowse -readonly downloads/*.dmg | sed -n 's/.*\(\/Volumes\/.*\)/\1/p')
+          ls -la "$mount"
+          cp -R "$mount/Fakt-utils.app" /Applications/
+          hdiutil detach "$mount"
+          codesign --verify --strict --verbose=2 /Applications/Fakt-utils.app
+          plutil -lint /Applications/Fakt-utils.app/Contents/Info.plist
+          plutil -p /Applications/Fakt-utils.app/Contents/Info.plist
+          open /Applications/Fakt-utils.app --args "$RUNNER_TEMP/Example.xml"
+          sleep 20
+          pid=$(pgrep -f Fakt-utils.app/Contents/MacOS)
+          lsappinfo info "$(lsappinfo find "pid=$pid")" | head -20
+          ps -o rss=,command= -p "$pid"
+          screencapture -x pictures/macos.png || echo '::warning::No picture'
+          kill "$pid"
+      - name: Install and start it on Linux
+        if: runner.os == 'Linux'
+        run: |
+          dpkg-deb --info downloads/*.deb
+          dpkg-deb --contents downloads/*.deb
+          sudo apt-get install -yq ./downloads/*.deb >/dev/null
+          ldd /usr/bin/fakt-utils-editor
+          cat > "$RUNNER_TEMP/try.sh" <<'EOF'
+          fakt-utils-editor "$RUNNER_TEMP/Example.xml" & pid=$!
+          sleep 15
+          import -window root pictures/linux.png
+          kill "$pid"
+          EOF
+          xvfb-run -s '-screen 0 1400x900x24' bash -e "$RUNNER_TEMP/try.sh"
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: pictures-${{ matrix.name }}
+          path: pictures/
+          if-no-files-found: ignore
+          retention-days: 3
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: downloads-${{ matrix.name }}
+          path: downloads/
+          if-no-files-found: error
+          retention-days: 3
+
+  draft:
+    needs: build
+    if: inputs.release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: downloads-*
+          path: downloads
+          merge-multiple: true
+      - name: Verify the digests before attesting
+        working-directory: downloads
+        run: |
+          test "$(find . -type f ! -name '*.sha256' | wc -l)" -eq 4
+          sha256sum --check --strict *.sha256
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: downloads/*
+          create-storage-record: false
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pages="https://github.com/$GITHUB_REPOSITORY"
+          files="$pages/releases/download/R$VERSION/Rust-fakt-utils-R$VERSION"
+          stage=()
+          title="Fakt-utils R$VERSION (Rust)"
+          if [[ $VERSION == *-* ]]; then
+            stage=(--prerelease)
+            printf '> [!WARNING]\n> This is a test version. Check important results with the [Java version](%s#install).\n\n' "$pages" > notes.md
+          fi
+          cat >> notes.md <<EOF
+          Fakt-utils rewritten in Rust: the same app as the Java version, without a Java runtime. The two can be installed side by side.
+
+          | System | Download |
+          | --- | --- |
+          | Windows x64 | [Rust-fakt-utils-R$VERSION-windows-x64-setup.exe]($files-windows-x64-setup.exe) |
+          | macOS 12 or newer, Apple Silicon | [Rust-fakt-utils-R$VERSION-macos-arm64.dmg]($files-macos-arm64.dmg) |
+          | Debian or Ubuntu, x64 | [Rust-fakt-utils-R$VERSION-linux-x64.deb]($files-linux-x64.deb) |
+          | Other Linux, x64 | [Rust-fakt-utils-R$VERSION-linux-x64.tar.gz]($files-linux-x64.tar.gz) |
+
+          The installers are not signed yet. [How to install them and what is still missing]($pages/blob/main/docs/guide/rust.md).
+          EOF
+          gh release create "R$VERSION" downloads/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --draft --latest=false "${stage[@]}" --title "$title" --notes-file notes.md
