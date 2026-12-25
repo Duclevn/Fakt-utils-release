@@ -35,7 +35,7 @@ jobs:
       matrix:
         include:
           - { name: windows-x64, os: windows-2025, script: build-windows.mjs, files: '*-setup.exe' }
-          - { name: macos-arm64, os: macos-26, script: build-macos.mjs, files: '*.dmg' }
+          - { name: macos-arm64, os: macos-15, script: build-macos.mjs, files: '*.dmg' }
           # The app runs with the glibc it was built with, or a newer one.
           - { name: linux-x64, os: ubuntu-22.04, script: build-linux.mjs, files: '*.deb *.tar.gz' }
     defaults:
