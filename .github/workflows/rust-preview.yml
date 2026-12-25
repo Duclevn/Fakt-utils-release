@@ -74,9 +74,6 @@ jobs:
           sudo apt-get install -yq xvfb imagemagick >/dev/null
       - run: cargo fetch --locked
       - run: cargo build --release --locked --message-format short -p fakt-slint --bin fakt-utils-editor
-      - name: Tests
-        if: inputs.tests && runner.os != 'Windows'
-        run: cargo test --workspace --locked --no-fail-fast --message-format short
       - name: Package
         run: node "packaging/${{ matrix.script }}"
       - name: Take the files
@@ -146,6 +143,9 @@ jobs:
           kill "$pid"
           EOF
           xvfb-run -s '-screen 0 1400x900x24' bash -e "$RUNNER_TEMP/try.sh"
+      - name: Tests
+        if: inputs.tests && runner.os != 'Windows'
+        run: cargo test --workspace --locked --no-fail-fast --message-format short
 
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
