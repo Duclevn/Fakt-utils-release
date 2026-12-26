@@ -2,7 +2,7 @@
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
-[Full user guide](docs/guide/README.md) · [Install](#install) · [Verify a download](#verify-a-download) · [Appearance](#appearance) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy) · [Open source](#open-source) · [For developers](#for-developers) · [Release notes](README-RELEASES.md)
+[Website](https://fakt-utils.com) · [Full user guide](docs/guide/README.md) · [Install](#install) · [Verify a download](#verify-a-download) · [Appearance](#appearance) · [Check an invoice](#check-an-invoice) · [Convert](#convert) · [Create a test invoice](#create-a-test-invoice) · [Peppol lookup](#peppol-lookup) · [Privacy](#privacy) · [Open source](#open-source) · [For developers](#for-developers) · [Release notes](README-RELEASES.md)
 
 ![The command palette lists invoice actions above the preview. Overview highlights the buyer, and Peppol lookup lists the buyer’s supported document types in Test.](docs/images/invoice-tab.png)
 
