@@ -1,5 +1,6 @@
 package com.facturxutils.core;
 
+import com.facturxutils.core.internal.PintSpecification;
 import com.facturxutils.core.internal.XmlSupport;
 import com.helger.base.state.ESuccess;
 import com.helger.cii.d16b.CIID16BCrossIndustryInvoiceTypeMarshaller;
@@ -63,6 +64,12 @@ final class FacturxConversionSupport {
         FacturxService.requireXmlWithinLimit(ublXml);
         if (!FacturxXmlSupport.isUblSyntaxDocument(ublXml)) {
             throw new FacturxException(FacturxException.Code.NOT_UBL, "Cannot convert: XML is not UBL Invoice or CreditNote syntax.");
+        }
+
+        String specification = PintSpecification.of(XmlSupport.parse(ublXml));
+        if (PintSpecification.isPint(specification)) {
+            throw new FacturxException(FacturxException.Code.PINT_TO_CII, "Peppol PINT invoices exist in UBL only, so"
+                + " this one was not converted to CII. It names " + specification + " (BT-24).");
         }
 
         Path source = sourceInvoice.toAbsolutePath();
@@ -207,6 +214,11 @@ final class FacturxConversionSupport {
     private static byte[] ciiForPdf(byte[] xml, java.util.function.UnaryOperator<String> specificationOf) {
         byte[] cii;
         if (FacturxXmlSupport.isUblSyntaxDocument(xml)) {
+            String specification = PintSpecification.of(XmlSupport.parse(xml));
+            if (PintSpecification.isPint(specification)) {
+                // Refused here with the reason that names the PDF, not later with the one that names CII.
+                specificationOf.apply(specification);
+            }
             refuseLostUblContent(xml);
             cii = convertUblToCiiContent(Path.of("invoice.xml"), xml).xml();
         } else if (FacturxXmlSupport.isCiiSyntax(xml)) {

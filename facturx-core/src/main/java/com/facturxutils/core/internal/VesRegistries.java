@@ -10,6 +10,7 @@ import com.helger.phive.en16931.EN16931Validation;
 import com.helger.phive.eracun.HReRacunValidation;
 import com.helger.phive.france.FranceValidation;
 import com.helger.phive.peppol.PeppolValidation;
+import com.helger.phive.peppol.pint.PeppolValidationPintAE;
 import com.helger.phive.serbia.SRBDTValidation;
 import com.helger.phive.simplerinvoicing.SimplerInvoicingValidation;
 import com.helger.phive.xml.source.IValidationSourceXML;
@@ -63,12 +64,17 @@ public final class VesRegistries {
 
     private static final Set<String> UBL_INVOICES = Set.of("ubl-invoice", "ubl-creditnote");
 
-    /** The national rule sets the app uses, by group: the invoices of the Netherlands, Romania, Croatia and Serbia. */
+    /**
+     * The national rule sets the app uses, by group: the invoices of the Netherlands, Romania, Croatia, Serbia and
+     * the United Arab Emirates (Peppol PINT AE).
+     */
     private static final Map<String, Set<String>> NATIONAL = Map.of(
         "org.simplerinvoicing", Set.of("invoice", "creditnote", "nlcius-cii"),
         "ro.gov.mfinante.cius-ro", UBL_INVOICES,
         "hr.gov.porezna.eracun", UBL_INVOICES,
-        "rs.gov.mfin.srbdt", UBL_INVOICES);
+        "rs.gov.mfin.srbdt", UBL_INVOICES,
+        PeppolValidationPintAE.GROUP_ID,
+        Set.of("invoice", "creditnote", "invoice-self-billing", "creditnote-self-billing"));
 
     /**
      * First days in force that the publisher states and phive registers no date for. Without one, a release
@@ -107,6 +113,7 @@ public final class VesRegistries {
         CIUS_ROValidation.initCIUS_RO(registry);
         HReRacunValidation.init(registry);
         SRBDTValidation.initSRBDT(registry);
+        PeppolValidationPintAE.init(registry);
         return registry;
     }
 

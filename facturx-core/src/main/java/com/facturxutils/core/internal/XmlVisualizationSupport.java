@@ -81,6 +81,10 @@ public final class XmlVisualizationSupport {
         }
         try {
             PdfRenderContext context = new PdfRenderContext().applyTheme(theme);
+            if (PintSpecification.isUnitedArabEmirates(PintSpecification.of(document))) {
+                PintAeVisualization.addTerms(document, invoice);
+                context.setLabelResolver(PintAeVisualization.LABELS);
+            }
             ByteArrayOutputStream output = new ByteArrayOutputStream();
             new PdfInvoiceWriter().writeTo(invoice, context, output);
             return output.toByteArray();

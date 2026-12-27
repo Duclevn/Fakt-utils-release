@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.facturxutils.core.internal.VesRegistries;
 import com.helger.phive.api.executor.IValidationExecutor;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
+import com.helger.phive.api.executorset.ValidationExecutorSetRegistry;
+import com.helger.phive.peppol.pint.PeppolValidationPint;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import java.io.IOException;
 import java.io.InputStream;
@@ -92,6 +94,9 @@ class PhiveRulePruningTest {
                     groupId, vesSet.getID().getArtifactID()), VesRegistries.referenceDate()).stream()
                 .anyMatch(offered -> offered.getID().equals(vesSet.getID()));
         }
+        if (FacturxValidationRegistrySupport.vesRegistry().getOfID(vesSet.getID()) == null) {
+            return false;
+        }
         IValidationExecutorSet<IValidationSourceXML> latest = FacturxValidationRegistrySupport
             .latestVesSet(groupId, vesSet.getID().getArtifactID());
         return !vesSet.getStatus().isDeprecated()
@@ -102,8 +107,13 @@ class PhiveRulePruningTest {
     }
 
     private static void collectResources(Set<String> selectable, Set<String> superseded) throws IOException {
-        for (IValidationExecutorSet<IValidationSourceXML> vesSet
-            : VesRegistries.createUnfiltered().getAll()) {
+        List<IValidationExecutorSet<IValidationSourceXML>> packaged =
+            new ArrayList<>(VesRegistries.createUnfiltered().getAll());
+        // The PINT module also holds the rules of countries the app does not register.
+        ValidationExecutorSetRegistry<IValidationSourceXML> pint = new ValidationExecutorSetRegistry<>();
+        PeppolValidationPint.initPeppolPint(pint);
+        packaged.addAll(pint.getAll());
+        for (IValidationExecutorSet<IValidationSourceXML> vesSet : packaged) {
             Set<String> target = isSelectable(vesSet) ? selectable : superseded;
             for (IValidationExecutor<IValidationSourceXML> executor : vesSet.getAllExecutors()) {
                 collectClosure(executor.getValidationArtefact().getRuleResource().getPath(), target);

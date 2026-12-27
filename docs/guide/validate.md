@@ -28,12 +28,13 @@ Fakt-utils recognizes these national formats from the invoice and checks them ag
 | Romania | CIUS-RO | UBL |
 | Croatia | eRačun | UBL |
 | Serbia | SRBDT | UBL |
+| United Arab Emirates | Peppol PINT AE | UBL |
 
 **Rule set** offers the version in force, the one before it and a published version that is not in force yet, where they exist.
 
 Other specifications that restrict EN 16931, such as CIUS-PT (Portugal), have no rule set in Fakt-utils. It checks these invoices against the EN 16931 rules. The warning `EN16931-RULES-ONLY` says that the national rules were not checked. Use the national validator for those before you send the invoice.
 
-Other specifications without a rule set, such as Belgium's UBL.BE and Peppol PINT, still stop with an error. They can allow what EN 16931 forbids, so its rules could report false errors.
+Other specifications without a rule set, such as Belgium's UBL.BE and Peppol PINT of other countries, still stop with an error. They can allow what EN 16931 forbids, so its rules could report false errors.
 
 ## Understand what was checked
 

@@ -2,6 +2,12 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.5.1
+
+Peppol PINT AE invoices, credit notes and self-billing documents of the United Arab Emirates run their own rule sets from `phive-rules-peppol-pint`, in the versions 2026.11 and 2026.5. The rules of the other PINT countries are neither registered nor packaged. See [Validation architecture](VALIDATION_ARCHITECTURE.md#national-rule-sets).
+
+Visualize from XML adds the transaction types (BTAE-02) and the registration types (BTAE-15, BTAE-16) and uses the titles Tax invoice and Tax credit note. Save anonymized copy writes tax numbers, electronic addresses and emirates in the form the rules demand. UBL to CII refuses every PINT invoice, because PINT has no CII form and the result lost content.
+
 ## Version 2.5.0
 
 A PDF or XML file dropped into the window opens like one chosen with `File` > `Open` (`FileDrop`). The scene's filters see the drag before any control, so it works over the PDF, the editor and the open pages. The file opens after the drag has ended: a question about unsaved changes asked during it would freeze the file manager. Nothing is accepted while work runs or a dialog waits.

@@ -44,6 +44,8 @@ For a rule selection question, look at **XML syntax**, **Profile** and **Guideli
 
 **Visualize from XML** displays tabs in invoice values as spaces. **Save PDF as** writes the rendered preview. In that PDF, only absolute `http://`, `https://` and `mailto:` references to supporting documents can become links. Other references remain visible as plain text.
 
+For an invoice of the United Arab Emirates (Peppol PINT AE), the pages also show the transaction types, such as `Exports`, and the kind of registration of each party, such as a trade license.
+
 To make a hybrid invoice with XML attached, use [Convert](convert.md#make-a-hybrid-pdf).
 
 ## Print a PDF

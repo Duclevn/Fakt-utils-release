@@ -217,7 +217,7 @@ JavaFX (the "javafx" folder and the JavaFX libraries above)
 Validation rule sets (inside the phive-rules-* libraries)
   The rule sets Fakt-utils validates against are bundled in the phive-rules libraries, converted by their
   author from the upstream Schematron sources: EN 16931 (CEN/TC 434), XRechnung (KoSIT), ZUGFeRD/Factur-X
-  (FeRD and FNFE-MPE), France CTC (FNFE-MPE and AIFE), Peppol BIS (OpenPeppol), SI-UBL and NLCIUS-CII
+  (FeRD and FNFE-MPE), France CTC (FNFE-MPE and AIFE), Peppol BIS and PINT AE (OpenPeppol), SI-UBL and NLCIUS-CII
   (Peppolautoriteit NL), CIUS-RO (Ministry of Finance of Romania), HR eRacun (Ministry of Finance of Croatia,
   https://porezna.gov.hr/fiskalizacija/bezgotovinski-racuni/eracun) and SRBDT (Serbia). Their origins and licenses
   are stated in the notices of section 4. Some EN 16931 rule versions (1.3.0 and later) and the Peppol BIS rules

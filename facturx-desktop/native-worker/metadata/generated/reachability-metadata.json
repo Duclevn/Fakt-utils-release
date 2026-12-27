@@ -1701,6 +1701,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonaggregatecomponents_21.CommodityClassificationType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -2106,6 +2112,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonaggregatecomponents_21.PeriodType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -2131,6 +2143,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonaggregatecomponents_21.PriceExtensionType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -3945,6 +3963,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.CommodityCodeType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -4206,6 +4230,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.CountrySubentityType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -4379,6 +4409,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.DescriptionCodeType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -4580,6 +4616,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.EndDateType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -5151,6 +5193,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.ItemClassificationCodeType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -6432,6 +6480,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.ProfileExecutionIDType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -7094,6 +7148,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.StartDateType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -7297,6 +7357,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.TaxIncludedIndicatorType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -7736,6 +7802,12 @@
     },
     {
       "type" : "oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.UUIDType",
+      "methods" : [
+        {
+          "name" : "<init>",
+          "parameterTypes" : [ ]
+        }
+      ],
       "allDeclaredFields" : true,
       "allDeclaredConstructors" : true
     },
@@ -23921,6 +23993,18 @@
     },
     {
       "glob" : "external/schematron/openpeppol/2026.5/xslt/PEPPOL-EN16931-UBL.xslt"
+    },
+    {
+      "glob" : "external/schematron/pint-ae/2026.11/billing/PINT-UBL-validation-preprocessed.xslt"
+    },
+    {
+      "glob" : "external/schematron/pint-ae/2026.11/billing/PINT-jurisdiction-aligned-rules.xslt"
+    },
+    {
+      "glob" : "external/schematron/pint-ae/2026.5/billing/PINT-UBL-validation-preprocessed.xslt"
+    },
+    {
+      "glob" : "external/schematron/pint-ae/2026.5/billing/PINT-jurisdiction-aligned-rules.xslt"
     },
     {
       "glob" : "external/schematron/simplerinvoicing/si-ubl-2.0.3.12.xslt"

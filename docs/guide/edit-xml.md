@@ -70,6 +70,8 @@ There is no password entry step for an encrypted PDF. If the app cannot read the
 
 An anonymized PDF gets new pages drawn from the anonymized XML. The app refuses a result if it detects a retained identity value. Its checks look for whole values, skip strings shorter than three characters and check identifiers only in identity fields.
 
+In an invoice of the United Arab Emirates (Peppol PINT AE), tax numbers become fixed placeholders of the required form, such as `100000000000003`, and every emirate becomes `AUH`. The copy can then still pass the national rules.
+
 Review the remaining content yourself. Look for names embedded in longer descriptions. An item name or a combination of dates and amounts may identify the transaction.
 
 [Back to the guide](README.md)

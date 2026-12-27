@@ -7,7 +7,7 @@
   <parent>
     <groupId>com.facturxutils</groupId>
     <artifactId>facturx-utils-parent</artifactId>
-    <version>2.5.0</version>
+    <version>2.5.1</version>
   </parent>
 
   <artifactId>facturx-desktop</artifactId>
@@ -197,7 +197,8 @@
                   the latest version of each rule set, every non-deprecated set (Peppol
                   latest-active, for example), and every XRechnung version, because DDD
                   names XRechnung versions explicitly. The EN16931 versions those XRechnung
-                  sets reuse stay. The Dutch, Romanian, Croatian and Serbian sets keep their
+                  sets reuse stay. Of the Peppol PINT rules only those of the United Arab
+                  Emirates stay. They and the Dutch, Romanian, Croatian and Serbian sets keep their
                   coming, current and previous version, with the EN16931 version each of them
                   runs. The four modules share version folders, hence the file names below.
                   PhiveRulePruningTest in facturx-core checks this list
@@ -254,6 +255,17 @@
                     <exclude>external/schematron/nlcius/nlcius-cii-1.0.3.xslt</exclude>
                     <exclude>external/schematron/nlcius/nlcius-cii-1.0.3.?.xslt</exclude>
                     <exclude>external/schematron/nlcius/nlcius-cii-1.0.3.11.xslt</exclude>
+                    <exclude>external/schematron/pint/**</exclude>
+                    <exclude>external/schematron/pint-ae/2026.3/**</exclude>
+                    <exclude>external/schematron/pint-aunz/**</exclude>
+                    <exclude>external/schematron/pint-eu/**</exclude>
+                    <exclude>external/schematron/pint-jp/**</exclude>
+                    <exclude>external/schematron/pint-jp-ntr/**</exclude>
+                    <exclude>external/schematron/pint-jp-sb/**</exclude>
+                    <exclude>external/schematron/pint-my/**</exclude>
+                    <exclude>external/schematron/pint-om/**</exclude>
+                    <exclude>external/schematron/pint-sb/**</exclude>
+                    <exclude>external/schematron/pint-sg/**</exclude>
                   </excludes>
                 </filter>
               </filters>

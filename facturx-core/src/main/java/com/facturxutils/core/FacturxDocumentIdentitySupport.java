@@ -2,6 +2,7 @@ package com.facturxutils.core;
 
 import static com.facturxutils.core.FacturxPdfSupport.*;
 
+import com.facturxutils.core.internal.PintSpecification;
 import com.facturxutils.core.internal.XmlSupport;
 import com.helger.ddd.DocumentDetails;
 import com.helger.ddd.DocumentDetailsDeterminator;
@@ -135,6 +136,9 @@ final class FacturxDocumentIdentitySupport {
     private static FacturxService.FacturxVesid nationalVesid(Document document) {
         String specification = summarizeGuideline(document).strip();
         String syntax = invoiceSyntax(document);
+        if (PintSpecification.isUnitedArabEmirates(specification)) {
+            return pintAeVesid(syntax, PintSpecification.isSelfBilling(specification));
+        }
         String groupId;
         String name;
         if (DUTCH_CIUS.equals(specification)) {
@@ -170,6 +174,22 @@ final class FacturxDocumentIdentitySupport {
             default -> " CII";
         };
         return new FacturxService.FacturxVesid(vesId, name + kind);
+    }
+
+    /** The rules of the United Arab Emirates (Peppol PINT AE), which exist for UBL only. */
+    private static FacturxService.FacturxVesid pintAeVesid(String syntax, boolean selfBilling) {
+        String artifactId = switch (syntax) {
+            case "ubl" -> "invoice";
+            case "ubl-creditnote" -> "creditnote";
+            default -> "";
+        };
+        if (artifactId.isEmpty()) {
+            return null;
+        }
+        String vesId = FacturxValidationRegistrySupport.latestVesId("org.peppol.pint.ae",
+            artifactId + (selfBilling ? "-self-billing" : ""));
+        return vesId.isBlank() ? null : new FacturxService.FacturxVesid(vesId, "Peppol PINT AE "
+            + (selfBilling ? "Self-Billing " : "") + ("invoice".equals(artifactId) ? "Invoice" : "Credit Note"));
     }
 
     /** {@code ubl}, {@code ubl-creditnote} or {@code cii}, as EN 16931 names its syntaxes, or empty. */

@@ -63,6 +63,12 @@ public final class XmlAnonymizationSupport {
     private static final java.util.Map<String, String> IMPORTS = java.util.Map.of(
         "cii-anonymize.xslt", "/xslt/cii-anonymize.xslt",
         "ubl-anonymize.xslt", "/xslt/ubl-anonymize.xslt");
+    /**
+     * The numbers {@code anonymize-ubl.xslt} writes into an invoice of the United Arab Emirates, and the electronic
+     * addresses it leaves there because they are the same for everyone.
+     */
+    private static final Set<String> UAE_NUMBERS = Set.of("100000000000003", "100000000000103", "1000000000",
+        "9900000097", "9900000098", "9900000099");
     /** Shorter values (a line number, a one-letter code) can match by chance and say nothing about a party. */
     private static final int MIN_CHECKED_LENGTH = 3;
 
@@ -232,9 +238,10 @@ public final class XmlAnonymizationSupport {
         return values;
     }
 
-    /** A value the rules write: it carries the prefix, or it is a zero placeholder (postcode, phone number). */
+    /** A value the rules write: it carries the prefix, or it is a placeholder (postcode, phone number, UAE number). */
     private static boolean isReplacement(String value) {
         return value.toUpperCase(Locale.ROOT).contains(PREFIX.toUpperCase(Locale.ROOT))
+            || UAE_NUMBERS.contains(value)
             || value.chars().allMatch(c -> c == '0' || c == '+' || c == '-' || c == '(' || c == ')'
                 || c == '.' || Character.isWhitespace(c));
     }

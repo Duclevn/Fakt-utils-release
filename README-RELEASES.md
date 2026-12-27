@@ -1,3 +1,12 @@
+# Fakt-utils 2.5.1 release notes
+
+- **Invoices of the United Arab Emirates.** Peppol PINT AE invoices and credit notes, self-billed ones too, are checked against the national rules. **Rule set** offers the current and the previous version. Before, validation stopped with an error.
+- **Visualize from XML.** For these invoices, the pages say Tax invoice or Tax credit note and show the transaction types and the kind of registration of each party.
+- **Save anonymized copy.** The copy of such an invoice keeps tax numbers and emirates in the required form, so it can still pass the national rules.
+- **No conversion of Peppol PINT.** These invoices exist in UBL only. Fakt-utils now refuses to convert them to CII. Before, the result lost content.
+
+---
+
 # Fakt-utils 2.5.0 release notes
 
 - **Drop a file to open it.** Drag a PDF or XML file from the file manager into the window, on the start screen or with an invoice open. Unsaved changes are asked about first.

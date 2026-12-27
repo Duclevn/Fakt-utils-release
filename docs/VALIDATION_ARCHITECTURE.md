@@ -27,11 +27,12 @@ The PDFs the app writes give the invoice XML the AFRelationship its profile need
 
 ### National rule sets
 
-Besides Germany and France, `VesRegistries` registers the invoice rule sets of the Netherlands (`org.simplerinvoicing`), Romania (`ro.gov.mfinante.cius-ro`), Croatia (`hr.gov.porezna.eracun`) and Serbia (`rs.gov.mfin.srbdt`). `FacturxDocumentIdentitySupport.nationalVesid` selects them from BT-24 before DDD's own answer: DDD names some of them as `latest`, which phive resolves to a release that has not started yet, and the Romanian and Serbian ones not at all. Only the Dutch rules exist for CII. The national modules also bring orders, e-reporting and SI-UBL 1.x, which `VesRegistries.create` removes again.
+Besides Germany and France, `VesRegistries` registers the invoice rule sets of the Netherlands (`org.simplerinvoicing`), Romania (`ro.gov.mfinante.cius-ro`), Croatia (`hr.gov.porezna.eracun`), Serbia (`rs.gov.mfin.srbdt`) and the United Arab Emirates (`org.peppol.pint.ae`). `FacturxDocumentIdentitySupport.nationalVesid` selects them from BT-24 before DDD's own answer: DDD names some of them as `latest`, which phive resolves to a release that has not started yet, and the Romanian and Serbian ones not at all. Only the Dutch rules exist for CII. The national modules also bring orders, e-reporting and SI-UBL 1.x, which `VesRegistries.create` removes again.
 
 - **Versions.** `VesRegistries.offered` limits each of these sets to the versions not yet in force, the one in force and the one before it. The desktop JAR packages those files only (`PhiveRulePruningTest`).
 - **Start dates.** phive registers no date for the Dutch release 2.0.3.14 / 1.0.3.14, which its publisher puts in effect on 2027-02-22. `VesRegistries.PUBLISHED_START` holds it. Check for such undated releases after every `phive.rules.version` upgrade.
 - **Base rules.** Each set runs the EN 16931 version its publisher built on (1.3.8 for Romania and Serbia, 1.3.15 for Croatia; the Dutch files contain their own). Do not replace it with the current one: 1.3.17 adds `UBL-SR-53` to Romanian sample invoices that their own rule set accepts.
+- **United Arab Emirates.** Peppol PINT AE is not based on EN 16931 and exists in UBL only. `PintSpecification` reads BT-24; invoice, credit note and both self-billing documents have a rule set each. The module `phive-rules-peppol-pint` holds the rules of other countries too. They are not registered, and the desktop JAR leaves them out. `convertUblToCiiContent` refuses every PINT invoice, `PintAeVisualization` adds the terms that phlox does not know, and `anonymize-ubl.xslt` writes placeholders in the form the rules demand (`PintAeTest`).
 
 `NationalRuleSetTest` checks the selection, the versions and the change of 2027-02-22.
 
@@ -39,7 +40,7 @@ Besides Germany and France, `VesRegistries` registers the invoice rule sets of t
 
 When detection gives no VESID, or one that is not registered, `FacturxDocumentIdentitySupport.en16931BaseVesid` decides from BT-24 whether the EN 16931 rules of the syntax may stand in. They do for a CIUS (`urn:cen.eu:en16931:2017#compliant#…` without `#conformant#`), because a CIUS only restricts EN 16931, and for the Croatian extension in CII, whose own rule set exists for UBL only and runs the EN 16931 rules unchanged. The report then starts with the `WARNING` `EN16931-RULES-ONLY` (`ValidationIssue.BASE_RULES_ONLY_CODE`), which names the specification whose own rules did not run.
 
-Every other case keeps its `FATAL` finding, `VESID-NOT-DETERMINED` or `VESID-NOT-REGISTERED`. An extension can allow what EN 16931 forbids, PINT is not based on EN 16931, and EN 16931:2026 has no rules yet (`NationalSpecificationTest`).
+Every other case keeps its `FATAL` finding, `VESID-NOT-DETERMINED` or `VESID-NOT-REGISTERED`. An extension can allow what EN 16931 forbids, PINT is not based on EN 16931 (only the rules of the United Arab Emirates are registered), and EN 16931:2026 has no rules yet (`NationalSpecificationTest`).
 
 ### XSD before the business rules
 

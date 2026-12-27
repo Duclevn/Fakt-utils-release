@@ -55,6 +55,7 @@ final class NativeWorkerScenarios {
 
     private static final int MAX_PDF_PAGES = 1_000;
     private static final String SAMPLE = "/samples/france-ctc-regression-anonymized-ubl.xml";
+    private static final String UAE_SAMPLE = "/samples/pint-ae-invoice.xml";
     private static final String PEPPOL_BIS_3 =
         "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0";
     private static final String FLUX1_GUIDELINE = "urn.cpro.gouv.fr:1p0:einvoicingextract#";
@@ -158,6 +159,15 @@ final class NativeWorkerScenarios {
         xml("validate-cii-national-nl", WorkerOperation.VALIDATE_XML,
             withCiiGuideline(ciiText, cius + "urn:fdc:nen.nl:nlcius:v1.0").getBytes(StandardCharsets.UTF_8),
             ValidationProfile.DEFAULT);
+        // The United Arab Emirates: rules of their own, extra terms on the pages, placeholders in the copy.
+        byte[] uae = resource(UAE_SAMPLE);
+        xml("validate-ubl-national-ae", WorkerOperation.VALIDATE_XML, uae, ValidationProfile.DEFAULT);
+        xml("validate-ubl-national-ae-broken", WorkerOperation.VALIDATE_XML,
+            new String(uae, StandardCharsets.UTF_8).replace("199999999100003", "123").getBytes(StandardCharsets.UTF_8),
+            ValidationProfile.DEFAULT);
+        xml("visualize-ubl-national-ae", WorkerOperation.VISUALIZE_XML_TO_PDF, uae, ValidationProfile.DEFAULT);
+        xml("anonymize-ubl-national-ae", WorkerOperation.ANONYMIZE_XML, uae, ValidationProfile.DEFAULT);
+        xml("convert-ubl-national-ae-to-cii", WorkerOperation.CONVERT_UBL_TO_CII, uae, ValidationProfile.DEFAULT);
         // The 2026 edition is read with its own UBL 2.5 and CII D25A classes.
         xml("visualize-ubl-en16931-2026", WorkerOperation.VISUALIZE_XML_TO_PDF,
             ubl.replace(PEPPOL_BIS_3, "urn:cen.eu:en16931:2026").getBytes(StandardCharsets.UTF_8),
@@ -506,9 +516,13 @@ final class NativeWorkerScenarios {
     }
 
     private static byte[] sample() throws IOException, URISyntaxException {
-        try (InputStream stream = NativeWorkerScenarios.class.getResourceAsStream(SAMPLE)) {
+        return resource(SAMPLE);
+    }
+
+    private static byte[] resource(String name) throws IOException {
+        try (InputStream stream = NativeWorkerScenarios.class.getResourceAsStream(name)) {
             if (stream == null) {
-                throw new IOException("Missing test resource " + SAMPLE);
+                throw new IOException("Missing test resource " + name);
             }
             return stream.readAllBytes();
         }

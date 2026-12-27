@@ -7,6 +7,7 @@ public class FacturxException extends RuntimeException {
         PDF_LIMIT,
         SAVE_CII,
         NOT_UBL,
+        PINT_TO_CII,
         UBL_REJECTED,
         CII_MISSING,
         TO_CII,

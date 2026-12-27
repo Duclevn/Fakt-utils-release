@@ -42,10 +42,10 @@ Earlier releases also offered a Windows installer (`Fakt-utils-<version>-windows
 3. Start the app:
 
    ```shell
-   java -jar fakt-utils-2.5.0.jar
+   java -jar fakt-utils-2.5.1.jar
    ```
 
-   To open a file at startup, append its path, for example `java -jar fakt-utils-2.5.0.jar "invoice 42.xml"`.
+   To open a file at startup, append its path, for example `java -jar fakt-utils-2.5.1.jar "invoice 42.xml"`.
 
 ## Get the command-line JAR
 

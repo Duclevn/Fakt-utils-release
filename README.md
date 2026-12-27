@@ -1,4 +1,4 @@
-# Fakt-utils 2.5.0
+# Fakt-utils 2.5.1
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
@@ -16,10 +16,10 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 winget install Fakt-utils
 ```
 
-**macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.5.0/fakt-utils-2.5.0.jar). With Java 25.0.5.1 or newer, run this in the download folder:
+**macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.5.1/fakt-utils-2.5.1.jar). With Java 25.0.5.1 or newer, run this in the download folder:
 
 ```shell
-java -jar fakt-utils-2.5.0.jar
+java -jar fakt-utils-2.5.1.jar
 ```
 
 For command-line use, build the CLI JAR from source as the [development guide](docs/DEVELOPMENT.md#cli) describes.
@@ -28,7 +28,7 @@ More: [Installation and updates](docs/guide/install.md) · [Command line](docs/g
 
 ## Verify a download
 
-On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the JAR and its matching `.sha256`. In the download folder, substitute the actual filename, such as `fakt-utils-2.5.0.jar`, for `FILE` below.
+On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the JAR and its matching `.sha256`. In the download folder, substitute the actual filename, such as `fakt-utils-2.5.1.jar`, for `FILE` below.
 
 1. Calculate the SHA-256 with `Get-FileHash -Algorithm SHA256 .\FILE` in PowerShell, `shasum -a 256 FILE` on macOS or `sha256sum FILE` on Linux. Compare all 64 digits with the sidecar. Letter case does not matter.
 2. For releases built from a public source tag, use the [GitHub CLI](https://cli.github.com/) to verify the build provenance. Sign in with `gh auth login` if needed.
@@ -52,7 +52,7 @@ More: [Keyboard and appearance](docs/guide/keyboard-and-appearance.md)
 ## Check an invoice
 
 1. Choose **Open invoice** and select a Factur-X / ZUGFeRD PDF or a CII or UBL `.xml` file, or drop the file into the window. No file handy? [Create a sample](#create-a-test-invoice).
-2. Click **Validate** (`F5`). **Auto** selects the rules for your invoice, including national rules for the Netherlands, Romania, Croatia and Serbia.
+2. Click **Validate** (`F5`). **Auto** selects the rules for your invoice, including national rules for the Netherlands, Romania, Croatia, Serbia and the United Arab Emirates.
 3. Select a finding to see where to edit the **XML**. In this example, the seller’s name is missing. After editing, choose **Validate again**.
 
 Use **Print** (Ctrl+P) in Original PDF or Visualize from XML to print the displayed PDF on the selected paper.
@@ -128,7 +128,7 @@ Read the [contributing guide](CONTRIBUTING.md), the [code signing policy](docs/C
 
 Use the included Maven Wrapper with JDK 25.0.5.1 or a later JDK 25 update. On macOS and Linux, replace `.\mvnw.cmd` with `./mvnw`.
 
-Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with `.\mvnw.cmd -pl facturx-desktop -am package` and `java -jar facturx-desktop\target\fakt-utils-2.5.0.jar`.
+Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with `.\mvnw.cmd -pl facturx-desktop -am package` and `java -jar facturx-desktop\target\fakt-utils-2.5.1.jar`.
 
 - `facturx-core` provides the Java API for invoice processing and Peppol lookup.
 - `facturx-desktop` contains the JavaFX application.
