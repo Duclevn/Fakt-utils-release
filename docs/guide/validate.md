@@ -18,6 +18,23 @@ Check the selected invoice against its declared rules, compare rule releases and
 
 For French Flux 1 extracts and Flux 10 reports, both choices run the same dedicated rules automatically. A CDAR message uses only **France CTC**.
 
+### National formats
+
+Fakt-utils recognizes these national formats from the invoice and checks them against the national rules:
+
+| Country | Format | Syntax |
+| --- | --- | --- |
+| Netherlands | NLCIUS | UBL, CII |
+| Romania | CIUS-RO | UBL |
+| Croatia | eRačun | UBL |
+| Serbia | SRBDT | UBL |
+
+**Rule set** offers the version in force, the one before it and a published version that is not in force yet, where they exist.
+
+Other specifications that restrict EN 16931, such as CIUS-PT (Portugal), have no rule set in Fakt-utils. It checks these invoices against the EN 16931 rules. The warning `EN16931-RULES-ONLY` says that the national rules were not checked. Use the national validator for those before you send the invoice.
+
+Other specifications without a rule set, such as Belgium's UBL.BE and Peppol PINT, still stop with an error. They can allow what EN 16931 forbids, so its rules could report false errors.
+
 ## Understand what was checked
 
 - **Standalone XML and conversion results** use the current text, including unsaved changes. The parser disallows DTDs and external entities. The schema checks element names, order and structure before business rules run.
@@ -38,6 +55,7 @@ The default follows the date of the check. These bundled releases can be selecte
 | --- | --- | --- | --- |
 | Factur-X / ZUGFeRD | 1.0.9-2 / 2.5.2 | 1.10 / 2.6 | 2027-01-04 |
 | Peppol BIS Billing | 3.0.22 (`2026.5`) | 3.1.0 (`2026.11`) | 2027-02-22 |
+| NLCIUS UBL / CII (Netherlands) | 2.0.3.13 / 1.0.3.13 | 2.0.3.14 / 1.0.3.14 | 2027-02-22 |
 
 With **France CTC**, the picker selects the French release. The desktop includes 1.4-04 and 1.3.1. For a Factur-X PDF, an older French release uses the corresponding CII rules for the French checks and keeps the current Factur-X base, including EXTENDED. Standalone EXTENDED-CTC-FR and CDAR use the chosen release throughout.
 

@@ -314,6 +314,7 @@ function Invoke-ProtectedDynamicProbes {
             'xml-analysis-cii' = 'CII analysis and packaged field resources'
             'xml-analysis-ubl' = 'UBL analysis and packaged field resources'
             'xml-validation' = 'XML validation and phive resources'
+            'visualize-en16931-2026' = 'Visualize of an EN 16931:2026 UBL invoice'
             'pdf-open' = 'PDF extraction and embedded XML resources'
         }
         foreach ($probe in $probes.GetEnumerator()) {
@@ -344,7 +345,7 @@ function Invoke-ProtectedDynamicProbes {
                 }
             }
         }
-        Write-Host 'ProGuard dynamic probes passed: CII/UBL analysis, XML validation, and PDF extraction.'
+        Write-Host 'ProGuard dynamic probes passed: CII/UBL analysis, XML validation, EN 16931:2026 Visualize, and PDF extraction.'
     } finally {
         if (Test-Path -LiteralPath $tempRoot) {
             Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue

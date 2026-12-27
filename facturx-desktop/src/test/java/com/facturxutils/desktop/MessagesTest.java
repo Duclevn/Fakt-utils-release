@@ -31,6 +31,15 @@ class MessagesTest {
     }
 
     @Test
+    void theBaseRulesNoticeNamesTheSpecification() {
+        var issue = new com.facturxutils.core.ValidationIssue(com.facturxutils.core.Severity.WARNING,
+            com.facturxutils.core.ValidationLayer.PHIVE, com.facturxutils.core.ValidationIssue.BASE_RULES_ONLY_CODE,
+            "Only the EN 16931 rules were checked. Fakt-utils has no rule set for urn:cen.eu:en16931:2017#compliant#urn:x", "");
+        assertEquals(Messages.text("base.rules.only", "urn:cen.eu:en16931:2017#compliant#urn:x"),
+            ValidationUiPresentation.displayMessage(issue));
+    }
+
+    @Test
     void unlistedSchemeRemainsVisible() {
         var endpoint = new com.facturxutils.core.PeppolEndpointCandidate(com.facturxutils.core.PeppolParty.BUYER,
             "123", "ANONYMIZED", "", com.facturxutils.core.PeppolEndpointState.INVALID_SCHEME, null, "raw");

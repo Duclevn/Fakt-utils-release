@@ -451,6 +451,9 @@ final class ValidationUiPresentation {
                 return Messages.text("report.trimmed", counts);
             }
         }
+        if (ValidationIssue.BASE_RULES_ONLY_CODE.equals(issue.code())) {
+            return Messages.text("base.rules.only", raw.substring(Math.max(0, raw.indexOf("urn:"))));
+        }
         return raw;
     }
 

@@ -2165,6 +2165,41 @@
     -fx-background-color: -app-scrim;
 }
 
+/* Files are dragged over the window: the same veil, and what dropping them does. */
+.drop-veil {
+    -fx-background-color: -app-scrim;
+}
+
+.drop-message {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 16px;
+    -fx-font-size: 1.25em;
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 1em;
+    -fx-padding: 1.667em 2.667em;
+    -fx-text-fill: -app-text;
+}
+
+/* The sheet of the logo, in its colours in every theme, with the type of the file on it. */
+.drop-sheet {
+    -fx-fill: #2f5d8a;
+}
+
+.drop-sheet-fold {
+    -fx-fill: #f6c44d;
+}
+
+.drop-type {
+    -fx-font-size: 1.067em;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* Nothing opens: the sheet steps back and has no type. On its parts, because the entrance sets the sheet's own opacity. */
+.drop-refused > .drop-sheet, .drop-refused > .drop-sheet-fold {
+    -fx-opacity: 0.35;
+}
+
 /* Over the Document card only: a light veil in the card's shape, so the rest of the
    window stays as it was. */
 .busy-overlay.busy-overlay-in-card {

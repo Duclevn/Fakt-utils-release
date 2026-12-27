@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.facturxutils.core.internal.VesRegistries;
 import com.helger.phive.api.executor.IValidationExecutor;
 import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.xml.source.IValidationSourceXML;
@@ -78,17 +79,23 @@ class PhiveRulePruningTest {
     /**
      * Mirrors how validation picks rule sets: the latest version of each artifact, every
      * non-deprecated set (Peppol latest-active, for example), and all XRechnung and Peppol
-     * versions, because DDD can name those versions explicitly.
+     * versions, because DDD can name those versions explicitly. Of a national rule set: the versions
+     * it offers today.
      */
     private static boolean isSelectable(IValidationExecutorSet<IValidationSourceXML> vesSet) {
         if (vesSet == null) {
             return false;
         }
         String groupId = vesSet.getID().getGroupID();
+        if (VesRegistries.isNational(groupId)) {
+            return VesRegistries.offered(VesRegistries.versions(FacturxValidationRegistrySupport.vesRegistry(),
+                    groupId, vesSet.getID().getArtifactID()), VesRegistries.referenceDate()).stream()
+                .anyMatch(offered -> offered.getID().equals(vesSet.getID()));
+        }
         IValidationExecutorSet<IValidationSourceXML> latest = FacturxValidationRegistrySupport
             .latestVesSet(groupId, vesSet.getID().getArtifactID());
         return !vesSet.getStatus().isDeprecated()
-            || vesSet == latest
+            || vesSet.getID().equals(latest.getID())
             || groupId.startsWith("de.xrechnung")
             || groupId.startsWith("eu.peppol")
             || groupId.startsWith("org.peppol");
@@ -96,7 +103,7 @@ class PhiveRulePruningTest {
 
     private static void collectResources(Set<String> selectable, Set<String> superseded) throws IOException {
         for (IValidationExecutorSet<IValidationSourceXML> vesSet
-            : FacturxValidationRegistrySupport.vesRegistry().getAll()) {
+            : VesRegistries.createUnfiltered().getAll()) {
             Set<String> target = isSelectable(vesSet) ? selectable : superseded;
             for (IValidationExecutor<IValidationSourceXML> executor : vesSet.getAllExecutors()) {
                 collectClosure(executor.getValidationArtefact().getRuleResource().getPath(), target);
@@ -154,7 +161,7 @@ class PhiveRulePruningTest {
         return nodes.getLength() == 0 ? "" : nodes.item(0).getTextContent().trim();
     }
 
-    /** Ant-style matching as used by maven-shade-plugin: ** spans directories, * stays within one. */
+    /** Ant-style matching as used by maven-shade-plugin: ** spans directories, * and ? stay within one. */
     private static boolean matches(String pattern, String resource) {
         return resource.matches(toRegex(pattern));
     }
@@ -166,6 +173,8 @@ class PhiveRulePruningTest {
             if (current == '*' && i + 1 < pattern.length() && pattern.charAt(i + 1) == '*') {
                 regex.append(".*");
                 i++;
+            } else if (current == '?') {
+                regex.append("[^/]");
             } else if (current == '*') {
                 regex.append("[^/]*");
             } else {

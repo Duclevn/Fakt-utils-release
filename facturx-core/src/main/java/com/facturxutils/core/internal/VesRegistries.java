@@ -5,9 +5,13 @@ import com.helger.phive.api.executorset.IValidationExecutorSet;
 import com.helger.phive.api.executorset.ValidationExecutorSetRegistry;
 import com.helger.phive.api.executorset.status.IValidationExecutorSetStatus;
 import com.helger.phive.api.source.IValidationSource;
+import com.helger.phive.ciusro.CIUS_ROValidation;
 import com.helger.phive.en16931.EN16931Validation;
+import com.helger.phive.eracun.HReRacunValidation;
 import com.helger.phive.france.FranceValidation;
 import com.helger.phive.peppol.PeppolValidation;
+import com.helger.phive.serbia.SRBDTValidation;
+import com.helger.phive.simplerinvoicing.SimplerInvoicingValidation;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xrechnung.XRechnungValidation;
 import com.helger.phive.zugferd.ZugferdValidation;
@@ -25,6 +29,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
@@ -56,17 +61,58 @@ public final class VesRegistries {
         }
     }
 
+    private static final Set<String> UBL_INVOICES = Set.of("ubl-invoice", "ubl-creditnote");
+
+    /** The national rule sets the app uses, by group: the invoices of the Netherlands, Romania, Croatia and Serbia. */
+    private static final Map<String, Set<String>> NATIONAL = Map.of(
+        "org.simplerinvoicing", Set.of("invoice", "creditnote", "nlcius-cii"),
+        "ro.gov.mfinante.cius-ro", UBL_INVOICES,
+        "hr.gov.porezna.eracun", UBL_INVOICES,
+        "rs.gov.mfin.srbdt", UBL_INVOICES);
+
+    /**
+     * First days in force that the publisher states and phive registers no date for. Without one, a release
+     * registered ahead of its start would be the default at once.
+     * Dutch release of 2026-11-27: https://github.com/peppolautoriteit-nl/validation/releases
+     */
+    private static final Map<String, LocalDate> PUBLISHED_START = Map.of(
+        "org.simplerinvoicing:invoice:2.0.3-14", LocalDate.of(2027, 2, 22),
+        "org.simplerinvoicing:creditnote:2.0.3-14", LocalDate.of(2027, 2, 22),
+        "org.simplerinvoicing:nlcius-cii:1.0.3-14", LocalDate.of(2027, 2, 22));
+
     private VesRegistries() {
     }
 
     public static ValidationExecutorSetRegistry<IValidationSourceXML> create() {
+        ValidationExecutorSetRegistry<IValidationSourceXML> registry = createUnfiltered();
+        // The national modules also bring orders, e-reporting and older formats, which the app does not handle.
+        for (IValidationExecutorSet<IValidationSourceXML> vesSet : registry.getAll()) {
+            Set<String> used = NATIONAL.get(vesSet.getID().getGroupID());
+            if (used != null && !used.contains(vesSet.getID().getArtifactID())) {
+                registry.unregisterValidationExecutorSet(vesSet.getID());
+            }
+        }
+        return registry;
+    }
+
+    /** Every rule set of the bundled phive modules, including those {@link #create()} leaves out. */
+    public static ValidationExecutorSetRegistry<IValidationSourceXML> createUnfiltered() {
         ValidationExecutorSetRegistry<IValidationSourceXML> registry = new ValidationExecutorSetRegistry<>();
         EN16931Validation.initEN16931(registry);
         ZugferdValidation.initZugferd(registry);
         XRechnungValidation.initXRechnung(registry);
         FranceValidation.initFrance(registry);
         PeppolValidation.initStandard(registry);
+        SimplerInvoicingValidation.initSimplerInvoicing(registry);
+        CIUS_ROValidation.initCIUS_RO(registry);
+        HReRacunValidation.init(registry);
+        SRBDTValidation.initSRBDT(registry);
         return registry;
+    }
+
+    /** Whether {@code groupId} holds one of the national rule sets, which offer only {@link #offered} versions. */
+    public static boolean isNational(String groupId) {
+        return NATIONAL.containsKey(groupId);
     }
 
     /**
@@ -85,10 +131,11 @@ public final class VesRegistries {
         return LocalDate.now();
     }
 
-    /** The day the validity of {@code vesSet} starts, or null when phive names none. */
+    /** The day the validity of {@code vesSet} starts, or null when neither phive nor its publisher names one. */
     public static LocalDate validFrom(IValidationExecutorSet<?> vesSet) {
         IValidationExecutorSetStatus status = vesSet.getStatus();
-        return status == null || !status.hasValidFrom() ? null : status.getValidFrom().toLocalDate();
+        return status == null || !status.hasValidFrom()
+            ? PUBLISHED_START.get(vesSet.getID().getAsSingleID()) : status.getValidFrom().toLocalDate();
     }
 
     /** Every registered version of a rule set, newest first by version order. */
@@ -114,6 +161,16 @@ public final class VesRegistries {
             }
         }
         return newestFirst.isEmpty() ? null : newestFirst.getLast();
+    }
+
+    /**
+     * The versions of a national rule set to choose from on {@code day}, newest first: those not yet in force,
+     * the one in force and the one before it.
+     */
+    public static <T extends IValidationExecutorSet<?>> List<T> offered(List<T> newestFirst, LocalDate day) {
+        T current = inForce(newestFirst, day);
+        return current == null ? List.of()
+            : List.copyOf(newestFirst.subList(0, Math.min(newestFirst.indexOf(current) + 2, newestFirst.size())));
     }
 
     /**

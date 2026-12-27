@@ -76,9 +76,9 @@
   # runtime property map empty and causes metadata generation to fail.
   -keep class org.apache.xmpbox.** { *; }
 
-# JAXB models used by UBL-to-CII (UBL 2.1), CII-to-UBL (UBL 2.3), CII
-# validation/conversion, and Jakarta APIs are reflectively inspected.
+# JAXB models of the conversions and Visualize (UBL 2.1, UBL 2.5 for EN 16931:2026,
+# CII), and Jakarta APIs are reflectively inspected.
 -keep class un.unece.** { *; }
 -keep class oasis.names.**_21.** { *; }
--keep class oasis.names.**_23.** { *; }
+-keep class oasis.names.**_25.** { *; }
 -keep class jakarta.** { *; }

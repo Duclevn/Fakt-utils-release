@@ -26,7 +26,7 @@ On Windows, Fakt-utils is distributed through Microsoft Store (also with winget)
   through `vswhere` or takes it from `VCVARS64`. A native desktop build takes
   about a minute and a half and peaks near 12 GB of RAM, so run one native build
   at a time;
-- Inno Setup 7 (7.1.0 is the version used by CI), installed from
+- Inno Setup 7 (7.1.1 is the version used by CI), installed from
   <https://jrsoftware.org/isdl.php> or with
   `winget install --id JRSoftware.InnoSetup.7`. The script locates `ISCC.exe`
   in the `Inno Setup 7` folder under Program Files, Program Files (x86), or
@@ -191,7 +191,7 @@ installation is untouched.
 
 ## Windows signing
 
-The [public release workflow](../../.github/workflows/release.yml) builds from a version tag. By default the Windows downloads have GitHub provenance and no Authenticode signature. Optional SignPath signing requires Foundation approval, a connected project, a signing policy, artifact configurations for the app and installer, and a `SIGNPATH_API_TOKEN` secret. Configure the `SIGNPATH_*` variables named in the workflow before setting `SIGNPATH_ENABLED` to `true`. The workflow signs the executable before packaging and signs the installer before hashing and attesting it.
+The [public release workflow](../../.github/workflows/release.yml) builds from a version tag. The installer it builds for its checks has no Authenticode signature, and it is not published.
 
 For local builds the batch wrapper can use Windows SignTool. Setting `RELEASE_MODE=1` requires a clean Git worktree and a verified installer signature. Partial signing
 configuration is rejected in every mode. Keep certificates and private keys

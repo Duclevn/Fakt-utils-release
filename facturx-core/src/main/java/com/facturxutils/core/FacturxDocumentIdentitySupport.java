@@ -27,6 +27,15 @@ final class FacturxDocumentIdentitySupport {
     private static final String FRANCE_FLUX10_GROUP = "fr.ctc.flux10";
     private static final String FRANCE_CTC_CIUS_PREFIX =
         "urn:cen.eu:en16931:2017#compliant#urn:peppol:france:billing:cius:";
+    private static final String EN16931_CIUS_PREFIX = "urn:cen.eu:en16931:2017#compliant#";
+    private static final String DUTCH_CIUS = EN16931_CIUS_PREFIX + "urn:fdc:nen.nl:nlcius:v1.0";
+    private static final String ROMANIAN_CIUS_PREFIX = EN16931_CIUS_PREFIX + "urn:efactura.mfinante.ro:CIUS-RO:";
+    /** The Serbian CIUS, also with its extension behind it: one rule set covers both. */
+    private static final String SERBIAN_CIUS = EN16931_CIUS_PREFIX + "urn:mfin.gov.rs:srbdt:2022";
+    private static final String SERBIAN_EXTENSION = SERBIAN_CIUS + "#conformant#urn:mfin.gov.rs:srbdtext:2022";
+    /** The Croatian extension, whose published rule set runs the EN 16931 rules as they are. */
+    private static final String CROATIA_EXTENSION =
+        "urn:cen.eu:en16931:2017#compliant#urn:mfin.gov.hr:cius-2025:1.0#conformant#urn:mfin.gov.hr:ext-2025:1.0";
     private static final String FRANCE_FLUX1_PROFILE_PREFIX =
         "urn.cpro.gouv.fr:1p0:einvoicingextract#";
     private static final String FRANCE_FLUX1_BASE_PROFILE = FRANCE_FLUX1_PROFILE_PREFIX + "Base";
@@ -101,6 +110,10 @@ final class FacturxDocumentIdentitySupport {
                 facturx.vesId()
             );
         }
+        FacturxService.FacturxVesid national = nationalVesid(document);
+        if (national != null) {
+            return new FacturxService.DocumentIdentity(syntaxId, national.profileName(), national.vesId());
+        }
         if (!dddVesId.isBlank()) {
             return new FacturxService.DocumentIdentity(syntaxId, profileName, dddVesId);
         }
@@ -113,6 +126,56 @@ final class FacturxDocumentIdentitySupport {
             );
         }
         return new FacturxService.DocumentIdentity(syntaxId, profileName, "");
+    }
+
+    /**
+     * The national rule set in force for the invoice's specification (BT-24), or null. DDD names some of these
+     * sets without a version, which phive would resolve to a release that has not started yet, and not the others.
+     */
+    private static FacturxService.FacturxVesid nationalVesid(Document document) {
+        String specification = summarizeGuideline(document).strip();
+        String syntax = invoiceSyntax(document);
+        String groupId;
+        String name;
+        if (DUTCH_CIUS.equals(specification)) {
+            groupId = "org.simplerinvoicing";
+            name = "NLCIUS";
+        } else if (specification.startsWith(ROMANIAN_CIUS_PREFIX) && !specification.contains("#conformant#")) {
+            groupId = "ro.gov.mfinante.cius-ro";
+            name = "CIUS-RO";
+        } else if (CROATIA_EXTENSION.equals(specification)) {
+            groupId = "hr.gov.porezna.eracun";
+            name = "HR eRačun";
+        } else if (SERBIAN_CIUS.equals(specification) || SERBIAN_EXTENSION.equals(specification)) {
+            groupId = "rs.gov.mfin.srbdt";
+            name = "SRBDT";
+        } else {
+            return null;
+        }
+        boolean dutch = "org.simplerinvoicing".equals(groupId);
+        String artifactId = switch (syntax) {
+            case "ubl" -> dutch ? "invoice" : "ubl-invoice";
+            case "ubl-creditnote" -> dutch ? "creditnote" : "ubl-creditnote";
+            // Only the Dutch rules exist for CII.
+            case "cii" -> dutch ? "nlcius-cii" : "";
+            default -> "";
+        };
+        String vesId = FacturxValidationRegistrySupport.latestVesId(groupId, artifactId);
+        if (vesId.isBlank()) {
+            return null;
+        }
+        String kind = switch (syntax) {
+            case "ubl" -> " UBL Invoice";
+            case "ubl-creditnote" -> " UBL Credit Note";
+            default -> " CII";
+        };
+        return new FacturxService.FacturxVesid(vesId, name + kind);
+    }
+
+    /** {@code ubl}, {@code ubl-creditnote} or {@code cii}, as EN 16931 names its syntaxes, or empty. */
+    private static String invoiceSyntax(Document document) {
+        FacturxService.FacturxVesid en16931 = en16931Vesid(document);
+        return en16931 == null ? "" : en16931.vesId().split(":")[1];
     }
 
     /**
@@ -245,10 +308,21 @@ final class FacturxDocumentIdentitySupport {
     }
 
     static FacturxService.FacturxVesid franceCtcCiusComplianceVesid(Document document, String guideline) {
-        if (!safe(guideline).toLowerCase(Locale.ROOT).startsWith(FRANCE_CTC_CIUS_PREFIX)) {
-            return null;
-        }
+        return safe(guideline).toLowerCase(Locale.ROOT).startsWith(FRANCE_CTC_CIUS_PREFIX)
+            ? en16931Vesid(document) : null;
+    }
 
+    /**
+     * The EN 16931 rule set for a specification (BT-24) that has no rule set of its own here, or null. A CIUS only
+     * restricts EN 16931, so every EN 16931 rule holds for it. An extension may allow what EN 16931 forbids, so it
+     * is left out unless its own rule set is known to run the EN 16931 rules unchanged.
+     */
+    static FacturxService.FacturxVesid en16931BaseVesid(Document document, String specification) {
+        boolean restricted = specification.startsWith(EN16931_CIUS_PREFIX) && !specification.contains("#conformant#");
+        return restricted || CROATIA_EXTENSION.equals(specification) ? en16931Vesid(document) : null;
+    }
+
+    private static FacturxService.FacturxVesid en16931Vesid(Document document) {
         Element root = document.getDocumentElement();
         if (root == null) {
             return null;

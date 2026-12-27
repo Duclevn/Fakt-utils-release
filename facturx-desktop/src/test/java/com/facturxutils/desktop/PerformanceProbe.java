@@ -114,6 +114,14 @@ public final class PerformanceProbe {
                 details.put("errorCount", report.errorCount());
                 details.put("warningCount", report.warningCount());
             }
+            case "visualize-en16931-2026" -> {
+                // UBL 2.5 is read by reflection: shrinking its classes breaks only this path.
+                String ubl = Files.readString(fixtures.ubl())
+                    .replace("urn:cen.eu:en16931:2017", "urn:cen.eu:en16931:2026");
+                byte[] pdf = new FacturxService().visualizeXmlIntoPdf(ubl.getBytes(StandardCharsets.UTF_8));
+                correctness = "rendered";
+                details.put("pdfBytes", pdf.length);
+            }
             case "pdf-open" -> {
                 FacturxService service = new FacturxService();
                 FacturxDocument document = service.openWithoutValidation(fixtures.pdf());

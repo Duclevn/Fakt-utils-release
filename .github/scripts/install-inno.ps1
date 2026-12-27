@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
-$url = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_0/innosetup-7.1.0-x64.exe'
-$expectedHash = '0362a383ed217d4c4239b5933866dd96d3eb2102737da92f80f6057a4b40df2f'
-$installer = Join-Path $env:RUNNER_TEMP 'innosetup-7.1.0-x64.exe'
+$url = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe'
+$expectedHash = '8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0'
+$installer = Join-Path $env:RUNNER_TEMP 'innosetup-7.1.1-x64.exe'
 $installDir = Join-Path $env:ProgramFiles 'Inno Setup 7'
 Invoke-WebRequest -Uri $url -OutFile $installer
 $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()

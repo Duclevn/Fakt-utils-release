@@ -874,6 +874,7 @@ public class FacturxDesktopApp extends Application {
         updateStageTitle();
         primaryStage.setScene(scene);
         installShortcuts(scene);
+        new FileDrop(this::canOpenDroppedFile, this::openDroppedFile).install(scene, root);
         setAppZoom(storedAppZoom(), false);
         updateColumnLayout();
         primaryStage.setMinHeight(Math.min(MIN_WINDOW_HEIGHT, bounds.getHeight()));
@@ -916,6 +917,20 @@ public class FacturxDesktopApp extends Application {
         prepareLookup.play();
         scheduleServiceInitialization();
         openInvoiceFromCommandLine();
+    }
+
+    /** Not while work runs, a dialog waits for an answer or the language card covers the window. */
+    private boolean canOpenDroppedFile() {
+        return !busy && !printDialogOpen && languageCard == null && !Platform.isNestedLoopRunning();
+    }
+
+    /** As File > Open with this file: an open page and the palette close, and unsaved changes are asked about first. */
+    private void openDroppedFile(Path file) {
+        // The file manager still has the focus, and a question about unsaved changes belongs in front.
+        stage.toFront();
+        stage.requestFocus();
+        commandPalette.close();
+        leavingAbout(() -> openInvoice(file)).run();
     }
 
     /** Tells the heap release what the user does in the window, its dialogs and its menus. */

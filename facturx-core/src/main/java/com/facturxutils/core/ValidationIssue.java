@@ -16,6 +16,11 @@ public record ValidationIssue(
     public static final String XSD_CODE = "XSD";
     /** Code of the informational finding that says a layer's business rules were skipped after an XSD error. */
     public static final String RULES_NOT_RUN_CODE = "RULES-NOT-RUN";
+    /**
+     * Code of the warning that only the EN 16931 rules ran, because the app has no rule set for the invoice's own
+     * specification. The message ends with that specification (BT-24).
+     */
+    public static final String BASE_RULES_ONLY_CODE = "EN16931-RULES-ONLY";
 
     public ValidationIssue(Severity severity, ValidationLayer layer, String code, String message, String location) {
         this(severity, layer, code, message, location, "");

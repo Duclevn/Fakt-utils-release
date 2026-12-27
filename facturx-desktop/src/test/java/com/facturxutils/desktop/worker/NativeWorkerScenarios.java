@@ -147,6 +147,24 @@ final class NativeWorkerScenarios {
                 ciiText.replaceFirst("<rsm:ExchangedDocument>", "$0<ram:Unknown>x</ram:Unknown>")
                     .getBytes(StandardCharsets.UTF_8), profile);
         }
+        // The national rule sets, each chosen from BT-24.
+        String cius = "urn:cen.eu:en16931:2017#compliant#";
+        Map.of("nl", cius + "urn:fdc:nen.nl:nlcius:v1.0",
+            "ro", cius + "urn:efactura.mfinante.ro:CIUS-RO:1.0.1",
+            "hr", cius + "urn:mfin.gov.hr:cius-2025:1.0#conformant#urn:mfin.gov.hr:ext-2025:1.0",
+            "rs", cius + "urn:mfin.gov.rs:srbdt:2022").forEach((country, specification) ->
+                xml("validate-ubl-national-" + country, WorkerOperation.VALIDATE_XML,
+                    ubl.replace(PEPPOL_BIS_3, specification).getBytes(StandardCharsets.UTF_8), ValidationProfile.DEFAULT));
+        xml("validate-cii-national-nl", WorkerOperation.VALIDATE_XML,
+            withCiiGuideline(ciiText, cius + "urn:fdc:nen.nl:nlcius:v1.0").getBytes(StandardCharsets.UTF_8),
+            ValidationProfile.DEFAULT);
+        // The 2026 edition is read with its own UBL 2.5 and CII D25A classes.
+        xml("visualize-ubl-en16931-2026", WorkerOperation.VISUALIZE_XML_TO_PDF,
+            ubl.replace(PEPPOL_BIS_3, "urn:cen.eu:en16931:2026").getBytes(StandardCharsets.UTF_8),
+            ValidationProfile.DEFAULT);
+        xml("visualize-cii-en16931-2026", WorkerOperation.VISUALIZE_XML_TO_PDF,
+            withCiiGuideline(ciiText, "urn:cen.eu:en16931:2026").getBytes(StandardCharsets.UTF_8),
+            ValidationProfile.DEFAULT);
         xml("visualize-flux1-sample-cii", WorkerOperation.VISUALIZE_XML_TO_PDF,
             withCiiGuideline(ciiText, FLUX1_GUIDELINE + "Full").getBytes(StandardCharsets.UTF_8),
             ValidationProfile.DEFAULT);

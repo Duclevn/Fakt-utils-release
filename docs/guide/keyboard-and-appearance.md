@@ -26,7 +26,7 @@ Use `Cmd` in place of `Ctrl` on macOS except for the two tab navigation shortcut
 | --- | --- |
 | Choose a language | `Alt+L` |
 | Print Original PDF or Visualize from XML | `Ctrl+P` |
-| Open an invoice | `Ctrl+O` |
+| Open an invoice | `Ctrl+O`, or drop the file into the window |
 | **New test invoice (beta)** | `Ctrl+N` |
 | **Save changes** / **Save as** | `Ctrl+S` / `Ctrl+Shift+S` |
 | Validate with the selected rules | `F5` or `Ctrl+Enter` |

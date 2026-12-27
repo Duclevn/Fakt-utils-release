@@ -38,6 +38,8 @@
 -dontwarn com.helger.ubl25.**
 # phive-rules 4.6.x shared UBL helper references UBL versions that no bundled rule set uses.
 -dontwarn com.helger.ubl22.**
+# Only the schemas of UBL 2.3 are packaged (facturx-desktop/pom.xml).
+-dontwarn com.helger.ubl23.**
 -dontwarn com.helger.ubl24.**
 -dontwarn org.verapdf.gf.model.impl.sa.**
 -dontwarn org.verapdf.wcag.algorithms.**

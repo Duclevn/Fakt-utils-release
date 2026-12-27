@@ -2,12 +2,12 @@
 set -eu
 
 BASE_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-MAVEN_VERSION="3.9.16"
+MAVEN_VERSION="3.10.3"
 MAVEN_HOME="$BASE_DIR/.mvn/apache-maven-$MAVEN_VERSION"
 MAVEN_ZIP="$BASE_DIR/.mvn/apache-maven-$MAVEN_VERSION-bin.zip"
 MAVEN_ZIP_TEMP="$MAVEN_ZIP.download"
 MAVEN_URL="https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.zip"
-MAVEN_SHA512="ed41650d42485cfc243fad22158caf9cbb5dc408ce7a09ddb94dd42a019de929ca43065bfa450612cf12bf78b5cafa3884b96c090de326ff590448c933454af3"
+MAVEN_SHA512="008350813d96c3c8acfb9aab794f4ee6604d6834a48b313201a4dbd37836b65b1a116dd1f70a6352155fd9cde0296574beb00ee74e9d3484ecd233932d298fe9"
 
 verify_archive() {
   if command -v sha512sum >/dev/null 2>&1; then

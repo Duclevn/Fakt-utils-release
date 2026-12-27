@@ -194,13 +194,16 @@ final class FacturxValidationSupport {
             return report;
         }
 
-        if (identity.vesId().isBlank()) {
+        IValidationExecutorSet<IValidationSourceXML> vesSet = identity.vesId().isBlank()
+            ? null : FacturxValidationRegistrySupport.findVesSet(identity.vesId());
+        if (vesSet == null) {
+            vesSet = en16931BaseVesSet(report, document, systemId);
+        }
+        if (vesSet == null && identity.vesId().isBlank()) {
             report.add(Severity.FATAL, ValidationLayer.DDD, "VESID-NOT-DETERMINED",
                 "DDD could not determine a VESID for this XML payload.", systemId);
             return report;
         }
-
-        IValidationExecutorSet<IValidationSourceXML> vesSet = FacturxValidationRegistrySupport.findVesSet(identity.vesId());
         if (vesSet == null) {
             report.add(Severity.FATAL, ValidationLayer.PHIVE, "VESID-NOT-REGISTERED",
                 "No phive rule set is registered for VESID " + identity.vesId() + ".", systemId);
@@ -215,6 +218,24 @@ final class FacturxValidationSupport {
 
         addOkIfEmpty(report);
         return report;
+    }
+
+    /**
+     * The EN 16931 rules for a national or sector specification that has no rule set here, or null. A warning says
+     * that the specification's own rules were not checked, so a clean result cannot be taken for more than it is.
+     */
+    private static IValidationExecutorSet<IValidationSourceXML> en16931BaseVesSet(
+        ValidationReport report, Document document, String systemId) {
+
+        String specification = FacturxDocumentIdentitySupport.summarizeGuideline(document).strip();
+        FacturxService.FacturxVesid base = FacturxDocumentIdentitySupport.en16931BaseVesid(document, specification);
+        IValidationExecutorSet<IValidationSourceXML> vesSet =
+            base == null ? null : FacturxValidationRegistrySupport.findVesSet(base.vesId());
+        if (vesSet != null) {
+            report.add(Severity.WARNING, ValidationLayer.PHIVE, ValidationIssue.BASE_RULES_ONLY_CODE,
+                "Only the EN 16931 rules were checked. Fakt-utils has no rule set for " + specification, systemId);
+        }
+        return vesSet;
     }
 
     /**

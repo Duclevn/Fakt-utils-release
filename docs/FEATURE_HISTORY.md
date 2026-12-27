@@ -2,6 +2,18 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.5.0
+
+A PDF or XML file dropped into the window opens like one chosen with `File` > `Open` (`FileDrop`). The scene's filters see the drag before any control, so it works over the PDF, the editor and the open pages. The file opens after the drag has ended: a question about unsaved changes asked during it would freeze the file manager. Nothing is accepted while work runs or a dialog waits.
+
+Dutch (NLCIUS), Romanian (CIUS-RO), Croatian (eRačun) and Serbian (SRBDT) invoices run their national rule sets from `phive-rules`. `Rule set` offers the coming, current and previous version of each. Any other CIUS is checked against the EN 16931 rules and gets the warning `EN16931-RULES-ONLY`. See [Validation architecture](VALIDATION_ARCHITECTURE.md#national-rule-sets).
+
+The native worker scenarios cover the national rule sets and Visualize of EN 16931:2026 invoices. The UBL 2.5 and CII D25A classes were missing from the native metadata, and ProGuard shrank those of UBL 2.5 in the universal JAR, so both failed to draw such invoices.
+
+The desktop no longer packages the UBL 2.3 classes, which nothing reads. The UBL 2.3 schemas stay for the Peppol order rule sets.
+
+ZXing 3.6.0 replaces the 3.5.4 that phlox brings. The build uses Maven 3.10.3, Surefire 3.7.0, Enforcer 3.8.0 and Inno Setup 7.1.1, and the workflows use the current major versions of GitHub's actions. The unused SignPath steps left the release workflow. Local signing with SignTool is unchanged.
+
 ## Version 2.4.9
 
 With a headless Java runtime, such as Ubuntu's `openjdk-25-jre-headless`, JavaFX opens no print dialog and reports the choice as confirmed, so 2.4.8 printed on the default printer at once. The desktop now checks `GraphicsEnvironment.isHeadless()` first, prints nothing and names the missing package.

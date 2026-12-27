@@ -8,8 +8,6 @@ import com.helger.phive.api.executorset.ValidationExecutorSetRegistry;
 import com.helger.phive.france.FranceCTCValidation;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.zugferd.ZugferdValidation;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -100,16 +98,15 @@ final class FacturxValidationRegistrySupport {
      * Every registered version of a rule set whose rule files this build carries, newest first,
      * by version order. The desktop build drops the files of superseded versions that validation
      * never selects by itself (see the shade excludes in facturx-desktop/pom.xml), so those are
-     * left out there.
+     * left out there. A national rule set offers its coming, current and previous version only.
      */
     static List<IValidationExecutorSet<IValidationSourceXML>> versionsOf(String groupId, String artifactId) {
-        List<IValidationExecutorSet<IValidationSourceXML>> versions = new ArrayList<>(vesRegistry().findAll(
-            vesSet -> vesSet.getID().getGroupID().equals(groupId)
-                && vesSet.getID().getArtifactID().equals(artifactId)
-                && rulesPackaged(vesSet)));
-        versions.sort(Comparator.comparing(
-            (IValidationExecutorSet<IValidationSourceXML> vesSet) -> vesSet.getID().getVersionObj()).reversed());
-        return versions;
+        List<IValidationExecutorSet<IValidationSourceXML>> versions =
+            VesRegistries.versions(vesRegistry(), groupId, artifactId);
+        if (VesRegistries.isNational(groupId)) {
+            versions = VesRegistries.offered(versions, VesRegistries.referenceDate());
+        }
+        return versions.stream().filter(FacturxValidationRegistrySupport::rulesPackaged).toList();
     }
 
     private static boolean rulesPackaged(IValidationExecutorSet<IValidationSourceXML> vesSet) {

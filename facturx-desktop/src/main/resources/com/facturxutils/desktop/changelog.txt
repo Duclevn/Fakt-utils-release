@@ -1,3 +1,9 @@
+2.5.0
+Drop a file to open it :: Drag a PDF or XML file from the file manager into the window, on the start screen or with an invoice open. Unsaved changes are asked about first.
+National invoice formats :: Invoices for the Netherlands (NLCIUS), Romania (CIUS-RO), Croatia (eRačun) and Serbia (SRBDT) are checked against the national rules. Rule set offers the coming, current and previous version, where they exist. Other EN 16931 restrictions, such as CIUS-PT (Portugal), are checked against the EN 16931 rules, with a warning that the national rules were not checked. Before, validation stopped with an error.
+EN 16931:2026 :: Visualize from XML shows UBL and CII invoices of the 2026 edition of EN 16931. Before, it failed for UBL, and on Windows for CII too.
+Updated libraries :: ZXing 3.6.0 draws the payment QR codes.
+
 2.4.9
 Printing on Linux :: Without the full Java runtime, Print went to the default printer without asking. Fakt-utils now prints nothing and names the package to install.
 

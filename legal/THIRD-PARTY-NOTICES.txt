@@ -18,7 +18,7 @@ Contents
 1. LIBRARIES
 ==============================================================================
 
-150 Java libraries are bundled. They are grouped by the license under which Fakt-utils uses them.
+154 Java libraries are bundled. They are grouped by the license under which Fakt-utils uses them.
 The BSD and MIT licenses name the copyright holder of each project; the holder is given in the
 library's own project page and notices (section 4), not repeated in the license text of section 5.
 
@@ -75,10 +75,14 @@ Apache-2.0 - Apache License, Version 2.0
   * ph-httpclient 11.5.2 [com.helger.web:ph-httpclient] - https://github.com/phax/ph-web/ph-httpclient
   * ph-io 12.9.4 [com.helger.commons:ph-io] - https://github.com/phax/ph-commons/ph-io
   * phive-api 13.0.3 [com.helger.phive:phive-api] - https://github.com/phax/phive/phive-api
+  * phive-rules-cius-ro 5.1.4 [com.helger.phive.rules:phive-rules-cius-ro] - https://github.com/phax/phive-rules/phive-rules-cius-ro
   * phive-rules-en16931 5.1.4 [com.helger.phive.rules:phive-rules-en16931] - https://github.com/phax/phive-rules/phive-rules-en16931
+  * phive-rules-eracun 5.1.4 [com.helger.phive.rules:phive-rules-eracun] - https://github.com/phax/phive-rules/phive-rules-eracun
   * phive-rules-france 5.1.4 [com.helger.phive.rules:phive-rules-france] - https://github.com/phax/phive-rules/phive-rules-france
   * phive-rules-peppol 5.1.4 [com.helger.phive.rules:phive-rules-peppol] - https://github.com/phax/phive-rules/phive-rules-peppol
+  * phive-rules-serbia 5.1.4 [com.helger.phive.rules:phive-rules-serbia] - https://github.com/phax/phive-rules/phive-rules-serbia
   * phive-rules-shared 2.0.0 [com.helger.phive.rules:phive-rules-shared] - https://github.com/phax/phive-rules-shared
+  * phive-rules-simplerinvoicing 5.1.4 [com.helger.phive.rules:phive-rules-simplerinvoicing] - https://github.com/phax/phive-rules/phive-rules-simplerinvoicing
   * phive-rules-xrechnung 5.1.4 [com.helger.phive.rules:phive-rules-xrechnung] - https://github.com/phax/phive-rules/phive-rules-xrechnung
   * phive-rules-zugferd 5.1.4 [com.helger.phive.rules:phive-rules-zugferd] - https://github.com/phax/phive-rules/phive-rules-zugferd
   * phive-xml 13.0.3 [com.helger.phive:phive-xml] - https://github.com/phax/phive/phive-xml
@@ -131,7 +135,7 @@ Apache-2.0 - Apache License, Version 2.0
   * ph-xsds-xmldsig11 4.1.2 [com.helger.xsd:ph-xsds-xmldsig11] - https://github.com/phax/ph-xsds/ph-xsds-xmldsig11
   * smp-client-base 13.4.1 [com.helger.peppol:smp-client-base] - https://github.com/phax/peppol-commons/smp-client-base
   * XML Resolver 6.2.1 [org.xmlresolver:xmlresolver] - https://github.com/xmlresolver/xmlresolver
-  * ZXing Core 3.5.4 [com.google.zxing:core] - https://github.com/zxing/zxing
+  * ZXing Core 3.6.0 [com.google.zxing:core] - https://github.com/zxing/zxing
 
 BSD-2-Clause - BSD 2-Clause License
   * commonmark-java core 0.33.0 [org.commonmark:commonmark] - https://github.com/commonmark/commonmark-java
@@ -234,9 +238,11 @@ JavaFX (the "javafx" folder and the JavaFX libraries above)
 Validation rule sets (inside the phive-rules-* libraries)
   The rule sets Fakt-utils validates against are bundled in the phive-rules libraries, converted by their
   author from the upstream Schematron sources: EN 16931 (CEN/TC 434), XRechnung (KoSIT), ZUGFeRD/Factur-X
-  (FeRD and FNFE-MPE), France CTC (FNFE-MPE and AIFE), and Peppol BIS (OpenPeppol). Their origins and licenses
+  (FeRD and FNFE-MPE), France CTC (FNFE-MPE and AIFE), Peppol BIS (OpenPeppol), SI-UBL and NLCIUS-CII
+  (Peppolautoriteit NL), CIUS-RO (Ministry of Finance of Romania), HR eRacun (Ministry of Finance of Croatia,
+  https://porezna.gov.hr/fiskalizacija/bezgotovinski-racuni/eracun) and SRBDT (Serbia). Their origins and licenses
   are stated in the notices of section 4. Some EN 16931 rule versions (1.3.0 and later) and the Peppol BIS rules
-  that embed them are licensed under the European Union Public Licence 1.2 (section 5); the upstream source
+  that embed them, CIUS-RO and SRBDT are licensed under the European Union Public Licence 1.2 (section 5); the upstream source
   repositories named in the notices hold the original source files.
 
 Peppol code lists
@@ -799,7 +805,21 @@ Philip Helger - http://www.helger.com/
 
 This product includes Open Source Software developed by phloc systems (http://www.phloc.com/)
 
---- Notice 23, supplied with: phive-rules-en16931 5.1.4
+--- Notice 23, supplied with: phive-rules-cius-ro 5.1.4
+
+=============================================================================
+= NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
+=============================================================================
+This product includes Open Source Software developed by
+Philip Helger - https://www.helger.com/
+
+The contained CIUS-RO validation rules (module versions 1.0.3, 1.0.4, 1.0.8 and 1.0.9) are originally from the
+"ro16931-ubl" validation artefacts published by ANAF / Ministerul Finantelor (Romania):
+https://mfinante.gov.ro/web/efactura/informatii-tehnice
+License: European Union Public Licence (EUPL) version 1.2 (SPDX: EUPL-1.2), as stated in the headers of the upstream Schematron files.
+The XSLT files in this module are generated from the upstream Schematron sources for performance reasons only.
+
+--- Notice 24, supplied with: phive-rules-en16931 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -817,7 +837,33 @@ https://github.com/ConnectingEurope/eInvoicing-EN16931 (CEN/TC 434, releases "va
 
 The XSLT files of this module are generated from the upstream Schematron sources.
 
---- Notice 24, supplied with: phive-rules-france 5.1.4
+--- Notice 25, supplied with: phive-rules-eracun 5.1.4
+
+=============================================================================
+= NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
+=============================================================================
+This product includes Open Source Software developed by
+Philip Helger - https://www.helger.com/
+
+The contained Croatian eRacun (HR-CIUS-EXT-EN16931-UBL) validation rules are originally from
+the Ministry of Finance / Porezna uprava of the Republic of Croatia, published on
+https://porezna.gov.hr/fiskalizacija/bezgotovinski-racuni/eracun
+Covered versions (the version numbers 1.0.x are assigned by this project):
+1.0.0 (HRUBLValidator 1.0.0), 1.0.1 (HRUBLValidator 2026-01-20), 1.0.2 (HRUBLSchematron
+2026-01-24), 1.0.3 (HRUBLSchematron 06.03.2026) and 1.0.4 (HRUBLSchematron 13.03.2026).
+No license is stated for these files. The web site states "Sva prava pridrzana (c) 2023
+Republika Hrvatska, Ministarstvo financija, Porezna uprava. Sadrzaji s ovih stranica se mogu
+prenositi bez posebne dozvole uz navodjenje izvora".
+The versions 1.0.0 to 1.0.3 state in their header: "This schematron uses business terms defined
+the CEN/EN16931-1 and is reproduced with permission from CEN."
+The contained eIzvjestavanje XML Schema (external/schemas/1.0/eIzvjestavanjeSchema.xsd) is
+from https://porezna.gov.hr/fiskalizacija/bezgotovinski-racuni/fiskalizacija-bezgotovinskih-racuna
+and is subject to the same web site statement.
+
+The XSLT files in external/schematron are generated from the upstream Schematron sources
+for performance reasons only; they are not hand-written.
+
+--- Notice 26, supplied with: phive-rules-france 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -843,7 +889,7 @@ The contained France Flux 1 XML Schemas include third-party schemas:
 The XSLT files are generated from the upstream Schematron sources by the
 ph-schematron-maven-plugin purely for performance reasons.
 
---- Notice 25, supplied with: phive-rules-peppol 5.1.4
+--- Notice 27, supplied with: phive-rules-peppol 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -867,7 +913,60 @@ Copyright (C) 2020-2023 OpenPEPPOL AISBL, licensed under the Apache License, Ver
 
 The XSLT files of this module are generated from the upstream Schematron sources.
 
---- Notice 26, supplied with: phive-rules-xrechnung 5.1.4
+--- Notice 28, supplied with: phive-rules-serbia 5.1.4
+
+=============================================================================
+= NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
+=============================================================================
+This product includes Open Source Software developed by
+Philip Helger - https://www.helger.com/
+
+The contained Serbian SRBDT CIUS and extension (srbdtext) validation rules (version 1.0.0) are
+originally from https://github.com/vasiljevic/en16931-srbdt-va (folder srbdt)
+License: European Union Public Licence v. 1.2 (SPDX: EUPL-1.2), see
+https://github.com/vasiljevic/en16931-srbdt-va/blob/HEAD/LICENSE.txt
+That repository is a derivative of https://github.com/ConnectingEurope/eInvoicing-EN16931
+No copyright holder is named in the Schematron files.
+
+The XSLT files in external/schematron are generated from the upstream Schematron sources
+for performance reasons only; they are not hand-written.
+
+--- Notice 29, supplied with: phive-rules-simplerinvoicing 5.1.4
+
+=============================================================================
+= NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
+=============================================================================
+This product includes Open Source Software developed by
+Philip Helger - https://www.helger.com/
+
+The contained SimplerInvoicing (SI-UBL, SI-UBL 2.0 G-Account extension) and
+NLCIUS-CII validation rules are originally from
+https://github.com/peppolautoriteit-nl/validation
+(formerly https://github.com/SimplerInvoicing/validation)
+Covered versions: SI-UBL 1.0, 1.1, 1.2, 1.2.3, 1.2.4, 2.0, 2.0.1, 2.0.2, 2.0.3 up to
+2.0.3.14, SI-UBL 2.0 G-Account extension 1.0 up to 1.0.14 and NLCIUS-CII 1.0.3 up to
+1.0.3.14.
+License: MIT (SPDX: MIT), Copyright (c) 2017 Stichting Simplerinvoicing, see
+https://github.com/peppolautoriteit-nl/validation/blob/HEAD/LICENSE.txt
+The license file was added to that repository on 2017-05-08; the upstream tags v1.0 (2014)
+and v1.1 (2015) predate it and contain no license file.
+The NLCIUS-CII rules were authored by Wouter van den Berg and Robin de Veer (TNO) with
+additional changes by Jelte Jansen (Simplerinvoicing).
+
+The SI-UBL 2.0.x and NLCIUS-CII rules include the EN 16931 validation artefacts of CEN/TC 434 from
+https://github.com/ConnectingEurope/eInvoicing-EN16931
+- SI-UBL 2.0 and 2.0.1 (upstream tag validation-1.2.1):
+  Apache License 2.0 (SPDX: Apache-2.0), Copyright (C) 2016-2019 Oriol Bausà, Andreas Pelekies,
+  Philip Helger and contributors
+- SI-UBL 2.0.2 (upstream commit 3cb9fda3), SI-UBL 2.0.3 up to 2.0.3.14 (upstream tags
+  validation-1.3.1 up to validation-1.3.17), the SI-UBL 2.0 G-Account extensions and NLCIUS-CII 1.0.3
+  up to 1.0.3.14 (upstream tags validation-1.3.2 up to validation-1.3.17):
+  European Union Public Licence v. 1.2 (SPDX: EUPL-1.2)
+
+The XSLT files in external/schematron are generated from the upstream Schematron sources
+for performance reasons only; they are not hand-written.
+
+--- Notice 30, supplied with: phive-rules-xrechnung 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -884,7 +983,7 @@ EN 16931 data model and syntaxes, copyright of CEN, and that reproduction is per
 Upstream Schematron release 1.2.0 did not ship a LICENSE file; the license was first shipped with release 1.2.1.
 The XSLT files in this module are generated from the upstream Schematron sources for performance reasons only.
 
---- Notice 27, supplied with: phive-rules-zugferd 5.1.4
+--- Notice 31, supplied with: phive-rules-zugferd 5.1.4
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -899,7 +998,7 @@ Copyright AWV e.V., FNFE (as stated in the technical appendices of the packages)
 License: for the packages of version 2.1 and 2.2 the Apache License, Version 2.0 (SPDX: Apache-2.0), as included in the ReadMe of the package.
 The XSLT files in this module are generated from the upstream Schematron sources for performance reasons only.
 
---- Notice 28, supplied with: ph-pdf-layout 8.4.5
+--- Notice 32, supplied with: ph-pdf-layout 8.4.5
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -912,7 +1011,7 @@ This product includes Open Source Software developed by phloc systems (http://ww
 This product includes software developed by
 The Apache Software Foundation (http://www.apache.org/).
 
---- Notice 29, supplied with: ph-pdf-layout-richtext 8.4.5
+--- Notice 33, supplied with: ph-pdf-layout-richtext 8.4.5
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -926,7 +1025,7 @@ The Apache Software Foundation (http://www.apache.org/).
 This produce includes software developed by
 Ralf Stuckert - https://github.com/ralfstuckert/pdfbox-layout/
 
---- Notice 30, supplied with: ph-sbdh 6.1.0
+--- Notice 34, supplied with: ph-sbdh 6.1.0
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -934,7 +1033,7 @@ Ralf Stuckert - https://github.com/ralfstuckert/pdfbox-layout/
 This product includes Open Source Software developed by
 phloc systems - http://www.phloc.com/
 
---- Notice 31, supplied with: ph-schematron-api 11.2.2, ph-schematron-isosch 11.2.2, ph-schematron-model 11.2.2, ph-schematron-phoxtrot 11.2.2, ph-schematron-pure-xpath 11.2.2, ph-schematron-pure-xslt 11.2.2, ph-schematron-saxon 11.2.2, ph-schematron-schxslt 11.2.2, ph-schematron-schxslt2 11.2.2, ph-schematron-xslt 11.2.2, ph-ubl21 10.3.0
+--- Notice 35, supplied with: ph-schematron-api 11.2.2, ph-schematron-isosch 11.2.2, ph-schematron-model 11.2.2, ph-schematron-phoxtrot 11.2.2, ph-schematron-pure-xpath 11.2.2, ph-schematron-pure-xslt 11.2.2, ph-schematron-saxon 11.2.2, ph-schematron-schxslt 11.2.2, ph-schematron-schxslt2 11.2.2, ph-schematron-xslt 11.2.2, ph-ubl21 10.3.0
 
 =============================================================================
 = NOTICE file corresponding to section 4d of the Apache License Version 2.0 =
@@ -944,7 +1043,7 @@ Philip Helger - https://www.helger.com/
 
 This product includes Open Source Software developed by phloc systems (http://www.phloc.com/)
 
---- Notice 32, supplied with: Apache Preflight 3.0.8
+--- Notice 36, supplied with: Apache Preflight 3.0.8
 
 Apache Preflight
 Copyright 2002-2026 The Apache Software Foundation
@@ -952,7 +1051,7 @@ Copyright 2002-2026 The Apache Software Foundation
 This product includes software developed at
 The Apache Software Foundation (http://www.apache.org/).
 
---- Notice 33, supplied with: Apache XmpBox 3.0.8
+--- Notice 37, supplied with: Apache XmpBox 3.0.8
 
 Apache XmpBox
 Copyright 2002-2026 The Apache Software Foundation

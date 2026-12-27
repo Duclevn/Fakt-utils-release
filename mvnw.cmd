@@ -1,12 +1,12 @@
 @echo off
 setlocal
 set "BASE_DIR=%~dp0"
-set "MAVEN_VERSION=3.9.16"
+set "MAVEN_VERSION=3.10.3"
 set "MAVEN_HOME=%BASE_DIR%.mvn\apache-maven-%MAVEN_VERSION%"
 set "MAVEN_ZIP=%BASE_DIR%.mvn\apache-maven-%MAVEN_VERSION%-bin.zip"
 set "MAVEN_ZIP_TEMP=%MAVEN_ZIP%.download"
 set "MAVEN_URL=https://archive.apache.org/dist/maven/maven-3/%MAVEN_VERSION%/binaries/apache-maven-%MAVEN_VERSION%-bin.zip"
-set "MAVEN_SHA512=ed41650d42485cfc243fad22158caf9cbb5dc408ce7a09ddb94dd42a019de929ca43065bfa450612cf12bf78b5cafa3884b96c090de326ff590448c933454af3"
+set "MAVEN_SHA512=008350813d96c3c8acfb9aab794f4ee6604d6834a48b313201a4dbd37836b65b1a116dd1f70a6352155fd9cde0296574beb00ee74e9d3484ecd233932d298fe9"
 
 if not exist "%MAVEN_HOME%\bin\mvn.cmd" (
   if not exist "%BASE_DIR%.mvn" mkdir "%BASE_DIR%.mvn"

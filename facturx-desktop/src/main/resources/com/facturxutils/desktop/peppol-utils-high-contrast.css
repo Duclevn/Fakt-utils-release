@@ -261,3 +261,17 @@
 .document-row .validate-split:disabled {
     -split-line: -hc-dim;
 }
+
+/* The veil is clear here: a line sets the message apart from the window under it. */
+.drop-message {
+    -fx-border-color: -hc-fg;
+    -fx-border-radius: 16px;
+}
+
+.drop-sheet, .drop-sheet-fold {
+    -fx-fill: -hc-fg;
+}
+
+.drop-type {
+    -fx-text-fill: -hc-bg;
+}

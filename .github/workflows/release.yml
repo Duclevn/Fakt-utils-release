@@ -24,7 +24,7 @@ jobs:
       version: ${{ steps.release.outputs.version }}
     steps:
       - run: git config --system core.longpaths true
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Match the tag to the checked-out Maven version
@@ -37,7 +37,7 @@ jobs:
           "version=$version" >> $env:GITHUB_OUTPUT
           "VERSION=$version" >> $env:GITHUB_ENV
           "SETUP=Fakt-utils-$version-windows-x64-setup.exe" >> $env:GITHUB_ENV
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: oracle
           java-version: '25'
@@ -65,38 +65,6 @@ jobs:
       - name: Build the native Windows desktop
         run: .\build-native-desktop.cmd
 
-      - name: Stage desktop for SignPath
-        if: vars.SIGNPATH_ENABLED == 'true'
-        id: desktop
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: unsigned-desktop-${{ github.run_attempt }}
-          path: facturx-desktop/target/native-desktop/Fakt-utils.exe
-          if-no-files-found: error
-          retention-days: 1
-      - name: Sign desktop
-        if: vars.SIGNPATH_ENABLED == 'true'
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          artifact-configuration-slug: ${{ vars.SIGNPATH_DESKTOP_CONFIGURATION }}
-          github-artifact-id: ${{ steps.desktop.outputs.artifact-id }}
-          wait-for-completion: true
-          wait-for-completion-timeout-in-seconds: 3600
-          output-artifact-directory: ${{ runner.temp }}/signed-desktop
-          parameters: |
-            version: ${{ toJSON(steps.release.outputs.version) }}
-      - name: Require a valid signature on the returned desktop
-        if: vars.SIGNPATH_ENABLED == 'true'
-        run: |
-          $destination = "$env:IMAGE/Fakt-utils.exe"
-          $signed = Join-Path "$env:RUNNER_TEMP/signed-desktop" (Split-Path -Leaf $destination)
-          if ((Get-AuthenticodeSignature -LiteralPath $signed).Status -ne 'Valid') { throw 'Invalid desktop signature' }
-          Copy-Item -LiteralPath $signed -Destination $destination -Force
-
       - name: Check the final native image and its worker
         run: |
           .\tools\native-desktop\smoke-image.ps1 -Directory $env:IMAGE
@@ -108,38 +76,6 @@ jobs:
           $image = (Resolve-Path $env:IMAGE).Path
           & $env:INNO_SETUP_COMPILER /Qp "/DAppVersion=$env:VERSION" "/DSourceDir=$image" "/DOutputDir=$PWD\build" installer\windows\peppol-utils.iss
           if ($LASTEXITCODE -or !(Test-Path "build/$env:SETUP" -PathType Leaf)) { throw 'Installer build failed' }
-
-      - name: Stage installer for SignPath
-        if: vars.SIGNPATH_ENABLED == 'true'
-        id: installer
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: unsigned-installer-${{ github.run_attempt }}
-          path: build/Fakt-utils-${{ steps.release.outputs.version }}-windows-x64-setup.exe
-          if-no-files-found: error
-          retention-days: 1
-      - name: Sign installer
-        if: vars.SIGNPATH_ENABLED == 'true'
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          artifact-configuration-slug: ${{ vars.SIGNPATH_INSTALLER_CONFIGURATION }}
-          github-artifact-id: ${{ steps.installer.outputs.artifact-id }}
-          wait-for-completion: true
-          wait-for-completion-timeout-in-seconds: 3600
-          output-artifact-directory: ${{ runner.temp }}/signed-installer
-          parameters: |
-            version: ${{ toJSON(steps.release.outputs.version) }}
-      - name: Require a valid signature on the returned installer
-        if: vars.SIGNPATH_ENABLED == 'true'
-        run: |
-          $destination = "build/$env:SETUP"
-          $signed = Join-Path "$env:RUNNER_TEMP/signed-installer" (Split-Path -Leaf $destination)
-          if ((Get-AuthenticodeSignature -LiteralPath $signed).Status -ne 'Valid') { throw 'Invalid installer signature' }
-          Copy-Item -LiteralPath $signed -Destination $destination -Force
 
       - name: Check installed application and stage only the release files
         run: |
@@ -162,7 +98,7 @@ jobs:
             $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             [IO.File]::WriteAllText("$($file.FullName).sha256", "$hash *$($file.Name)" + [char]10)
           }
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: downloads
           path: ${{ runner.temp }}/downloads/
@@ -174,15 +110,15 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: oracle
           java-version: '25'
           check-latest: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: downloads
           path: downloads
@@ -201,7 +137,7 @@ jobs:
     env:
       VERSION: ${{ needs.build.outputs.version }}
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: downloads
           path: downloads
