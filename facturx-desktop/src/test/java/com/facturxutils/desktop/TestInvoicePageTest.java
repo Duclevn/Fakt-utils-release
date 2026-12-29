@@ -93,7 +93,7 @@ class TestInvoicePageTest {
                     }
                 }
             }
-            assertEquals(34, created.size());
+            assertEquals(46, created.size());
             return null;
         });
     }

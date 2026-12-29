@@ -39,6 +39,7 @@ import javafx.util.Duration;
 final class AboutPage {
     /** The width, at 100% zoom, from which the page shows two columns instead of two tabs. */
     static final double TWO_COLUMN_MIN_WIDTH = 1100;
+    private static final String HOME_PAGE = "https://fakt-utils.com/";
 
     private final VBox page = new VBox(10);
     private final StackPane body = new StackPane();
@@ -189,7 +190,8 @@ final class AboutPage {
         authorLine.getStyleClass().add("about-text");
 
         VBox content = new VBox(16,
-            new VBox(6, identity, keyValue(Messages.text("version"), version), keyValue(Messages.text("runtime"), runtime)),
+            new VBox(6, identity, keyValue(Messages.text("version"), version), keyValue(Messages.text("runtime"), runtime),
+                keyValue(Messages.text("website"), link("fakt-utils.com", HOME_PAGE, openLink))),
             section(Messages.text("what.this.app.does"),
                 text(Messages.text("a.local.first.desktop.app.for.factur"))),
             section(Messages.text("author"), authorLine),
@@ -356,12 +358,16 @@ final class AboutPage {
     }
 
     private static HBox keyValue(String key, String value) {
-        Label label = new Label(key);
-        label.getStyleClass().add("about-key");
         Label shown = new Label(value);
         shown.getStyleClass().add("about-text");
         shown.setWrapText(true);
-        HBox row = new HBox(10, label, shown);
+        return keyValue(key, shown);
+    }
+
+    private static HBox keyValue(String key, Node value) {
+        Label label = new Label(key);
+        label.getStyleClass().add("about-key");
+        HBox row = new HBox(10, label, value);
         row.setAlignment(Pos.BASELINE_LEFT);
         return row;
     }

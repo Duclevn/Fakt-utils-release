@@ -1,4 +1,4 @@
-# Fakt-utils 2.5.1
+# Fakt-utils 2.5.2
 
 Open, visualize, validate, edit and convert e-invoices offline. Create test invoices, look up Peppol participants by ID or search the Peppol Directory by name, all within the app.
 
@@ -16,19 +16,19 @@ Open, visualize, validate, edit and convert e-invoices offline. Create test invo
 winget install Fakt-utils
 ```
 
-**macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.5.1/fakt-utils-2.5.1.jar). With Java 25.0.5.1 or newer, run this in the download folder:
+**macOS (Apple Silicon), Linux (x64 or ARM64) and Windows x64** — [Download the universal JAR](https://github.com/Duclevn/Fakt-utils-release/releases/download/v2.5.2/fakt-utils-2.5.2.jar). With Java 25.0.5.1 or newer, run this in the download folder:
 
 ```shell
-java -jar fakt-utils-2.5.1.jar
+java -jar fakt-utils-2.5.2.jar
 ```
 
-For command-line use, build the CLI JAR from source as the [development guide](docs/DEVELOPMENT.md#cli) describes.
+The same JAR runs the [command line](docs/guide/cli.md), for example `java -jar fakt-utils-2.5.2.jar validate invoice.xml`.
 
 More: [Installation and updates](docs/guide/install.md) · [Command line](docs/guide/cli.md)
 
 ## Verify a download
 
-On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the JAR and its matching `.sha256`. In the download folder, substitute the actual filename, such as `fakt-utils-2.5.1.jar`, for `FILE` below.
+On the [release page](https://github.com/Duclevn/Fakt-utils-release/releases), download the JAR and its matching `.sha256`. In the download folder, substitute the actual filename, such as `fakt-utils-2.5.2.jar`, for `FILE` below.
 
 1. Calculate the SHA-256 with `Get-FileHash -Algorithm SHA256 .\FILE` in PowerShell, `shasum -a 256 FILE` on macOS or `sha256sum FILE` on Linux. Compare all 64 digits with the sidecar. Letter case does not matter.
 2. For releases built from a public source tag, use the [GitHub CLI](https://cli.github.com/) to verify the build provenance. Sign in with `gh auth login` if needed.
@@ -76,9 +76,9 @@ More: [Conversion requirements](docs/guide/convert.md)
 
 ## Create a test invoice
 
-Choose **File → New test invoice (beta)**. Pick a country and format. Try adding a discount and watch the totals change. **Create and open** saves and validates the sample. The companies are fictional.
+Choose **File → New test invoice (beta)**. Pick a country and format. Try adding a discount and watch the totals change. **Create and open** saves and validates the sample. Every country also offers Peppol BIS Self-Billing. The companies are fictional.
 
-![A French test invoice with editable lines, fictional companies and a live total.](docs/images/new-test-invoice.png)
+![A German self-billing test invoice with editable lines, fictional companies and a live total.](docs/images/new-test-invoice.png)
 
 More: [Test invoice options](docs/guide/test-invoice.md)
 
@@ -128,11 +128,11 @@ Read the [contributing guide](CONTRIBUTING.md), the [code signing policy](docs/C
 
 Use the included Maven Wrapper with JDK 25.0.5.1 or a later JDK 25 update. On macOS and Linux, replace `.\mvnw.cmd` with `./mvnw`.
 
-Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with `.\mvnw.cmd -pl facturx-desktop -am package` and `java -jar facturx-desktop\target\fakt-utils-2.5.1.jar`.
+Run the tests with `.\mvnw.cmd clean test`. Build and start the desktop app with `.\mvnw.cmd -pl facturx-desktop -am package` and `java -jar facturx-desktop\target\fakt-utils-2.5.2.jar`.
 
 - `facturx-core` provides the Java API for invoice processing and Peppol lookup.
 - `facturx-desktop` contains the JavaFX application.
-- `facturx-cli` provides the command-line interface with JSON output.
+- `facturx-cli` provides the command-line interface with JSON output. The universal JAR includes it.
 
 [Development guide](docs/DEVELOPMENT.md) · [Validation architecture](docs/VALIDATION_ARCHITECTURE.md) · [ProGuard builds](docs/PROGUARD_PRODUCTION_BUILD.md) · [Windows installer](installer/windows/README.md)
 

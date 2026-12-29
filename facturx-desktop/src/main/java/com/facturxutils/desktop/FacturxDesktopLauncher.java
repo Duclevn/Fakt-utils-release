@@ -1,5 +1,6 @@
 package com.facturxutils.desktop;
 
+import com.facturxutils.cli.FacturxCli;
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
 import java.net.URISyntaxException;
@@ -33,6 +34,11 @@ public final class FacturxDesktopLauncher {
     }
 
     public static void main(String[] args) throws Exception {
+        if (isCommand(args)) {
+            // In this JVM: a script reads the output and the exit code, and no window or JavaFX library is needed.
+            FacturxCli.main(args);
+            return;
+        }
         if (!Boolean.getBoolean(NATIVE_READY_PROPERTY)) {
             Process relaunched = relaunchWithBundledNatives(args);
             if (relaunched != null) {
@@ -46,6 +52,21 @@ public final class FacturxDesktopLauncher {
             FacturxDesktopApp.whenShown = () -> MacAppName.whenShown(APP_NAME);
         }
         FacturxDesktopApp.main(args);
+    }
+
+    /**
+     * Whether the command line is one for {@link FacturxCli} rather than an invoice to open in the window. A mistyped
+     * command counts as well: a script must get an error and an exit code, not a window. The native Windows
+     * executable has no console and does not come here.
+     */
+    static boolean isCommand(String[] args) {
+        if (args.length == 0 || args[0].isBlank()) {
+            return false;
+        }
+        String first = args[0].strip();
+        String lower = first.toLowerCase(Locale.ROOT);
+        // Finder once passed -psn_<number> to every application it started.
+        return !lower.endsWith(".pdf") && !lower.endsWith(".xml") && !lower.startsWith("-psn_");
     }
 
     static List<String> restartCommand(Path invoice) throws URISyntaxException {

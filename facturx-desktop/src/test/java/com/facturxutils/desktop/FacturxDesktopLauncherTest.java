@@ -59,6 +59,18 @@ class FacturxDesktopLauncherTest {
     }
 
     @Test
+    void runsCommandsAndOpensInvoicesInTheWindow() {
+        for (String command : List.of("inspect", "extract", "validate", "save", "help", "--help", "--version", "validte")) {
+            assertTrue(FacturxDesktopLauncher.isCommand(new String[] {command, "invoice.xml"}), command);
+            assertTrue(FacturxDesktopLauncher.isCommand(new String[] {command}), command);
+        }
+        for (String invoice : List.of("invoice.pdf", "C:\\invoices\\R\u00e9f 1.XML", " invoice.PDF ", "missing.xml", "", "-psn_0_1")) {
+            assertFalse(FacturxDesktopLauncher.isCommand(new String[] {invoice}), invoice);
+        }
+        assertFalse(FacturxDesktopLauncher.isCommand(new String[0]));
+    }
+
+    @Test
     void appliesDesktopMemoryBudgetsAndPreservesExplicitOverrides() {
         assertEquals(List.of(
             "-Xms32m",

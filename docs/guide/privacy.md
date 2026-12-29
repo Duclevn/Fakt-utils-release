@@ -40,7 +40,7 @@ The app reads the release version from the redirect address, compares it locally
 
 | Location | Contents |
 | --- | --- |
-| Java Preferences for the current user | Theme, falling snow, interface and editor zoom, the last open folder and recent invoice paths. These settings live outside the installation folder. |
+| Java Preferences for the current user | Language, theme, falling snow, interface and editor zoom, the last open folder and recent invoice paths. These settings live outside the installation folder. |
 | `~/.peppol-utils/worker-jobs` | Private working directories for background jobs. They can contain invoice copies. Here `~` means your home directory. |
 | `%LOCALAPPDATA%\Peppol-utils\native-cache` | Windows cache for native libraries extracted by the universal desktop JAR. |
 | `~/Library/Caches/peppol-utils/native-cache` on macOS, `$XDG_CACHE_HOME/peppol-utils/native-cache` on Linux | Equivalent library caches. The Linux base defaults to `~/.cache`. |

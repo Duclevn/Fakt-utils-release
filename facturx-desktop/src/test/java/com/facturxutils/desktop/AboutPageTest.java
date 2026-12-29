@@ -123,7 +123,7 @@ class AboutPageTest {
 
         assertEquals(1, closed[0]);
         assertEquals(1, opened.size());
-        assertTrue(opened.get(0).startsWith("https://"), opened.toString());
+        assertEquals("https://fakt-utils.com/", opened.getFirst(), "the first link is the home page");
     }
 
     @Test

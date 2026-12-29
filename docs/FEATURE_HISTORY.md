@@ -2,6 +2,14 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.5.2
+
+New test invoice offers Peppol BIS Self-Billing 3.0 for every country, as an invoice (389) and a credit note (261). The seller and buyer stay the fictional companies of the country. `TestInvoiceTest` checks every combination with the Self-Billing rules on both reference days.
+
+The universal JAR runs the command line in the same JVM without a window (`FacturxDesktopLauncher.isCommand`). A first argument that ends in `.pdf` or `.xml` still opens the invoice. The `facturx-cli` module keeps its own small JAR for the desktop to bundle, and Shade writes the runnable CLI JAR beside it.
+
+About names the website, fakt-utils.com, under the version and runtime.
+
 ## Version 2.5.1
 
 Peppol PINT AE invoices, credit notes and self-billing documents of the United Arab Emirates run their own rule sets from `phive-rules-peppol-pint`, in the versions 2026.11 and 2026.5. The rules of the other PINT countries are neither registered nor packaged. See [Validation architecture](VALIDATION_ARCHITECTURE.md#national-rule-sets).

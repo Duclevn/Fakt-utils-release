@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest
 
 $resolvedJar = [System.IO.Path]::GetFullPath($JarPath)
 if (-not [System.IO.File]::Exists($resolvedJar)) {
-    throw "Shaded CLI JAR was not found: $resolvedJar"
+    throw "The CLI JAR or universal JAR was not found: $resolvedJar"
 }
 
 $java = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin\java.exe' } else {

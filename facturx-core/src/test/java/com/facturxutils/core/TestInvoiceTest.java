@@ -67,7 +67,7 @@ class TestInvoiceTest {
                 }
             }
         }
-        assertEquals(166, count);
+        assertEquals(214, count);
     }
 
     private void check(TestInvoice invoice, String name, List<String> problems) throws Exception {

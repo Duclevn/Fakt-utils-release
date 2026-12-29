@@ -7,11 +7,15 @@
   <parent>
     <groupId>com.facturxutils</groupId>
     <artifactId>facturx-utils-parent</artifactId>
-    <version>2.5.1</version>
+    <version>2.5.2</version>
   </parent>
 
   <artifactId>facturx-cli</artifactId>
   <name>Fakt-utils CLI</name>
+
+  <properties>
+    <cli.jarName>fakt-utils-cli-${project.version}</cli.jarName>
+  </properties>
 
   <dependencies>
     <dependency>
@@ -34,7 +38,8 @@
   </dependencies>
 
   <build>
-    <finalName>fakt-utils-cli-${project.version}</finalName>
+    <!-- The runnable CLI is the shaded JAR below. The module's own JAR stays small for the desktop, which bundles it. -->
+    <finalName>facturx-cli-${project.version}</finalName>
     <resources>
       <resource>
         <directory>src/main/resources</directory>
@@ -67,6 +72,8 @@
             </goals>
             <configuration>
               <createDependencyReducedPom>false</createDependencyReducedPom>
+              <!-- A separate file: replacing the module's JAR would put a second copy of every library into the desktop. -->
+              <outputFile>${project.build.directory}/${cli.jarName}.jar</outputFile>
               <filters>
                 <filter>
                   <artifact>*:*</artifact>
@@ -126,14 +133,14 @@
                 </goals>
                 <configuration>
                   <proguardVersion>7.10.0</proguardVersion>
-                  <injar>${project.build.finalName}.jar</injar>
+                  <injar>${cli.jarName}.jar</injar>
                   <attach>true</attach>
                   <!-- Retain the legacy classifier for local scripts. ProGuard only shrinks. -->
                   <attachArtifactClassifier>obfuscated</attachArtifactClassifier>
                   <attachMap>false</attachMap>
                   <attachSeed>false</attachSeed>
-                  <mappingFileName>${project.build.finalName}-obfuscated-mapping.txt</mappingFileName>
-                  <seedFileName>${project.build.finalName}-obfuscated-seeds.txt</seedFileName>
+                  <mappingFileName>${cli.jarName}-obfuscated-mapping.txt</mappingFileName>
+                  <seedFileName>${cli.jarName}-obfuscated-seeds.txt</seedFileName>
                   <includeDependency>false</includeDependency>
                   <addManifest>true</addManifest>
                   <inFilter>!META-INF/*.SF,!META-INF/*.DSA,!META-INF/*.RSA</inFilter>

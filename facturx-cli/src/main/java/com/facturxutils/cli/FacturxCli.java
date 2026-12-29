@@ -18,6 +18,9 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * The command line. The desktop JAR runs it too, when its first argument is not an invoice to open.
+ */
 public final class FacturxCli {
     private FacturxCli() {
     }

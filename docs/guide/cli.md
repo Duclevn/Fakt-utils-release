@@ -4,9 +4,11 @@ Use the CLI to inspect an invoice, extract embedded XML, validate a file or repl
 
 ## Start the CLI
 
-1. [Build the CLI JAR](install.md#get-the-command-line-jar) and use Java 21 or newer to run it. The build writes it to `facturx-cli\target\fakt-utils-cli-2.5.1.jar`.
-2. Run `java -jar fakt-utils-cli-2.5.1.jar --version` to identify the build.
-3. Run `java -jar fakt-utils-cli-2.5.1.jar --help` for the syntax below. Replace `fakt-utils` with `java -jar fakt-utils-cli-2.5.1.jar` when using the JAR. Quote paths containing spaces.
+1. Get the [universal JAR](install.md#run-the-universal-jar) and Java 25.0.5.1 or newer. It is the same file as the desktop app: with a command it writes text and opens no window. Without one it opens the app.
+2. Run `java -jar fakt-utils-2.5.2.jar --version` to identify the build.
+3. Run `java -jar fakt-utils-2.5.2.jar --help` for the syntax below. Replace `fakt-utils` with `java -jar fakt-utils-2.5.2.jar`. Quote paths containing spaces.
+
+A first argument that ends in `.pdf` or `.xml` is an invoice to open in the window. Anything else is read as a command, and an unknown one ends with an error.
 
 ```text
 Usage:
@@ -20,7 +22,7 @@ Usage:
 ## Inspect an invoice
 
 ```shell
-java -jar fakt-utils-cli-2.5.1.jar inspect invoice.xml
+java -jar fakt-utils-2.5.2.jar inspect invoice.xml
 ```
 
 Use `inspect` when you need both the invoice summary and validation counts. The result includes the source path, type, format, page count, invoice ID, seller, buyer, currency and grand total. It also identifies the syntax, profile, guideline and validation rule identifier (`vesId`).
@@ -34,7 +36,7 @@ Here is a shortened result for an anonymized UBL sample. Amounts are strings.
 ## Extract the XML from a PDF
 
 ```shell
-java -jar fakt-utils-cli-2.5.1.jar extract invoice.pdf extracted.xml
+java -jar fakt-utils-2.5.2.jar extract invoice.pdf extracted.xml
 ```
 
 `extract` writes the primary XML attachment without validating it. Choose a fresh output name. The command can replace an existing output file and refuses the input PDF as its destination. The JSON field `wrote` gives the absolute output path.
@@ -44,11 +46,11 @@ java -jar fakt-utils-cli-2.5.1.jar extract invoice.pdf extracted.xml
 1. Run `validate` with the PDF or XML path. The CLI uses the default profile.
 2. Read `blockingCount` for fatal errors plus errors. Check `warningCount` separately. The `issues` list can also contain information such as the rule selection.
 3. If `ruleSet` is present, find a release in `versions`. Its matching display name is at the same position in `names`.
-4. To repeat the check with that release, append `--rule-set-version` and the exact version identifier after the filename. An unavailable release is a command error.
+4. To repeat the check with that release, append `--rule-set-version` and the exact version identifier after the filename. An unavailable release is a command error. The universal JAR carries the recent releases only. The CLI JAR built from source also has the older ones.
 
 ```shell
-java -jar fakt-utils-cli-2.5.1.jar validate invoice.xml
-java -jar fakt-utils-cli-2.5.1.jar validate invoice.xml --rule-set-version 2026.5
+java -jar fakt-utils-2.5.2.jar validate invoice.xml
+java -jar fakt-utils-2.5.2.jar validate invoice.xml --rule-set-version 2026.5
 ```
 
 The first command on the same sample gives this shortened result. Here `version` is the release used, `defaultVersion` is the one in force and `latestVersion` is the newest registered release.
@@ -73,8 +75,8 @@ Each full issue includes `severity`, `layer`, `validationLib`, `code`, `message`
 3. Edit the XML and pass it as the second path. Use the command that matches your working copy.
 
 ```shell
-java -jar fakt-utils-cli-2.5.1.jar save working.pdf edited.xml
-java -jar fakt-utils-cli-2.5.1.jar save working.xml edited.xml
+java -jar fakt-utils-2.5.2.jar save working.pdf edited.xml
+java -jar fakt-utils-2.5.2.jar save working.xml edited.xml
 ```
 
 `save` checks the edited XML strictly. There is no override for errors or fatal errors. A PDF must also pass the [PDF save checks](edit-xml.md#save-an-invoice). Success returns `wrote` and the four validation counts.
@@ -86,7 +88,7 @@ java -jar fakt-utils-cli-2.5.1.jar save working.xml edited.xml
 | `0` | One JSON object on standard output for a completed operation. A completed validation can report errors. Help and version print plain text. |
 | `2` | A JSON error on standard error. Check arguments, paths, the chosen release and write permissions. A failure to write standard output also gives this code. |
 
-For example, `java -jar fakt-utils-cli-2.5.1.jar extract` without paths returns exit code 2 and the following error.
+For example, `java -jar fakt-utils-2.5.2.jar extract` without paths returns exit code 2 and the following error.
 
 ```json
 {"error":"Missing required argument."}

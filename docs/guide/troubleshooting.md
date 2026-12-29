@@ -5,7 +5,7 @@ Resolve installation, startup, path and online lookup problems.
 ## A JAR fails to start
 
 1. In the same terminal, run `java -version`.
-2. Check which JAR you downloaded. The desktop needs Java 25.0.5.1 or newer. The CLI needs Java 21 or newer.
+2. The universal JAR needs Java 25.0.5.1 or newer, for the window and for the [command line](cli.md). Only a CLI JAR built from source runs on Java 21.
 3. Run the [launch command](install.md#run-the-universal-jar) from the folder containing the file. Check that the desktop download supports your platform.
 
 ## The Windows app or a background task will not start

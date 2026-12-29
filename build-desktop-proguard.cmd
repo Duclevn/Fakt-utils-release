@@ -191,6 +191,12 @@ if errorlevel 1 (
 )
 
 echo Running offline smoke checks against the final shrunk artifact...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%CD%\tools\cli-package-smoke.ps1" -JarPath "%FINAL_JAR%"
+if errorlevel 1 (
+  echo FAILED: The command line of the shrunk artifact does not work.
+  if not defined NO_PAUSE pause
+  exit /b 1
+)
 powershell -NoProfile -ExecutionPolicy Bypass -File "%CD%\tools\protected-artifact-smoke.ps1" -JarPath "%FINAL_JAR%"
 if errorlevel 1 (
   echo FAILED: Shrunk artifact smoke checks failed.

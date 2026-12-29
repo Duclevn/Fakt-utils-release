@@ -1,12 +1,12 @@
 # Install Fakt-utils
 
-Choose how to install the desktop app, get the command-line JAR and check for updates.
+Choose how to install the desktop app, use the command line and check for updates.
 
 | To use | Choose | Java to install separately |
 | --- | --- | --- |
 | Desktop on Windows x64 | Microsoft Store or winget | None |
 | Desktop on macOS (Apple Silicon), Linux (x64 or ARM64) or Windows x64 | Universal JAR | Java 25.0.5.1 or newer |
-| Command line | CLI JAR built from source | JDK 25 to build it, Java 21 or newer to run it |
+| Command line on the same systems | Universal JAR | Java 25.0.5.1 or newer |
 
 ## Install on Windows
 
@@ -42,14 +42,16 @@ Earlier releases also offered a Windows installer (`Fakt-utils-<version>-windows
 3. Start the app:
 
    ```shell
-   java -jar fakt-utils-2.5.1.jar
+   java -jar fakt-utils-2.5.2.jar
    ```
 
-   To open a file at startup, append its path, for example `java -jar fakt-utils-2.5.1.jar "invoice 42.xml"`.
+   To open a file at startup, append its path, for example `java -jar fakt-utils-2.5.2.jar "invoice 42.xml"`.
 
-## Get the command-line JAR
+## Use the command line
 
-GitHub releases do not include the CLI JAR. Build it from source as the [development guide](../DEVELOPMENT.md#cli) describes, then follow [Use the command line](cli.md).
+The universal JAR also runs the command line. Add a command and no window opens, for example `java -jar fakt-utils-2.5.2.jar validate invoice.xml`. See [Use the command line](cli.md).
+
+The Microsoft Store version has the window only. For Java 21, build the separate CLI JAR from source as the [development guide](../DEVELOPMENT.md#cli) describes.
 
 ## Check for updates
 
@@ -57,7 +59,7 @@ GitHub releases do not include the CLI JAR. Build it from source as the [develop
 2. If a newer version is available, choose **Open the Store page** for the Store version or **Open the download page** for the JAR. The Store may offer the release a few days later.
 3. Choose **Not now** to leave the update for later.
 
-To see what changed in each version, choose **About** > **About Fakt-utils** and open **Change log**. The list is in English and needs no network access.
+To see what changed in each version, choose **About** > **About Fakt-utils** and open **Change log**. The list is in English and needs no network access. The same page links to the website, [fakt-utils.com](https://fakt-utils.com/).
 
 See [Troubleshooting](troubleshooting.md) if the app or an invoice will not open.
 

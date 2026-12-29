@@ -7,7 +7,7 @@
   <parent>
     <groupId>com.facturxutils</groupId>
     <artifactId>facturx-utils-parent</artifactId>
-    <version>2.5.1</version>
+    <version>2.5.2</version>
   </parent>
 
   <artifactId>facturx-desktop</artifactId>
@@ -25,6 +25,18 @@
     <dependency>
       <groupId>com.facturxutils</groupId>
       <artifactId>facturx-core</artifactId>
+      <version>${project.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>com.helger.commons</groupId>
+          <artifactId>ph-jaxb-adapter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <!-- The JAR also runs the CLI commands, see FacturxDesktopLauncher. -->
+    <dependency>
+      <groupId>com.facturxutils</groupId>
+      <artifactId>facturx-cli</artifactId>
       <version>${project.version}</version>
       <exclusions>
         <exclusion>
@@ -168,6 +180,13 @@
                     <exclude>META-INF/*.DSA</exclude>
                     <exclude>META-INF/*.RSA</exclude>
                   </excludes>
+                </filter>
+                <!-- The desktop has its own manifest and legal files. -->
+                <filter>
+                  <artifact>com.facturxutils:facturx-cli</artifact>
+                  <includes>
+                    <include>com/facturxutils/cli/**</include>
+                  </includes>
                 </filter>
                 <!--
                   Only the Peppol order rule sets name UBL 2.3, and they need its schemas alone:

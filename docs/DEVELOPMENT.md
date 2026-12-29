@@ -22,7 +22,7 @@ Build the platform-specific runnable JAR:
 
 ```powershell
 .\mvnw.cmd -pl facturx-desktop -am package
-java -jar facturx-desktop\target\fakt-utils-2.5.1.jar
+java -jar facturx-desktop\target\fakt-utils-2.5.2.jar
 ```
 
 The shaded JAR contains the application and its runtime libraries. JavaFX native files are platform-specific, so distribute it to users on the same operating-system/CPU family used for the build.
@@ -31,7 +31,7 @@ Build a universal JAR for Windows x64, Linux x64/ARM64, and macOS on Apple Silic
 
 ```powershell
 .\mvnw.cmd -pl facturx-desktop -am package -Puniversal
-java -jar facturx-desktop\target\fakt-utils-2.5.1-universal.jar
+java -jar facturx-desktop\target\fakt-utils-2.5.2-universal.jar
 ```
 
 Run the desktop directly from source during development:
@@ -85,11 +85,13 @@ For optional local PDF regression tests, see [Tests and CI](#tests-and-ci).
 
 ## CLI
 
-Build and smoke-test the shaded CLI JAR:
+The desktop JAR runs the same commands: `FacturxDesktopLauncher.isCommand` hands every first argument that is not a `.pdf` or `.xml` file to `FacturxCli`, in the same JVM and without JavaFX. The native Windows executable has no console and does not offer them.
+
+Build and smoke-test the separate CLI JAR, which also runs on Java 21:
 
 ```powershell
 .\mvnw.cmd -pl facturx-cli -am package
-java -jar facturx-cli\target\fakt-utils-cli-2.5.1.jar --help
+java -jar facturx-cli\target\fakt-utils-cli-2.5.2.jar --help
 ```
 
 Commands write JSON results to standard output and JSON errors to standard error; a missing or extra argument is refused the same way, with exit code 2. `--help`
@@ -99,18 +101,18 @@ arrive as `don` or `?`); the CLI finds such a path again and refuses, with an `A
 name more than one existing file.
 
 ```powershell
-java -jar facturx-cli\target\fakt-utils-cli-2.5.1.jar inspect invoice.pdf
-java -jar facturx-cli\target\fakt-utils-cli-2.5.1.jar extract invoice.pdf factur-x.xml
-java -jar facturx-cli\target\fakt-utils-cli-2.5.1.jar validate invoice.xml
-java -jar facturx-cli\target\fakt-utils-cli-2.5.1.jar validate invoice.xml --rule-set-version <a version from "ruleSet.versions">
-java -jar facturx-cli\target\fakt-utils-cli-2.5.1.jar save invoice.pdf edited.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.5.2.jar inspect invoice.pdf
+java -jar facturx-cli\target\fakt-utils-cli-2.5.2.jar extract invoice.pdf factur-x.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.5.2.jar validate invoice.xml
+java -jar facturx-cli\target\fakt-utils-cli-2.5.2.jar validate invoice.xml --rule-set-version <a version from "ruleSet.versions">
+java -jar facturx-cli\target\fakt-utils-cli-2.5.2.jar save invoice.pdf edited.xml
 ```
 
 ## Project structure
 
 - `facturx-core`: invoice parsing, summarization, validation, conversion, Peppol discovery, and safe-save APIs.
 - `facturx-desktop`: the programmatic JavaFX desktop app and shaded desktop distribution.
-- `facturx-cli`: the shaded command-line application.
+- `facturx-cli`: the command line. Its own small JAR (`facturx-cli-<version>.jar`) goes into the desktop JAR; Shade writes the runnable CLI beside it as `fakt-utils-cli-<version>.jar`.
 - `facturx-desktop/src/main/resources/com/facturxutils/desktop/en16931-bt-paths.json`: the EN 16931 business terms (BT-n) with their English names, their CII and UBL element paths and the child order of the elements on those paths, used for the XML editor's ghost line for a missing element. It is generated at development time by `tools/bt-paths/generate_bt_paths.py` from the three-way EN 16931 field mapping `docs/en16931-2017-syntax.md` of `phax/en16931-cii2ubl` (Apache License 2.0; the commit is recorded in the file) and from the CII D16B and UBL 2.1 XSDs in the `ph-cii-d16b` and `ph-ubl21` jars, which give the child order and against which every path is checked. The mapping's abbreviated names are written out, and the terms that depend on a qualifier (a type code, the charge indicator, an attribute) are left out. Nothing is parsed from an XSD at run time.
 - `docs/VALIDATION_ARCHITECTURE.md`: current validator routing and finding model.
 - `LICENSE`, `NOTICE` and `legal/THIRD-PARTY-NOTICES.txt` ship with both JARs and Windows packages. See [packaging and notice generation](../installer/windows/README.md#license-files).

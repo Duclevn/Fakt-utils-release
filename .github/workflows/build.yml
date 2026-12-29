@@ -88,6 +88,7 @@ jobs:
           $jar = Get-ChildItem -LiteralPath facturx-desktop\target -Filter $pattern -File | Select-Object -First 1
           if (-not $jar) { throw "ProGuard universal artifact was not found: $pattern" }
           .\tools\protected-artifact-smoke.ps1 -JarPath $jar.FullName
+          .\tools\cli-package-smoke.ps1 -JarPath $jar.FullName
 
   installer-smoke:
     name: Windows installer build/install/worker/startup/uninstall smoke

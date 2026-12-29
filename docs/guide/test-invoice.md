@@ -13,13 +13,13 @@ Numbers accept 1 to 35 letters (A–Z, a–z), digits or the characters `-`, `+`
 
 ## Choose a country and format
 
-Every country offers **Peppol BIS Billing 3.0 (UBL XML)**. The table shows the other choices and the rates offered by the form.
+Every country offers **Peppol BIS Billing 3.0 (UBL XML)** and **Peppol BIS Self-Billing 3.0 (UBL XML)**. The table shows the other choices and the rates offered by the form.
 
 | Country | Currency | VAT rates (%) | Additional formats |
 | --- | --- | --- | --- |
 | Austria | EUR | 20, 13, 10, 0 | None |
-| Belgium | EUR | 21, 12, 6, 0 | **Peppol BIS Self-Billing 3.0 (UBL XML)** |
-| France | EUR | 20, 10, 5.5, 0 | **Factur-X EN 16931 (PDF)**, **Factur-X EXTENDED (PDF)**, **France CTC EXTENDED-CTC-FR (CII XML)**, **Peppol BIS Self-Billing 3.0 (UBL XML)** |
+| Belgium | EUR | 21, 12, 6, 0 | None |
+| France | EUR | 20, 10, 5.5, 0 | **Factur-X EN 16931 (PDF)**, **Factur-X EXTENDED (PDF)**, **France CTC EXTENDED-CTC-FR (CII XML)** |
 | Germany | EUR | 19, 7, 0 | **XRechnung 3.0 (UBL XML)**, **XRechnung 3.0 (CII XML)**, **ZUGFeRD EN 16931 (PDF)**, **ZUGFeRD XRECHNUNG (PDF)** |
 | Italy | EUR | 22, 10, 5, 4, 0 | None |
 | Poland | PLN | 23, 8, 5, 0 | None |
@@ -27,6 +27,10 @@ Every country offers **Peppol BIS Billing 3.0 (UBL XML)**. The table shows the o
 | United Kingdom | GBP | 20, 5, 0 | None |
 
 Changing country resets the format and adjusts the rates on existing lines. Recheck both before creating the file. The Austrian sample uses scheme `9914` VAT endpoints and omits the optional legal registration identifier.
+
+### Self-billing
+
+In self-billing the buyer issues the invoice for the seller. Choose **Peppol BIS Self-Billing 3.0 (UBL XML)** to create one. **Seller** and **Buyer** keep their roles, so the seller is still the party that supplied the goods or services. The invoice has type code `389` and the credit note `261`.
 
 ## Choose a process
 

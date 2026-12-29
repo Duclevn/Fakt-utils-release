@@ -1,3 +1,11 @@
+# Fakt-utils 2.5.2 release notes
+
+- **Self-billing test invoices.** **New test invoice** offers Peppol BIS Self-Billing 3.0 invoices and credit notes for all eight countries. Before, only Belgium and France had them.
+- **Command line in the universal JAR.** The JAR also runs `inspect`, `extract`, `validate` and `save`. Add a command and no window opens, for example `java -jar fakt-utils-2.5.2.jar validate invoice.xml`.
+- **Website.** About links to the home page, [fakt-utils.com](https://fakt-utils.com/).
+
+---
+
 # Fakt-utils 2.5.1 release notes
 
 - **Invoices of the United Arab Emirates.** Peppol PINT AE invoices and credit notes, self-billed ones too, are checked against the national rules. **Rule set** offers the current and the previous version. Before, validation stopped with an error.
