@@ -16,6 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 
 /** Entry point for the one-shot worker JVM. No user target is ever opened here. */
 public final class InvoiceWorkerMain {
@@ -104,7 +105,7 @@ public final class InvoiceWorkerMain {
         Path sourcePdf = request.sourcePdfFile == null ? null
             : WorkerPaths.resolveRegularFile(root, request.sourcePdfFile,
                 WorkerProtocol.MAX_SOURCE_BYTES, "sourcePdfFile");
-        FacturxService service = new FacturxService();
+        FacturxService service = new FacturxService(Locale.forLanguageTag(request.language));
         return switch (request.operation) {
             case INSPECT_PDF -> inspectPdf(root, request, payload, service);
             case VALIDATE_XML -> WorkerProtocol.responseFromReports(request.requestId,

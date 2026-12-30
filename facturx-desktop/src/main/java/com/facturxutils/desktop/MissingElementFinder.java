@@ -233,7 +233,7 @@ final class MissingElementFinder {
             scopeFirst = lines.lineAt(ancestor.start);
             scopeLast = lines.lineAt(Math.max(ancestor.start, ancestor.end - 1));
         }
-        return new Missing(term.id(), term.name(), lineAfter + 1, indent,
+        return new Missing(term.id(), term.localName(), lineAfter + 1, indent,
             "<" + qualify(xml, root, missing) + ">", offset, ancestor.localName, missing.localName(),
             scopeFirst, scopeLast);
     }

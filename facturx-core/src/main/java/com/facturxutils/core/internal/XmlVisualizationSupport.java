@@ -6,7 +6,9 @@ import com.helger.cii.d25a.CIID25ACrossIndustryInvoiceTypeMarshaller;
 import com.helger.diagnostics.error.IError;
 import com.helger.diagnostics.error.list.ErrorList;
 import com.helger.en16931.basics.EEN16931Edition;
+import com.helger.phlox.api.model.PhloxBuyer;
 import com.helger.phlox.api.model.PhloxInvoice;
+import com.helger.phlox.api.model.PhloxSeller;
 import com.helger.phlox.api.watermark.PhloxProgramWatermark;
 import com.helger.phlox.cii.CiiInvoiceReader;
 import com.helger.phlox.pdf.PdfInvoiceWriter;
@@ -53,7 +55,13 @@ public final class XmlVisualizationSupport {
         }
     }
 
-    public byte[] render(byte[] xml) {
+    /**
+     * The pages of an invoice in {@code language}, or in English when the app has no such language.
+     *
+     * @param namesProgram whether the footer names the program, as it does in Visualize from XML; the pages of a PDF
+     *     that is sent to others do not
+     */
+    public byte[] render(byte[] xml, Locale language, boolean namesProgram) {
         Document document;
         try {
             document = XmlSupport.parse(xml);
@@ -80,16 +88,32 @@ public final class XmlVisualizationSupport {
             throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + firstErrors(errors));
         }
         try {
-            PdfRenderContext context = new PdfRenderContext().applyTheme(theme);
-            if (PintSpecification.isUnitedArabEmirates(PintSpecification.of(document))) {
-                PintAeVisualization.addTerms(document, invoice);
-                context.setLabelResolver(PintAeVisualization.LABELS);
+            boolean unitedArabEmirates = PintSpecification.isUnitedArabEmirates(PintSpecification.of(document));
+            VisualizationLabels labels = new VisualizationLabels(language, namesProgram, unitedArabEmirates);
+            // After the theme, which names a locale of its own.
+            PdfRenderContext context = new PdfRenderContext().applyTheme(theme)
+                .setLocale(labels.locale()).setLabelResolver(labels);
+            leaveOutRepeatedNames(invoice);
+            if (unitedArabEmirates) {
+                PintAeVisualization.addTerms(document, invoice, labels);
             }
             ByteArrayOutputStream output = new ByteArrayOutputStream();
             new PdfInvoiceWriter().writeTo(invoice, context, output);
             return output.toByteArray();
         } catch (Exception e) {
             throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + e.getMessage(), e);
+        }
+    }
+
+    /** A trading name (BT-28, BT-45) that is the party's name (BT-27, BT-44) says nothing. */
+    private static void leaveOutRepeatedNames(PhloxInvoice invoice) {
+        PhloxSeller seller = invoice.getSeller();
+        if (seller != null && seller.getTradingName() != null && seller.getTradingName().equals(seller.getName())) {
+            seller.setTradingName(null);
+        }
+        PhloxBuyer buyer = invoice.getBuyer();
+        if (buyer != null && buyer.getTradingName() != null && buyer.getTradingName().equals(buyer.getName())) {
+            buyer.setTradingName(null);
         }
     }
 

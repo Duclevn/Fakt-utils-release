@@ -39,15 +39,17 @@ Manual entries:
   so a participant whose endpoint has one (for example an SMP of Generix) failed every endpoint
   metadata read on the native worker only, and the lookup said the Billing metadata could not be
   verified. `NativeWorkerMetadataTest` checks that every adapter of the package is registered.
+- The code names of `en16931-basics` in French, Spanish and Dutch (`properties/<language>`, read as
+  resource bundles). Without them the invoice pages name codes such as the VAT category in English.
 - Resource globs for data the libraries pick by document content: phive Schematron XSLT and XSD
   (`external/**`, `schemas/**`, ...), Saxon, PDFBox/FontBox and veraPDF profile resources. The agent records only the files the traced scenarios opened, so an invoice
   of another profile or syntax would otherwise miss its rules. The W3C DTD catalog of
   `org/xmlresolver` is left out: the hardened parser never loads DTDs.
 
 `native-image.args` also sets `-H:+AddAllCharsets`, so that any encoding an XML declaration names
-decodes as it does on the JVM, and `-H:IncludeLocales=en-GB`, the locale of the `Visualize from XML`
-theme: a native image otherwise carries only the build machine's default locale, and the rendered dates
-and amounts would differ from the JVM worker's.
+decodes as it does on the JVM, and `-H:IncludeLocales=en-GB,fr,de,es,nl`, the languages of the
+invoice pages: a native image otherwise carries only the build machine's default locale, and the
+rendered dates, amounts and country names would differ from the JVM worker's.
 
 The filter in `tools/NativeMetadataTool.java` widens two families the agent records only partly:
 

@@ -12,7 +12,8 @@ public record WorkerRequest(
     String sourceName,
     String systemId,
     ValidationProfile validationProfile,
-    String ruleSetVersion
+    String ruleSetVersion,
+    String language
 ) {
     /** A rule-set version: letters, digits, dots, hyphens, underscores and plus signs. */
     private static final java.util.regex.Pattern RULE_SET_VERSION =
@@ -22,6 +23,18 @@ public record WorkerRequest(
     public WorkerRequest(WorkerOperation operation, byte[] input, byte[] sourcePdf, String sourceName,
                          String systemId, ValidationProfile validationProfile) {
         this(operation, input, sourcePdf, sourceName, systemId, validationProfile, "");
+    }
+
+    /** A request that draws no pages, so it names no language. */
+    public WorkerRequest(WorkerOperation operation, byte[] input, byte[] sourcePdf, String sourceName,
+                         String systemId, ValidationProfile validationProfile, String ruleSetVersion) {
+        this(operation, input, sourcePdf, sourceName, systemId, validationProfile, ruleSetVersion, "");
+    }
+
+    /** The same request with the two-letter language of the invoice pages it draws. */
+    public WorkerRequest withLanguage(String language) {
+        return new WorkerRequest(operation, input, sourcePdf, sourceName, systemId, validationProfile, ruleSetVersion,
+            language);
     }
 
     public WorkerRequest {
@@ -34,6 +47,8 @@ public record WorkerRequest(
         validationProfile = validationProfile == null ? ValidationProfile.DEFAULT : validationProfile;
         ruleSetVersion = ruleSetVersion == null ? "" : ruleSetVersion.strip();
         requireRuleSetVersion(ruleSetVersion);
+        language = language == null ? "" : language;
+        requireLanguage(language);
         WorkerPaths.requireSingleEntryName(sourceName, "sourceName");
         if (systemId.length() > WorkerProtocol.MAX_SYSTEM_ID_LENGTH) {
             throw new IllegalArgumentException("systemId is too long");
@@ -67,6 +82,13 @@ public record WorkerRequest(
         }
     }
 
+    /** Empty (English) or a two-letter language code; anything else is refused. */
+    static void requireLanguage(String language) {
+        if (!language.isEmpty() && !language.matches("[a-z]{2}")) {
+            throw new IllegalArgumentException("language is malformed");
+        }
+    }
+
     private static String safe(String value, String fallback) {
         String candidate = value == null ? "" : value.strip();
         return candidate.isEmpty() ? fallback : candidate;
@@ -85,6 +107,7 @@ public record WorkerRequest(
             + ", sourceName=" + sourceName
             + ", systemId=" + systemId
             + ", validationProfile=" + validationProfile
-            + ", ruleSetVersion=" + ruleSetVersion + "]";
+            + ", ruleSetVersion=" + ruleSetVersion
+            + ", language=" + language + "]";
     }
 }

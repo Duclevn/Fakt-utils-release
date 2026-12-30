@@ -67,10 +67,12 @@ final class WorkerProtocol {
         final ValidationProfile validationProfile;
         /** The rule-set version to run instead of the newest; empty for the newest. */
         final String ruleSetVersion;
+        /** The language of the pages the operation draws; empty for English. */
+        final String language;
 
         RequestFile(String requestId, WorkerOperation operation, String payloadFile,
                     String sourcePdfFile, String sourceName, String systemId,
-                    ValidationProfile validationProfile, String ruleSetVersion) {
+                    ValidationProfile validationProfile, String ruleSetVersion, String language) {
             this.requestId = requestId;
             this.operation = operation;
             this.payloadFile = payloadFile;
@@ -79,6 +81,7 @@ final class WorkerProtocol {
             this.systemId = systemId;
             this.validationProfile = validationProfile;
             this.ruleSetVersion = ruleSetVersion == null ? "" : ruleSetVersion;
+            this.language = language == null ? "" : language;
         }
     }
 
@@ -154,6 +157,7 @@ final class WorkerProtocol {
             String systemId = "";
             ValidationProfile validationProfile = ValidationProfile.DEFAULT;
             String ruleSetVersion = "";
+            String language = "";
             Set<String> fields = new HashSet<>();
 
             while (parser.nextToken() != JsonToken.END_OBJECT) {
@@ -178,6 +182,7 @@ final class WorkerProtocol {
                         case "validationProfile" -> validationProfile = parseEnum(
                             readString(parser, valueToken, field, 128), ValidationProfile.class, field);
                         case "ruleSetVersion" -> ruleSetVersion = readString(parser, valueToken, field, 64);
+                        case "language" -> language = readString(parser, valueToken, field, 2);
                         default -> throw new WorkerProtocolException("UNKNOWN_FIELD", "Unknown request field: " + field, requestId);
                     }
                 } catch (WorkerProtocolException exception) {
@@ -209,13 +214,14 @@ final class WorkerProtocol {
             WorkerPaths.requireSingleEntryName(sourceName, "sourceName");
             try {
                 WorkerRequest.requireRuleSetVersion(ruleSetVersion);
+                WorkerRequest.requireLanguage(language);
             } catch (IllegalArgumentException exception) {
-                throw new WorkerProtocolException("MALFORMED_REQUEST", "Request ruleSetVersion is malformed.",
+                throw new WorkerProtocolException("MALFORMED_REQUEST", "Request " + exception.getMessage() + ".",
                     requestId, exception);
             }
             return new RequestFile(requestId, operation, payloadFile, sourcePdfFile,
                 sourceName, systemId.isBlank() ? sourceName : systemId,
-                validationProfile, ruleSetVersion);
+                validationProfile, ruleSetVersion, language);
         } catch (WorkerProtocolException exception) {
             throw exception;
         } catch (IOException | RuntimeException exception) {
@@ -252,6 +258,9 @@ final class WorkerProtocol {
             generator.writeStringField("validationProfile", request.validationProfile().name());
             if (!request.ruleSetVersion().isEmpty()) {
                 generator.writeStringField("ruleSetVersion", request.ruleSetVersion());
+            }
+            if (!request.language().isEmpty()) {
+                generator.writeStringField("language", request.language());
             }
             generator.writeEndObject();
             generator.flush();

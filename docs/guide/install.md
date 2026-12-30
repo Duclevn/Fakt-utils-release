@@ -42,14 +42,14 @@ Earlier releases also offered a Windows installer (`Fakt-utils-<version>-windows
 3. Start the app:
 
    ```shell
-   java -jar fakt-utils-2.5.2.jar
+   java -jar fakt-utils-2.5.3.jar
    ```
 
-   To open a file at startup, append its path, for example `java -jar fakt-utils-2.5.2.jar "invoice 42.xml"`.
+   To open a file at startup, append its path, for example `java -jar fakt-utils-2.5.3.jar "invoice 42.xml"`.
 
 ## Use the command line
 
-The universal JAR also runs the command line. Add a command and no window opens, for example `java -jar fakt-utils-2.5.2.jar validate invoice.xml`. See [Use the command line](cli.md).
+The universal JAR also runs the command line. Add a command and no window opens, for example `java -jar fakt-utils-2.5.3.jar validate invoice.xml`. See [Use the command line](cli.md).
 
 The Microsoft Store version has the window only. For Java 21, build the separate CLI JAR from source as the [development guide](../DEVELOPMENT.md#cli) describes.
 

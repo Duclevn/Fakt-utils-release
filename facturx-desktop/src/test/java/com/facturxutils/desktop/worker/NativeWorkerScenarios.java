@@ -223,6 +223,14 @@ final class NativeWorkerScenarios {
         xml("validate-rich-cii", WorkerOperation.VALIDATE_XML, richCii, ValidationProfile.FRANCE_CTC);
         xml("validate-rich-ubl", WorkerOperation.VALIDATE_XML, richUbl, ValidationProfile.FRANCE_CTC);
         xml("visualize-rich-ubl", WorkerOperation.VISUALIZE_XML_TO_PDF, richUbl, ValidationProfile.DEFAULT);
+        // The pages in the other languages of the desktop: own labels, phlox's labels, dates, units and countries.
+        for (String language : List.of("fr", "de", "es", "nl")) {
+            pages("visualize-rich-ubl-" + language, WorkerOperation.VISUALIZE_XML_TO_PDF, richUbl, language);
+            pages("visualize-cii-" + language, WorkerOperation.VISUALIZE_XML_TO_PDF, cii, language);
+            pages("visualize-ubl-national-ae-" + language, WorkerOperation.VISUALIZE_XML_TO_PDF, resource(UAE_SAMPLE),
+                language);
+            pages("rich-cii-to-facturx-" + language, WorkerOperation.CONVERT_TO_FACTURX, richCii, language);
+        }
         addAnonymizationScenarios(ublBytes, cii, richCii, richUbl);
         addCreditNoteScenarios(ubl);
         addForeignTextScenario(ubl);
@@ -500,6 +508,11 @@ final class NativeWorkerScenarios {
     private void xml(String name, WorkerOperation operation, byte[] input, ValidationProfile profile) {
         scenarios.add(new Scenario(name, new WorkerRequest(operation, input, null, "invoice.xml",
             "invoice.xml", profile), null, null));
+    }
+
+    private void pages(String name, WorkerOperation operation, byte[] input, String language) {
+        scenarios.add(new Scenario(name, new WorkerRequest(operation, input, null, "invoice.xml",
+            "invoice.xml", ValidationProfile.DEFAULT).withLanguage(language), null, null));
     }
 
     private void pdf(String name, WorkerOperation operation, byte[] input) {

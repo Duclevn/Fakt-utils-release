@@ -2,6 +2,14 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.5.3
+
+Visualize from XML and the pages of new hybrid PDFs are drawn in the language of the desktop. The desktop names it in the worker request (`language`), and `new FacturxService(Locale)` takes it in the core; the CLI and the default constructor stay English. The template has no words of its own any more: they are in `visualization-labels*.properties`, with the code names that phlox knows in English only, and `VisualizationLabels` resolves them before phlox's own labels. Numbers that phlox prints as they are, such as quantities, get the decimal sign of the language.
+
+The pages have a new layout on three columns: the seller and the invoice number, then the buyer, the references and the amount due, then the lines with the allowances and charges as rows of the same table. The footer names the program in Visualize from XML only. A trading name that equals the party's name is shown once.
+
+Findings name the business terms in the UI language, from phlox's label files. `CoreSentences` (before: `CompatibilityReasons`) also translates the result of a Peppol lookup and the core's own validation notices.
+
 ## Version 2.5.2
 
 New test invoice offers Peppol BIS Self-Billing 3.0 for every country, as an invoice (389) and a credit note (261). The seller and buyer stay the fictional companies of the country. `TestInvoiceTest` checks every combination with the Self-Billing rules on both reference days.

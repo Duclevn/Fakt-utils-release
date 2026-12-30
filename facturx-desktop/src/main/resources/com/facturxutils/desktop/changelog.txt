@@ -1,3 +1,8 @@
+2.5.3
+Invoice pages in your language :: Visualize from XML and the pages of a new Factur-X / ZUGFeRD PDF use the language of the app: English, French, German, Spanish or Dutch. Dates, amounts, quantities, countries and units follow it too. Before, these pages were always in English.
+New layout of the invoice pages :: The buyer, the references and the amount due stand side by side, and allowances and charges are part of the table of lines. The footer of Visualize from XML names Fakt-utils. The pages of a PDF you send to others do not.
+Translated findings and lookup results :: The names of invoice fields in validation findings, the app's own validation notices and the result of a Peppol lookup appear in the language of the app. Rule messages keep the text of their publisher.
+
 2.5.2
 Self-billing test invoices :: New test invoice offers Peppol BIS Self-Billing 3.0 invoices and credit notes for all eight countries. Before, only Belgium and France had them.
 Command line in the universal JAR :: The JAR also runs inspect, extract, validate and save. Add a command and no window opens.

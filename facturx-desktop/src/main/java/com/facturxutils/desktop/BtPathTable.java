@@ -4,13 +4,16 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -51,6 +54,34 @@ final class BtPathTable {
                 return ublCreditNote != null ? ublCreditNote : ubl.replaceFirst("^/Invoice/", "/CreditNote/");
             }
             return ubl;
+        }
+
+        /** The name in the UI language; the English one, which rule messages are matched with, when it has none. */
+        String localName() {
+            return LocalNames.NAMES.getProperty(id, name == null ? "" : name).strip();
+        }
+
+        /** "BT-34 Seller electronic address". */
+        String label() {
+            return (id + " " + localName()).strip();
+        }
+    }
+
+    /** The term names that phlox, which draws Visualize from XML, has in the languages of the app. */
+    private static final class LocalNames {
+        static final Properties NAMES = new Properties();
+
+        static {
+            if (!Messages.LANGUAGE.equals("en")) {
+                try (InputStream in = BtPathTable.class.getResourceAsStream(
+                    "/phlox-labels_" + Messages.LANGUAGE + ".properties")) {
+                    if (in != null) {
+                        NAMES.load(new InputStreamReader(in, StandardCharsets.UTF_8));
+                    }
+                } catch (IOException failure) {
+                    throw new UncheckedIOException(failure);
+                }
+            }
         }
     }
 

@@ -27,8 +27,7 @@ record FindingTarget(List<String> crumbs, String attribute, Optional<BtPathTable
 
     /** "BT-34 Seller electronic address", or an empty string when the element has no term. */
     String termLabel() {
-        return term.map(value -> value.name() == null || value.name().isBlank()
-            ? value.id() : value.id() + " " + value.name()).orElse("");
+        return term.map(BtPathTable.Term::label).orElse("");
     }
 
     /** "@schemeID", or an empty string when the finding is about the element itself. */

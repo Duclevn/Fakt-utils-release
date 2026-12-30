@@ -366,7 +366,7 @@ final class ValidationUiPresentation {
         BtPathTable table = BtPathTable.bundled();
         return table.termOf(issue.code(), issue.message())
             .flatMap(table::term)
-            .map(term -> term.name() == null || term.name().isBlank() ? term.id() : term.id() + " " + term.name())
+            .map(BtPathTable.Term::label)
             .orElse("");
     }
 
@@ -454,7 +454,7 @@ final class ValidationUiPresentation {
         if (ValidationIssue.BASE_RULES_ONLY_CODE.equals(issue.code())) {
             return Messages.text("base.rules.only", raw.substring(Math.max(0, raw.indexOf("urn:"))));
         }
-        return raw;
+        return CoreSentences.text(raw);
     }
 
     private static void appendValidationDetail(StringBuilder details, String label, String value) {

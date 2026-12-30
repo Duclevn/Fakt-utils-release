@@ -431,7 +431,7 @@ final class PeppolDetailsView {
         sheet.getChildren().add(supportLine(
             Messages.text("process.endpoint"),
             formatPeppolEndpointSupport(compatibility.processEndpointStatus()),
-            CompatibilityReasons.text(compatibility.processEndpointReason()),
+            CoreSentences.text(compatibility.processEndpointReason()),
             peppolEndpointSupportStyle(compatibility.processEndpointStatus()),
             peppolEndpointSupportIcon(compatibility.processEndpointStatus())));
         if (!compatibility.matchedSmpRegistration().isBlank()) {
@@ -445,7 +445,8 @@ final class PeppolDetailsView {
         sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("checked"),
             PEPPOL_TIME_FORMAT.format(result.checkedAt())));
         if (!result.message().isBlank()) {
-            sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("result"), result.message()));
+            sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("result"),
+                CoreSentences.text(result.message())));
         }
         sheet.getChildren().add(textLine(WIDE_LABEL_COLUMN, Messages.text("discovery"), details.available()
             ? Messages.text("sml.smp.metadata.returned")
@@ -1205,7 +1206,7 @@ final class PeppolDetailsView {
         }
         String registration = formatPeppolRegistrationState(result);
         String detail = result.status() == PeppolStatus.LOOKUP_FAILED && !result.message().isBlank()
-            ? " — " + result.message()
+            ? " — " + CoreSentences.text(result.message())
             : "";
         return registration + detail;
     }

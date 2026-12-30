@@ -10,6 +10,7 @@ import java.nio.channels.WritableByteChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 import org.w3c.dom.Document;
 
 public class FacturxService {
@@ -19,6 +20,20 @@ public class FacturxService {
     // These dependency graphs are expensive to initialize and are not needed by
     // an empty workbench. Keep each one behind the operation that first uses it.
     private volatile XmlVisualizationSupport visualizationSupport;
+    private final Locale pageLanguage;
+
+    public FacturxService() {
+        this(Locale.ENGLISH);
+    }
+
+    /**
+     * @param pageLanguage the language of the invoice pages this service draws, those of a new hybrid PDF included:
+     *     English, French, German, Spanish or Dutch. Any other language gives English pages. Values of the invoice
+     *     keep their own language.
+     */
+    public FacturxService(Locale pageLanguage) {
+        this.pageLanguage = pageLanguage;
+    }
 
     public FacturxDocument open(Path invoice) {
         return FacturxXmlSupport.open(this, invoice, true);
@@ -227,10 +242,22 @@ public class FacturxService {
         return FacturxXmlSupport.prettyPrintXml(xml);
     }
 
+    /**
+     * A readable PDF drawn from a CII invoice or a UBL invoice or credit note. Its footer names Fakt-utils; the pages
+     * of the hybrid PDFs, which are sent to others, do not.
+     */
     public byte[] visualizeXmlIntoPdf(byte[] xml) {
+        return draw(xml, true);
+    }
+
+    private byte[] pagesForRecipient(byte[] xml) {
+        return draw(xml, false);
+    }
+
+    private byte[] draw(byte[] xml, boolean namesProgram) {
         try {
             requireXmlWithinLimit(xml);
-            byte[] pdf = visualizationSupport().render(xml);
+            byte[] pdf = visualizationSupport().render(xml, pageLanguage, namesProgram);
             if (pdf == null || pdf.length == 0) {
                 throw new FacturxException(FacturxException.Code.NO_VISUALIZATION, "The visualizer did not produce a PDF.");
             }
@@ -275,7 +302,7 @@ public class FacturxService {
         if (!isCiiSyntax(anonymized)) {
             throw new FacturxException(FacturxException.Code.ANONYMIZE_UBL, "A Factur-X PDF carries CII XML; save the anonymized copy of a UBL invoice as XML.");
         }
-        byte[] pages = visualizeXmlIntoPdf(anonymized);
+        byte[] pages = pagesForRecipient(anonymized);
         return FacturxPdfContainerSupport.createFacturxFromRenderedPdf(pages, anonymized, stagingDirectory);
     }
 
@@ -298,7 +325,7 @@ public class FacturxService {
     public byte[] convertToFacturx(byte[] xml, Path stagingDirectory) {
         requireXmlWithinLimit(xml);
         byte[] cii = FacturxConversionSupport.ciiForFacturx(xml);
-        return FacturxPdfContainerSupport.createFacturxFromRenderedPdf(visualizeXmlIntoPdf(cii), cii, stagingDirectory);
+        return FacturxPdfContainerSupport.createFacturxFromRenderedPdf(pagesForRecipient(cii), cii, stagingDirectory);
     }
 
     /**
@@ -317,7 +344,7 @@ public class FacturxService {
         if (!failures.isEmpty()) {
             throw new FacturxException(FacturxException.Code.XRECHNUNG_VALIDATION, FacturxConversionSupport.xrechnungRefusal(failures));
         }
-        return FacturxPdfContainerSupport.createFacturxFromRenderedPdf(visualizeXmlIntoPdf(cii), cii, stagingDirectory);
+        return FacturxPdfContainerSupport.createFacturxFromRenderedPdf(pagesForRecipient(cii), cii, stagingDirectory);
     }
 
     /**

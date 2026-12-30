@@ -2531,7 +2531,8 @@ public class FacturxDesktopApp extends Application {
 
     private byte[] testInvoiceFromWorker(WorkerOperation operation, byte[] ubl, String kind) {
         return WorkerResultAdapter.singleOutputBytes(workerClient.execute(new WorkerRequest(
-            operation, ubl, null, "test-invoice.xml", "test-invoice.xml", ValidationProfile.DEFAULT)), kind);
+            operation, ubl, null, "test-invoice.xml", "test-invoice.xml", ValidationProfile.DEFAULT)
+            .withLanguage(Messages.LANGUAGE)), kind);
     }
 
     private Path chooseTestInvoiceTarget(TestInvoice invoice) {
@@ -4691,7 +4692,7 @@ public class FacturxDesktopApp extends Application {
                 null,
                 sourceName,
                 sourceName,
-                ValidationProfile.DEFAULT);
+                ValidationProfile.DEFAULT).withLanguage(Messages.LANGUAGE);
             byte[] pdfBytes = WorkerResultAdapter.singleOutputBytes(
                 workerClient.execute(request), "pdf");
             generatedPdf = Loader.loadPDF(pdfBytes);
@@ -4813,7 +4814,7 @@ public class FacturxDesktopApp extends Application {
             () -> {
                 byte[] bytes = WorkerResultAdapter.singleOutputBytes(
                     workerClient.execute(new WorkerRequest(operation, xml, null, sourceName, sourceName,
-                        ValidationProfile.DEFAULT)),
+                        ValidationProfile.DEFAULT).withLanguage(Messages.LANGUAGE)),
                     target.pdf() ? "pdf" : "xml");
                 return writeGeneratedFile(bytes, target.path(), target.pdf() ? ".pdf" : ".xml");
             },
@@ -4933,7 +4934,8 @@ public class FacturxDesktopApp extends Application {
             () -> {
                 byte[] pdf = WorkerResultAdapter.singleOutputBytes(workerClient.execute(new WorkerRequest(
                     xrechnung ? WorkerOperation.CONVERT_TO_ZUGFERD_XRECHNUNG : WorkerOperation.CONVERT_TO_FACTURX,
-                    xml, null, sourceName, sourceName, ValidationProfile.DEFAULT)), "pdf");
+                    xml, null, sourceName, sourceName, ValidationProfile.DEFAULT)
+                    .withLanguage(Messages.LANGUAGE)), "pdf");
                 String declared = service().summarize(xml).guidelineId();
                 List<String> lost = service().isUblSyntax(xml) ? lostInFacturx(xml, pdf, target.getParent()) : List.of();
                 return new FacturxCopy(writeGeneratedFile(pdf, target, ".pdf"), declared,

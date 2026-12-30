@@ -1,14 +1,15 @@
 {
-  "$comment": "The look of Visualize from XML: the app's colours, Source Sans Pro (shipped with Mustang, SIL OFL; Latin, Greek and Cyrillic) and the Fakt-utils layout in visualization-template.ptpl. The block styles below name the blocks of that template.",
+  "$comment": "The look of Visualize from XML: the app's blue with amber for two rules, Source Sans Pro (shipped with Mustang, SIL OFL; Latin, Greek and Cyrillic) and the Fakt-utils layout in visualization-template.ptpl. The block styles below name the blocks of that template. They are merged with phlox's own unless they say reset. Of 100 %, the two gaps of the three columns are 5.5 %. The template repeats --phlox-muted as #475569.",
   "variables": {
     "--phlox-ink": "var(--phlox-accent)",
-    "--phlox-muted": "#5d6878",
-    "--phlox-faint": "#98a2b3",
-    "--phlox-rule": "#e4e7ec",
-    "--phlox-wash": "#f3f5f8",
+    "--phlox-muted": "#475569",
+    "--phlox-faint": "#64748b",
+    "--phlox-rule": "#dfe5ec",
+    "--phlox-wash": "#edf2f7",
     "--phlox-accent": "#2f5d8a",
-    "--phlox-accent-wash": "#eaf1f8",
-    "--navy": "#1d3557"
+    "--phlox-accent-wash": "var(--phlox-wash)",
+    "--deep": "#1b3a5b",
+    "--amber": "#f6c44d"
   },
   "common": {
     "locale": "en-GB",
@@ -41,122 +42,180 @@
       "color": "var(--phlox-accent)"
     },
     "blockStyles": {
+      "columns": {
+        "fontSize": 8.5
+      },
       "head-seller": {
-        "widthPercent": 56
+        "widthPercent": 68.5,
+        "padding": 3
+      },
+      "head-meta": {
+        "widthPercent": 31.5,
+        "padding": 7,
+        "fill": "var(--phlox-wash)"
+      },
+      "party": {
+        "widthPercent": 34.25,
+        "padding": 3,
+        "fontSize": 8
+      },
+      "party-last": {
+        "widthPercent": 31.5,
+        "padding": 3
+      },
+      "bottom-left": {
+        "widthPercent": 68.5
+      },
+      "totals-col": {
+        "widthPercent": 31.5
+      },
+      "inset": {
+        "padding": 3
       },
       "seller-name": {
-        "fontSize": 14,
+        "fontSize": 20,
         "bold": true,
-        "text": "var(--navy)"
-      },
-      "kind": {
-        "fontSize": 7.5,
-        "bold": true
+        "text": "var(--deep)"
       },
       "doc-number": {
-        "fontSize": 13,
+        "fontSize": 16,
         "bold": true,
-        "text": "var(--navy)"
+        "text": "var(--deep)"
       },
-      "ids": {
-        "fontSize": 7.5,
-        "text": "var(--phlox-muted)"
+      "amount": {
+        "fontSize": 20,
+        "bold": true,
+        "text": "var(--deep)"
       },
-      "muted": {
-        "fontSize": 8
+      "due-date": {
+        "fontSize": 10,
+        "bold": true,
+        "text": "var(--phlox-accent)"
+      },
+      "party-name": {
+        "fontSize": 10,
+        "bold": true,
+        "text": "var(--deep)"
+      },
+      "kind": {
+        "fontSize": 6.5,
+        "bold": true,
+        "text": "var(--phlox-accent)"
       },
       "label": {
         "fontSize": 6.5,
         "bold": true,
         "text": "var(--phlox-accent)"
       },
-      "party-name": {
-        "fontSize": 9.5,
+      "ac-head": {
+        "padding": 3,
+        "fontSize": 6.5,
         "bold": true,
-        "text": "var(--navy)"
+        "text": "var(--phlox-accent)"
       },
-      "lines": {
-        "fontSize": 8.5
-      },
-      "ac": {
-        "fontSize": 8
-      },
-      "vat": {
-        "fontSize": 8
-      },
-      "bottom-left": {
-        "widthPercent": 58
-      },
-      "totals-col": {
-        "widthPercent": 42
-      },
-      "totals": {
-        "padding": 6,
-        "fill": "var(--phlox-accent-wash)"
-      },
-      "grand": {
-        "bold": true,
-        "borderTop": {
-          "color": "var(--phlox-accent)",
-          "width": 1
-        }
-      },
-      "due": {
-        "padding": 6,
-        "fontSize": 10.5,
-        "fill": "var(--navy)"
-      },
-      "pay": {
-        "padding": 8,
+      "muted": {
         "fontSize": 8,
-        "fill": "var(--phlox-wash)",
-        "borderTop": {
-          "color": "var(--phlox-accent)",
-          "width": 2
-        }
+        "text": "var(--phlox-muted)"
+      },
+      "ids": {
+        "fontSize": 7,
+        "text": "var(--phlox-muted)"
       },
       "terms": {
-        "fontSize": 7.5,
+        "fontSize": 8,
         "text": "var(--phlox-muted)"
       },
       "notes": {
-        "fontSize": 7.5,
+        "fontSize": 8,
         "text": "var(--phlox-muted)"
       },
       "foot": {
         "fontSize": 6.5,
         "text": "var(--phlox-faint)"
       },
-      "spacer": {
-        "fontSize": 5
+      "page-header": {
+        "fontSize": 7.5,
+        "text": "var(--phlox-faint)"
       },
-      "due-row": {
+      "page-footer": {
+        "fontSize": 6.5,
+        "text": "var(--phlox-faint)"
+      },
+      "footer-row": {
+        "padding": 3,
         "borderBottom": {
-          "color": "var(--navy)",
-          "width": 1
+          "color": "#ffffff",
+          "width": 0.5
         }
       },
-      "pay-qr": {
-        "widthPercent": 30
+      "rule": {
+        "borderTop": {
+          "color": "var(--amber)",
+          "width": 2.5
+        }
+      },
+      "facts": {
+        "fontSize": 8
       },
       "refs": {
         "fontSize": 8
       },
-      "tight": {
-        "padding": 2
+      "lines": {
+        "fontSize": 8.5
+      },
+      "vat": {
+        "fontSize": 8
       },
       "line-row": {
         "padding": 3
       },
-      "rule": {
+      "tight": {
+        "padding": 3
+      },
+      "totals": {
+        "reset": true
+      },
+      "grand": {
+        "padding": 3,
+        "bold": true,
         "borderTop": {
-          "color": "var(--phlox-accent)",
-          "width": 2
+          "color": "var(--amber)",
+          "width": 1.5
         }
       },
-      "head": {
-        "fill": "var(--phlox-accent-wash)",
-        "padding": 7
+      "due": {
+        "reset": true,
+        "padding": 7,
+        "fill": "var(--phlox-accent)",
+        "fontSize": 9,
+        "bold": true,
+        "text": "#ffffff"
+      },
+      "due-row": {
+        "padding": 3,
+        "borderBottom": {
+          "color": "var(--phlox-accent)",
+          "width": 0.5
+        }
+      },
+      "pay": {
+        "reset": true,
+        "padding": 10,
+        "fontSize": 8,
+        "fill": "var(--phlox-wash)"
+      },
+      "pay-qr": {
+        "widthPercent": 30
+      },
+      "notes-box": {
+        "padding": 3,
+        "keepTogether": true
+      },
+      "spacer": {
+        "fontSize": 3
+      },
+      "gap": {
+        "fontSize": 2
       }
     }
   }

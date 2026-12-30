@@ -2,6 +2,7 @@ package com.facturxutils.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -22,6 +23,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import org.apache.pdfbox.Loader;
@@ -127,6 +129,84 @@ class FacturxServiceTest {
                 String text = stripper.getText(document);
                 assertTrue(text.contains("Page " + page + " of " + pages), text);
             }
+        }
+    }
+
+    @Test
+    void onlyPagesThatAreLookedAtNameTheProgram() throws IOException {
+        byte[] xml = validInvoiceXml("INV-MARK").getBytes(StandardCharsets.UTF_8);
+        String seen = pageText(service.visualizeXmlIntoPdf(xml));
+        assertTrue(seen.contains("Visualized with fakt-utils"), seen);
+        assertTrue(seen.contains("Page 1 of 1"), seen);
+
+        for (byte[] sent : List.of(service.convertToFacturx(xml, junitTempDir), service.anonymizeToFacturx(xml, junitTempDir))) {
+            String text = pageText(sent);
+            assertFalse(text.contains("Visualized with"), text);
+            assertTrue(text.contains("Page 1 of 1"), text);
+        }
+    }
+
+    @Test
+    void thePagesAreDrawnInTheLanguageAskedFor() throws IOException {
+        byte[] xml = validInvoiceXml("INV-LANG").getBytes(StandardCharsets.UTF_8);
+        String english = pageText(service.visualizeXmlIntoPdf(xml));
+        assertEquals(english, pageText(new FacturxService(Locale.JAPANESE).visualizeXmlIntoPdf(xml)));
+        // Title, amount due, page number, and the footer's note.
+        Map<String, List<String>> expected = Map.of(
+            "de", List.of("HANDELSRECHNUNG", "FÄLLIGER BETRAG", "Seite 1 von 1", "Visualisiert mit fakt-utils"),
+            "fr", List.of("FACTURE COMMERCIALE", "MONTANT À PAYER", "Page 1 sur 1", "Visualisé avec fakt-utils"),
+            "es", List.of("FACTURA COMERCIAL", "IMPORTE A PAGAR", "Página 1 de 1", "Visualizado con fakt-utils"),
+            "nl", List.of("HANDELSFACTUUR", "TE BETALEN", "Pagina 1 van 1", "Weergegeven met fakt-utils"));
+        for (var language : expected.entrySet()) {
+            FacturxService localized = new FacturxService(Locale.forLanguageTag(language.getKey()));
+            String seen = pageText(localized.visualizeXmlIntoPdf(xml));
+            language.getValue().forEach(text -> assertTrue(seen.contains(text), text + " in " + seen));
+            for (String word : List.of("Issued", "BILL TO", "Description", "Total excl.", "Amount due", "Germany")) {
+                if (!(word.equals("Description") && language.getKey().equals("fr"))) {
+                    assertFalse(seen.contains(word), word + " in " + seen);
+                }
+            }
+            for (byte[] sent : List.of(localized.convertToFacturx(xml, junitTempDir),
+                localized.anonymizeToFacturx(xml, junitTempDir))) {
+                String text = pageText(sent);
+                assertTrue(text.contains(language.getValue().get(2)), text);
+                assertFalse(text.contains("fakt-utils"), text);
+            }
+        }
+    }
+
+    @Test
+    void quantitiesHaveTheDecimalSignAndTheUnitOfTheLanguage() throws IOException {
+        byte[] xml;
+        try (var input = getClass().getResourceAsStream("complete-ubl-invoice.xml")) {
+            xml = input.readAllBytes();
+        }
+        Map.of("en", "7.5 day", "de", "7,5 Tag", "fr", "7,5 jour", "es", "7,5 día", "nl", "7,5 dag").forEach((language, quantity) -> {
+            String text = assertDoesNotThrow(
+                () -> pageText(new FacturxService(Locale.forLanguageTag(language)).visualizeXmlIntoPdf(xml)));
+            assertTrue(text.contains(quantity), quantity + " in " + text);
+        });
+    }
+
+    @Test
+    void aTradingNameThatIsTheNameIsShownOnce() throws IOException {
+        String xml;
+        try (var input = getClass().getResourceAsStream("complete-ubl-invoice.xml")) {
+            xml = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        String different = pageText(service.visualizeXmlIntoPdf(xml.getBytes(StandardCharsets.UTF_8)));
+        String same = pageText(service.visualizeXmlIntoPdf(xml.replace("seller-trade", "seller-name")
+            .replace("buyer-trade", "buyer-name").getBytes(StandardCharsets.UTF_8)));
+        for (String party : List.of("seller", "buyer")) {
+            assertTrue(different.contains(party + "-trade"), different);
+            assertEquals(different.split(party + "-name", -1).length, same.split(party + "-name", -1).length, same);
+        }
+    }
+
+    /** The font has one glyph for a space and a no-break space, so the text may come back with either. */
+    private static String pageText(byte[] pdf) throws IOException {
+        try (PDDocument document = Loader.loadPDF(pdf)) {
+            return new PDFTextStripper().getText(document).replace('\u00a0', ' ');
         }
     }
 
