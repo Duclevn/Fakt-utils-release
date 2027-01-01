@@ -67,7 +67,7 @@ class TestInvoiceTest {
                 }
             }
         }
-        assertEquals(218, count);
+        assertEquals(226, count);
     }
 
     private void check(TestInvoice invoice, String name, List<String> problems) throws Exception {
@@ -98,24 +98,36 @@ class TestInvoiceTest {
         // The conversion must not lose or change what the form shows.
         InvoiceSummary summary = SERVICE.summarize(xml);
         Totals totals = invoice.totals();
-        if (new BigDecimal(summary.duePayable()).compareTo(totals.due()) != 0
-            || new BigDecimal(summary.taxTotal()).compareTo(totals.tax()) != 0
+        // A Polish correcting invoice states the difference, and an Italian credit note no payment.
+        BigDecimal sign = new BigDecimal(invoice.format() == Format.KSEF && invoice.creditNote() ? -1 : 1);
+        String payable = summary.duePayable().isEmpty() ? summary.grandTotal() : summary.duePayable();
+        if (new BigDecimal(payable).compareTo(totals.due().multiply(sign)) != 0
+            || new BigDecimal(summary.taxTotal()).compareTo(totals.tax().multiply(sign)) != 0
             || !summary.currency().equals(invoice.country().currency())
             || !summary.typeCode().startsWith(invoice.format().typeCode(invoice.creditNote()))) {
             problems.add(name + ": summary " + summary.typeCode() + " " + summary.currency() + " " + summary.taxTotal()
                 + " " + summary.duePayable() + " instead of " + totals);
         }
         String text = new String(xml, StandardCharsets.UTF_8);
-        boolean ebInterface = invoice.format() == Format.EBINTERFACE;
-        List<String> values = new ArrayList<>(ebInterface ? List.of(invoice.number())
+        // ebInterface, FatturaPA and KSeF state neither a process nor an address in the Peppol network.
+        boolean national = invoice.process() == Process.NONE;
+        List<String> values = new ArrayList<>(national ? List.of(invoice.number())
             : List.of(invoice.process().value(), invoice.format().specification(), invoice.number()));
         if (!summary.guidelineId().equals(invoice.format().specification())) {
             problems.add(name + ": specification " + summary.guidelineId());
         }
         for (Company company : List.of(invoice.country().seller(), invoice.country().buyer())) {
-            values.addAll(List.of(company.name(), company.street(), company.city(), company.postalCode(),
-                company.vatId()));
-            if (!ebInterface) {
+            values.addAll(List.of(company.name(), company.street()));
+            // FatturaPA splits the country from the VAT number, and KSeF has the number only and the city in one line.
+            if (invoice.format() == Format.KSEF) {
+                values.add(company.postalCode() + " " + company.city());
+            } else {
+                values.addAll(List.of(company.city(), company.postalCode()));
+            }
+            if (!Set.of(Format.FATTURAPA, Format.KSEF).contains(invoice.format())) {
+                values.add(company.vatId());
+            }
+            if (!national) {
                 values.add(company.endpointId());
             }
             if (!company.legalId().isEmpty()) {

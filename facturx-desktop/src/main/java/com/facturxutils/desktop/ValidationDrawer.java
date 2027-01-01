@@ -101,7 +101,7 @@ final class ValidationDrawer {
     private ValidationVerdict verdict = ValidationVerdict.notRun();
     private String lastRun;
     private String runSummary = "";
-    /** Whether the open drawer's "Rule set" list names the rules that ran. */
+    /** Whether the "Rule set" of the findings' toolbar names the rules that ran. */
     private boolean ruleSetListed;
 
     /**
@@ -209,8 +209,8 @@ final class ValidationDrawer {
 
     /**
      * What the last explicit run says, when it ran ("14:02", or null before any
-     * run), what it checked (the line's tooltip), and whether the open drawer's
-     * version list names its rules, so that the line need not.
+     * run), what it checked (the line's tooltip), and whether the
+     * findings' toolbar names its rules, so that the line need not.
      */
     void show(ValidationVerdict next, String runTime, String checked, boolean rulesInList) {
         verdict = next == null ? ValidationVerdict.notRun() : next;

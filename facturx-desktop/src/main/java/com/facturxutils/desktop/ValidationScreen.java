@@ -134,10 +134,16 @@ final class ValidationScreen {
     private final ComboBox<SetOption> setFilterBox = new ComboBox<>();
     private final Label versionLabel = new Label(Messages.text("rule.set"));
     private final ComboBox<String> versionBox = new ComboBox<>();
-    private final HBox versionGroup = new HBox(5, versionLabel, versionBox) {
+    /** The rule set in plain text when it has one version only, so there is nothing to choose. */
+    private final Label versionName = new Label();
+    private final HBox versionGroup = new HBox(5, versionLabel, versionBox, versionName) {
         @Override
         protected double computePrefHeight(double width) {
             double height = super.computePrefHeight(-1);
+            if (versionName.isManaged()) {
+                return width < 0 ? height : Math.max(height,
+                    versionName.prefHeight(Math.max(1, width - versionLabel.prefWidth(-1) - getSpacing())));
+            }
             if (width < 0 || width >= prefWidth(-1) || versionBox.getButtonCell() == null) {
                 return height;
             }
@@ -802,7 +808,8 @@ final class ValidationScreen {
     /**
      * The Version list: the registered versions of the rule set the report ran, newest first.
      * Choosing one validates again with it, for a receiver whose platform has not installed the
-     * newest rules yet. Shown only when the report names a rule set with more than one version.
+     * newest rules yet. A rule set with one version is named in plain text in the same place, so that
+     * a passed invoice says too which rules it meets.
      */
     private void configureVersionList() {
         versionLabel.getStyleClass().add("drawer-version-label");
@@ -864,10 +871,20 @@ final class ValidationScreen {
             measure.layoutBoundsProperty(), ZOOM));
         versionBox.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(versionBox, Priority.ALWAYS);
+        versionName.getStyleClass().add("drawer-version-name");
+        versionName.setWrapText(true);
+        versionName.setMinWidth(0);
+        versionName.setMinHeight(Region.USE_PREF_SIZE);
+        versionName.setTextAlignment(javafx.scene.text.TextAlignment.RIGHT);
         updateVersionList();
     }
 
-    /** Whether the open drawer shows the list that names the rules of the report on screen. */
+    /** Whether the bar above the findings names the rules of the report on screen. */
+    boolean rulesNamed() {
+        return ruleSetVersions != null;
+    }
+
+    /** Whether the rules of the report on screen have other versions to choose from. */
     boolean versionListShown() {
         return ruleSetVersions != null && ruleSetVersions.versions().size() > 1;
     }
@@ -884,7 +901,7 @@ final class ValidationScreen {
         ruleSetVersions = model.state() == State.RESULT
             ? RuleSetVersions.of(displayedValidationReport).orElse(null)
             : null;
-        boolean shown = ruleSetVersions != null && ruleSetVersions.versions().size() > 1;
+        boolean shown = versionListShown();
         updatingVersions = true;
         try {
             if (shown) {
@@ -903,8 +920,15 @@ final class ValidationScreen {
             ? Messages.text("rule.set.older") : Messages.text("rule.set.newer"));
         versionBox.setAccessibleText(versionLabel.getText());
         versionBox.pseudoClassStateChanged(OLDER_RULES, different);
-        versionGroup.setVisible(shown);
-        versionGroup.setManaged(shown);
+        versionBox.setVisible(shown);
+        versionBox.setManaged(shown);
+        boolean single = rulesNamed() && !shown;
+        versionName.setText(single ? ruleSetVersions.usedName() : "");
+        versionName.setVisible(single);
+        versionName.setManaged(single);
+        versionLabel.setLabelFor(single ? versionName : versionBox);
+        versionGroup.setVisible(rulesNamed());
+        versionGroup.setManaged(rulesNamed());
     }
 
     String forClipboard(String text) {

@@ -1,10 +1,14 @@
 package com.facturxutils.core;
 
 import com.facturxutils.core.internal.EbInterfaceWriter;
+import com.facturxutils.core.internal.FatturaPaWriter;
+import com.facturxutils.core.internal.KsefWriter;
 import com.facturxutils.core.internal.TestInvoiceWriter;
 import com.facturxutils.core.internal.XmlAnonymizationSupport;
+import com.facturxutils.core.internal.XmlSupport;
 import com.facturxutils.core.internal.XmlVisualizationSupport;
 import com.helger.ddd.DocumentDetails;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
@@ -12,6 +16,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
+import org.apache.pdfbox.io.IOUtils;
+import org.apache.pdfbox.io.RandomAccessReadBuffer;
+import org.apache.pdfbox.multipdf.PDFMergerUtility;
 import org.w3c.dom.Document;
 
 public class FacturxService {
@@ -243,9 +250,24 @@ public class FacturxService {
         return FacturxXmlSupport.prettyPrintXml(xml);
     }
 
+    /** A FatturaPA file may hold several invoices, which then follow each other in one PDF. */
+    private byte[] drawNationalFormat(NationalFormat format, Document document, boolean namesProgram) throws IOException {
+        List<byte[]> documents = format.pages(document.getDocumentElement(), pageLanguage).stream()
+            .map(page -> visualizationSupport().render(page.invoice(), page.labels(), pageLanguage, namesProgram)).toList();
+        if (documents.size() < 2) {
+            return documents.isEmpty() ? null : documents.getFirst();
+        }
+        PDFMergerUtility merger = new PDFMergerUtility();
+        documents.forEach(pdf -> merger.addSource(new RandomAccessReadBuffer(pdf)));
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        merger.setDestinationStream(output);
+        merger.mergeDocuments(IOUtils.createMemoryOnlyStreamCache());
+        return output.toByteArray();
+    }
+
     /**
-     * A readable PDF drawn from a CII invoice or a UBL invoice or credit note. Its footer names Fakt-utils; the pages
-     * of the hybrid PDFs, which are sent to others, do not.
+     * A readable PDF drawn from a CII, ebInterface, FatturaPA or KSeF invoice or a UBL invoice or credit note. Its
+     * footer names Fakt-utils; the pages of the hybrid PDFs, which are sent to others, do not.
      */
     public byte[] visualizeXmlIntoPdf(byte[] xml) {
         return draw(xml, true);
@@ -258,7 +280,16 @@ public class FacturxService {
     private byte[] draw(byte[] xml, boolean namesProgram) {
         try {
             requireXmlWithinLimit(xml);
-            byte[] pdf = visualizationSupport().render(xml, pageLanguage, namesProgram);
+            Document document;
+            try {
+                document = XmlSupport.parse(xml);
+            } catch (FacturxException e) {
+                throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + e.getMessage(), e);
+            }
+            NationalFormat format = NationalFormat.of(document);
+            byte[] pdf = format == null || format.vesId(document.getDocumentElement()).isEmpty()
+                ? visualizationSupport().render(document, pageLanguage, namesProgram)
+                : drawNationalFormat(format, document, namesProgram);
             if (pdf == null || pdf.length == 0) {
                 throw new FacturxException(FacturxException.Code.NO_VISUALIZATION, "The visualizer did not produce a PDF.");
             }
@@ -308,13 +339,17 @@ public class FacturxService {
     }
 
     /**
-     * A test invoice with fictional companies, as a UBL invoice or credit note, or as ebInterface when that is its
-     * format. The other formats are made from the UBL: CII by {@link #convertUblToCiiContent(Path, byte[])}, a PDF by
+     * A test invoice with fictional companies, as a UBL invoice or credit note, or in its own format when that
+     * is ebInterface, FatturaPA or KSeF FA(3). The other formats are made from the UBL: CII by {@link #convertUblToCiiContent(Path, byte[])}, a PDF by
      * {@link #convertToFacturx(byte[], Path)}.
      */
     public byte[] createTestInvoice(TestInvoice invoice) {
-        return invoice.format().container() == TestInvoice.Container.EBINTERFACE
-            ? EbInterfaceWriter.write(invoice) : TestInvoiceWriter.write(invoice);
+        return switch (invoice.format().container()) {
+            case EBINTERFACE -> EbInterfaceWriter.write(invoice);
+            case FATTURAPA -> FatturaPaWriter.write(invoice);
+            case KSEF -> KsefWriter.write(invoice);
+            case UBL, CII, PDF -> TestInvoiceWriter.write(invoice);
+        };
     }
 
     /**

@@ -5,7 +5,7 @@ Open a hybrid PDF or standalone XML, compare its views and keep track of the sel
 ## Open a file
 
 1. Choose **Open invoice** on the start screen or **File** > **Open** in the menu. Or drag one file from the file manager into the window.
-2. Select a Factur-X / ZUGFeRD `.pdf` with embedded invoice XML, or a standalone CII, UBL or ebInterface `.xml` file. All three XML syntaxes use the same extension. An ebInterface invoice opens on the **XML** tab. **Visualize from XML** cannot draw it.
+2. Select a Factur-X / ZUGFeRD `.pdf` with embedded invoice XML, or a standalone CII, UBL, ebInterface, FatturaPA or KSeF `.xml` file. All of these XML syntaxes use the same extension.
 3. Check the filename above the invoice. Hover over it for the full path. A hybrid invoice opens on its PDF pages. A standalone invoice starts with a rendering of its XML.
 
 You can drop a file anywhere in the window, on the start screen or with an invoice open. While you drag, the window names the file it will open. It takes one `.pdf` or `.xml` file at a time, leaves the file where it is and asks about unsaved edits first.
@@ -41,6 +41,8 @@ For a rule selection question, look at **XML syntax**, **Profile** and **Guideli
 | **Original PDF** | The pages supplied in the opened PDF. Compare these with the XML when checking a hybrid invoice. |
 | **XML** | The invoice text, including unsaved edits. [Edit the XML](edit-xml.md) here. |
 | **Visualize from XML** | Pages drawn from the selected XML. Use **Render again** to refresh the preview after edits. |
+
+ebInterface 4.3, 5.0, 6.0 and 6.1, FatturaPA 1.2 and KSeF FA(3) and FA(2) use the same layout. Their fields without a place in it are listed by name at the party, at the line or under **Notes**. A FatturaPA file with several invoices shows them one after the other. Other versions of these formats are not drawn.
 
 **Visualize from XML** displays tabs in invoice values as spaces. **Save PDF as** writes the rendered preview. In that PDF, only absolute `http://`, `https://` and `mailto:` references to supporting documents can become links. Other references remain visible as plain text.
 

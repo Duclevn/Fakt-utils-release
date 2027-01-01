@@ -243,8 +243,61 @@ class ValidationScreenTest {
             screen.setReport(singleVersion, ValidationProfile.DEFAULT);
             root.layout();
             assertFalse(screen.versionListShown());
-            assertFalse(box.getParent().isManaged());
-            assertFalse(box.getParent().isVisible());
+            assertFalse(box.isManaged() || box.isVisible());
+            return null;
+        });
+    }
+
+    /** A passed invoice says which rules it meets, whether or not there is another version to choose. */
+    @Test
+    void aRuleSetWithOneVersionIsNamedInPlainText() throws Exception {
+        assumeTrue(toolkit, "needs a JavaFX toolkit");
+        onFxThread(() -> {
+            ValidationScreen screen = new ValidationScreen(new Button(), new Button(), () -> {}, () -> {}, text -> {});
+            var drawer = new ValidationDrawer(screen::pane, screen::toolbar, () -> {}, new Button().disableProperty());
+            drawer.setBody(new javafx.scene.layout.Region());
+            var root = (javafx.scene.layout.Region) drawer.node();
+            Scene scene = new Scene(root, 1000, 600);
+            scene.getStylesheets().add(getClass().getResource("peppol-utils.css").toExternalForm());
+            for (String name : List.of("ebInterface 6.1", "A rule set with a name that is far too long for one line of a narrow document")) {
+                var passed = new ValidationReport();
+                passed.add(Severity.INFO, ValidationLayer.PHIVE, "RULE-SET-VERSIONS",
+                    "Default version: 6.1. Registered versions, newest first: 6.1 = " + name + ".",
+                    "invoice.xml", "at.ebinterface:invoice:6.1");
+                screen.setReport(passed, ValidationProfile.DEFAULT);
+                assertTrue(screen.rulesNamed());
+                assertFalse(screen.versionListShown());
+                drawer.show(screen.verdict(), "12:00", "", screen.rulesNamed());
+                for (boolean expanded : List.of(false, true)) {
+                    if (expanded) {
+                        drawer.expand();
+                    } else {
+                        drawer.collapse();
+                    }
+                    for (int width : List.of(1000, 440)) {
+                        root.resize(width, 600);
+                        root.applyCss();
+                        root.layout();
+                        var label = (javafx.scene.control.Label) root.lookup(".drawer-version-label");
+                        var text = (javafx.scene.control.Label) root.lookup(".drawer-version-name");
+                        assertEquals(Messages.text("rule.set"), label.getText());
+                        assertEquals(name, text.getText());
+                        assertEquals(text, label.getLabelFor());
+                        assertTrue(text.isVisible() && text.getParent().isVisible() && text.getWidth() > 20);
+                        assertTrue(text.getHeight() >= text.prefHeight(text.getWidth()) - 1, "cut at " + width);
+                        var header = root.lookup(".validation-drawer-bar");
+                        assertTrue(text.localToScene(text.getLayoutBounds()).getMaxY()
+                            <= header.localToScene(header.getLayoutBounds()).getMaxY());
+                        var result = root.lookup(".drawer-result");
+                        var start = label.localToScene(label.getLayoutBounds());
+                        var end = result.localToScene(result.getLayoutBounds());
+                        assertTrue(start.getMinX() >= end.getMaxX() || start.getMinY() >= end.getMaxY(), "overlap at " + width);
+                        assertFalse(root.lookup(".drawer-version-box").isVisible());
+                    }
+                }
+            }
+            screen.setReport(new ValidationReport(), ValidationProfile.DEFAULT);
+            assertFalse(screen.rulesNamed());
             return null;
         });
     }

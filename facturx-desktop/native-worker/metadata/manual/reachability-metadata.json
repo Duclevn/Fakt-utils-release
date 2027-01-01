@@ -109,6 +109,7 @@
     {"glob": "com/facturxutils/core/internal/visualization-theme.json"},
     {"glob": "com/facturxutils/core/internal/visualization-template.ptpl"},
     {"glob": "com/facturxutils/core/internal/visualization-labels*.properties"},
+    {"glob": "com/facturxutils/core/national-labels*.properties"},
     {"glob": "com/facturxutils/core/internal/anonymize-*.xslt"},
     {"glob": "smp-client-base-version.properties"},
     {"glob": "templates/default.ptpl"},

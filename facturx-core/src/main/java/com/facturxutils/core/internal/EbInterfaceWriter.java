@@ -7,16 +7,14 @@ import com.facturxutils.core.TestInvoice.Line;
 import com.facturxutils.core.TestInvoice.Totals;
 import com.facturxutils.core.TestInvoice.VatTotal;
 import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
-import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
 /**
  * Writes a {@link TestInvoice} as ebInterface 6.1, with what e-Rechnung.gv.at asks for beyond the schema. Elements
  * are appended in the order of the schema.
  */
-public final class EbInterfaceWriter {
+public final class EbInterfaceWriter extends XmlWriter {
     private static final int PAYMENT_DAYS = 30;
     /** The form of a federal order reference: the purchasing group, a colon and the buyer's own reference. */
     private static final String ORDER_REFERENCE = "Z01:TEST-REFERENCE";
@@ -25,26 +23,22 @@ public final class EbInterfaceWriter {
     private static final String EXAMPLE_IBAN = "AT611904300234573201";
 
     private final TestInvoice invoice;
-    private final String namespace;
-    private final Document document = XmlSupport.newDocument();
 
     private EbInterfaceWriter(TestInvoice invoice) {
+        super(invoice.format().specification());
         this.invoice = invoice;
-        this.namespace = invoice.format().specification();
     }
 
     public static byte[] write(TestInvoice invoice) {
-        return new EbInterfaceWriter(invoice).write().getBytes(StandardCharsets.UTF_8);
+        return new EbInterfaceWriter(invoice).write();
     }
 
-    private String write() {
-        Element root = document.createElementNS(namespace, "Invoice");
-        root.setAttributeNS("http://www.w3.org/2000/xmlns/", "xmlns", namespace);
+    private byte[] write() {
+        Element root = root(invoice.format().specification(), "Invoice");
         root.setAttribute("GeneratingSystem", "Fakt-utils");
         root.setAttribute("DocumentType", invoice.format().typeCode(invoice.creditNote()));
         root.setAttribute("InvoiceCurrency", invoice.country().currency());
         root.setAttribute("Language", "en");
-        document.appendChild(root);
 
         text(root, "InvoiceNumber", invoice.number());
         text(root, "InvoiceDate", invoice.issueDate().toString());
@@ -85,7 +79,7 @@ public final class EbInterfaceWriter {
             text(account, "BankAccountOwner", invoice.country().seller().name());
             text(group(root, "PaymentConditions"), "DueDate", invoice.issueDate().plusDays(PAYMENT_DAYS).toString());
         }
-        return XmlSupport.serializeIndented(document);
+        return bytes();
     }
 
     private void address(Element parent, Company company, boolean email) {
@@ -145,21 +139,5 @@ public final class EbInterfaceWriter {
         amount(item, "TaxableAmount", taxable);
         text(item, "TaxPercent", rate.toPlainString()).setAttribute("TaxCategoryCode", rate.signum() == 0 ? "Z" : "S");
         return item;
-    }
-
-    private Element group(Element parent, String name) {
-        Element element = document.createElementNS(namespace, name);
-        parent.appendChild(element);
-        return element;
-    }
-
-    private Element text(Element parent, String name, String value) {
-        Element element = group(parent, name);
-        element.setTextContent(value);
-        return element;
-    }
-
-    private void amount(Element parent, String name, BigDecimal value) {
-        text(parent, name, value.toPlainString());
     }
 }

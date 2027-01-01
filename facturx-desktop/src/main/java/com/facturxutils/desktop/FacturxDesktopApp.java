@@ -249,7 +249,7 @@ public class FacturxDesktopApp extends Application {
         boolean cdar,
         boolean cii,
         boolean ubl,
-        boolean ebInterface,
+        DesktopUi.NationalXml national,
         String errorMessage
     ) {
     }
@@ -707,7 +707,8 @@ public class FacturxDesktopApp extends Application {
     private boolean currentXmlCdar;
     private boolean currentXmlCii;
     private boolean currentXmlUbl;
-    private boolean currentXmlEbInterface;
+    /** The name of a format that is neither CII, UBL nor CDAR, such as FatturaPA, or null. */
+    private DesktopUi.NationalXml currentXmlNational;
     private final XmlSyntaxHighlighter.Edits xmlEdits = new XmlSyntaxHighlighter.Edits();
     private long xmlEditorRevision;
     private ScheduledFuture<?> pendingXmlEditorRefresh;
@@ -1059,7 +1060,8 @@ public class FacturxDesktopApp extends Application {
             leavingAbout(() -> showDocumentTab(DocumentMode.XML)));
         addCommand(commands, Messages.text("visualize.from.xml"), "view tab render preview pdf", null,
             () -> firstReason(invoiceCommandReason(), selectedOutput == null && !currentXmlDrawable(),
-                Messages.text(currentXmlCdar ? "not.available.for.a.cdar.message" : "not.available.for.ebinterface")),
+                currentXmlCdar || currentXmlNational == null ? Messages.text("not.available.for.a.cdar.message")
+                    : Messages.text("not.available.for.format", currentXmlNational.name())),
             leavingAbout(() -> showDocumentTab(DocumentMode.RENDERED)));
         addCommand(commands, Messages.text("next.tab"), "switch", NEXT_TAB_SHORTCUT, invoice, leavingAbout(() -> selectAdjacentTab(1)));
         addCommand(commands, Messages.text("find.in.xml"), "search", FIND_SHORTCUT, invoice,
@@ -2394,7 +2396,7 @@ public class FacturxDesktopApp extends Application {
         currentXmlCdar = false;
         currentXmlCii = false;
         currentXmlUbl = false;
-        currentXmlEbInterface = false;
+        currentXmlNational = null;
         automaticProfileNote = "";
         updateStageTitle();
         invoiceEndpoints = List.of();
@@ -2514,7 +2516,7 @@ public class FacturxDesktopApp extends Application {
             () -> {
                 byte[] created = service().createTestInvoice(invoice);
                 byte[] bytes = switch (invoice.format().container()) {
-                    case UBL, EBINTERFACE -> created;
+                    case UBL, EBINTERFACE, FATTURAPA, KSEF -> created;
                     case CII -> testInvoiceFromWorker(WorkerOperation.CONVERT_UBL_TO_CII, created, "xml");
                     case PDF -> testInvoiceFromWorker(WorkerOperation.CONVERT_TO_FACTURX, created, "pdf");
                 };
@@ -3161,11 +3163,11 @@ public class FacturxDesktopApp extends Application {
                 if (currentPdf != null && documentMode != DocumentMode.PDF) {
                     releasePdfPreview();
                 }
-                boolean syntaxWasKnown = currentXmlCdar || currentXmlCii || currentXmlUbl || currentXmlEbInterface;
+                boolean syntaxWasKnown = currentXmlCdar || currentXmlCii || currentXmlUbl || currentXmlNational != null;
                 currentXmlCdar = false;
                 currentXmlCii = false;
                 currentXmlUbl = false;
-                currentXmlEbInterface = false;
+                currentXmlNational = null;
                 markEdited(syntaxWasKnown);
                 scheduleXmlEditorRefresh();
             }
@@ -3564,7 +3566,7 @@ public class FacturxDesktopApp extends Application {
         currentXmlCdar = loaded.analysis().cdar();
         currentXmlCii = loaded.analysis().cii();
         currentXmlUbl = loaded.analysis().ubl();
-        currentXmlEbInterface = isEbInterface(loaded.analysis().summary());
+        currentXmlNational = DesktopUi.nationalXml(loaded.analysis().summary());
         chosenRuleSetVersion = "";
         sourceValidation = DocumentValidation.NONE;
         refreshValidateSplit();
@@ -4776,16 +4778,12 @@ public class FacturxDesktopApp extends Application {
         }
     }
 
-    private static boolean isEbInterface(InvoiceSummary summary) {
-        return summary != null && "ebinterface".equals(summary.syntaxId());
-    }
-
-    /** Visualize from XML knows the terms of CII and UBL, so not those of a CDAR message or of ebInterface. */
+    /** Visualize from XML draws invoices, so not a CDAR message, and of a national format the versions it knows. */
     private boolean currentXmlDrawable() {
-        return !currentXmlCdar && !currentXmlEbInterface;
+        return !currentXmlCdar && (currentXmlNational == null || currentXmlNational.drawable());
     }
 
-    /** "CII" or "UBL" for the XML the Document card shows, or null for CDAR, ebInterface and other XML. */
+    /** "CII" or "UBL" for the XML the Document card shows, or null for CDAR, a national format and other XML. */
     private String selectedXmlSyntax() {
         if (selectedOutput != null) {
             return selectedOutput.currentSyntax;
@@ -5743,7 +5741,7 @@ public class FacturxDesktopApp extends Application {
         if (validationDrawer != null) {
             validationDrawer.show(verdict, lastValidationTime == null ? null
                 : lastValidationTime.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")),
-                validationScreen.runSummary(), validationScreen.versionListShown());
+                validationScreen.runSummary(), validationScreen.rulesNamed());
         }
     }
 
@@ -6215,11 +6213,11 @@ public class FacturxDesktopApp extends Application {
                 analysis.cdar(),
                 analysis.cii(),
                 analysis.ubl(),
-                isEbInterface(analysis.summary()),
+                DesktopUi.nationalXml(analysis.summary()),
                 "");
         } catch (Exception e) {
             return new EditorRefresh(
-                highlighting, null, List.of(), List.of(), "", "", false, false, false, false,
+                highlighting, null, List.of(), List.of(), "", "", false, false, false, null,
                 XML_NOT_WELL_FORMED);
         }
     }
@@ -6238,7 +6236,7 @@ public class FacturxDesktopApp extends Application {
             currentXmlCdar = false;
             currentXmlCii = false;
             currentXmlUbl = false;
-            currentXmlEbInterface = false;
+            currentXmlNational = null;
             refreshOverviewAfterEdit(null, List.of(), List.of());
             status(refresh.errorMessage());
             refreshCommandState();
@@ -6251,7 +6249,7 @@ public class FacturxDesktopApp extends Application {
         currentXmlCdar = refresh.cdar();
         currentXmlCii = refresh.cii();
         currentXmlUbl = refresh.ubl();
-        currentXmlEbInterface = refresh.ebInterface();
+        currentXmlNational = refresh.national();
         String refreshedProcess = refresh.peppolProcess() == null ? "" : refresh.peppolProcess();
         boolean invoiceTypeChanged = !Objects.equals(invoiceDocumentType, refresh.peppolDocumentType())
             || !invoiceProcess.equals(refreshedProcess);

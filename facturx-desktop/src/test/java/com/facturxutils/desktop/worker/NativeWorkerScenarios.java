@@ -237,6 +237,11 @@ final class NativeWorkerScenarios {
         addTestInvoiceScenarios();
     }
 
+    private String nationalTestInvoice(TestInvoice.Country country, TestInvoice.Format format) {
+        return new String(service.createTestInvoice(new TestInvoice(country, format, TestInvoice.Process.NONE, false,
+            "WORKER-1", LocalDate.of(2026, 12, 8), null, null, country.sampleLines(), List.of())), StandardCharsets.UTF_8);
+    }
+
     /** File > New test invoice: every format, as an invoice with a discount and a charge and as a credit note. */
     private void addTestInvoiceScenarios() {
         LocalDate date = LocalDate.of(2026, 12, 8);
@@ -256,7 +261,7 @@ final class NativeWorkerScenarios {
                                 new BigDecimal("15.00"), country.vatRates().getFirst()))));
                     String name = "test-" + format.name().toLowerCase() + (creditNote ? "-creditnote" : "-invoice");
                     switch (format.container()) {
-                        case UBL, EBINTERFACE -> xml(name + "-validate", WorkerOperation.VALIDATE_XML, ubl, format.validationProfile());
+                        case UBL, EBINTERFACE, FATTURAPA, KSEF -> xml(name + "-validate", WorkerOperation.VALIDATE_XML, ubl, format.validationProfile());
                         case CII -> xml(name + "-to-cii", WorkerOperation.CONVERT_UBL_TO_CII, ubl,
                             ValidationProfile.DEFAULT);
                         case PDF -> xml(name + "-to-facturx", WorkerOperation.CONVERT_TO_FACTURX, ubl,
@@ -275,6 +280,35 @@ final class NativeWorkerScenarios {
                 ebInterface.replace("schema/6p1/", "schema/" + version + "/").replaceFirst("<Email>.*</Email>", "")
                     .getBytes(StandardCharsets.UTF_8), ValidationProfile.DEFAULT);
         }
+        // FatturaPA and KSeF: a finding of each portal, and the versions with a schema of their own or none.
+        String fatturaPa = nationalTestInvoice(TestInvoice.Country.ITALY, TestInvoice.Format.FATTURAPA);
+        for (String version : List.of("1.2.2", "1.2.3", "1.2.4")) {
+            scenarios.add(new Scenario("fatturapa-" + version, new WorkerRequest(WorkerOperation.VALIDATE_XML,
+                fatturaPa.replace(">0000000<", ">ABC123<").getBytes(StandardCharsets.UTF_8), null, "invoice.xml",
+                "invoice.xml", ValidationProfile.DEFAULT, version), null, null));
+        }
+        xml("fatturapa-schema-error", WorkerOperation.VALIDATE_XML,
+            fatturaPa.replace(">TD01<", ">TD99<").getBytes(StandardCharsets.UTF_8), ValidationProfile.DEFAULT);
+        String ksef = nationalTestInvoice(TestInvoice.Country.POLAND, TestInvoice.Format.KSEF).replace(">9999999976<", ">9999999977<");
+        for (String namespace : List.of("2025/06/25/13775", "2023/06/29/12648", "2021/11/29/11089")) {
+            xml("ksef-" + namespace.substring(0, 4), WorkerOperation.VALIDATE_XML,
+                ksef.replace("2025/06/25/13775", namespace).getBytes(StandardCharsets.UTF_8), ValidationProfile.DEFAULT);
+        }
+        // The pages of the three formats, a FatturaPA file of two invoices, and a version that is not drawn.
+        for (String language : List.of("en", "fr", "de", "es", "nl")) {
+            pages("visualize-ebinterface-" + language, WorkerOperation.VISUALIZE_XML_TO_PDF,
+                ebInterface.getBytes(StandardCharsets.UTF_8), language);
+            pages("visualize-fatturapa-" + language, WorkerOperation.VISUALIZE_XML_TO_PDF,
+                fatturaPa.getBytes(StandardCharsets.UTF_8), language);
+            pages("visualize-ksef-" + language, WorkerOperation.VISUALIZE_XML_TO_PDF,
+                ksef.getBytes(StandardCharsets.UTF_8), language);
+        }
+        String body = fatturaPa.substring(fatturaPa.indexOf("<FatturaElettronicaBody>"), fatturaPa.indexOf("</p:FatturaElettronica>"));
+        xml("visualize-fatturapa-lot", WorkerOperation.VISUALIZE_XML_TO_PDF,
+            fatturaPa.replace("</p:FatturaElettronica>", body + "</p:FatturaElettronica>").getBytes(StandardCharsets.UTF_8),
+            ValidationProfile.DEFAULT);
+        xml("visualize-ebinterface-4p2", WorkerOperation.VISUALIZE_XML_TO_PDF,
+            ebInterface.replace("schema/6p1/", "schema/4p2/").getBytes(StandardCharsets.UTF_8), ValidationProfile.DEFAULT);
         // Convert > To Factur-X PDF of other sources: a CII and a UBL whose specification the PDF does not keep.
         TestInvoice.Country belgium = TestInvoice.Country.BELGIUM;
         byte[] peppol = service.createTestInvoice(new TestInvoice(belgium, TestInvoice.Format.PEPPOL_BIS,

@@ -125,10 +125,9 @@ class EbInterfaceTest {
     }
 
     @Test
-    void neverConvertsDrawsOrAnonymizes() {
+    void neverConvertsOrAnonymizes() {
         byte[] xml = invoice(false).getBytes(StandardCharsets.UTF_8);
         byte[] before = xml.clone();
-        assertThrows(FacturxException.class, () -> service.visualizeXmlIntoPdf(xml));
         assertThrows(FacturxException.class, () -> service.anonymizeXml(xml));
         assertThrows(FacturxException.class, () -> service.convertToFacturx(xml, null));
         assertThrows(FacturxException.class, () -> service.convertUblToCiiContent(java.nio.file.Path.of("a.xml"), xml));

@@ -7,7 +7,7 @@
   <parent>
     <groupId>com.facturxutils</groupId>
     <artifactId>facturx-utils-parent</artifactId>
-    <version>2.5.4</version>
+    <version>2.5.5</version>
   </parent>
 
   <artifactId>facturx-desktop</artifactId>
@@ -226,6 +226,7 @@
                 <filter>
                   <artifact>com.helger.phive.rules:*</artifact>
                   <excludes>
+                    <exclude>external/schemas/1.0.0/**</exclude>
                     <exclude>external/schemas/2.0.1/**</exclude>
                     <exclude>external/schemas/2.1/**</exclude>
                     <exclude>external/schemas/2.2/**</exclude>

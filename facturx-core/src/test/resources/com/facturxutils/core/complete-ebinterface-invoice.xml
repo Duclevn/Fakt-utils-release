@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every element and attribute of the schema once, each with a made-up value of its own. Not a valid invoice. -->
+<Invoice xmlns="http://www.ebinterface.at/schema/6p1/" GeneratingSystem="v331x" DocumentType="InvoiceForPartialDelivery" InvoiceCurrency="v333x" ManualProcessing="true" DocumentTitle="v335x" Language="v336x" IsDuplicate="true">
+  <InvoiceNumber>v001x</InvoiceNumber>
+  <InvoiceDate>2022-03-03</InvoiceDate>
+  <CancelledOriginalDocument>
+    <InvoiceNumber>v003x</InvoiceNumber>
+    <InvoiceDate>2024-05-05</InvoiceDate>
+    <DocumentType>SelfBilling</DocumentType>
+    <Comment>v006x</Comment>
+  </CancelledOriginalDocument>
+  <RelatedDocument>
+    <InvoiceNumber>v007x</InvoiceNumber>
+    <InvoiceDate>2028-09-09</InvoiceDate>
+    <DocumentType>FinalSettlement</DocumentType>
+    <Comment>v010x</Comment>
+    <Extension>
+      <Custom ID="v011x" Name="v012x" />
+    </Extension>
+  </RelatedDocument>
+  <AdditionalInformation Key="v013x">v014x</AdditionalInformation>
+  <CurrencyExchangeInformation>
+    <Currency>v015x</Currency>
+    <ExchangeRate>16.32</ExchangeRate>
+    <ExchangeRateDate>2037-06-18</ExchangeRateDate>
+    <Comment>v018x</Comment>
+    <Extension>
+      <Custom ID="v019x" Name="v020x" />
+    </Extension>
+  </CurrencyExchangeInformation>
+  <Delivery>
+    <DeliveryID>v021x</DeliveryID>
+    <Date>2042-11-23</Date>
+    <Period>
+      <FromDate>2043-12-24</FromDate>
+      <ToDate>2044-01-25</ToDate>
+    </Period>
+    <Address>
+      <AddressIdentifier AddressIdentifierType="v025x">v026x</AddressIdentifier>
+      <Name>v027x</Name>
+      <TradingName>v028x</TradingName>
+      <Street>v029x</Street>
+      <POBox>v030x</POBox>
+      <Town>v031x</Town>
+      <ZIP>v032x</ZIP>
+      <Country CountryCode="v033x">v034x</Country>
+      <Phone>v035x</Phone>
+      <Email>v036x</Email>
+      <AdditionalInformation Key="v037x">v038x</AdditionalInformation>
+    </Address>
+    <Contact>
+      <Salutation>v039x</Salutation>
+      <Name>v040x</Name>
+      <Phone>v041x</Phone>
+      <Email>v042x</Email>
+      <AdditionalInformation Key="v043x">v044x</AdditionalInformation>
+    </Contact>
+    <Description>v045x</Description>
+    <Extension>
+      <Custom ID="v046x" Name="v047x" />
+    </Extension>
+  </Delivery>
+  <Biller>
+    <VATIdentificationNumber>v048x</VATIdentificationNumber>
+    <FurtherIdentification IdentificationType="v049x">v050x</FurtherIdentification>
+    <OrderReference>
+      <OrderID>v051x</OrderID>
+      <ReferenceDate>2022-05-25</ReferenceDate>
+      <Description>v053x</Description>
+    </OrderReference>
+    <Address>
+      <AddressIdentifier AddressIdentifierType="v054x">v055x</AddressIdentifier>
+      <Name>v056x</Name>
+      <TradingName>v057x</TradingName>
+      <Street>v058x</Street>
+      <POBox>v059x</POBox>
+      <Town>v060x</Town>
+      <ZIP>v061x</ZIP>
+      <Country CountryCode="v062x">v063x</Country>
+      <Phone>v064x</Phone>
+      <Email>v065x</Email>
+      <AdditionalInformation Key="v066x">v067x</AdditionalInformation>
+    </Address>
+    <Contact>
+      <Salutation>v068x</Salutation>
+      <Name>v069x</Name>
+      <Phone>v070x</Phone>
+      <Email>v071x</Email>
+      <AdditionalInformation Key="v072x">v073x</AdditionalInformation>
+    </Contact>
+    <InvoiceRecipientsBillerID>v074x</InvoiceRecipientsBillerID>
+    <Extension>
+      <Custom ID="v075x" Name="v076x" />
+    </Extension>
+  </Biller>
+  <InvoiceRecipient>
+    <VATIdentificationNumber>v077x</VATIdentificationNumber>
+    <FurtherIdentification IdentificationType="v078x">v079x</FurtherIdentification>
+    <OrderReference>
+      <OrderID>v080x</OrderID>
+      <ReferenceDate>2026-10-26</ReferenceDate>
+      <Description>v082x</Description>
+    </OrderReference>
+    <Address>
+      <AddressIdentifier AddressIdentifierType="v083x">v084x</AddressIdentifier>
+      <Name>v085x</Name>
+      <TradingName>v086x</TradingName>
+      <Street>v087x</Street>
+      <POBox>v088x</POBox>
+      <Town>v089x</Town>
+      <ZIP>v090x</ZIP>
+      <Country CountryCode="v091x">v092x</Country>
+      <Phone>v093x</Phone>
+      <Email>v094x</Email>
+      <AdditionalInformation Key="v095x">v096x</AdditionalInformation>
+    </Address>
+    <Contact>
+      <Salutation>v097x</Salutation>
+      <Name>v098x</Name>
+      <Phone>v099x</Phone>
+      <Email>v100x</Email>
+      <AdditionalInformation Key="v101x">v102x</AdditionalInformation>
+    </Contact>
+    <BillersInvoiceRecipientID>v103x</BillersInvoiceRecipientID>
+    <AccountingArea>v104x</AccountingArea>
+    <SubOrganizationID>v105x</SubOrganizationID>
+    <Extension>
+      <Custom ID="v106x" Name="v107x" />
+    </Extension>
+  </InvoiceRecipient>
+  <OrderingParty>
+    <VATIdentificationNumber>v108x</VATIdentificationNumber>
+    <FurtherIdentification IdentificationType="v109x">v110x</FurtherIdentification>
+    <OrderReference>
+      <OrderID>v111x</OrderID>
+      <ReferenceDate>2032-05-01</ReferenceDate>
+      <Description>v113x</Description>
+    </OrderReference>
+    <Address>
+      <AddressIdentifier AddressIdentifierType="v114x">v115x</AddressIdentifier>
+      <Name>v116x</Name>
+      <TradingName>v117x</TradingName>
+      <Street>v118x</Street>
+      <POBox>v119x</POBox>
+      <Town>v120x</Town>
+      <ZIP>v121x</ZIP>
+      <Country CountryCode="v122x">v123x</Country>
+      <Phone>v124x</Phone>
+      <Email>v125x</Email>
+      <AdditionalInformation Key="v126x">v127x</AdditionalInformation>
+    </Address>
+    <Contact>
+      <Salutation>v128x</Salutation>
+      <Name>v129x</Name>
+      <Phone>v130x</Phone>
+      <Email>v131x</Email>
+      <AdditionalInformation Key="v132x">v133x</AdditionalInformation>
+    </Contact>
+    <BillersOrderingPartyID>v134x</BillersOrderingPartyID>
+    <Extension>
+      <Custom ID="v135x" Name="v136x" />
+    </Extension>
+  </OrderingParty>
+  <Details>
+    <HeaderDescription>v137x</HeaderDescription>
+    <ItemList>
+      <HeaderDescription>v138x</HeaderDescription>
+      <ListLineItem>
+        <PositionNumber>1139</PositionNumber>
+        <Description>v140x</Description>
+        <ArticleNumber ArticleNumberType="GTIN">v142x</ArticleNumber>
+        <Quantity Unit="v143x">144.28</Quantity>
+        <UnitPrice BaseQuantity="145.35">146.42</UnitPrice>
+        <ReductionAndSurchargeListLineItemDetails>
+          <ReductionListLineItem>
+            <BaseAmount>147.49</BaseAmount>
+            <Percentage>148.56</Percentage>
+            <Amount>149.63</Amount>
+            <Comment>v150x</Comment>
+            <Classification ClassificationSchema="v151x">v152x</Classification>
+            <Extension>
+              <Custom ID="v153x" Name="v154x" />
+            </Extension>
+          </ReductionListLineItem>
+          <SurchargeListLineItem>
+            <BaseAmount>155.15</BaseAmount>
+            <Percentage>156.22</Percentage>
+            <Amount>157.29</Amount>
+            <Comment>v158x</Comment>
+            <Classification ClassificationSchema="v159x">v160x</Classification>
+            <Extension>
+              <Custom ID="v161x" Name="v162x" />
+            </Extension>
+          </SurchargeListLineItem>
+          <OtherVATableTaxListLineItem>
+            <TaxableAmount>163.71</TaxableAmount>
+            <TaxPercent TaxCategoryCode="v164x">165.85</TaxPercent>
+            <TaxAmount>166.92</TaxAmount>
+            <AccountingCurrencyAmount Currency="v167x">168.16</AccountingCurrencyAmount>
+            <Comment>v169x</Comment>
+            <Extension>
+              <Custom ID="v170x" Name="v171x" />
+            </Extension>
+            <TaxID>v172x</TaxID>
+          </OtherVATableTaxListLineItem>
+        </ReductionAndSurchargeListLineItemDetails>
+        <Delivery>
+          <DeliveryID>v173x</DeliveryID>
+          <Date>2044-07-07</Date>
+          <Period>
+            <FromDate>2020-08-08</FromDate>
+            <ToDate>2021-09-09</ToDate>
+          </Period>
+          <Address>
+            <AddressIdentifier AddressIdentifierType="v177x">v178x</AddressIdentifier>
+            <Name>v179x</Name>
+            <TradingName>v180x</TradingName>
+            <Street>v181x</Street>
+            <POBox>v182x</POBox>
+            <Town>v183x</Town>
+            <ZIP>v184x</ZIP>
+            <Country CountryCode="v185x">v186x</Country>
+            <Phone>v187x</Phone>
+            <Email>v188x</Email>
+            <AdditionalInformation Key="v189x">v190x</AdditionalInformation>
+          </Address>
+          <Contact>
+            <Salutation>v191x</Salutation>
+            <Name>v192x</Name>
+            <Phone>v193x</Phone>
+            <Email>v194x</Email>
+            <AdditionalInformation Key="v195x">v196x</AdditionalInformation>
+          </Contact>
+          <Description>v197x</Description>
+          <Extension>
+            <Custom ID="v198x" Name="v199x" />
+          </Extension>
+        </Delivery>
+        <BillersOrderReference>
+          <OrderID>v200x</OrderID>
+          <ReferenceDate>2021-10-06</ReferenceDate>
+          <Description>v202x</Description>
+          <OrderPositionNumber>v203x</OrderPositionNumber>
+        </BillersOrderReference>
+        <InvoiceRecipientsOrderReference>
+          <OrderID>v204x</OrderID>
+          <ReferenceDate>2025-02-10</ReferenceDate>
+          <Description>v206x</Description>
+          <OrderPositionNumber>v207x</OrderPositionNumber>
+        </InvoiceRecipientsOrderReference>
+        <Classification ClassificationSchema="v208x">v209x</Classification>
+        <AdditionalInformation Key="v210x">v211x</AdditionalInformation>
+        <TaxItem>
+          <TaxableAmount>212.54</TaxableAmount>
+          <TaxPercent TaxCategoryCode="v213x">214.68</TaxPercent>
+          <TaxAmount>215.75</TaxAmount>
+          <AccountingCurrencyAmount Currency="v216x">217.89</AccountingCurrencyAmount>
+          <Comment>v218x</Comment>
+          <Extension>
+            <Custom ID="v219x" Name="v220x" />
+          </Extension>
+        </TaxItem>
+        <LineItemAmount>221.27</LineItemAmount>
+        <Extension>
+          <Custom ID="v222x" Name="v223x" />
+        </Extension>
+      </ListLineItem>
+      <FooterDescription>v224x</FooterDescription>
+    </ItemList>
+    <FooterDescription>v225x</FooterDescription>
+    <BelowTheLineItem>
+      <Description>v226x</Description>
+      <LineItemAmount>227.69</LineItemAmount>
+      <Reason Date="2023-01-05">v229x</Reason>
+    </BelowTheLineItem>
+  </Details>
+  <ReductionAndSurchargeDetails>
+    <Reduction>
+      <BaseAmount>230.90</BaseAmount>
+      <Percentage>231.97</Percentage>
+      <Amount>232.14</Amount>
+      <Comment>v233x</Comment>
+      <Classification ClassificationSchema="v234x">v235x</Classification>
+      <Extension>
+        <Custom ID="v236x" Name="v237x" />
+      </Extension>
+      <TaxItem>
+        <TaxableAmount>238.56</TaxableAmount>
+        <TaxPercent TaxCategoryCode="v239x">240.70</TaxPercent>
+        <TaxAmount>241.77</TaxAmount>
+        <AccountingCurrencyAmount Currency="v242x">243.91</AccountingCurrencyAmount>
+        <Comment>v244x</Comment>
+        <Extension>
+          <Custom ID="v245x" Name="v246x" />
+        </Extension>
+      </TaxItem>
+    </Reduction>
+    <Surcharge>
+      <BaseAmount>247.29</BaseAmount>
+      <Percentage>248.36</Percentage>
+      <Amount>249.43</Amount>
+      <Comment>v250x</Comment>
+      <Classification ClassificationSchema="v251x">v252x</Classification>
+      <Extension>
+        <Custom ID="v253x" Name="v254x" />
+      </Extension>
+      <TaxItem>
+        <TaxableAmount>255.85</TaxableAmount>
+        <TaxPercent TaxCategoryCode="v256x">257.99</TaxPercent>
+        <TaxAmount>258.16</TaxAmount>
+        <AccountingCurrencyAmount Currency="v259x">260.30</AccountingCurrencyAmount>
+        <Comment>v261x</Comment>
+        <Extension>
+          <Custom ID="v262x" Name="v263x" />
+        </Extension>
+      </TaxItem>
+    </Surcharge>
+    <OtherVATableTax>
+      <TaxableAmount>264.58</TaxableAmount>
+      <TaxPercent TaxCategoryCode="v265x">266.72</TaxPercent>
+      <TaxAmount>267.79</TaxAmount>
+      <AccountingCurrencyAmount Currency="v268x">269.93</AccountingCurrencyAmount>
+      <Comment>v270x</Comment>
+      <Extension>
+        <Custom ID="v271x" Name="v272x" />
+      </Extension>
+      <TaxID>v273x</TaxID>
+    </OtherVATableTax>
+  </ReductionAndSurchargeDetails>
+  <Tax>
+    <TaxItem>
+      <TaxableAmount>274.38</TaxableAmount>
+      <TaxPercent TaxCategoryCode="v275x">276.52</TaxPercent>
+      <TaxAmount>277.59</TaxAmount>
+      <AccountingCurrencyAmount Currency="v278x">279.73</AccountingCurrencyAmount>
+      <Comment>v280x</Comment>
+      <Extension>
+        <Custom ID="v281x" Name="v282x" />
+      </Extension>
+    </TaxItem>
+    <OtherTax>
+      <TaxableAmount>283.11</TaxableAmount>
+      <TaxPercent TaxCategoryCode="v284x">285.25</TaxPercent>
+      <TaxAmount>286.32</TaxAmount>
+      <Comment>v287x</Comment>
+      <Extension>
+        <Custom ID="v288x" Name="v289x" />
+      </Extension>
+    </OtherTax>
+    <Extension>
+      <Custom ID="v290x" Name="v291x" />
+    </Extension>
+  </Tax>
+  <TotalGrossAmount>292.74</TotalGrossAmount>
+  <PrepaidAmount>293.81</PrepaidAmount>
+  <RoundingAmount>294.88</RoundingAmount>
+  <PayableAmount>295.95</PayableAmount>
+  <PaymentMethod>
+    <Comment>v296x</Comment>
+    <NoPayment />
+    <SEPADirectDebit>
+      <Type>B2B</Type>
+      <BIC>v298x</BIC>
+      <IBAN>v299x</IBAN>
+      <BankAccountOwner>v300x</BankAccountOwner>
+      <CreditorID>v301x</CreditorID>
+      <MandateReference>v302x</MandateReference>
+      <DebitCollectionDate>2023-04-24</DebitCollectionDate>
+    </SEPADirectDebit>
+    <UniversalBankTransaction ConsolidatorPayable="true">
+      <BeneficiaryAccount>
+        <BankName>v304x</BankName>
+        <BankCode BankCodeType="v305x">1306</BankCode>
+        <BIC>v307x</BIC>
+        <BankAccountNr>v308x</BankAccountNr>
+        <IBAN>v309x</IBAN>
+        <BankAccountOwner>v310x</BankAccountOwner>
+      </BeneficiaryAccount>
+      <PaymentReference CheckSum="v311x">v312x</PaymentReference>
+    </UniversalBankTransaction>
+    <PaymentCard>
+      <PrimaryAccountNumber>v314x</PrimaryAccountNumber>
+      <CardHolderName>v315x</CardHolderName>
+    </PaymentCard>
+    <OtherPayment />
+    <Extension>
+      <Custom ID="v316x" Name="v317x" />
+    </Extension>
+  </PaymentMethod>
+  <PaymentConditions>
+    <DueDate>2038-07-11</DueDate>
+    <Discount>
+      <PaymentDate>2039-08-12</PaymentDate>
+      <BaseAmount>320.90</BaseAmount>
+      <Percentage>321.97</Percentage>
+      <Amount>322.14</Amount>
+      <Comment>v323x</Comment>
+    </Discount>
+    <MinimumPayment>324.28</MinimumPayment>
+    <Comment>v325x</Comment>
+    <Extension>
+      <Custom ID="v326x" Name="v327x" />
+    </Extension>
+  </PaymentConditions>
+  <Comment>v328x</Comment>
+  <Extension>
+    <Custom ID="v329x" Name="v330x" />
+  </Extension>
+</Invoice>

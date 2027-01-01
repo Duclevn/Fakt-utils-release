@@ -93,7 +93,7 @@ class TestInvoicePageTest {
                     }
                 }
             }
-            assertEquals(48, created.size());
+            assertEquals(52, created.size());
             return null;
         });
     }
@@ -153,6 +153,36 @@ class TestInvoicePageTest {
                 assertFalse(field.getPseudoClassStates().contains(PseudoClass.getPseudoClass("invalid")), name);
                 assertFalse(button(Messages.text("create.and.open")).isDisabled(), name);
             }
+            return null;
+        });
+    }
+
+    /** FatturaPA and KSeF take less than the other formats, and the form says so in the field's hint. */
+    @Test
+    void eachFormatHasItsOwnLimits() throws Exception {
+        onFx(() -> {
+            open(DesktopTheme.LIGHT, 1180, 680, 1, false);
+            this.<Country>box(Messages.text("country")).setValue(Country.ITALY);
+            TextField number = field(Messages.text("invoice.number"));
+            String text = number.getText();
+            number.setText("INVOICE");
+            assertTrue(shows(Messages.text("number.hint.fatturapa")) && shows(Messages.text("invoice.number.fatturapa")));
+            assertNothingCut("FatturaPA number");
+            this.<Format>box(Messages.text("format")).setValue(Format.PEPPOL_BIS);
+            assertFalse(button(Messages.text("create.and.open")).isDisabled());
+            this.<Format>box(Messages.text("format")).setValue(Format.FATTURAPA);
+            number.setText(text);
+            TextField description = field(Messages.text("field.description.format", Messages.text("line", 1)));
+            description.setText("Price in €");
+            assertTrue(shows(Messages.text("core.TEST_LATIN_DESCRIPTION")));
+            assertTrue(button(Messages.text("create.and.open")).isDisabled());
+            description.setText("Società");
+            assertFalse(button(Messages.text("create.and.open")).isDisabled());
+
+            this.<Country>box(Messages.text("country")).setValue(Country.POLAND);
+            field(Messages.text("issue.date")).setText("2049-01-01");
+            assertTrue(shows(Messages.text("date.hint", "2017", "2048")));
+            assertTrue(button(Messages.text("create.and.open")).isDisabled());
             return null;
         });
     }
@@ -281,8 +311,8 @@ class TestInvoicePageTest {
                 layOut();
                 assertTrue(field(Messages.text("issue.date")).getWidth() > 180);
                 assertTrue(field(Messages.text("field.description.format", Messages.text("line", 1))).getWidth() > 240);
-                assertTrue(field(Messages.text("issue.date")).getAccessibleHelp().contains(Messages.LANGUAGE.equals("en") ? "YYYY-MM-DD" : Messages.text("date.hint")));
-                assertTrue(shows(Messages.text("date.hint")));
+                assertTrue(field(Messages.text("issue.date")).getAccessibleHelp().contains(Messages.LANGUAGE.equals("en") ? "YYYY-MM-DD" : Messages.text("date.hint", "2000", "2099")));
+                assertTrue(shows(Messages.text("date.hint", "2000", "2099")));
                 assertTrue(button(Messages.text("create.and.open")).isDisabled());
                 assertTrue(button(Messages.text("go.to.field")).isVisible());
                 button(Messages.text("go.to.field")).fire();
@@ -293,7 +323,7 @@ class TestInvoicePageTest {
                 assertEquals("Updated work", field(Messages.text("field.description.format", Messages.text("line", 1))).getText());
                 field(Messages.text("issue.date")).setText("2026-12-12");
                 assertFalse(button(Messages.text("create.and.open")).isDisabled());
-                assertFalse(shows(Messages.text("date.hint")));
+                assertFalse(shows(Messages.text("date.hint", "2000", "2099")));
             } finally {
                 DesktopUi.setInterfaceZoom(1);
             }
@@ -365,11 +395,7 @@ class TestInvoicePageTest {
 
     private static String shownNote(Country country) {
         return Messages.LANGUAGE.equals("en") || country.note().isEmpty() ? country.note()
-            : Messages.text("domestic", switch (country.code()) {
-                case "IT" -> "FatturaPA";
-                case "PL" -> "KSeF FA(3)";
-                default -> "AEAT";
-            });
+            : Messages.text("domestic", "AEAT");
     }
 
     private void assertNothingCut(String where) {

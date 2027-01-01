@@ -2,6 +2,14 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.5.5
+
+Italian FatturaPA and Polish KSeF invoices run the schemas of `phive-rules-fatturapa` and `phive-rules-ksef`. `FatturaPaSupport` adds the checks of the Sistema di Interscambio that need no register as errors with the SdI's own codes, and `KsefSupport` what KSeF checks in the file itself. Both formats and ebInterface share `NationalFormat`. There is no conversion and no anonymized copy. New test invoice writes FatturaPA 1.2 for Italy (`FatturaPaWriter`) and FA(3) for Poland (`KsefWriter`), where a credit note becomes a correcting invoice (KOR) with the sign turned around. See [Validation architecture](VALIDATION_ARCHITECTURE.md#national-formats).
+
+Visualize from XML draws ebInterface, FatturaPA and KSeF. Each format has a reader that fills phlox's invoice model and lists by name what has no place in it. The amount to pay of a KSeF invoice takes off the partial payments it states.
+
+The validation results always name the rule set. The list was shown only for a rule set with several versions, and ebInterface and KSeF reports did not state theirs, so a passed invoice did not say which rules it meets. A single version now appears as plain text.
+
 ## Version 2.5.4
 
 Austrian ebInterface invoices (4.3, 5.0, 6.0 and 6.1) run the schemas of `phive-rules-ebinterface` and, as warnings, the requirements e-Rechnung.gv.at publishes beyond them. ebInterface is validate-only: no conversion, no Visualize from XML, no anonymized copy. New test invoice writes ebInterface 6.1 for Austria (`EbInterfaceWriter`) and offers the VAT rate of 4.9 % that Austria applies to basic foodstuffs since July 2026. See [Validation architecture](VALIDATION_ARCHITECTURE.md#ebinterface-austria).

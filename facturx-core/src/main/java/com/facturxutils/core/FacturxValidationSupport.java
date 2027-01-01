@@ -169,8 +169,9 @@ final class FacturxValidationSupport {
         FacturxService.DocumentIdentity identity = FacturxDocumentIdentitySupport.documentIdentity(document, hybridIdentity);
         FacturxDocumentIdentitySupport.addDddProfileInfo(report, identity, systemId);
 
-        if (EbInterfaceSupport.SYNTAX.equals(identity.syntaxId())) {
-            addEbInterfaceValidation(report, document, identity, systemId);
+        NationalFormat format = NationalFormat.of(document);
+        if (format != null) {
+            addNationalFormatValidation(report, document, xml, format, identity, ruleSetVersion, systemId);
             return report;
         }
 
@@ -226,30 +227,34 @@ final class FacturxValidationSupport {
     }
 
     /**
-     * ebInterface has one rule set per version, its schema, under either profile. The content rules of the Austrian
-     * public sector follow when the schema is met, as warnings.
+     * A format that is neither CII nor UBL has one rule set, its schema, under either profile. What the country's
+     * portal checks beyond it follows when the schema is met.
      */
-    private static void addEbInterfaceValidation(
-        ValidationReport report, Document document, FacturxService.DocumentIdentity identity, String systemId) {
+    private static void addNationalFormatValidation(ValidationReport report, Document document, byte[] xml,
+        NationalFormat format, FacturxService.DocumentIdentity identity, String ruleSetVersion, String systemId) {
 
         IValidationExecutorSet<IValidationSourceXML> vesSet = identity.vesId().isEmpty()
             ? null : FacturxValidationRegistrySupport.findVesSet(identity.vesId());
         if (vesSet == null) {
-            report.add(Severity.FATAL, ValidationLayer.PHIVE, "EBINTERFACE-VERSION",
-                identity.profileName() + " is not supported. e-Rechnung.gv.at accepts the versions "
-                    + String.join(", ", EbInterfaceSupport.VERSIONS) + ".", systemId);
+            NationalFormat.Finding unsupported = format.unsupported(identity.profileName());
+            report.add(Severity.FATAL, ValidationLayer.PHIVE, unsupported.code(), unsupported.message(), systemId);
+            return;
+        }
+        // Without releases the document names its one version: the others are not a choice for it.
+        vesSet = format.hasSchemaReleases() ? chooseRuleSetVersion(report, vesSet, ruleSetVersion, systemId)
+            : chooseRuleSetVersion(report, vesSet, List.of(vesSet), "", systemId);
+        if (vesSet == null) {
             return;
         }
         if (addPhiveValidation(report, document, systemId, vesSet, ValidationLayer.PHIVE, false, false)) {
-            report.add(Severity.INFO, ValidationLayer.AT_GOV, ValidationIssue.RULES_NOT_RUN_CODE,
+            report.add(Severity.INFO, format.layer(), ValidationIssue.RULES_NOT_RUN_CODE,
                 "The business rules were not run because the XML does not match the schema."
                     + " Correct the XSD errors and validate again.", systemId);
             return;
         }
-        EbInterfaceSupport.addPublicSectorRules(report, document);
-        report.add(Severity.INFO, ValidationLayer.AT_GOV, "EBINTERFACE-SCOPE",
-            "Checked: the " + identity.profileName() + " schema and the content rules of e-Rechnung.gv.at."
-                + " The amounts were not recalculated.", systemId);
+        format.addRules(report, document.getDocumentElement(), xml);
+        NationalFormat.Finding scope = format.scope(identity.profileName());
+        report.add(Severity.INFO, format.layer(), scope.code(), scope.message(), systemId);
     }
 
     /**

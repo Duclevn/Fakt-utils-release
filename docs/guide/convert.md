@@ -15,7 +15,7 @@ Switch between XML syntaxes or create a hybrid PDF from the current invoice and 
 | **To Factur-X / ZUGFeRD PDF** | Standalone CII or UBL, or a converted XML tab | New hybrid PDF with a compatible profile |
 | **To ZUGFeRD XRECHNUNG PDF** | CII or UBL eligible for XRechnung | New hybrid PDF carrying XRechnung 3.0 CII |
 
-The PDF commands are unavailable on the source tab of an existing hybrid PDF. A CDAR message cannot be converted. Peppol PINT invoices, such as those of the United Arab Emirates, exist in UBL only, so the app refuses to convert them. Austrian ebInterface invoices cannot be converted either.
+The PDF commands are unavailable on the source tab of an existing hybrid PDF. A CDAR message cannot be converted. Peppol PINT invoices, such as those of the United Arab Emirates, exist in UBL only, so the app refuses to convert them. Austrian ebInterface, Italian FatturaPA and Polish KSeF invoices cannot be converted either.
 
 ## Save a converted XML file
 

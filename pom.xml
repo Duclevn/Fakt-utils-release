@@ -6,7 +6,7 @@
 
   <groupId>com.facturxutils</groupId>
   <artifactId>facturx-utils-parent</artifactId>
-  <version>2.5.4</version>
+  <version>2.5.5</version>
   <packaging>pom</packaging>
 
   <name>Fakt-utils</name>
@@ -330,6 +330,17 @@
       <dependency>
         <groupId>com.helger.phive.rules</groupId>
         <artifactId>phive-rules-ebinterface</artifactId>
+        <version>${phive.rules.foundations.version}</version>
+      </dependency>
+      <!-- FatturaPA (Italy) and KSeF FA (Poland), the schemas only. -->
+      <dependency>
+        <groupId>com.helger.phive.rules</groupId>
+        <artifactId>phive-rules-fatturapa</artifactId>
+        <version>${phive.rules.foundations.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.helger.phive.rules</groupId>
+        <artifactId>phive-rules-ksef</artifactId>
         <version>${phive.rules.foundations.version}</version>
       </dependency>
       <dependency>

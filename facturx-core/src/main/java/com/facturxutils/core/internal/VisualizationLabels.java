@@ -11,13 +11,14 @@ import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormatSymbols;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Properties;
 
 /**
  * What Visualize from XML says in one language: the texts of the app's own template and the code names that phlox
  * has in English only, from {@code visualization-labels*.properties}, and phlox's own names for everything else.
  */
-final class VisualizationLabels implements IPhloxLabelResolver {
+public final class VisualizationLabels implements IPhloxLabelResolver {
     /** The languages of the desktop. Any other one gets English. */
     static final List<String> LANGUAGES = List.of("en", "fr", "de", "es", "nl");
     /** The footer's note that names the program. */
@@ -32,12 +33,26 @@ final class VisualizationLabels implements IPhloxLabelResolver {
     private final boolean unitedArabEmirates;
 
     VisualizationLabels(Locale language, boolean namesProgram, boolean unitedArabEmirates) {
-        String code = language != null && LANGUAGES.contains(language.getLanguage()) ? language.getLanguage() : "en";
-        // English dates and amounts are written the British way: 29 Dec 2026.
-        this.locale = code.equals("en") ? Locale.UK : Locale.forLanguageTag(code);
+        String code = languageOf(language);
+        this.locale = localeOf(code);
         this.texts = load(code);
         this.namesProgram = namesProgram;
         this.unitedArabEmirates = unitedArabEmirates;
+    }
+
+    /** The language of the pages for a language of the user: the same, or English when the app has no such language. */
+    public static String languageOf(Locale language) {
+        return language != null && LANGUAGES.contains(language.getLanguage()) ? language.getLanguage() : "en";
+    }
+
+    /** English dates and amounts are written the British way: 29 Dec 2026. */
+    public static Locale localeOf(String code) {
+        return code.equals("en") ? Locale.UK : Locale.forLanguageTag(code);
+    }
+
+    /** Has the template say something else for one invoice. */
+    void rename(Map<String, String> labels) {
+        labels.forEach(texts::setProperty);
     }
 
     static Properties load(String language) {

@@ -36,15 +36,38 @@ Besides Germany and France, `VesRegistries` registers the invoice rule sets of t
 
 `NationalRuleSetTest` checks the selection, the versions and the change of 2027-02-22.
 
-### ebInterface (Austria)
+### National formats
 
-ebInterface is an XML syntax of its own, not based on EN 16931. `FacturxDocumentIdentitySupport` recognizes it by its root element and the namespace `http://www.ebinterface.at/schema/…` before it asks DDD. `EbInterfaceSupport` reads the version, the parties and the summary.
+Some countries have an XML format of their own, which is neither CII nor UBL and is not based on EN 16931. Each has a class that extends `NationalFormat` (`EbInterfaceSupport`, `FatturaPaSupport`, `KsefSupport`). It recognizes the document by its root element before `FacturxDocumentIdentitySupport` asks DDD, reads the version, the parties and the summary, and holds the checks that the country's portal makes beyond the schema. phive runs the schema, and the checks follow only after it has passed. An `INFO` finding ends in `-SCOPE` and names what ran.
 
-- **Schema.** `phive-rules-ebinterface` brings the schemas of AUSTRIAPRO as phive rule sets (`at.ebinterface:invoice`). It belongs to phive-rules-foundations, which has a version of its own (`phive.rules.foundations.version`); use the one the parent POM of the current `phive-rules` names. `VesRegistries.create` keeps the versions e-Rechnung.gv.at accepts (4.3, 5.0, 6.0 and 6.1). Another version gets the `FATAL` `EBINTERFACE-VERSION`.
-- **Content.** The module has no Schematron. `EbInterfaceSupport.addPublicSectorRules` checks what [e-Rechnung.gv.at](https://www.erechnung.gv.at/erb/en_GB/tec_formats_ebinterface) asks for beyond the schema, with codes `AT-GOV-*` in the layer `AT_GOV`. All are `WARNING`: an invoice to a company is valid without them, and the file does not say who will receive it. They run only after the schema has passed.
+A format whose document names its version has one rule set version for it. Its `RULE-SET-VERSIONS` finding then lists that version only, and a requested version is ignored (`hasSchemaReleases`).
+
+Visualize from XML draws the versions that have a rule set. `NationalFormat.pages` lifts the XML into the invoice model of phlox (`EbInterfacePages`, `FatturaPaPages`, `KsefPages`), and the template is the one of CII and UBL. `NationalPageReader` keeps account of each element and attribute it has shown. What is left is listed by name, as a term of the party, a detail of the line or a note, so no value is left out silently. The names and the meaning of the codes are in the five `national-labels*.properties`. A field without a name there goes by its XML name. `NationalPagesTest` draws a document with every field of each schema and looks for each value.
+
+There is no conversion or anonymized copy of these formats. A writer in `core.internal` creates the test invoice, which must pass all checks without a warning (`TestInvoiceTest`). The modules with the schemas belong to phive-rules-foundations, which has a version of its own (`phive.rules.foundations.version`). Use the one the parent POM of the current `phive-rules` names.
+
+To add a format, write such a class and its writer, add its layer to `ValidationLayer`, its namespace to `ValidationLocation` and its sentences to `CoreSentences` and the five bundles.
+
+#### ebInterface (Austria)
+
+- **Schema.** `phive-rules-ebinterface` brings the schemas of AUSTRIAPRO as phive rule sets (`at.ebinterface:invoice`). `VesRegistries.create` keeps the versions e-Rechnung.gv.at accepts (4.3, 5.0, 6.0 and 6.1). Another version gets the `FATAL` `EBINTERFACE-VERSION`.
+- **Content.** The module has no Schematron. `EbInterfaceSupport` checks what [e-Rechnung.gv.at](https://www.erechnung.gv.at/erb/en_GB/tec_formats_ebinterface) asks for beyond the schema, with codes `AT-GOV-*` in the layer `AT_GOV`. All are `WARNING`: an invoice to a company is valid without them, and the file does not say who will receive it.
 - **Limits.** The `INFO` `EBINTERFACE-SCOPE` names what ran and says that the amounts were not recalculated. The schemas and samples of the Austrian federal government are not licensed for redistribution and are not bundled.
 
-There is no conversion, visualization or anonymized copy of ebInterface. `EbInterfaceWriter` writes the test invoice, whose values must pass all of these checks without a warning (`EbInterfaceTest`, `TestInvoiceTest`).
+#### FatturaPA (Italy)
+
+- **Schema.** `phive-rules-fatturapa` and `ph-fatturapa` bring the schemas of format 1.2 (`it.fatturapa:invoice`). All releases share one namespace and the file does not name its release, so the reference date chooses, as for the national rule sets. `VesRegistries.PUBLISHED_START` holds the start of 1.2.4 on 2027-01-11. Simplified invoices and the formats 1.0 and 1.1 get the `FATAL` `FATTURAPA-VERSION`.
+- **Checks.** `FatturaPaSupport` follows the "Elenco dei controlli" of the SdI, version 2.1, and keeps its codes: `SDI-00423` is its error 00423. They are `ERROR`, because the SdI refuses the file. The check digit of a VAT number is a `WARNING`: the list only asks for a registered number, and a wrong digit means that there is none. 00419 is left out because 00443 then names the missing rate.
+- **Limits.** Checks that need a register, earlier invoices, the file name or the signature are not made. A file with several invoices is checked as a whole, and the summary shows the first one (`SDI-LOT`).
+
+`FatturaPaTest` covers each check.
+
+#### KSeF (Poland)
+
+- **Schema.** `phive-rules-ksef` brings FA(3) and FA(2) (`pl.ksef:ksef:3.0.0` and `2.0.0`), chosen by the namespace. FA(2) adds the `WARNING` `KSEF-OLD-STRUCTURE`. FA(1) and the invoices of flat-rate farmers (FA_RR) get the `FATAL` `KSEF-VERSION`. The desktop JAR leaves the files of FA(1) out.
+- **Checks.** `KsefSupport` follows [the checks the Ministry of Finance documents](https://github.com/CIRFMF/ksef-docs/blob/main/faktury/weryfikacja-faktury.md) for the file itself. KSeF does not check amounts, so there is no such finding.
+
+`KsefTest` covers each check.
 
 ### Specifications without a registered rule set
 

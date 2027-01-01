@@ -13,8 +13,8 @@ import java.util.regex.Pattern;
 
 /**
  * What a test invoice is made from: a country with its two fictional companies, a format, a process (BT-23),
- * a few lines and optional discounts and charges. {@link FacturxService#createTestInvoice} writes it as UBL or
- * ebInterface.
+ * a few lines and optional discounts and charges. {@link FacturxService#createTestInvoice} writes it as UBL,
+ * ebInterface, FatturaPA or KSeF FA(3).
  *
  * <p>The companies do not exist. Their identifiers have correct check digits, so other software accepts them,
  * and were not found in the public registers that could be asked (VIES, the French and Polish company
@@ -37,6 +37,7 @@ public record TestInvoice(
     public static final BigDecimal MAX_QUANTITY = new BigDecimal("9999");
     public static final BigDecimal MAX_AMOUNT = new BigDecimal("99999.99");
     private static final int MAX_DESCRIPTION = 100;
+    private static final int MAX_FATTURAPA_NUMBER = 20;
     /** The characters and length the French rules allow in an invoice number (BR-FR-01, BR-FR-02). */
     private static final Pattern NUMBER = Pattern.compile("[A-Za-z0-9\\-+_/]{1,35}");
 
@@ -52,11 +53,11 @@ public record TestInvoice(
         if (!processes(country, format, creditNote).contains(process)) {
             throw new FacturxException(FacturxException.Code.TEST_PROCESS, "The process " + process.value() + " is not valid for this document.");
         }
-        requireNumber("Invoice number", number);
-        requireDate("Issue date", issueDate);
+        requireNumber(format, "Invoice number", number);
+        requireDate(format, "Issue date", issueDate);
         if (creditNote) {
-            requireNumber("Preceding invoice", precedingNumber);
-            requireDate("Preceding invoice date", precedingDate);
+            requireNumber(format, "Preceding invoice", precedingNumber);
+            requireDate(format, "Preceding invoice date", precedingDate);
         } else {
             precedingNumber = "";
             precedingDate = null;
@@ -67,6 +68,10 @@ public record TestInvoice(
         }
         for (Line line : lines) {
             requireRate(country, line.vatRate());
+            if (format == Format.FATTURAPA && line.description().chars().anyMatch(c -> c > 0xFF)) {
+                throw new FacturxException(FacturxException.Code.TEST_LATIN_DESCRIPTION,
+                    "Description: FatturaPA takes the letters of Western Europe only, and no € sign");
+            }
         }
         for (Adjustment adjustment : adjustments) {
             if (adjustment.line() >= lines.size()) {
@@ -110,7 +115,7 @@ public record TestInvoice(
                 ? List.of(Process.S1, Process.B1, Process.M1)
                 : List.of(Process.S1, Process.B1, Process.M1, Process.S2, Process.B2, Process.M2);
             case XRECHNUNG_UBL, XRECHNUNG_CII, ZUGFERD_EN16931, ZUGFERD_XRECHNUNG -> List.of(Process.BILLING);
-            case EBINTERFACE -> List.of(Process.NONE);
+            case EBINTERFACE, FATTURAPA, KSEF -> List.of(Process.NONE);
         };
     }
 
@@ -122,15 +127,31 @@ public record TestInvoice(
         return date != null && date.getYear() >= 2000 && date.getYear() <= 2099;
     }
 
-    private static void requireNumber(String field, String value) {
+    /** FatturaPA allows 20 characters, of which the SdI wants one to be a digit (00425). */
+    public static boolean isValidNumber(Format format, String number) {
+        return isValidNumber(number) && (format != Format.FATTURAPA
+            || number.length() <= MAX_FATTURAPA_NUMBER && number.chars().anyMatch(c -> c >= '0' && c <= '9'));
+    }
+
+    /** The schema of KSeF takes due dates from July 2016 to the first day of 2050. */
+    public static boolean isValidDate(Format format, LocalDate date) {
+        return isValidDate(date) && (format != Format.KSEF || date.getYear() >= 2017 && date.getYear() < 2049);
+    }
+
+    private static void requireNumber(Format format, String field, String value) {
         if (!isValidNumber(value)) {
             throw new FacturxException(FacturxException.Code.TEST_NUMBER, field + ": 1 to 35 letters, digits or - + _ /");
         }
+        if (!isValidNumber(format, value)) {
+            throw new FacturxException(FacturxException.Code.TEST_NUMBER,
+                field + ": FatturaPA takes at most 20 characters, one of them a digit");
+        }
     }
 
-    private static void requireDate(String field, LocalDate date) {
-        if (!isValidDate(date)) {
-            throw new FacturxException(FacturxException.Code.TEST_DATE, field + ": a date from 2000 to 2099");
+    private static void requireDate(Format format, String field, LocalDate date) {
+        if (!isValidDate(format, date)) {
+            throw new FacturxException(FacturxException.Code.TEST_DATE,
+                field + (format == Format.KSEF ? ": a date from 2017 to 2048" : ": a date from 2000 to 2099"));
         }
     }
 
@@ -259,6 +280,8 @@ public record TestInvoice(
         UBL(".xml"),
         CII(".xml"),
         EBINTERFACE(".xml"),
+        FATTURAPA(".xml"),
+        KSEF(".xml"),
         /** A PDF that carries the CII XML. */
         PDF(".pdf");
 
@@ -303,7 +326,13 @@ public record TestInvoice(
             ValidationProfile.DEFAULT),
         /** The Austrian format. Its type codes are words and its specification is the namespace of the version. */
         EBINTERFACE("ebInterface 6.1 (XML)", Container.EBINTERFACE, "http://www.ebinterface.at/schema/6p1/",
-            "Invoice", "CreditMemo", ValidationProfile.DEFAULT);
+            "Invoice", "CreditMemo", ValidationProfile.DEFAULT),
+        /** The Italian format. Its specification is the namespace, as for the other two formats that are not EN 16931. */
+        FATTURAPA("FatturaPA 1.2 (XML)", Container.FATTURAPA,
+            "http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2", "TD01", "TD04", ValidationProfile.DEFAULT),
+        /** The Polish format, which corrects an invoice (KOR) instead of crediting it. */
+        KSEF("KSeF FA(3) (XML)", Container.KSEF, "http://crd.gov.pl/wzor/2025/06/25/13775/", "VAT", "KOR",
+            ValidationProfile.DEFAULT);
 
         private final String label;
         private final Container container;
@@ -357,7 +386,7 @@ public record TestInvoice(
         S2("S2", "Services, already paid"),
         B2("B2", "Goods, already paid"),
         M2("M2", "Goods and services, already paid"),
-        /** ebInterface states no process. */
+        /** ebInterface, FatturaPA and KSeF state no process. */
         NONE("", "None");
 
         private final String value;
@@ -427,16 +456,14 @@ public record TestInvoice(
                 "HRB 999998", "", "9930", "DE999999995"),
             new Company("Test Buyer GmbH", "Beispielweg 25", "80331", "München", "", "DE999999987",
                 "HRB 999999", "", "9930", "DE999999987")),
-        ITALY("IT", "Italy", "EUR", "22 10 5 4 0", "4",
-            "A Peppol invoice. FatturaPA, the format of domestic invoices in Italy, is not available here.",
-            List.of(Format.PEPPOL_BIS, Format.PEPPOL_SELF_BILLING),
+        ITALY("IT", "Italy", "EUR", "22 10 5 4 0", "4", "",
+            List.of(Format.FATTURAPA, Format.PEPPOL_BIS, Format.PEPPOL_SELF_BILLING),
             new Company("Test Seller S.r.l.", "Via dell'Esempio 10", "00184", "Roma", "RM", "IT99999990585",
                 "99999990585", "", "0211", "IT99999990585"),
             new Company("Test Buyer S.r.l.", "Via del Modello 25", "20121", "Milano", "MI", "IT99999980156",
                 "99999980156", "", "0211", "IT99999980156")),
-        POLAND("PL", "Poland", "PLN", "23 8 5 0", "5",
-            "A Peppol invoice. KSeF FA(3), the format of domestic invoices in Poland, is not available here.",
-            List.of(Format.PEPPOL_BIS, Format.PEPPOL_SELF_BILLING),
+        POLAND("PL", "Poland", "PLN", "23 8 5 0", "5", "",
+            List.of(Format.KSEF, Format.PEPPOL_BIS, Format.PEPPOL_SELF_BILLING),
             new Company("Test Seller Sp. z o.o.", "ul. Przykładowa 10", "00-001", "Warszawa", "", "PL9999999982",
                 "9999999982", "", "9945", "PL9999999982"),
             new Company("Test Buyer Sp. z o.o.", "ul. Wzorcowa 25", "30-001", "Kraków", "", "PL9999999976",

@@ -6,8 +6,8 @@ import java.util.Map;
  * The names of the UNCL1001 document type codes an invoice can carry in BT-3: the
  * Peppol BIS Billing 3.0 invoice, credit note and self-billing lists, plus 751
  * (invoice information for accounting purposes, used by Factur-X in France) and the
- * document types of ebInterface. The
- * table is bundled, so naming a code never needs the network.
+ * document types of ebInterface, FatturaPA and KSeF that have a counterpart there.
+ * The table is bundled, so naming a code never needs the network.
  */
 final class InvoiceTypeCodes {
     private static final Map<String, String> NAMES = Map.ofEntries(
@@ -52,7 +52,16 @@ final class InvoiceTypeCodes {
         // The words of ebInterface that do not explain themselves
         Map.entry("CreditMemo", Messages.text("credit.note")),
         Map.entry("InvoiceForAdvancePayment", Messages.text("prepayment.invoice")),
-        Map.entry("InvoiceForPartialDelivery", Messages.text("partial.invoice")));
+        Map.entry("InvoiceForPartialDelivery", Messages.text("partial.invoice")),
+        // FatturaPA
+        Map.entry("TD01", Messages.text("invoice")),
+        Map.entry("TD02", Messages.text("prepayment.invoice")),
+        Map.entry("TD04", Messages.text("credit.note")),
+        Map.entry("TD05", Messages.text("debit.note")),
+        // KSeF
+        Map.entry("VAT", Messages.text("invoice")),
+        Map.entry("KOR", Messages.text("corrected.invoice")),
+        Map.entry("ZAL", Messages.text("prepayment.invoice")));
 
     private InvoiceTypeCodes() {
     }

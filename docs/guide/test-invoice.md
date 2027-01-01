@@ -9,7 +9,7 @@ Generate a local invoice or credit note with fictional companies, editable lines
 3. Choose **Format** and set **Type** to **Invoice** or **Credit note**. Check **Process (BT-23)** after changing the format or type. When only one process applies, the field shows it and is disabled.
 4. Check **Invoice number** and **Issue date**. For a credit note, fill in **Preceding invoice** and **Its date** too.
 
-Numbers accept 1 to 35 letters (A–Z, a–z), digits or the characters `-`, `+`, `_` and `/`. Use `YYYY-MM-DD` for dates from 2000 through 2099.
+Numbers accept 1 to 35 letters (A–Z, a–z), digits or the characters `-`, `+`, `_` and `/`. Use `YYYY-MM-DD` for dates from 2000 through 2099. FatturaPA takes at most 20 characters, one of them a digit. KSeF takes dates from 2017 through 2048.
 
 ## Choose a country and format
 
@@ -21,8 +21,8 @@ Every country offers **Peppol BIS Billing 3.0 (UBL XML)** and **Peppol BIS Self-
 | Belgium | EUR | 21, 12, 6, 0 | None |
 | France | EUR | 20, 10, 5.5, 0 | **Factur-X EN 16931 (PDF)**, **Factur-X EXTENDED (PDF)**, **France CTC EXTENDED-CTC-FR (CII XML)** |
 | Germany | EUR | 19, 7, 0 | **XRechnung 3.0 (UBL XML)**, **XRechnung 3.0 (CII XML)**, **ZUGFeRD EN 16931 (PDF)**, **ZUGFeRD XRECHNUNG (PDF)** |
-| Italy | EUR | 22, 10, 5, 4, 0 | None |
-| Poland | PLN | 23, 8, 5, 0 | None |
+| Italy | EUR | 22, 10, 5, 4, 0 | **FatturaPA 1.2 (XML)** |
+| Poland | PLN | 23, 8, 5, 0 | **KSeF FA(3) (XML)** |
 | Spain | EUR | 21, 10, 4, 0 | None |
 | United Kingdom | GBP | 20, 5, 0 | None |
 
@@ -31,6 +31,12 @@ Changing country resets the format and adjusts the rates on existing lines. Rech
 ### ebInterface
 
 For Austria, **ebInterface 6.1 (XML)** creates an invoice as e-Rechnung.gv.at expects it, with a supplier number, an order reference, a delivery date and a bank transfer. All of these are invented, so do not submit the file. ebInterface has no process and no electronic addresses. **Process (BT-23)** is therefore disabled.
+
+### FatturaPA and KSeF
+
+For Italy, **FatturaPA 1.2 (XML)** creates an invoice between companies (type `TD01`) or its credit note (`TD04`). For Poland, **KSeF FA(3) (XML)** creates an invoice (`VAT`). Poland has no credit note. **Credit note** therefore creates a correcting invoice (`KOR`) that takes back the whole amount, so its quantities and amounts are negative.
+
+A discount or charge on the whole invoice becomes a line of its own in both formats. The companies, the bank account and the reasons for a VAT rate of zero are invented, so do not submit the file. **Process (BT-23)** is disabled. A FatturaPA description can hold the letters of Western Europe only, without the € sign.
 
 ### Self-billing
 
@@ -45,7 +51,7 @@ In self-billing the buyer issues the invoice for the seller. Choose **Peppol BIS
 | Either Peppol format in France | Also **France, regulated** and **France, non-regulated** |
 | French Factur-X and EXTENDED-CTC-FR | **Services** (`S1`), **Goods** (`B1`) or **Goods and services** (`M1`). Invoices also offer the already paid variants `S2`, `B2` and `M2`. |
 | German XRechnung and ZUGFeRD | **Billing** |
-| Austrian ebInterface | None |
+| Austrian ebInterface, Italian FatturaPA and Polish KSeF | None |
 
 For an already paid invoice, **Paid** equals the total and **Amount due** is zero. Credit notes omit the already paid choices.
 

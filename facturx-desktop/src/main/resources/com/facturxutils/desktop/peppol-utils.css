@@ -3655,8 +3655,13 @@
 }
 
 /* A flat button face with the full release names in the native combo's popup. */
-.drawer-version-label {
+.drawer-version-label,
+.drawer-version-name {
     -fx-text-fill: -app-text;
+}
+
+.drawer-version-name {
+    -fx-padding: 0 4px 0 2px;
 }
 
 .drawer-version-box {

@@ -1,3 +1,11 @@
+2.5.5
+Italian FatturaPA invoices :: Fakt-utils checks FatturaPA 1.2 invoices against the published schema and the checks of the Sistema di Interscambio (SdI) that need no register, such as VAT totals, line totals and document types. The findings carry the SdI error codes. Before, validation stopped with an error.
+Polish KSeF invoices :: Fakt-utils checks the structures FA(3) and FA(2) against the published schema and what KSeF checks in the file itself, such as the encoding and the NIP check digit. Before, validation stopped with an error.
+New test invoices :: New test invoice offers FatturaPA 1.2 for Italy and KSeF FA(3) for Poland.
+Visualize from XML for Austria, Italy and Poland :: ebInterface, FatturaPA and KSeF invoices are drawn as readable pages in the language of the app. Fields of these formats that have no place in the layout are listed by name.
+Rule set always shown :: The validation results name the rule set that was checked, also when it has only one version, as for ebInterface and KSeF. A passed invoice thus says which rules it meets.
+Limits of the national formats :: As with ebInterface, conversion and the anonymized copy are not available for FatturaPA and KSeF. Signed FatturaPA files (.p7m) and simplified invoices are not supported.
+
 2.5.4
 Austrian ebInterface invoices :: Fakt-utils opens ebInterface 4.3, 5.0, 6.0 and 6.1 and checks the schema and what e-Rechnung.gv.at asks for beyond it. Before, validation stopped with an error. Conversion and Visualize from XML are not available for this format.
 Austrian test invoices :: New test invoice offers ebInterface 6.1 for Austria, and Austria's reduced VAT rate of 4.9%.

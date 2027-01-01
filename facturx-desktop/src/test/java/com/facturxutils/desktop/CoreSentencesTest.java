@@ -53,7 +53,7 @@ class CoreSentencesTest {
             if (key.startsWith("lookup.result.") || key.startsWith("notice.")) {
                 String start = english.getString(key).split("\\{")[0];
                 org.junit.jupiter.api.Assertions.assertTrue(core.contains('"' + start), key);
-                if (key.startsWith("notice.at.")) {
+                if (key.matches("notice\\.(at|it|pl)\\..*")) {
                     for (String part : english.getString(key).split("\\{\\d}")) {
                         org.junit.jupiter.api.Assertions.assertTrue(core.contains(part), key + ": " + part);
                     }

@@ -1,6 +1,8 @@
 package com.facturxutils.desktop;
 
+import com.facturxutils.core.InvoiceSummary;
 import com.facturxutils.core.PeppolStatus;
+import java.util.List;
 import java.util.Locale;
 import javafx.application.Platform;
 import javafx.beans.binding.DoubleExpression;
@@ -380,9 +382,25 @@ final class DesktopUi {
             case "ubl" -> "OASIS UBL";
             case "cdar" -> "UN/CEFACT CDAR";
             case "ebinterface" -> "ebInterface";
+            case "fatturapa" -> "FatturaPA";
+            case "ksef" -> "KSeF";
             case "—" -> "—";
             default -> syntaxId;
         };
+    }
+
+    /**
+     * A national format that is neither CII nor UBL.
+     *
+     * @param drawable whether Visualize from XML knows this version of it; those are the versions with a rule set
+     */
+    record NationalXml(String name, boolean drawable) {
+    }
+
+    /** The national format of the XML, or null for any other XML. */
+    static NationalXml nationalXml(InvoiceSummary summary) {
+        return summary != null && List.of("ebinterface", "fatturapa", "ksef").contains(summary.syntaxId())
+            ? new NationalXml(summary.profileName(), !summary.vesId().isBlank()) : null;
     }
 
     static String amountLabel(String amount, String currency) {

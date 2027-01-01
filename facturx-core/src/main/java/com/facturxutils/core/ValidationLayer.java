@@ -12,6 +12,10 @@ public enum ValidationLayer {
     FR_RFE_WARNING,
     /** The content rules of e-Rechnung.gv.at, the Austrian public sector's portal, for ebInterface. */
     AT_GOV,
+    /** The checks of the Sistema di Interscambio, for FatturaPA. */
+    IT_SDI,
+    /** The checks of KSeF, for the Polish structured invoice. */
+    PL_KSEF,
     KALTBLUT,
     MUSTANG,
     XML,
@@ -26,6 +30,8 @@ public enum ValidationLayer {
             case FR_RFE_EXTENDED -> "FNFE EXTENDED profile";
             case FR_RFE_WARNING -> "FNFE French reform warning";
             case AT_GOV -> "e-Rechnung.gv.at (Fakt-utils)";
+            case IT_SDI -> "SdI (Fakt-utils)";
+            case PL_KSEF -> "KSeF (Fakt-utils)";
             case KALTBLUT -> "Kaltblut";
             default -> name();
         };

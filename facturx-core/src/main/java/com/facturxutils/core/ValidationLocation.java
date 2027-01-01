@@ -18,8 +18,11 @@ public final class ValidationLocation {
         "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2", "cac",
         "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2", "cbc");
 
-    /** ebInterface has a namespace for each version. */
-    private static final String EBINTERFACE = "http://www.ebinterface.at/schema/";
+    /** The national formats by the start of their namespace, which names the version too. */
+    private static final Map<String, String> NAMESPACE_FAMILIES = Map.of(
+        "http://www.ebinterface.at/schema/", "eb",
+        "http://crd.gov.pl/wzor/", "fa",
+        "http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/", "p");
 
     private ValidationLocation() {
     }
@@ -32,7 +35,7 @@ public final class ValidationLocation {
         Matcher matcher = NAMESPACE_STEP.matcher(location);
         StringBuffer normalized = new StringBuffer();
         while (matcher.find()) {
-            String prefix = matcher.group(3).startsWith(EBINTERFACE) ? "eb" : NAMESPACE_PREFIXES.get(matcher.group(3));
+            String prefix = prefix(matcher.group(3));
             if (prefix == null) {
                 continue;
             }
@@ -42,5 +45,11 @@ public final class ValidationLocation {
         }
         matcher.appendTail(normalized);
         return normalized.toString();
+    }
+
+    private static String prefix(String namespace) {
+        String known = NAMESPACE_PREFIXES.get(namespace);
+        return known != null ? known : NAMESPACE_FAMILIES.entrySet().stream()
+            .filter(family -> namespace.startsWith(family.getKey())).map(Map.Entry::getValue).findFirst().orElse(null);
     }
 }

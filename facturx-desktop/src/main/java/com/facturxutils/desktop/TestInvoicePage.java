@@ -421,11 +421,7 @@ final class TestInvoicePage {
         format.getItems().setAll(now.formats());
         format.setValue(now.formats().getFirst());
         countryNote.setText(Messages.LANGUAGE.equals("en") || now.note().isEmpty() ? now.note()
-            : Messages.text("domestic", switch (now.code()) {
-                case "IT" -> "FatturaPA";
-                case "PL" -> "KSeF FA(3)";
-                default -> "AEAT";
-            }));
+            : Messages.text("domestic", "AEAT"));
         List<Line> samples = now.sampleLines();
         if (lines.isEmpty()) {
             samples.forEach(line -> lines.add(new LineRow(line)));
@@ -562,15 +558,19 @@ final class TestInvoicePage {
         boolean complete = message == null;
         Totals sums = complete ? Totals.of(readLines, readAdjustments, process.getValue().alreadyPaid()) : null;
         showTotals(sums);
-        boolean numberValid = TestInvoice.isValidNumber(number.getText());
-        boolean precedingValid = !creditNoteType.isSelected() || TestInvoice.isValidNumber(precedingNumber.getText());
+        Format chosen = format.getValue();
+        boolean fatturaPa = chosen == Format.FATTURAPA;
+        // KSeF takes fewer years than the other formats.
+        String[] years = chosen == Format.KSEF ? new String[] {"2017", "2048"} : new String[] {"2000", "2099"};
+        boolean numberValid = TestInvoice.isValidNumber(chosen, number.getText());
+        boolean precedingValid = !creditNoteType.isSelected() || TestInvoice.isValidNumber(chosen, precedingNumber.getText());
         boolean precedingDateValid = !creditNoteType.isSelected() || date(precedingDate) != null;
         mark(number, numberValid);
         boolean dateValid = date(issueDate) != null;
         mark(issueDate, dateValid);
-        numberHint.setText(numberValid ? "" : Messages.text("1.35.letters.digits.or"));
+        numberHint.setText(numberValid ? "" : Messages.text(fatturaPa ? "number.hint.fatturapa" : "1.35.letters.digits.or"));
         number.setAccessibleHelp(numberHint.getText());
-        dateHint.setText(dateValid ? Messages.text("date.format") : Messages.text("date.hint"));
+        dateHint.setText(dateValid ? Messages.text("date.format") : Messages.text("date.hint", (Object[]) years));
         if (dateValid != dateHint.getStyleClass().contains("overview-label")) {
             dateHint.getStyleClass().setAll("label", dateValid ? "overview-label" : "test-invoice-problem");
         }
@@ -578,19 +578,22 @@ final class TestInvoicePage {
         mark(precedingNumber, precedingValid);
         mark(precedingDate, precedingDateValid);
         if (!numberValid) {
-            message = Messages.text("invoice.number.1.to.35.letters.digits");
+            message = Messages.text(fatturaPa ? "invoice.number.fatturapa" : "invoice.number.1.to.35.letters.digits");
         } else if (!dateValid) {
-            message = Messages.text("issue.date.use.yyyy.mm.dd.from");
+            message = Messages.text("issue.date.use.yyyy.mm.dd.from", (Object[]) years);
         } else if (!precedingValid) {
-            message = Messages.text("preceding.invoice.1.to.35.letters.digits");
+            message = Messages.text(fatturaPa ? "preceding.invoice.fatturapa" : "preceding.invoice.1.to.35.letters.digits");
         } else if (!precedingDateValid) {
-            message = Messages.text("preceding.invoice.date.use.yyyy.mm.dd");
+            message = Messages.text("preceding.invoice.date.use.yyyy.mm.dd", (Object[]) years);
         } else if (complete) {
             try {
                 build(readLines, readAdjustments);
             } catch (FacturxException refused) {
-                message = refused.getCode() == FacturxException.Code.TEST_DISCOUNT
-                    ? discountProblem(sums) : Messages.detailedError(refused);
+                message = switch (refused.getCode()) {
+                    case TEST_DISCOUNT -> discountProblem(sums);
+                    case TEST_LATIN_DESCRIPTION -> Messages.text("core.TEST_LATIN_DESCRIPTION");
+                    default -> Messages.detailedError(refused);
+                };
             }
         }
         problem.setText(message == null ? "" : message);
@@ -651,10 +654,10 @@ final class TestInvoicePage {
             readAdjustments);
     }
 
-    private static LocalDate date(TextField field) {
+    private LocalDate date(TextField field) {
         try {
             LocalDate date = LocalDate.parse(field.getText().strip());
-            return TestInvoice.isValidDate(date) ? date : null;
+            return TestInvoice.isValidDate(format.getValue(), date) ? date : null;
         } catch (DateTimeParseException invalid) {
             return null;
         }

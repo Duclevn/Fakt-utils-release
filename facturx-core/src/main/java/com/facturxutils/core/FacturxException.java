@@ -83,6 +83,7 @@ public class FacturxException extends RuntimeException {
         TEST_RATE,
         TEST_AMOUNT,
         TEST_DESCRIPTION,
+        TEST_LATIN_DESCRIPTION,
         ANONYMIZE_FORMAT,
         ANONYMIZE,
         ANONYMIZE_RESULT,

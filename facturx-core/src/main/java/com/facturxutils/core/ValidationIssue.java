@@ -68,6 +68,8 @@ public record ValidationIssue(
             case FR_RFE_PROFILE, FR_RFE_EXTENDED -> "Official FNFE profile artefact";
             case FR_RFE, FR_RFE_WARNING -> "Official FNFE French reform artefact";
             case AT_GOV -> "Austrian public sector rule";
+            case IT_SDI -> "SdI check";
+            case PL_KSEF -> "KSeF check";
             case KALTBLUT -> "Hybrid PDF check";
             case MUSTANG -> "Mustang report";
             case SAVE -> "Save operation";

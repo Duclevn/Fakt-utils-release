@@ -22,6 +22,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
+import java.util.Map;
 import org.w3c.dom.Document;
 
 /**
@@ -62,13 +63,7 @@ public final class XmlVisualizationSupport {
      * @param namesProgram whether the footer names the program, as it does in Visualize from XML; the pages of a PDF
      *     that is sent to others do not
      */
-    public byte[] render(byte[] xml, Locale language, boolean namesProgram) {
-        Document document;
-        try {
-            document = XmlSupport.parse(xml);
-        } catch (Exception e) {
-            throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + e.getMessage(), e);
-        }
+    public byte[] render(Document document, Locale language, boolean namesProgram) {
         String root = document.getDocumentElement().getLocalName();
         boolean cii = "CrossIndustryInvoice".equals(root);
         // ebInterface names its root Invoice too, and its values would be missing from an empty page.
@@ -91,16 +86,31 @@ public final class XmlVisualizationSupport {
         if (errors.containsAtLeastOneError()) {
             throw new FacturxException(FacturxException.Code.VISUALIZATION, "Could not visualize XML into PDF: " + firstErrors(errors));
         }
+        boolean unitedArabEmirates = PintSpecification.isUnitedArabEmirates(PintSpecification.of(document));
+        VisualizationLabels labels = new VisualizationLabels(language, namesProgram, unitedArabEmirates);
+        if (unitedArabEmirates) {
+            PintAeVisualization.addTerms(document, invoice, labels);
+        }
+        return write(invoice, labels);
+    }
+
+    /**
+     * The pages of an invoice that another class has lifted into phlox's model, as for a national format.
+     *
+     * @param labels the template's labels that say something else for this invoice
+     */
+    public byte[] render(PhloxInvoice invoice, Map<String, String> labels, Locale language, boolean namesProgram) {
+        VisualizationLabels texts = new VisualizationLabels(language, namesProgram, false);
+        texts.rename(labels);
+        return write(invoice, texts);
+    }
+
+    private byte[] write(PhloxInvoice invoice, VisualizationLabels labels) {
         try {
-            boolean unitedArabEmirates = PintSpecification.isUnitedArabEmirates(PintSpecification.of(document));
-            VisualizationLabels labels = new VisualizationLabels(language, namesProgram, unitedArabEmirates);
             // After the theme, which names a locale of its own.
             PdfRenderContext context = new PdfRenderContext().applyTheme(theme)
                 .setLocale(labels.locale()).setLabelResolver(labels);
             leaveOutRepeatedNames(invoice);
-            if (unitedArabEmirates) {
-                PintAeVisualization.addTerms(document, invoice, labels);
-            }
             ByteArrayOutputStream output = new ByteArrayOutputStream();
             new PdfInvoiceWriter().writeTo(invoice, context, output);
             return output.toByteArray();

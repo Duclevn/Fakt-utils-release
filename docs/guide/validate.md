@@ -30,6 +30,8 @@ Fakt-utils recognizes these national formats from the invoice and checks them ag
 | Serbia | SRBDT | UBL |
 | United Arab Emirates | Peppol PINT AE | UBL |
 | Austria | ebInterface | ebInterface |
+| Italy | FatturaPA 1.2 | FatturaPA |
+| Poland | KSeF FA(3) and FA(2) | KSeF |
 
 **Rule set** offers the version in force, the one before it and a published version that is not in force yet, where they exist.
 
@@ -40,7 +42,27 @@ ebInterface is the Austrian XML format for invoices to the federal government th
 - the schema of the version the invoice declares. e-Rechnung.gv.at accepts 4.3, 5.0, 6.0 and 6.1 and recommends 6.1. Any other version stops with the error `EBINTERFACE-VERSION`.
 - what e-Rechnung.gv.at asks for beyond the schema, such as the supplier number, an email address, the order reference, the delivery date and one bank account with an IBAN. These findings have codes that start with `AT-GOV-`. They are warnings, because an invoice to a company does not need them.
 
-Fakt-utils does not recalculate the amounts of an ebInterface invoice. It follows the published requirements and is not the portal: whether the supplier number and the order exist is decided when you submit the invoice. Conversion, **Visualize from XML** and the anonymized copy are not available for ebInterface.
+Fakt-utils does not recalculate the amounts of an ebInterface invoice. It follows the published requirements and is not the portal: whether the supplier number and the order exist is decided when you submit the invoice. Conversion and the anonymized copy are not available for ebInterface.
+
+### FatturaPA (Italy)
+
+FatturaPA is the XML format of every domestic invoice in Italy. It goes through the Sistema di Interscambio (SdI), which refuses a faulty file. A refused invoice counts as not issued. Fakt-utils checks two things:
+
+- the schema of format 1.2. The file does not say which release it follows, so the date decides: 1.2.3, and 1.2.4 from 11 January 2027. **Rule set** offers both, and the release before them.
+- the SdI checks that need only the file, such as the amount of each line, the VAT per rate, the reason for a VAT rate of zero (`Natura`) and the parties each document type allows. The codes start with `SDI-` followed by the number of the SdI, for example `SDI-00423`. They are errors, except for a date in the future and a VAT number with a wrong check digit, which are warnings.
+
+Fakt-utils does not look up tax numbers, recipient codes or invoices that were already sent. It cannot open signed files (`.xml.p7m`) and does not check simplified invoices. If a file holds several invoices, all of them are checked and the Overview shows the first one.
+
+### KSeF (Poland)
+
+KSeF is the national e-invoicing system of Poland. Fakt-utils checks two things:
+
+- the schema of the structure the invoice declares. Since 1 February 2026 KSeF takes new invoices in the structure FA(3) only, so an FA(2) invoice gets a warning. Other structures stop with the error `KSEF-VERSION`.
+- what KSeF checks in the file itself: the UTF-8 encoding, processing instructions, control characters and the check digit of each NIP. A date in the future and an unusually large file give a warning. The codes start with `KSEF-`.
+
+KSeF does not recalculate the amounts of an invoice, and neither does Fakt-utils. Permissions, duplicates and the transfer itself are checked only when you send the invoice.
+
+Conversion and the anonymized copy are not available for FatturaPA and KSeF.
 
 ### Formats without a rule set
 
@@ -57,6 +79,8 @@ Other specifications without a rule set, such as Belgium's UBL.BE and Peppol PIN
 If a schema check fails, the affected business rules are skipped. Fix `XSD` errors first and rerun validation. The result may then show additional findings.
 
 ## Compare releases
+
+**Rule set** in the results names the rules that were checked, also for a passed invoice. It is a list when there are several releases and plain text when there is only one.
 
 1. Run validation once. When several packaged releases apply, open **Rule set** in the results.
 2. Choose a different release. The app runs the check again. **Rule set (older)** and **Rule set (newer)** compare your choice with the default.
