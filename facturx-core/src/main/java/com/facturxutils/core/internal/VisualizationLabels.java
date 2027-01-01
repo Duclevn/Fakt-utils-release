@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormatSymbols;
 import java.util.List;
@@ -75,7 +76,9 @@ final class VisualizationLabels implements IPhloxLabelResolver {
     public String getCodeLabel(String list, String code, Locale requested) {
         if (NUMBER.equals(list)) {
             // The digits stay as the invoice has them; a German reader would take 1.000 for a thousand.
-            return code.replace('.', DecimalFormatSymbols.getInstance(locale).getDecimalSeparator());
+            // phlox hands over BigDecimal.toString(), which writes 0.0000001 as 1E-7.
+            return new BigDecimal(code).toPlainString()
+                .replace('.', DecimalFormatSymbols.getInstance(locale).getDecimalSeparator());
         }
         String text = unitedArabEmirates ? texts.getProperty("ae." + list + "." + code) : null;
         if (text == null) {

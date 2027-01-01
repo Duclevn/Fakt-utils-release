@@ -13,7 +13,8 @@ import java.util.regex.Pattern;
 
 /**
  * What a test invoice is made from: a country with its two fictional companies, a format, a process (BT-23),
- * a few lines and optional discounts and charges. {@link FacturxService#createTestInvoice} writes it as UBL.
+ * a few lines and optional discounts and charges. {@link FacturxService#createTestInvoice} writes it as UBL or
+ * ebInterface.
  *
  * <p>The companies do not exist. Their identifiers have correct check digits, so other software accepts them,
  * and were not found in the public registers that could be asked (VIES, the French and Polish company
@@ -109,6 +110,7 @@ public record TestInvoice(
                 ? List.of(Process.S1, Process.B1, Process.M1)
                 : List.of(Process.S1, Process.B1, Process.M1, Process.S2, Process.B2, Process.M2);
             case XRECHNUNG_UBL, XRECHNUNG_CII, ZUGFERD_EN16931, ZUGFERD_XRECHNUNG -> List.of(Process.BILLING);
+            case EBINTERFACE -> List.of(Process.NONE);
         };
     }
 
@@ -256,6 +258,7 @@ public record TestInvoice(
     public enum Container {
         UBL(".xml"),
         CII(".xml"),
+        EBINTERFACE(".xml"),
         /** A PDF that carries the CII XML. */
         PDF(".pdf");
 
@@ -297,7 +300,10 @@ public record TestInvoice(
         /** The ZUGFeRD reference profile XRECHNUNG: XRechnung 3.0 CII in a PDF, as xrechnung.xml. */
         ZUGFERD_XRECHNUNG("ZUGFeRD XRECHNUNG (PDF)", Container.PDF,
             "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0", "380", "381",
-            ValidationProfile.DEFAULT);
+            ValidationProfile.DEFAULT),
+        /** The Austrian format. Its type codes are words and its specification is the namespace of the version. */
+        EBINTERFACE("ebInterface 6.1 (XML)", Container.EBINTERFACE, "http://www.ebinterface.at/schema/6p1/",
+            "Invoice", "CreditMemo", ValidationProfile.DEFAULT);
 
         private final String label;
         private final Container container;
@@ -350,7 +356,9 @@ public record TestInvoice(
         M1("M1", "Goods and services"),
         S2("S2", "Services, already paid"),
         B2("B2", "Goods, already paid"),
-        M2("M2", "Goods and services, already paid");
+        M2("M2", "Goods and services, already paid"),
+        /** ebInterface states no process. */
+        NONE("", "None");
 
         private final String value;
         private final String label;
@@ -393,8 +401,8 @@ public record TestInvoice(
     /** A country: its currency, VAT rates with the standard one first, formats with the usual one first, and companies. */
     public enum Country {
         // Fictional UIDs. VIES returned valid=false for both. The optional legal ID is omitted.
-        AUSTRIA("AT", "Austria", "EUR", "20 13 10 0", "10", "",
-            List.of(Format.PEPPOL_BIS, Format.PEPPOL_SELF_BILLING),
+        AUSTRIA("AT", "Austria", "EUR", "20 13 10 4.9 0", "10", "",
+            List.of(Format.EBINTERFACE, Format.PEPPOL_BIS, Format.PEPPOL_SELF_BILLING),
             new Company("Musterlieferant Test GmbH", "Beispielgasse 10", "1040", "Wien", "", "ATU99999993",
                 "", "", "9914", "ATU99999993"),
             new Company("Mustereinkauf Test GmbH", "Musterweg 25", "8010", "Graz", "", "ATU99999984",

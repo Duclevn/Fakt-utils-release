@@ -50,7 +50,27 @@ final class CoreSentences {
         sentence("notice.no.ctc", "Helger phive France CTC validation is not available for this XML profile."),
         sentence("notice.no.version", "Version {0} of rule set {1} is not registered. Registered versions, newest first: {2}."),
         sentence("notice.pdf.not.validated", "Could not validate PDF with Kaltblut: {0}"),
-        sentence("notice.xml.not.validated", "Could not validate embedded XML: {0}"));
+        sentence("notice.xml.not.validated", "Could not validate embedded XML: {0}"),
+        sentence("notice.at.version", "{0} is not supported. e-Rechnung.gv.at accepts the versions {1}."),
+        sentence("notice.at.scope", "Checked: the {0} schema and the content rules of e-Rechnung.gv.at. The amounts were not recalculated."),
+        sentence("notice.at.document.type", "The document type {0} is not accepted. Use Invoice, InvoiceForAdvancePayment, InvoiceForPartialDelivery, FinalSettlement or CreditMemo."),
+        sentence("notice.at.supplier", "The supplier number (InvoiceRecipientsBillerID) is missing."),
+        sentence("notice.at.email", "An email address of the biller is missing."),
+        sentence("notice.at.delivery", "The delivery date or service period is missing."),
+        sentence("notice.at.delivery.text", "The delivery description is longer than 500 characters."),
+        sentence("notice.at.order", "The order reference (OrderReference/OrderID) is missing."),
+        sentence("notice.at.order.position", "A 10-digit federal order number needs the number of the order position in every line (InvoiceRecipientsOrderReference/OrderPositionNumber)."),
+        sentence("notice.at.one.order", "The line names another order than the invoice. An invoice may refer to one order only."),
+        sentence("notice.at.lines", "The invoice has more than 999 lines."),
+        sentence("notice.at.base.quantity", "Neither the quantity nor the unit price divided by BaseQuantity has at most 4 decimals."),
+        sentence("notice.at.discount", "A cash discount must be above 0 % and below 100 %."),
+        sentence("notice.at.discounts", "The invoice has more than 2 cash discounts."),
+        sentence("notice.at.payment", "The payment method is missing."),
+        sentence("notice.at.no.payment", "NoPayment is for credit notes and invoices with nothing to pay."),
+        sentence("notice.at.payment.method", "PaymentCard and OtherPayment are not accepted. Use UniversalBankTransaction or SEPADirectDebit."),
+        sentence("notice.at.account", "A bank transfer needs exactly one BeneficiaryAccount."),
+        sentence("notice.at.iban", "The IBAN of the account is missing."),
+        sentence("notice.at.direct.debit", "The SEPA direct debit lacks {0}."));
 
     private CoreSentences() {
     }

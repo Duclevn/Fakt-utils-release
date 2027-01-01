@@ -56,7 +56,7 @@ final class FacturxXmlSupport {
                 );
             }
 
-            throw new FacturxException(FacturxException.Code.INPUT_FORMAT, "Open a Factur-X .pdf file or a standalone .xml invoice using CII or UBL syntax.");
+            throw new FacturxException(FacturxException.Code.INPUT_FORMAT, "Open a Factur-X .pdf file or a standalone .xml invoice using CII, UBL or ebInterface syntax.");
         } catch (FacturxException e) {
             throw e;
         } catch (Exception e) {
@@ -69,7 +69,7 @@ final class FacturxXmlSupport {
             Path source = invoice.toAbsolutePath();
             FacturxService.requireSourceFileWithinLimit(source);
             if (!isXml(source)) {
-                throw new FacturxException(FacturxException.Code.INPUT_FORMAT, "Open a Factur-X .pdf file or a standalone .xml invoice using CII or UBL syntax.");
+                throw new FacturxException(FacturxException.Code.INPUT_FORMAT, "Open a Factur-X .pdf file or a standalone .xml invoice using CII, UBL or ebInterface syntax.");
             }
             byte[] xml = readXmlFile(source);
             XmlInvoiceAnalysis analysis = analyzeXml(xml);
@@ -251,6 +251,9 @@ final class FacturxXmlSupport {
      * any other UBL tax scheme) and the address's country code of one party.
      */
     static InvoicePartyDetails partyDetails(Document doc, PeppolParty party) {
+        if (!EbInterfaceSupport.version(doc).isEmpty()) {
+            return EbInterfaceSupport.partyDetails(doc, party);
+        }
         String cii = "//*[local-name()='" + (party == PeppolParty.SELLER ? "SellerTradeParty" : "BuyerTradeParty") + "']";
         String ubl = "/*[local-name()='Invoice' or local-name()='CreditNote']/*[local-name()='"
             + (party == PeppolParty.SELLER ? "AccountingSupplierParty" : "AccountingCustomerParty")
@@ -273,6 +276,9 @@ final class FacturxXmlSupport {
     }
 
     private static InvoiceSummary summarize(Document doc, FacturxService.DocumentIdentity identity) {
+        if (EbInterfaceSupport.SYNTAX.equals(identity.syntaxId())) {
+            return EbInterfaceSupport.summarize(doc, identity);
+        }
         return new InvoiceSummary(
             firstText(doc,
                 "string(//*[local-name()='ExchangedDocument']/*[local-name()='ID'])",

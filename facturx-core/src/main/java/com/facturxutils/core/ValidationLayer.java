@@ -10,6 +10,8 @@ public enum ValidationLayer {
     FR_RFE,
     FR_RFE_EXTENDED,
     FR_RFE_WARNING,
+    /** The content rules of e-Rechnung.gv.at, the Austrian public sector's portal, for ebInterface. */
+    AT_GOV,
     KALTBLUT,
     MUSTANG,
     XML,
@@ -23,6 +25,7 @@ public enum ValidationLayer {
             case FR_RFE -> "FNFE French reform";
             case FR_RFE_EXTENDED -> "FNFE EXTENDED profile";
             case FR_RFE_WARNING -> "FNFE French reform warning";
+            case AT_GOV -> "e-Rechnung.gv.at (Fakt-utils)";
             case KALTBLUT -> "Kaltblut";
             default -> name();
         };

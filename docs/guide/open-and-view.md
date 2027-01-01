@@ -5,7 +5,7 @@ Open a hybrid PDF or standalone XML, compare its views and keep track of the sel
 ## Open a file
 
 1. Choose **Open invoice** on the start screen or **File** > **Open** in the menu. Or drag one file from the file manager into the window.
-2. Select a Factur-X / ZUGFeRD `.pdf` with embedded invoice XML, or a standalone CII or UBL `.xml` file. Both XML syntaxes use the same extension.
+2. Select a Factur-X / ZUGFeRD `.pdf` with embedded invoice XML, or a standalone CII, UBL or ebInterface `.xml` file. All three XML syntaxes use the same extension. An ebInterface invoice opens on the **XML** tab. **Visualize from XML** cannot draw it.
 3. Check the filename above the invoice. Hover over it for the full path. A hybrid invoice opens on its PDF pages. A standalone invoice starts with a rendering of its XML.
 
 You can drop a file anywhere in the window, on the start screen or with an invoice open. While you drag, the window names the file it will open. It takes one `.pdf` or `.xml` file at a time, leaves the file where it is and asks about unsaved edits first.

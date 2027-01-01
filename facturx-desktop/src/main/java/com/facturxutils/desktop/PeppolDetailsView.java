@@ -95,7 +95,7 @@ final class PeppolDetailsView {
     /** The width, at 100% zoom, of the process-count column in a document type row. */
     private static final double COUNT_COLUMN_WIDTH = 76;
     /** On a scroll pane whose content fits: its always-kept vertical bar stays hidden, even on hover. */
-    private static final PseudoClass NO_OVERFLOW = PseudoClass.getPseudoClass("no-overflow");
+    static final PseudoClass NO_OVERFLOW = PseudoClass.getPseudoClass("no-overflow");
     /** A label column of 0: the label sits above its value (SMP &amp; AP, Business Card, Document types). */
     private static final double DETAIL_LABEL_COLUMN = 112;
     /** Label column of the document-type sheet, whose labels are the single words Identifier, Process and Endpoint. */

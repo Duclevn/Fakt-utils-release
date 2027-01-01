@@ -18,6 +18,9 @@ public final class ValidationLocation {
         "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2", "cac",
         "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2", "cbc");
 
+    /** ebInterface has a namespace for each version. */
+    private static final String EBINTERFACE = "http://www.ebinterface.at/schema/";
+
     private ValidationLocation() {
     }
 
@@ -29,7 +32,7 @@ public final class ValidationLocation {
         Matcher matcher = NAMESPACE_STEP.matcher(location);
         StringBuffer normalized = new StringBuffer();
         while (matcher.find()) {
-            String prefix = NAMESPACE_PREFIXES.get(matcher.group(3));
+            String prefix = matcher.group(3).startsWith(EBINTERFACE) ? "eb" : NAMESPACE_PREFIXES.get(matcher.group(3));
             if (prefix == null) {
                 continue;
             }

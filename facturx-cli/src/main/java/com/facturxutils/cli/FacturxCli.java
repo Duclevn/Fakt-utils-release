@@ -124,7 +124,7 @@ public final class FacturxCli {
             report = service.validateXml(service.readXmlFile(invoice), invoice.getFileName().toString(),
                 ValidationProfile.DEFAULT, ruleSetVersion);
         } else {
-            throw new FacturxException("Open a Factur-X .pdf file or a standalone .xml invoice using CII or UBL syntax.");
+            throw new FacturxException("Open a Factur-X .pdf file or a standalone .xml invoice using CII, UBL or ebInterface syntax.");
         }
         // A version the rule set does not register is a mistake in the command line, not a finding.
         for (ValidationIssue issue : report.issues()) {

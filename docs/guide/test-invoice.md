@@ -17,7 +17,7 @@ Every country offers **Peppol BIS Billing 3.0 (UBL XML)** and **Peppol BIS Self-
 
 | Country | Currency | VAT rates (%) | Additional formats |
 | --- | --- | --- | --- |
-| Austria | EUR | 20, 13, 10, 0 | None |
+| Austria | EUR | 20, 13, 10, 4.9, 0 | **ebInterface 6.1 (XML)** |
 | Belgium | EUR | 21, 12, 6, 0 | None |
 | France | EUR | 20, 10, 5.5, 0 | **Factur-X EN 16931 (PDF)**, **Factur-X EXTENDED (PDF)**, **France CTC EXTENDED-CTC-FR (CII XML)** |
 | Germany | EUR | 19, 7, 0 | **XRechnung 3.0 (UBL XML)**, **XRechnung 3.0 (CII XML)**, **ZUGFeRD EN 16931 (PDF)**, **ZUGFeRD XRECHNUNG (PDF)** |
@@ -26,7 +26,11 @@ Every country offers **Peppol BIS Billing 3.0 (UBL XML)** and **Peppol BIS Self-
 | Spain | EUR | 21, 10, 4, 0 | None |
 | United Kingdom | GBP | 20, 5, 0 | None |
 
-Changing country resets the format and adjusts the rates on existing lines. Recheck both before creating the file. The Austrian sample uses scheme `9914` VAT endpoints and omits the optional legal registration identifier.
+Changing country resets the format and adjusts the rates on existing lines. Recheck both before creating the file. The Austrian Peppol sample uses scheme `9914` VAT endpoints and omits the optional legal registration identifier. Austria's reduced rate of 4.9% for basic foodstuffs applies from 1 July 2026.
+
+### ebInterface
+
+For Austria, **ebInterface 6.1 (XML)** creates an invoice as e-Rechnung.gv.at expects it, with a supplier number, an order reference, a delivery date and a bank transfer. All of these are invented, so do not submit the file. ebInterface has no process and no electronic addresses. **Process (BT-23)** is therefore disabled.
 
 ### Self-billing
 
@@ -41,6 +45,7 @@ In self-billing the buyer issues the invoice for the seller. Choose **Peppol BIS
 | Either Peppol format in France | Also **France, regulated** and **France, non-regulated** |
 | French Factur-X and EXTENDED-CTC-FR | **Services** (`S1`), **Goods** (`B1`) or **Goods and services** (`M1`). Invoices also offer the already paid variants `S2`, `B2` and `M2`. |
 | German XRechnung and ZUGFeRD | **Billing** |
+| Austrian ebInterface | None |
 
 For an already paid invoice, **Paid** equals the total and **Amount due** is zero. Credit notes omit the already paid choices.
 

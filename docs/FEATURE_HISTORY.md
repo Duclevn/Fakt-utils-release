@@ -2,6 +2,14 @@
 
 For a summary of what changed for users in each version, see the [release notes](../README-RELEASES.md).
 
+## Version 2.5.4
+
+Austrian ebInterface invoices (4.3, 5.0, 6.0 and 6.1) run the schemas of `phive-rules-ebinterface` and, as warnings, the requirements e-Rechnung.gv.at publishes beyond them. ebInterface is validate-only: no conversion, no Visualize from XML, no anonymized copy. New test invoice writes ebInterface 6.1 for Austria (`EbInterfaceWriter`) and offers the VAT rate of 4.9 % that Austria applies to basic foodstuffs since July 2026. See [Validation architecture](VALIDATION_ARCHITECTURE.md#ebinterface-austria).
+
+Every text in the four translations was compared with the English one. The German name of the unit C62 came from the code list of a library ("Eins") and is now "Stück"; it stands in `visualization-labels_de.properties`, which the pages read first.
+
+The invoice pages print very small numbers in full instead of in scientific notation. Visualize from XML always keeps the room of its scroll bar, so the page no longer flickers when its width changes, and the divider beside Peppol lookup no longer covers the edge of the panel.
+
 ## Version 2.5.3
 
 Visualize from XML and the pages of new hybrid PDFs are drawn in the language of the desktop. The desktop names it in the worker request (`language`), and `new FacturxService(Locale)` takes it in the core; the CLI and the default constructor stay English. The template has no words of its own any more: they are in `visualization-labels*.properties`, with the code names that phlox knows in English only, and `VisualizationLabels` resolves them before phlox's own labels. Numbers that phlox prints as they are, such as quantities, get the decimal sign of the language.

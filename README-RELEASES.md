@@ -1,3 +1,13 @@
+# Fakt-utils 2.5.4 release notes
+
+- **Austrian ebInterface invoices.** Fakt-utils opens ebInterface 4.3, 5.0, 6.0 and 6.1 and checks the schema and what e-Rechnung.gv.at asks for beyond it. Before, validation stopped with an error. Conversion and Visualize from XML are not available for this format.
+- **Austrian test invoices.** **New test invoice** offers ebInterface 6.1 for Austria, and Austria's reduced VAT rate of 4.9%.
+- **Corrected translations.** The unit C62 is called Stück in German, no longer Eins. About 50 other texts in German, French, Spanish and Dutch were corrected, among them the title of the UAE tax credit note and the results of a failed validation.
+- **Invoice pages.** Very small quantities and prices appear in full, such as 0.0000001. Before, they could appear as 1E-7.
+- **Visualize from XML and Peppol lookup.** The page no longer flickers while you resize its panel, and the edge of the Peppol lookup panel is drawn whole.
+
+---
+
 # Fakt-utils 2.5.3 release notes
 
 - **Invoice pages in your language.** Visualize from XML and the pages of a new Factur-X / ZUGFeRD PDF use the language of the app: English, French, German, Spanish or Dutch. Dates, amounts, quantities, countries and units follow it too. Before, these pages were always in English.

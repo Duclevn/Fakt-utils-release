@@ -133,7 +133,10 @@ final class PdfPageStack {
         scroll.setPannable(true);
         // A page zoomed past the column's width scrolls sideways; the column is never narrower than its page.
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        // The vertical bar's room is always kept. The page is as wide as the view, so a bar that comes and goes
+        // with its height changes that height: near the limit the page would jump between two sizes in every frame.
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+        column.heightProperty().addListener((obs, was, now) -> hideIdleScrollBar());
         scroll.hvalueProperty().addListener((obs, was, now) -> scheduleDetail());
         scroll.vvalueProperty().addListener((obs, was, now) -> {
             forward = now.doubleValue() > was.doubleValue();
@@ -141,6 +144,7 @@ final class PdfPageStack {
         });
         scroll.viewportBoundsProperty().addListener((obs, was, now) -> {
             balanceScrollBar();
+            hideIdleScrollBar();
             if (source == null) {
                 return;
             }
@@ -386,6 +390,11 @@ final class PdfPageStack {
             balance = lane;
             column.setPadding(new Insets(PADDING, PADDING, PADDING, PADDING + lane));
         }
+    }
+
+    /** The bar shows only while the pages are taller than the view. */
+    private void hideIdleScrollBar() {
+        scroll.pseudoClassStateChanged(PeppolDetailsView.NO_OVERFLOW, column.getHeight() <= viewportHeight() + 0.5);
     }
 
     private double viewportHeight() {

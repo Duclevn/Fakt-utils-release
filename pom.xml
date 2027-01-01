@@ -6,7 +6,7 @@
 
   <groupId>com.facturxutils</groupId>
   <artifactId>facturx-utils-parent</artifactId>
-  <version>2.5.3</version>
+  <version>2.5.4</version>
   <packaging>pom</packaging>
 
   <name>Fakt-utils</name>
@@ -42,6 +42,7 @@
     <!-- ph-redact: only its two anonymization stylesheets are used, run on Saxon (see XmlAnonymizationSupport). -->
     <ph-redact.version>2.0.0</ph-redact.version>
     <phive.rules.version>5.1.4</phive.rules.version>
+    <phive.rules.foundations.version>6.0.0</phive.rules.foundations.version>
     <peppol.commons.version>13.4.1</peppol.commons.version>
     <peppol.directory.version>1.0.2</peppol.directory.version>
     <!-- 5.6.4 contains the Apache HttpClient fixes required by the Peppol client. -->
@@ -324,6 +325,12 @@
         <groupId>com.helger.phive.rules</groupId>
         <artifactId>phive-rules-serbia</artifactId>
         <version>${phive.rules.version}</version>
+      </dependency>
+      <!-- ebInterface (Austria), the schemas only. Versioned apart: phive-rules 5.1.4 uses 6.0.0. -->
+      <dependency>
+        <groupId>com.helger.phive.rules</groupId>
+        <artifactId>phive-rules-ebinterface</artifactId>
+        <version>${phive.rules.foundations.version}</version>
       </dependency>
       <dependency>
         <groupId>com.helger.peppol</groupId>

@@ -38,6 +38,7 @@ class ConvertToFacturxTest {
     private void convertEveryFormat(LocalDate day, List<String> problems) throws Exception {
         for (Country country : Country.values()) {
             for (Format format : country.formats()) {
+                if (format == Format.EBINTERFACE) continue; // it has no conversion
                 for (boolean creditNote : List.of(false, true)) {
                     byte[] ubl = ubl(country, format, creditNote);
                     byte[] cii = SERVICE.convertUblToCiiContent(Path.of("invoice.xml"), ubl).xml();

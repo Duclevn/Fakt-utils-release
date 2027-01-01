@@ -101,7 +101,7 @@ final class ValidationUiPresentation {
         return switch (issue.layer()) {
             case INPUT, XML -> ValidationSet.INPUT_XML;
             case DDD -> ValidationSet.PROFILE;
-            case PHIVE -> ValidationSet.INVOICE_RULES;
+            case PHIVE, AT_GOV -> ValidationSet.INVOICE_RULES;
             case FR_CTC, FR_RFE_XSD, FR_RFE_PROFILE, FR_RFE,
                 FR_RFE_EXTENDED, FR_RFE_WARNING -> ValidationSet.FRANCE_CTC;
             case KALTBLUT, MUSTANG -> ValidationSet.PDF_CONTAINER;

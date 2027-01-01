@@ -219,7 +219,8 @@ Validation rule sets (inside the phive-rules-* libraries)
   author from the upstream Schematron sources: EN 16931 (CEN/TC 434), XRechnung (KoSIT), ZUGFeRD/Factur-X
   (FeRD and FNFE-MPE), France CTC (FNFE-MPE and AIFE), Peppol BIS and PINT AE (OpenPeppol), SI-UBL and NLCIUS-CII
   (Peppolautoriteit NL), CIUS-RO (Ministry of Finance of Romania), HR eRacun (Ministry of Finance of Croatia,
-  https://porezna.gov.hr/fiskalizacija/bezgotovinski-racuni/eracun) and SRBDT (Serbia). Their origins and licenses
+  https://porezna.gov.hr/fiskalizacija/bezgotovinski-racuni/eracun) and SRBDT (Serbia).
+  The ebInterface schemas (AUSTRIAPRO) come with the ph-ebinterface library. Their origins and licenses
   are stated in the notices of section 4. Some EN 16931 rule versions (1.3.0 and later) and the Peppol BIS rules
   that embed them, CIUS-RO and SRBDT are licensed under the European Union Public Licence 1.2 (section 5); the upstream source
   repositories named in the notices hold the original source files.

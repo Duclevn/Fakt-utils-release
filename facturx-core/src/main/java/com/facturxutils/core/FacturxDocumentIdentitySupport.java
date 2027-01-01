@@ -94,6 +94,11 @@ final class FacturxDocumentIdentitySupport {
         String profileName = details == null ? "" : safe(details.getProfileName());
         String dddVesId = details == null ? "" : safe(details.getVESID());
 
+        FacturxService.DocumentIdentity ebInterface = EbInterfaceSupport.identity(document);
+        if (ebInterface != null) {
+            return ebInterface;
+        }
+
         FacturxService.FranceFluxVesid franceFlux = franceFluxVesid(document);
         if (franceFlux != null) {
             return new FacturxService.DocumentIdentity(

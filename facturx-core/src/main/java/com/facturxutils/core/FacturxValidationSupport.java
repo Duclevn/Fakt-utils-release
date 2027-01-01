@@ -169,6 +169,11 @@ final class FacturxValidationSupport {
         FacturxService.DocumentIdentity identity = FacturxDocumentIdentitySupport.documentIdentity(document, hybridIdentity);
         FacturxDocumentIdentitySupport.addDddProfileInfo(report, identity, systemId);
 
+        if (EbInterfaceSupport.SYNTAX.equals(identity.syntaxId())) {
+            addEbInterfaceValidation(report, document, identity, systemId);
+            return report;
+        }
+
         // DDD does not identify the France PPF Flux 1 or Flux 10 formats. They are
         // nevertheless ordinary phive rule sets, so route them before the composite
         // France CTC path for both the default and France CTC profile selections.
@@ -218,6 +223,33 @@ final class FacturxValidationSupport {
 
         addOkIfEmpty(report);
         return report;
+    }
+
+    /**
+     * ebInterface has one rule set per version, its schema, under either profile. The content rules of the Austrian
+     * public sector follow when the schema is met, as warnings.
+     */
+    private static void addEbInterfaceValidation(
+        ValidationReport report, Document document, FacturxService.DocumentIdentity identity, String systemId) {
+
+        IValidationExecutorSet<IValidationSourceXML> vesSet = identity.vesId().isEmpty()
+            ? null : FacturxValidationRegistrySupport.findVesSet(identity.vesId());
+        if (vesSet == null) {
+            report.add(Severity.FATAL, ValidationLayer.PHIVE, "EBINTERFACE-VERSION",
+                identity.profileName() + " is not supported. e-Rechnung.gv.at accepts the versions "
+                    + String.join(", ", EbInterfaceSupport.VERSIONS) + ".", systemId);
+            return;
+        }
+        if (addPhiveValidation(report, document, systemId, vesSet, ValidationLayer.PHIVE, false, false)) {
+            report.add(Severity.INFO, ValidationLayer.AT_GOV, ValidationIssue.RULES_NOT_RUN_CODE,
+                "The business rules were not run because the XML does not match the schema."
+                    + " Correct the XSD errors and validate again.", systemId);
+            return;
+        }
+        EbInterfaceSupport.addPublicSectorRules(report, document);
+        report.add(Severity.INFO, ValidationLayer.AT_GOV, "EBINTERFACE-SCOPE",
+            "Checked: the " + identity.profileName() + " schema and the content rules of e-Rechnung.gv.at."
+                + " The amounts were not recalculated.", systemId);
     }
 
     /**

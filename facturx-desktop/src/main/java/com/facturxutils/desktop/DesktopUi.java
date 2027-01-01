@@ -379,6 +379,7 @@ final class DesktopUi {
             case "cii" -> "UN/CEFACT CII";
             case "ubl" -> "OASIS UBL";
             case "cdar" -> "UN/CEFACT CDAR";
+            case "ebinterface" -> "ebInterface";
             case "—" -> "—";
             default -> syntaxId;
         };

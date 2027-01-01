@@ -6,6 +6,7 @@ import com.helger.phive.api.executorset.ValidationExecutorSetRegistry;
 import com.helger.phive.api.executorset.status.IValidationExecutorSetStatus;
 import com.helger.phive.api.source.IValidationSource;
 import com.helger.phive.ciusro.CIUS_ROValidation;
+import com.helger.phive.ebinterface.EbInterfaceValidation;
 import com.helger.phive.en16931.EN16931Validation;
 import com.helger.phive.eracun.HReRacunValidation;
 import com.helger.phive.france.FranceValidation;
@@ -97,6 +98,10 @@ public final class VesRegistries {
             if (used != null && !used.contains(vesSet.getID().getArtifactID())) {
                 registry.unregisterValidationExecutorSet(vesSet.getID());
             }
+            // ebInterface before 4.3, which the Austrian public sector no longer takes.
+            if (EbInterfaceValidation.GROUP_ID.equals(vesSet.getID().getGroupID()) && vesSet.getStatus().isDeprecated()) {
+                registry.unregisterValidationExecutorSet(vesSet.getID());
+            }
         }
         return registry;
     }
@@ -114,6 +119,7 @@ public final class VesRegistries {
         HReRacunValidation.init(registry);
         SRBDTValidation.initSRBDT(registry);
         PeppolValidationPintAE.init(registry);
+        EbInterfaceValidation.initEbInterface(registry);
         return registry;
     }
 

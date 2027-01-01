@@ -189,6 +189,32 @@ class FacturxServiceTest {
     }
 
     @Test
+    void smallNumbersAreWrittenInFull() throws IOException {
+        String complete;
+        try (var input = getClass().getResourceAsStream("complete-ubl-invoice.xml")) {
+            complete = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        FacturxService german = new FacturxService(Locale.GERMAN);
+        for (String number : List.of("0.0000001", "0.00000000", "1.10000000000", "1000.000", "-0.00000025")) {
+            // The quantity, the base quantity of the price, and a taxable amount in another currency.
+            byte[] xml = complete.replace(">7.5</cbc:InvoicedQuantity>", ">" + number + "</cbc:InvoicedQuantity>")
+                .replace(">3</cbc:BaseQuantity>", ">" + number + "</cbc:BaseQuantity>")
+                .replace("<cbc:TaxableAmount currencyID=\"EUR\">101.01<",
+                    "<cbc:TaxableAmount currencyID=\"USD\">" + number + "<")
+                .getBytes(StandardCharsets.UTF_8);
+            String english = pageText(service.visualizeXmlIntoPdf(xml));
+            for (String text : List.of(number + " day", "per " + number + " hour", number + " USD")) {
+                assertTrue(english.contains(text), text + " in " + english);
+            }
+            String comma = number.replace('.', ',');
+            String seen = pageText(german.visualizeXmlIntoPdf(xml));
+            for (String text : List.of(comma + " Tag", "pro " + comma + " Stunde", comma + " USD")) {
+                assertTrue(seen.contains(text), text + " in " + seen);
+            }
+        }
+    }
+
+    @Test
     void aTradingNameThatIsTheNameIsShownOnce() throws IOException {
         String xml;
         try (var input = getClass().getResourceAsStream("complete-ubl-invoice.xml")) {

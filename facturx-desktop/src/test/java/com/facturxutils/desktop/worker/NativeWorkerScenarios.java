@@ -256,7 +256,7 @@ final class NativeWorkerScenarios {
                                 new BigDecimal("15.00"), country.vatRates().getFirst()))));
                     String name = "test-" + format.name().toLowerCase() + (creditNote ? "-creditnote" : "-invoice");
                     switch (format.container()) {
-                        case UBL -> xml(name + "-validate", WorkerOperation.VALIDATE_XML, ubl, format.validationProfile());
+                        case UBL, EBINTERFACE -> xml(name + "-validate", WorkerOperation.VALIDATE_XML, ubl, format.validationProfile());
                         case CII -> xml(name + "-to-cii", WorkerOperation.CONVERT_UBL_TO_CII, ubl,
                             ValidationProfile.DEFAULT);
                         case PDF -> xml(name + "-to-facturx", WorkerOperation.CONVERT_TO_FACTURX, ubl,
@@ -264,6 +264,16 @@ final class NativeWorkerScenarios {
                     }
                 }
             }
+        }
+        // ebInterface: each version has a schema of its own, and the findings of the Austrian rules.
+        TestInvoice.Country austria = TestInvoice.Country.AUSTRIA;
+        String ebInterface = new String(service.createTestInvoice(new TestInvoice(austria,
+            TestInvoice.Format.EBINTERFACE, TestInvoice.Process.NONE, false, "WORKER-AT", LocalDate.of(2026, 12, 8),
+            null, null, austria.sampleLines(), List.of())), StandardCharsets.UTF_8).replace("Z01:", "");
+        for (String version : List.of("4p2", "4p3", "5p0", "6p0", "6p1")) {
+            xml("ebinterface-" + version, WorkerOperation.VALIDATE_XML,
+                ebInterface.replace("schema/6p1/", "schema/" + version + "/").replaceFirst("<Email>.*</Email>", "")
+                    .getBytes(StandardCharsets.UTF_8), ValidationProfile.DEFAULT);
         }
         // Convert > To Factur-X PDF of other sources: a CII and a UBL whose specification the PDF does not keep.
         TestInvoice.Country belgium = TestInvoice.Country.BELGIUM;

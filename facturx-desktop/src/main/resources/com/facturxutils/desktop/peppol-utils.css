@@ -757,9 +757,10 @@
 }
 
 /* The whole 8px gutter between the invoice and the lookup card is the divider. Like the Validation drawer's,
-   it draws nothing: the resize pointer says that it can be dragged. */
+   it draws nothing: the resize pointer says that it can be dragged. A fill would cover the panel's left
+   outline at a fractional display scale, where the divider reaches a pixel into the panel. */
 .work-area-split > .split-pane-divider {
-    -fx-background-color: -app-canvas;
+    -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-padding: 0 4px;
 }

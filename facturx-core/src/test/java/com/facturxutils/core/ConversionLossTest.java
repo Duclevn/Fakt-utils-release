@@ -46,6 +46,7 @@ class ConversionLossTest {
         LocalDate date = LocalDate.of(2026, 12, 8);
         for (TestInvoice.Country country : TestInvoice.Country.values()) {
             for (TestInvoice.Format format : country.formats()) {
+                if (format == TestInvoice.Format.EBINTERFACE) continue; // it has no conversion
                 for (boolean creditNote : List.of(false, true)) {
                     byte[] ubl = SERVICE.createTestInvoice(new TestInvoice(country, format,
                         TestInvoice.processes(country, format, creditNote).getFirst(), creditNote, "TEST-1", date, "TEST-0",

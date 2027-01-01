@@ -67,7 +67,7 @@ class TestInvoiceTest {
                 }
             }
         }
-        assertEquals(214, count);
+        assertEquals(218, count);
     }
 
     private void check(TestInvoice invoice, String name, List<String> problems) throws Exception {
@@ -106,11 +106,18 @@ class TestInvoiceTest {
                 + " " + summary.duePayable() + " instead of " + totals);
         }
         String text = new String(xml, StandardCharsets.UTF_8);
-        List<String> values = new ArrayList<>(List.of(invoice.process().value(), invoice.format().specification(),
-            invoice.number()));
+        boolean ebInterface = invoice.format() == Format.EBINTERFACE;
+        List<String> values = new ArrayList<>(ebInterface ? List.of(invoice.number())
+            : List.of(invoice.process().value(), invoice.format().specification(), invoice.number()));
+        if (!summary.guidelineId().equals(invoice.format().specification())) {
+            problems.add(name + ": specification " + summary.guidelineId());
+        }
         for (Company company : List.of(invoice.country().seller(), invoice.country().buyer())) {
             values.addAll(List.of(company.name(), company.street(), company.city(), company.postalCode(),
-                company.vatId(), company.endpointId()));
+                company.vatId()));
+            if (!ebInterface) {
+                values.add(company.endpointId());
+            }
             if (!company.legalId().isEmpty()) {
                 values.add(company.legalId());
             }

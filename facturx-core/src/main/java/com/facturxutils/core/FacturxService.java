@@ -1,5 +1,6 @@
 package com.facturxutils.core;
 
+import com.facturxutils.core.internal.EbInterfaceWriter;
 import com.facturxutils.core.internal.TestInvoiceWriter;
 import com.facturxutils.core.internal.XmlAnonymizationSupport;
 import com.facturxutils.core.internal.XmlVisualizationSupport;
@@ -307,12 +308,13 @@ public class FacturxService {
     }
 
     /**
-     * A test invoice with fictional companies, as a UBL invoice or credit note. The formats that are not UBL are
-     * made from it: CII by {@link #convertUblToCiiContent(Path, byte[])}, a PDF by
+     * A test invoice with fictional companies, as a UBL invoice or credit note, or as ebInterface when that is its
+     * format. The other formats are made from the UBL: CII by {@link #convertUblToCiiContent(Path, byte[])}, a PDF by
      * {@link #convertToFacturx(byte[], Path)}.
      */
     public byte[] createTestInvoice(TestInvoice invoice) {
-        return TestInvoiceWriter.write(invoice);
+        return invoice.format().container() == TestInvoice.Container.EBINTERFACE
+            ? EbInterfaceWriter.write(invoice) : TestInvoiceWriter.write(invoice);
     }
 
     /**

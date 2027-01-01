@@ -37,6 +37,7 @@ public final class XmlVisualizationSupport {
     private static final String THEME = "visualization-theme.json";
     private static final String NO_OUTPUT = "Could not visualize XML into PDF: the visualizer produced no "
         + "output for this XML. It may not be a CII or UBL invoice that it supports.";
+    private static final String UBL_NAMESPACE = "urn:oasis:names:specification:ubl:schema:xsd:";
     private static final int MAX_REPORTED_ERRORS = 3;
 
     private final PhloxTheme theme;
@@ -70,7 +71,10 @@ public final class XmlVisualizationSupport {
         }
         String root = document.getDocumentElement().getLocalName();
         boolean cii = "CrossIndustryInvoice".equals(root);
-        if (!cii && !"Invoice".equals(root) && !"CreditNote".equals(root)) {
+        // ebInterface names its root Invoice too, and its values would be missing from an empty page.
+        boolean ubl = (UBL_NAMESPACE + root + "-2").equals(document.getDocumentElement().getNamespaceURI())
+            && ("Invoice".equals(root) || "CreditNote".equals(root));
+        if (!cii && !ubl) {
             throw new FacturxException(FacturxException.Code.NO_VISUALIZATION, NO_OUTPUT);
         }
         ErrorList errors = new ErrorList();

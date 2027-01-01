@@ -29,8 +29,20 @@ Fakt-utils recognizes these national formats from the invoice and checks them ag
 | Croatia | eRačun | UBL |
 | Serbia | SRBDT | UBL |
 | United Arab Emirates | Peppol PINT AE | UBL |
+| Austria | ebInterface | ebInterface |
 
 **Rule set** offers the version in force, the one before it and a published version that is not in force yet, where they exist.
+
+### ebInterface (Austria)
+
+ebInterface is the Austrian XML format for invoices to the federal government through e-Rechnung.gv.at. Fakt-utils checks two things:
+
+- the schema of the version the invoice declares. e-Rechnung.gv.at accepts 4.3, 5.0, 6.0 and 6.1 and recommends 6.1. Any other version stops with the error `EBINTERFACE-VERSION`.
+- what e-Rechnung.gv.at asks for beyond the schema, such as the supplier number, an email address, the order reference, the delivery date and one bank account with an IBAN. These findings have codes that start with `AT-GOV-`. They are warnings, because an invoice to a company does not need them.
+
+Fakt-utils does not recalculate the amounts of an ebInterface invoice. It follows the published requirements and is not the portal: whether the supplier number and the order exist is decided when you submit the invoice. Conversion, **Visualize from XML** and the anonymized copy are not available for ebInterface.
+
+### Formats without a rule set
 
 Other specifications that restrict EN 16931, such as CIUS-PT (Portugal), have no rule set in Fakt-utils. It checks these invoices against the EN 16931 rules. The warning `EN16931-RULES-ONLY` says that the national rules were not checked. Use the national validator for those before you send the invoice.
 

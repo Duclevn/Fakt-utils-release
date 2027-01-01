@@ -91,7 +91,7 @@ final class SchemaErrorLocator {
     }
 
     /** The element's path as the Schematron findings write it: {@code /ubl:Invoice[1]/cbc:ID[1]}. */
-    private static String path(Element element) {
+    static String path(Element element) {
         StringBuilder path = new StringBuilder();
         for (Node node = element; node instanceof Element current; node = node.getParentNode()) {
             String namespace = current.getNamespaceURI();

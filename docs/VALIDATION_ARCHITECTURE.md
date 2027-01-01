@@ -36,6 +36,16 @@ Besides Germany and France, `VesRegistries` registers the invoice rule sets of t
 
 `NationalRuleSetTest` checks the selection, the versions and the change of 2027-02-22.
 
+### ebInterface (Austria)
+
+ebInterface is an XML syntax of its own, not based on EN 16931. `FacturxDocumentIdentitySupport` recognizes it by its root element and the namespace `http://www.ebinterface.at/schema/…` before it asks DDD. `EbInterfaceSupport` reads the version, the parties and the summary.
+
+- **Schema.** `phive-rules-ebinterface` brings the schemas of AUSTRIAPRO as phive rule sets (`at.ebinterface:invoice`). It belongs to phive-rules-foundations, which has a version of its own (`phive.rules.foundations.version`); use the one the parent POM of the current `phive-rules` names. `VesRegistries.create` keeps the versions e-Rechnung.gv.at accepts (4.3, 5.0, 6.0 and 6.1). Another version gets the `FATAL` `EBINTERFACE-VERSION`.
+- **Content.** The module has no Schematron. `EbInterfaceSupport.addPublicSectorRules` checks what [e-Rechnung.gv.at](https://www.erechnung.gv.at/erb/en_GB/tec_formats_ebinterface) asks for beyond the schema, with codes `AT-GOV-*` in the layer `AT_GOV`. All are `WARNING`: an invoice to a company is valid without them, and the file does not say who will receive it. They run only after the schema has passed.
+- **Limits.** The `INFO` `EBINTERFACE-SCOPE` names what ran and says that the amounts were not recalculated. The schemas and samples of the Austrian federal government are not licensed for redistribution and are not bundled.
+
+There is no conversion, visualization or anonymized copy of ebInterface. `EbInterfaceWriter` writes the test invoice, whose values must pass all of these checks without a warning (`EbInterfaceTest`, `TestInvoiceTest`).
+
 ### Specifications without a registered rule set
 
 When detection gives no VESID, or one that is not registered, `FacturxDocumentIdentitySupport.en16931BaseVesid` decides from BT-24 whether the EN 16931 rules of the syntax may stand in. They do for a CIUS (`urn:cen.eu:en16931:2017#compliant#…` without `#conformant#`), because a CIUS only restricts EN 16931, and for the Croatian extension in CII, whose own rule set exists for UBL only and runs the EN 16931 rules unchanged. The report then starts with the `WARNING` `EN16931-RULES-ONLY` (`ValidationIssue.BASE_RULES_ONLY_CODE`), which names the specification whose own rules did not run.

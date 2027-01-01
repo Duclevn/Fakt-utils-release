@@ -81,7 +81,8 @@ final class TestInvoicePage {
     private final VBox page = new VBox(10);
     private final ComboBox<Country> country = combo(value -> Messages.LANGUAGE.equals("en") ? value.label() : CountryNames.name(value.code()));
     private final ComboBox<Format> format = combo(Format::label);
-    private final ComboBox<Process> process = combo(value -> Messages.text("process." + value.name()) + " · " + value.value());
+    private final ComboBox<Process> process = combo(value -> Messages.text("process." + value.name())
+        + (value.value().isEmpty() ? "" : " · " + value.value()));
     private final RadioButton invoiceType = new RadioButton(Messages.text("invoice"));
     private final RadioButton creditNoteType = new RadioButton(Messages.text("credit.note"));
     private final TextField number = new TextField();

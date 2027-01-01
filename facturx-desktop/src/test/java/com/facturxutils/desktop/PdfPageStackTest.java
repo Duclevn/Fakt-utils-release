@@ -148,7 +148,7 @@ class PdfPageStackTest {
             return created;
         });
         // The executor is busy: the renders for the first pages wait in its queue.
-        assertFalse(queue.isEmpty());
+        waitUntil(() -> !queue.isEmpty());
         int queuedForTheTop = queue.size();
 
         onFxThread(() -> {
@@ -323,6 +323,36 @@ class PdfPageStackTest {
             assertEquals(initial + 2, page.getPrefWidth(), 0.01);
             return null;
         });
+    }
+
+    @Test
+    void aPageThatJustFitsTheViewDoesNotJumpBetweenTwoSizes() throws Exception {
+        assumeTrue(toolkit, "no JavaFX toolkit on this machine");
+        PdfPageStack stack = shown(1, 0, -1, new ArrayList<>(), created -> { });
+        waitUntil(() -> stack.renderedPages().contains(0));
+        var hidden = javafx.css.PseudoClass.getPseudoClass("no-overflow");
+        List<Boolean> idle = onFxThread(() -> {
+            StackPane root = (StackPane) stack.scrollPane().getParent();
+            var column = (javafx.scene.layout.Pane) stack.scrollPane().getContent();
+            var page = (javafx.scene.layout.Region) column.getChildren().getFirst();
+            List<Boolean> states = new ArrayList<>();
+            // From a page shorter than the view to one that is taller.
+            for (int width = 400; width <= 560; width += 2) {
+                root.resize(width, 600);
+                layout(root);
+                double settled = page.getPrefWidth();
+                for (int frame = 0; frame < 4; frame++) {
+                    root.applyCss();
+                    root.layout();
+                    assertEquals(settled, page.getPrefWidth(), 0.01, "at width " + width);
+                }
+                boolean fits = column.getHeight() <= stack.scrollPane().getViewportBounds().getHeight() + 0.5;
+                assertEquals(fits, stack.scrollPane().getPseudoClassStates().contains(hidden), "at width " + width);
+                states.add(fits);
+            }
+            return states;
+        });
+        assertTrue(idle.contains(true) && idle.contains(false), idle.toString());
     }
 
     @Test
